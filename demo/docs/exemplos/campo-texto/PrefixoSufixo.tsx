@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Botao, CampoTexto } from '../../../../src';
+import { Button, TextField } from '../../../../src';
 
 export default function Exemplo() {
   const [valor, setValor] = useState('150,00');
@@ -7,14 +7,14 @@ export default function Exemplo() {
 
   return (
     <div className="demo-grade-2">
-      <CampoTexto rotulo="Valor" prefixo="R$" valor={valor} aoMudar={setValor} inputMode="decimal" />
-      <CampoTexto rotulo="Site" prefixo="https://" sufixo=".com.br" placeholder="minhaloja" />
-      <CampoTexto
-        rotulo="Buscar pedido"
-        icone="search"
-        valor={busca}
-        aoMudar={setBusca}
-        sufixo={<Botao icone="x" aparencia="texto" tamanho="pequeno" aria-label="Limpar" dica="Limpar" onClick={() => setBusca('')} />}
+      <TextField label="Valor" prefix="R$" value={valor} onChange={setValor} inputMode="decimal" />
+      <TextField label="Site" prefix="https://" suffix=".com.br" placeholder="minhaloja" />
+      <TextField
+        label="Buscar pedido"
+        icon="search"
+        value={busca}
+        onChange={setBusca}
+        suffix={<Button icon="x" appearance="text" size="small" aria-label="Limpar" tooltip="Limpar" onClick={() => setBusca('')} />}
       />
     </div>
   );

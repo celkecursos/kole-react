@@ -1,17 +1,17 @@
-import { Acordeao, ItemAcordeao } from '../../../../src';
+import { Accordion, AccordionItem } from '../../../../src';
 
 export default function Exemplo() {
   return (
     <div className="demo-grade-2">
       {/* multiplo: vários abertos ao mesmo tempo */}
-      <Acordeao multiplo variante="suave" cor="pri" separado icone="mais">
-        <ItemAcordeao valor="a" titulo="Dados gerais">Nome, CNPJ e contato.</ItemAcordeao>
-        <ItemAcordeao valor="b" titulo="Endereço">Rua, número e cidade.</ItemAcordeao>
-      </Acordeao>
-      <Acordeao variante="contorno" posicaoIcone="inicio">
-        <ItemAcordeao valor="a" titulo="Primeira seção">Conteúdo da primeira seção.</ItemAcordeao>
-        <ItemAcordeao valor="b" titulo="Indisponível" desabilitado>—</ItemAcordeao>
-      </Acordeao>
+      <Accordion multiple variant="soft" color="primary" separated icon="more">
+        <AccordionItem value="a" title="Dados gerais">Nome, CNPJ e contato.</AccordionItem>
+        <AccordionItem value="b" title="Endereço">Rua, número e cidade.</AccordionItem>
+      </Accordion>
+      <Accordion variant="outline" iconPosition="start">
+        <AccordionItem value="a" title="Primeira seção">Conteúdo da primeira seção.</AccordionItem>
+        <AccordionItem value="b" title="Indisponível" disabled>—</AccordionItem>
+      </Accordion>
     </div>
   );
 }

@@ -9,10 +9,10 @@ export default function Pagina() {
     <PaginaComponente
       pagina="graficos"
       icone="chart-line"
-      componente="GraficoLinha"
-      outros={['GraficoBarras', 'GraficoCombinado', 'GraficoDispersao', 'GraficoRosca', 'MapaCalor', 'Minigrafico']}
-      tipos={['SerieGrafico', 'EixoXGrafico', 'EixoGrafico']}
-      importar={['type DadoGrafico', 'type CelulaMapaCalor']}
+      componente="LineChart"
+      outros={['BarChart', 'ComboChart', 'ScatterChart', 'DonutChart', 'Heatmap', 'Sparkline']}
+      tipos={['ChartSeries', 'ChartXAxis', 'ChartAxis']}
+      importar={['type ChartDatum', 'type HeatmapCell']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.graficos.textos.dadosEUmaLista'))}</li>
@@ -28,7 +28,7 @@ export default function Pagina() {
       <Exemplo id="graficos/Barras" titulo={t('docs.graficos.secoes.barras')} />
       <Exemplo id="graficos/Combinado" titulo={t('docs.graficos.secoes.barrasELinhaDois')} />
       <Exemplo id="graficos/Rosca" titulo={t('docs.graficos.secoes.roscaParticipacaoPorCategoria')} />
-      <Exemplo id="graficos/MapaCalor" titulo={t('docs.graficos.secoes.mapaDeCalor')} />
+      <Exemplo id="graficos/Heatmap" titulo={t('docs.graficos.secoes.mapaDeCalor')} />
     </PaginaComponente>
   );
 }

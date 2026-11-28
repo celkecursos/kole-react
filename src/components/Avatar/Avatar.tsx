@@ -3,14 +3,14 @@ import { cx } from '../../utils/cx';
 import './Avatar.css';
 
 export interface AvatarProps {
-  foto?: string;
+  photo?: string;
   /** Nome completo — gera as iniciais quando não há foto. */
-  nome?: string;
-  iniciais?: string;
-  tom?: 'claro' | 'escuro';
-  formato?: 'circulo' | 'quadrado';
+  name?: string;
+  initials?: string;
+  tone?: 'light' | 'dark';
+  format?: 'circle' | 'square';
   /** Tamanho CSS (ex.: `2rem`). */
-  tamanho?: string;
+  size?: string;
   className?: string;
 }
 
@@ -22,15 +22,15 @@ function iniciaisDe(nome = '') {
   return (primeira + ultima).toUpperCase();
 }
 
-export function Avatar({ foto, nome, iniciais, tom = 'claro', formato = 'circulo', tamanho, className }: AvatarProps) {
+export function Avatar({ photo: foto, name: nome, initials: iniciais, tone: tom = 'light', format: formato = 'circle', size: tamanho, className }: AvatarProps) {
   const [falhou, setFalhou] = useState(false);
   const estilo = tamanho ? ({ '--av-size': tamanho } as CSSProperties) : undefined;
   return (
-    <span className={cx('lp-av', `lp-av--${formato}`, `lp-av--${tom}`, className)} style={estilo} title={nome}>
+    <span className={cx('kl-avatar', `kl-avatar--${formato}`, `kl-avatar--${tom}`, className)} style={estilo} title={nome}>
       {foto && !falhou ? (
         <img src={foto} alt="" loading="lazy" onError={() => setFalhou(true)} />
       ) : (
-        <span className="lp-av-ini" aria-hidden="true">
+        <span className="kl-avatar-initials" aria-hidden="true">
           {iniciais ?? iniciaisDe(nome)}
         </span>
       )}

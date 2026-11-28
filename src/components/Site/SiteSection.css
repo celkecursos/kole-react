@@ -1,0 +1,25 @@
+.kl-site-section--surface {
+  background: var(--surface);
+  border-bottom: var(--hairline) solid var(--border);
+}
+.kl-site-section--dark {
+  background: var(--navy);
+  color: var(--site-dark-ink);
+}
+.kl-site-section-in {
+  display: flex;
+  flex-direction: column;
+  gap: 1.375rem;
+  max-width: var(--site-width);
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+.kl-site-section--compact > .kl-site-section-in {
+  padding-block: 1.5rem;
+}
+.kl-site-section--wide > .kl-site-section-in {
+  padding-block: 4rem 4.5rem;
+}
+.kl-site-section--narrow > .kl-site-section-in {
+  max-width: 55rem;
+}

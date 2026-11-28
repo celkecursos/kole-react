@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Botao, Carregando } from '../../../../src';
+import { Button, Loading } from '../../../../src';
 
 export default function Exemplo() {
   const [gerando, setGerando] = useState(false);
@@ -12,12 +12,12 @@ export default function Exemplo() {
   return (
     <div className="demo-pilha-p">
       {/* numa área: quando o conteúdo não tem um formato conhecido */}
-      <Carregando mensagem="Carregando o painel" />
+      <Loading message="Carregando o painel" />
       <div className="demo-linha">
-        <Botao rotulo="Gerar relatório (2 s)" icone="file-text" onClick={gerar} />
+        <Button label="Gerar relatório (2 s)" icon="file-text" onClick={gerar} />
       </div>
       {/* bloqueante: cobre a tela e segura o foco; só quando nada pode ser usado */}
-      {gerando && <Carregando mensagem="Gerando relatório" bloqueante />}
+      {gerando && <Loading message="Gerando relatório" blocking />}
     </div>
   );
 }

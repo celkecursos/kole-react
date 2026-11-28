@@ -8,7 +8,7 @@
 
    - `dark:` passa a seguir o tema do kole (<html data-theme>), não o do
      sistema — com `data-theme="system"`, segue o sistema.
-   - Os tokens viram utilitários com o MESMO nome: --pri → bg-pri,
+   - Os tokens viram utilitários com o MESMO nome: --primary → bg-pri,
      --ink → text-ink, --border → border-border, --r-card → rounded-card.
      São `var(--token)`, então trocam de tema junto com o kole.
    ============================================================ */
@@ -41,29 +41,29 @@
   --color-tdis: var(--tdis);
 
   /* marca e ação */
-  --color-pri: var(--pri);
-  --color-pri-bg: var(--pri-bg);
-  --color-pri-bd: var(--pri-bd);
-  --color-pri-ink: var(--pri-ink);
-  --color-on-pri: var(--on-pri);
+  --color-primary: var(--primary);
+  --color-primary-bg: var(--primary-bg);
+  --color-primary-bd: var(--primary-bd);
+  --color-primary-ink: var(--primary-ink);
+  --color-on-primary: var(--on-primary);
   --color-navy: var(--navy);
-  --color-acento: var(--acento);
-  --color-destaque-ink: var(--destaque-ink);
-  --color-destaque-fg: var(--destaque-fg);
+  --color-brand: var(--brand);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-fg: var(--accent-fg);
 
   /* severidades */
-  --color-ok-fg: var(--ok-fg);
-  --color-ok-bg: var(--ok-bg);
-  --color-ok-bd: var(--ok-bd);
-  --color-ok-solid: var(--ok-solid);
-  --color-warn-fg: var(--warn-fg);
-  --color-warn-bg: var(--warn-bg);
-  --color-warn-bd: var(--warn-bd);
-  --color-warn-solid: var(--warn-solid);
-  --color-err-fg: var(--err-fg);
-  --color-err-bg: var(--err-bg);
-  --color-err-bd: var(--err-bd);
-  --color-err-solid: var(--err-solid);
+  --color-success-fg: var(--success-fg);
+  --color-success-bg: var(--success-bg);
+  --color-success-bd: var(--success-bd);
+  --color-success-solid: var(--success-solid);
+  --color-warning-fg: var(--warning-fg);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-bd: var(--warning-bd);
+  --color-warning-solid: var(--warning-solid);
+  --color-danger-fg: var(--danger-fg);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-bd: var(--danger-bd);
+  --color-danger-solid: var(--danger-solid);
   --color-info-fg: var(--info-fg);
   --color-info-bg: var(--info-bg);
   --color-info-bd: var(--info-bd);
@@ -78,19 +78,19 @@
 
   /* site público: max-w-site, rounded-site, shadow-site, text-site-hero,
      text-site-escuro-t3 (texto sobre o marinho)… */
-  --container-site: var(--site-largura);
+  --container-site: var(--site-width);
   --radius-site: var(--r-site);
   --radius-site-2: var(--r-site-2);
-  --shadow-site: var(--sombra-site);
+  --shadow-site: var(--site-shadow);
   --text-site-hero: var(--fs-site-hero);
-  --text-site-titulo: var(--fs-site-titulo);
-  --text-site-secao: var(--fs-site-secao);
-  --color-site-escuro-ink: var(--site-escuro-ink);
-  --color-site-escuro-t2: var(--site-escuro-t2);
-  --color-site-escuro-t3: var(--site-escuro-t3);
-  --color-site-escuro-t4: var(--site-escuro-t4);
+  --text-site-title: var(--fs-site-title);
+  --text-site-section: var(--fs-site-section);
+  --color-site-dark-ink: var(--site-dark-ink);
+  --color-site-dark-t2: var(--site-dark-t2);
+  --color-site-dark-t3: var(--site-dark-t3);
+  --color-site-dark-t4: var(--site-dark-t4);
 
   /* fontes: o font-sans/font-mono do Tailwind viram as do kole */
   --font-sans: var(--font-ui);
-  --font-mono: var(--lp-font-mono);
+  --font-mono: var(--kl-font-mono);
 }

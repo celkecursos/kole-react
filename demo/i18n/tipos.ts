@@ -2,7 +2,7 @@
  * Tipos dos textos da demo. As chaves saem do pt-BR: usar no código uma chave
  * que não está lá é erro de tipo (ver chaves.tipos.ts).
  */
-import type { Plural } from '../../src/i18n/idiomas';
+import type { Plural } from '../../src/i18n/languages';
 import type { textosDemoPtBR } from './pt-BR';
 
 /** O formato do dicionário da demo (o do pt-BR). */

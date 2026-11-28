@@ -3,14 +3,14 @@ import { cx } from '../../utils/cx';
 import './Skeleton.css';
 
 export interface SkeletonProps {
-  largura?: string;
-  altura?: string;
-  formato?: 'retangulo' | 'circulo';
+  width?: string;
+  height?: string;
+  format?: 'rectangle' | 'circle';
   className?: string;
 }
 
 /** Silhueta de carregamento. */
-export function Skeleton({ largura = '100%', altura = '1rem', formato = 'retangulo', className }: SkeletonProps) {
+export function Skeleton({ width: largura = '100%', height: altura = '1rem', format: formato = 'rectangle', className }: SkeletonProps) {
   const estilo: CSSProperties = { width: largura, height: altura };
-  return <div className={cx('lp-skel', formato === 'circulo' && 'lp-skel--circulo', className)} style={estilo} aria-hidden="true" />;
+  return <div className={cx('kl-skeleton', formato === 'circle' && 'kl-skeleton--circle', className)} style={estilo} aria-hidden="true" />;
 }

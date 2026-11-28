@@ -1,21 +1,21 @@
 import { useState } from 'react';
-import { Aba, Abas } from '../../../../src';
+import { Tab, Tabs } from '../../../../src';
 
 export default function Exemplo() {
   const [aba, setAba] = useState('mes');
 
   return (
     <div className="demo-pilha">
-      <Abas rotulo="Período" variante="pilulas" ativa={aba} aoMudar={setAba}>
-        <Aba valor="dia" rotulo="Hoje">Pedidos de hoje.</Aba>
-        <Aba valor="semana" rotulo="Semana">Pedidos da semana.</Aba>
-        <Aba valor="mes" rotulo="Mês">Pedidos do mês.</Aba>
-      </Abas>
-      <Abas rotulo="Etapas do cadastro" variante="segmentado" painel="caixa">
-        <Aba valor="dados" rotulo="Dados">Primeira etapa.</Aba>
-        <Aba valor="endereco" rotulo="Endereço">Segunda etapa.</Aba>
-        <Aba valor="revisao" rotulo="Revisão">Terceira etapa.</Aba>
-      </Abas>
+      <Tabs label="Período" variant="pills" active={aba} onChange={setAba}>
+        <Tab value="dia" label="Hoje">Pedidos de hoje.</Tab>
+        <Tab value="semana" label="Semana">Pedidos da semana.</Tab>
+        <Tab value="mes" label="Mês">Pedidos do mês.</Tab>
+      </Tabs>
+      <Tabs label="Etapas do cadastro" variant="segmented" panel="box">
+        <Tab value="dados" label="Dados">Primeira etapa.</Tab>
+        <Tab value="endereco" label="Endereço">Segunda etapa.</Tab>
+        <Tab value="revisao" label="Revisão">Terceira etapa.</Tab>
+      </Tabs>
     </div>
   );
 }

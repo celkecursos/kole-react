@@ -9,9 +9,9 @@ export default function Pagina() {
     <PaginaComponente
       pagina="grupoBotoes"
       icone="layout-grid"
-      componente="GrupoBotoes"
-      outros={['BarraBotoes']}
-      importar={['GrupoAlternancia']}
+      componente="ButtonGroup"
+      outros={['ButtonToolbar']}
+      importar={['ToggleGroup']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.grupoBotoes.textos.semprePasseRotuloVira'))}</li>

@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="balao"
       icone="message-square"
-      componente="Balao"
+      componente="Popover"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.balao.textos.comOGatilhoPadrao'))}</li>

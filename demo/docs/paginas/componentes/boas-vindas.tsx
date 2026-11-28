@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="boasVindas"
       icone="house"
-      componente="BoasVindas"
+      componente="Welcome"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.boasVindas.textos.aSaudacaoUsaO'))}</li>

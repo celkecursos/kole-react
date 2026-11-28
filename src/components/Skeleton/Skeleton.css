@@ -1,28 +1,28 @@
-.lp-skel {
+.kl-skeleton {
   display: block;
   background: var(--surf-2);
   border-radius: var(--r-field);
   position: relative;
   overflow: hidden;
 }
-.lp-skel--circulo {
+.kl-skeleton--circle {
   border-radius: 50%;
 }
-.lp-skel::after {
+.kl-skeleton::after {
   content: '';
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 8%, transparent), transparent);
-  animation: lp-skel 1.4s ease-in-out infinite;
+  animation: kl-skeleton 1.4s ease-in-out infinite;
 }
-@keyframes lp-skel {
+@keyframes kl-skeleton {
   to {
     transform: translateX(100%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lp-skel::after {
+  .kl-skeleton::after {
     animation: none;
   }
 }

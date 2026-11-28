@@ -1,0 +1,104 @@
+.kl-tooltip-target {
+  display: inline-flex;
+}
+/* elemento desabilitado: os eventos vão para o alvo, que abre a dica */
+.kl-tooltip-target > :disabled {
+  pointer-events: none;
+}
+.kl-tooltip-target[tabindex]:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.125rem;
+  border-radius: var(--r-btn);
+}
+.kl-tooltip {
+  --dc-bg: var(--tooltip-bg);
+  --dc-ink: var(--tooltip-ink);
+  --dc-border: var(--tooltip-edge);
+  position: fixed;
+  z-index: var(--z-toast);
+  max-width: 18rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: var(--r-field);
+  background: var(--dc-bg);
+  color: var(--dc-ink);
+  border: var(--hairline) solid var(--dc-border);
+  box-shadow: 0 0.375rem 1rem var(--overlay-shadow);
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  animation: kl-tooltip-enter 0.12s ease;
+}
+.kl-tooltip--top {
+  transform: translate(-50%, -100%);
+}
+.kl-tooltip--bottom {
+  transform: translate(-50%, 0);
+}
+.kl-tooltip--right {
+  transform: translate(0, -50%);
+}
+.kl-tooltip--left {
+  transform: translate(-100%, -50%);
+}
+
+/* setinha apontando para o elemento */
+.kl-tooltip::after {
+  content: '';
+  position: absolute;
+  border: 0.25rem solid transparent;
+}
+.kl-tooltip--top::after {
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  border-top-color: var(--dc-bg);
+}
+.kl-tooltip--bottom::after {
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 0;
+  border-bottom-color: var(--dc-bg);
+}
+.kl-tooltip--right::after {
+  right: 100%;
+  top: 50%;
+  translate: 0 -50%;
+  border-right-color: var(--dc-bg);
+}
+.kl-tooltip--left::after {
+  left: 100%;
+  top: 50%;
+  translate: 0 -50%;
+  border-left-color: var(--dc-bg);
+}
+
+@keyframes kl-tooltip-enter {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kl-tooltip {
+    animation: none;
+  }
+}
+
+/* ---- cores ---- */
+.kl-tooltip:is(.kl-tooltip--primary, .kl-tooltip--secondary, .kl-tooltip--success, .kl-tooltip--warning, .kl-tooltip--danger, .kl-tooltip--info, .kl-tooltip--accent) {
+  --dc-border: var(--dc-bg);
+}
+.kl-tooltip--primary { --dc-bg: var(--primary); --dc-ink: var(--on-primary); }
+.kl-tooltip--secondary { --dc-bg: var(--t3); --dc-ink: var(--surface); }
+.kl-tooltip--success { --dc-bg: var(--success-solid); --dc-ink: var(--ink-on-success); }
+.kl-tooltip--warning { --dc-bg: var(--warning-solid); --dc-ink: var(--ink-on-warning); }
+.kl-tooltip--danger { --dc-bg: var(--danger-solid); --dc-ink: var(--ink-on-danger); }
+.kl-tooltip--info { --dc-bg: var(--info-solid); --dc-ink: var(--ink-on-info); }
+/* laranja da marca: texto marinho no sólido (branco daria 2,3:1) */
+.kl-tooltip--accent { --dc-bg: var(--brand); --dc-ink: var(--navy); }
+.kl-tooltip--light {
+  --dc-bg: var(--surf-raised);
+  --dc-ink: var(--ink);
+  --dc-border: var(--border);
+}

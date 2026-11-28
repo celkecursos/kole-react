@@ -1,11 +1,11 @@
-import { Avatar, CabecalhoPagina, Figura, Foto, Imagem, Status, type Anexo } from '../../../src';
+import { Avatar, PageHeader, Figure, Photo, Image, Status, type Attachment } from '../../../src';
 import { Bloco, cena, retrato } from '../Bloco';
 import { useT, type TradutorDemo } from '../../i18n/useT';
 
-const FOTOS: Anexo[] = [
-  { nome: 'frente.svg', tamanho: 18_000, tipo: 'image/svg+xml', url: retrato('#0b1a36', 'AP') },
-  { nome: 'perfil.svg', tamanho: 17_500, tipo: 'image/svg+xml', url: retrato('#1f5fe0', 'AP') },
-  { nome: 'lateral.svg', tamanho: 17_900, tipo: 'image/svg+xml', url: retrato('#f7931e', 'AP') },
+const FOTOS: Attachment[] = [
+  { name: 'frente.svg', size: 18_000, type: 'image/svg+xml', url: retrato('#0b1a36', 'AP') },
+  { name: 'perfil.svg', size: 17_500, type: 'image/svg+xml', url: retrato('#1f5fe0', 'AP') },
+  { name: 'lateral.svg', size: 17_900, type: 'image/svg+xml', url: retrato('#f7931e', 'AP') },
 ];
 
 const IMG = {
@@ -24,22 +24,22 @@ export function PaginaImagens() {
   const { t } = useT();
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina titulo={t('paginas.imagens.titulo')} icone="image" trilha />
+      <PageHeader title={t('paginas.imagens.titulo')} icon="image" breadcrumb />
 
       <div className="demo-colunas-3">
         <Bloco titulo={t('paginas.imagens.secoes.imagemResponsiva')} descricao={t('paginas.imagens.textos.encolheParaCaberNo')}>
           <div>
-            <Imagem src={IMG.mar} alt={t('paginas.imagens.textos.paisagemAzulComSol')} proporcao="1 / 1" largura="12.5rem" />
+            <Image src={IMG.mar} alt={t('paginas.imagens.textos.paisagemAzulComSol')} ratio="1 / 1" width="12.5rem" />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.imagens.secoes.comCantosArredondados')} descricao={<>cantos=&quot;arredondado&quot;</>}>
           <div>
-            <Imagem src={IMG.tarde} alt={t('paginas.imagens.textos.paisagemAoEntardecer')} cantos="arredondado" proporcao="1 / 1" largura="12.5rem" />
+            <Image src={IMG.tarde} alt={t('paginas.imagens.textos.paisagemAoEntardecer')} corners="rounded" ratio="1 / 1" width="12.5rem" />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.imagens.secoes.imagemRedonda')} descricao={<>cantos=&quot;circulo&quot; com proporção 1 / 1.</>}>
           <div>
-            <Imagem src={IMG.campo} alt={t('paginas.imagens.textos.paisagemDeCampo')} cantos="circulo" proporcao="1 / 1" largura="12.5rem" />
+            <Image src={IMG.campo} alt={t('paginas.imagens.textos.paisagemDeCampo')} corners="circle" ratio="1 / 1" width="12.5rem" />
           </div>
         </Bloco>
       </div>
@@ -47,18 +47,18 @@ export function PaginaImagens() {
       <div className="demo-colunas-3">
         <Bloco titulo={t('paginas.imagens.secoes.alinhadaAEsquerda')}>
           <div className="demo-img-fluxo">
-            <Imagem src={IMG.rosa} alt={t('paginas.imagens.textos.paisagemRosada')} cantos="arredondado" alinhamento="esquerda" proporcao="1 / 1" largura="8rem" />
+            <Image src={IMG.rosa} alt={t('paginas.imagens.textos.paisagemRosada')} corners="rounded" align="left" ratio="1 / 1" width="8rem" />
             <p>{TEXTO(t)}</p>
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.imagens.secoes.centralizada')}>
           <div>
-            <Imagem src={IMG.floresta} alt={t('paginas.imagens.textos.paisagemVerde')} cantos="arredondado" alinhamento="centro" proporcao="1 / 1" largura="12.5rem" />
+            <Image src={IMG.floresta} alt={t('paginas.imagens.textos.paisagemVerde')} corners="rounded" align="center" ratio="1 / 1" width="12.5rem" />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.imagens.secoes.alinhadaADireita')}>
           <div className="demo-img-fluxo">
-            <Imagem src={IMG.deserto} alt={t('paginas.imagens.textos.paisagemDeDeserto')} cantos="arredondado" alinhamento="direita" proporcao="1 / 1" largura="8rem" />
+            <Image src={IMG.deserto} alt={t('paginas.imagens.textos.paisagemDeDeserto')} corners="rounded" align="right" ratio="1 / 1" width="8rem" />
             <p>{TEXTO(t)}</p>
           </div>
         </Bloco>
@@ -68,27 +68,27 @@ export function PaginaImagens() {
         <div className="demo-span-2">
           <Bloco titulo={t('paginas.imagens.secoes.figuras')} descricao={t('paginas.imagens.textos.imagemComLegendaA')}>
             <div className="demo-img-fluxo">
-              <Figura src={IMG.noite} alt={t('paginas.imagens.textos.paisagemNoturna')} legenda={t('paginas.imagens.textos.umaLegendaParaA')} proporcao="4 / 3" largura="12rem" />
-              <Figura
+              <Figure src={IMG.noite} alt={t('paginas.imagens.textos.paisagemNoturna')} legend={t('paginas.imagens.textos.umaLegendaParaA')} ratio="4 / 3" width="12rem" />
+              <Figure
                 src={IMG.mar}
                 alt={t('paginas.imagens.textos.paisagemAzul')}
-                legenda={t('paginas.imagens.textos.umaLegendaParaA')}
-                alinhamentoLegenda="fim"
-                alinhamento="direita"
-                proporcao="4 / 3"
-                largura="12rem"
+                legend={t('paginas.imagens.textos.umaLegendaParaA')}
+                legendAlign="end"
+                align="right"
+                ratio="4 / 3"
+                width="12rem"
               />
             </div>
           </Bloco>
         </div>
         <Bloco titulo={t('paginas.imagens.secoes.miniatura')} descricao={t('paginas.imagens.textos.bordaFinaERespiro')}>
           <div>
-            <Imagem src={IMG.campo} alt={t('paginas.imagens.textos.paisagemDeCampo')} miniatura proporcao="1 / 1" largura="10rem" />
+            <Image src={IMG.campo} alt={t('paginas.imagens.textos.paisagemDeCampo')} thumbnail ratio="1 / 1" width="10rem" />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.imagens.secoes.miniaturaRedonda')}>
           <div>
-            <Imagem src={IMG.tarde} alt={t('paginas.imagens.textos.paisagemAoEntardecer')} miniatura cantos="circulo" proporcao="1 / 1" largura="10rem" />
+            <Image src={IMG.tarde} alt={t('paginas.imagens.textos.paisagemAoEntardecer')} thumbnail corners="circle" ratio="1 / 1" width="10rem" />
           </div>
         </Bloco>
       </div>
@@ -96,7 +96,7 @@ export function PaginaImagens() {
       <Bloco titulo={t('paginas.imagens.secoes.recorteEmProporcao')} descricao={t('paginas.imagens.textos.aMesmaImagemRecortada')}>
         <div className="demo-linha">
           {['1 / 1', '4 / 3', '16 / 9', '3 / 4'].map((p) => (
-            <Figura key={p} src={IMG.deserto} alt={t('paginas.imagens.textos.recorteP', { p })} legenda={p} alinhamentoLegenda="centro" proporcao={p} largura="11rem" />
+            <Figure key={p} src={IMG.deserto} alt={t('paginas.imagens.textos.recorteP', { p })} legend={p} legendAlign="center" ratio={p} width="11rem" />
           ))}
         </div>
       </Bloco>
@@ -104,28 +104,28 @@ export function PaginaImagens() {
       <div className="demo-colunas">
         <Bloco titulo={t('paginas.imagens.secoes.avatares')} descricao={t('paginas.imagens.textos.iniciaisDoNomeQuando')}>
           <div className="demo-linha demo-linha--centro">
-            <Avatar nome="Ana Pereira" />
-            <Avatar nome="Bruno Lima" tom="escuro" />
-            <Avatar nome="Carla Dias" formato="quadrado" tamanho="2.5rem" />
-            <Avatar nome="Daniel Moreira" foto={retrato('#15803d', 'DM')} tamanho="3rem" />
+            <Avatar name="Ana Pereira" />
+            <Avatar name="Bruno Lima" tone="dark" />
+            <Avatar name="Carla Dias" format="square" size="2.5rem" />
+            <Avatar name="Daniel Moreira" photo={retrato('#15803d', 'DM')} size="3rem" />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.imagens.secoes.foto')} descricao={t('paginas.imagens.textos.tamanhosSmMdE')}>
           <div className="demo-linha">
-            <Foto nome="Ana Pereira" fotos={FOTOS[0].url} tamanho="sm" />
-            <Foto
-              nome="Ana Pereira"
-              fotos={FOTOS}
-              ampliavel
-              sobreposto={
+            <Photo name="Ana Pereira" photos={FOTOS[0].url} size="sm" />
+            <Photo
+              name="Ana Pereira"
+              photos={FOTOS}
+              zoomable
+              overlay={
                 <span style={{ position: 'absolute', left: 6, top: 6 }}>
-                  <Status rotulo={t('paginas.imagens.textos.t3Fotos')} severidade="info" />
+                  <Status label={t('paginas.imagens.textos.t3Fotos')} severity="info" />
                 </span>
               }
             />
-            <Foto nome="Ana Pereira" fotos={FOTOS[2]} tamanho="lg" ampliavel />
-            <Foto nome="Bruno Lima" />
-            <Foto nome="Carla Dias" semFoto={<span style={{ fontSize: 'var(--fs-caption)', color: 'var(--t4)' }}>{t('paginas.imagens.textos.fotoIndisponivel')}</span>} />
+            <Photo name="Ana Pereira" photos={FOTOS[2]} size="lg" zoomable />
+            <Photo name="Bruno Lima" />
+            <Photo name="Carla Dias" noPhoto={<span style={{ fontSize: 'var(--fs-caption)', color: 'var(--t4)' }}>{t('paginas.imagens.textos.fotoIndisponivel')}</span>} />
           </div>
         </Bloco>
       </div>

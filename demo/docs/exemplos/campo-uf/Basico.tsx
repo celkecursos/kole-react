@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CampoCidade, CampoTipoPessoa, CampoUf, CampoUfMultiplo, type Municipio } from '../../../../src';
+import { CityField, PersonTypeField, StateField, MultiStateField, type City } from '../../../../src';
 
 const MUNICIPIOS: Record<string, string[]> = {
   PR: ['Curitiba', 'Londrina', 'Maringá', 'Cascavel', 'Ponta Grossa'],
@@ -8,27 +8,27 @@ const MUNICIPIOS: Record<string, string[]> = {
 
 // no app: a API de municípios do IBGE ou a do próprio sistema
 const buscarPorUf = (uf: string) =>
-  Promise.resolve<Municipio[]>((MUNICIPIOS[uf] ?? []).map((nome, i) => ({ id: `${uf}-${i}`, nome })));
+  Promise.resolve<City[]>((MUNICIPIOS[uf] ?? []).map((nome, i) => ({ id: `${uf}-${i}`, name: nome })));
 
 export default function Exemplo() {
   const [uf, setUf] = useState<string | null>('PR');
-  const [cidade, setCidade] = useState<Municipio | string | null>(null);
+  const [cidade, setCidade] = useState<City | string | null>(null);
   const [ufs, setUfs] = useState<string[]>(['PR', 'SC']);
   const [pessoa, setPessoa] = useState<'F' | 'J' | null>('F');
 
   return (
     <div className="demo-grade-2">
-      <CampoUf
-        rotulo="UF"
-        valor={uf}
-        aoMudar={(v) => {
+      <StateField
+        label="UF"
+        value={uf}
+        onChange={(v) => {
           setUf(v);
           setCidade(null);
         }}
       />
-      <CampoCidade rotulo="Cidade" uf={uf ?? ''} buscarPorUf={buscarPorUf} valor={cidade} aoMudar={setCidade} />
-      <CampoUfMultiplo rotulo="UFs de atuação" exibicao="sigla" valor={ufs} aoMudar={setUfs} botaoLimpar />
-      <CampoTipoPessoa rotulo="Tipo de pessoa" valor={pessoa} aoMudar={setPessoa} />
+      <CityField label="Cidade" uf={uf ?? ''} searchByState={buscarPorUf} value={cidade} onChange={setCidade} />
+      <MultiStateField label="UFs de atuação" display="abbr" value={ufs} onChange={setUfs} clearButton />
+      <PersonTypeField label="Tipo de pessoa" value={pessoa} onChange={setPessoa} />
     </div>
   );
 }

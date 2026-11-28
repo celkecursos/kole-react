@@ -1,39 +1,39 @@
 import { useState } from 'react';
-import { Botao, Escolha, Tabela, type Coluna } from '../../../../src';
+import { Button, ChoiceGroup, Table, type Column } from '../../../../src';
 import { PEDIDOS, type Pedido } from './dados';
 
-const COLUNAS: Coluna<Pedido>[] = [
-  { campo: 'numero', rotulo: 'Pedido', destaque: true },
-  { campo: 'cliente', rotulo: 'Cliente' },
+const COLUNAS: Column<Pedido>[] = [
+  { field: 'numero', label: 'Pedido', featured: true },
+  { field: 'cliente', label: 'Cliente' },
 ];
 
-type Estado = 'carregando' | 'vazio' | 'erro';
+type Estado = 'carregando' | 'vazio' | 'error';
 
 export default function Exemplo() {
   const [estado, setEstado] = useState<Estado | null>('vazio');
 
   return (
     <div className="demo-pilha-p">
-      <Escolha<Estado>
+      <ChoiceGroup<Estado>
         ariaLabel="Estado da tabela"
-        valor={estado}
-        aoMudar={setEstado}
-        opcoes={[
-          { valor: 'carregando', rotulo: 'Carregando' },
-          { valor: 'vazio', rotulo: 'Vazia' },
-          { valor: 'erro', rotulo: 'Erro' },
+        value={estado}
+        onChange={setEstado}
+        options={[
+          { value: 'carregando', label: 'Carregando' },
+          { value: 'vazio', label: 'Vazia' },
+          { value: 'error', label: 'Erro' },
         ]}
       />
-      <Tabela
-        rotulo="Pedidos"
-        colunas={COLUNAS}
-        registros={estado === 'vazio' ? [] : PEDIDOS.slice(0, 3)}
-        carregando={estado === 'carregando'}
-        erro={estado === 'erro' ? 'Não foi possível carregar os pedidos.' : undefined}
-        aoRecarregar={() => setEstado('vazio')}
-        vazioTitulo="Nenhum pedido encontrado"
-        vazioDescricao="Ajuste os filtros ou cadastre um pedido novo."
-        vazioAcoes={<Botao rotulo="Novo pedido" icone="plus" tamanho="pequeno" />}
+      <Table
+        label="Pedidos"
+        columns={COLUNAS}
+        rows={estado === 'vazio' ? [] : PEDIDOS.slice(0, 3)}
+        loading={estado === 'carregando'}
+        error={estado === 'error' ? 'Não foi possível carregar os pedidos.' : undefined}
+        onReload={() => setEstado('vazio')}
+        emptyTitle="Nenhum pedido encontrado"
+        emptyDescription="Ajuste os filtros ou cadastre um pedido novo."
+        emptyActions={<Button label="Novo pedido" icon="plus" size="small" />}
       />
     </div>
   );

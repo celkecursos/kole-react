@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CampoMensagem, ChatFlutuante, Conversa, InicioConversa, Mensagem } from '../../../../src';
+import { MessageInput, ChatWidget, Chat, ChatWelcome, Message } from '../../../../src';
 
 // o botão fica fixo no canto da página: veja em baixo, à direita
 export default function Exemplo() {
@@ -8,22 +8,22 @@ export default function Exemplo() {
   return (
     <>
       <p>O botão "Fale com a gente" aparece no canto da tela enquanto esta página está aberta.</p>
-      <ChatFlutuante titulo="Fale com a gente" subtitulo="Respondemos em poucos minutos" naoLidas={1}>
-        <Conversa
-          vazio={
-            <InicioConversa
-              aparencia="pilulas"
-              icone="message-circle"
-              titulo="Olá! Como podemos ajudar?"
-              sugestoes={[{ titulo: 'Quais são os planos?' }, { titulo: 'Vocês emitem nota fiscal?' }]}
-              aoEscolher={(s) => setMensagens((l) => [...l, s.titulo])}
+      <ChatWidget title="Fale com a gente" subtitle="Respondemos em poucos minutos" unread={1}>
+        <Chat
+          empty={
+            <ChatWelcome
+              appearance="pills"
+              icon="message-circle"
+              title="Olá! Como podemos ajudar?"
+              suggestions={[{ title: 'Quais são os planos?' }, { title: 'Vocês emitem nota fiscal?' }]}
+              onSelect={(s) => setMensagens((l) => [...l, s.title])}
             />
           }
-          campo={
-            <CampoMensagem
-              valor={texto}
-              aoMudar={setTexto}
-              aoEnviar={(t) => {
+          field={
+            <MessageInput
+              value={texto}
+              onChange={setTexto}
+              onSend={(t) => {
                 setMensagens((l) => [...l, t]);
                 setTexto('');
               }}
@@ -31,12 +31,12 @@ export default function Exemplo() {
           }
         >
           {mensagens.map((m, i) => (
-            <Mensagem key={i} autor="usuario">
+            <Message key={i} author="user">
               {m}
-            </Mensagem>
+            </Message>
           ))}
-        </Conversa>
-      </ChatFlutuante>
+        </Chat>
+      </ChatWidget>
     </>
   );
 }

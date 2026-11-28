@@ -1,51 +1,51 @@
 import { useState } from 'react';
 import {
-  Botao,
-  CampoData,
-  CampoMoeda,
-  CampoSelect,
-  CampoTexto,
+  Button,
+  DateField,
+  CurrencyField,
+  SelectField,
+  TextField,
   Card,
-  Dialogo,
-  Icone,
-  MenuSuspenso,
-  Progresso,
-  Valor,
-  Vazio,
-  diasEntre,
-  formatarMoeda,
-  formatarPercentual,
-  somarMoeda,
-  tempoRelativo,
-  useConfirmacao,
+  Dialog,
+  Icon,
+  DropdownMenu,
+  Progress,
+  Money,
+  EmptyState,
+  daysBetween,
+  formatCurrency,
+  formatPercent,
+  sumCurrency,
+  relativeTime,
+  useConfirm,
   useToast,
-  type CorProgresso,
+  type ProgressColor,
 } from '../../../../src';
 import { dia, hoje, novoId, type Meta } from './dados';
 import { CabecalhoFinancas, dataBr, useMoeda } from './comum';
 import { acoes, useFinancas } from './estado';
 import { useT, type TradutorDemo } from '../../../i18n/useT';
 
-const CORES = (t: TradutorDemo['t']): { valor: CorProgresso; rotulo: string }[] => ([
-  { valor: 'ok', rotulo: t('paginas.finMetas.textos.verde') },
-  { valor: 'info', rotulo: t('paginas.finMetas.textos.azul') },
-  { valor: 'destaque', rotulo: t('paginas.finMetas.textos.roxo') },
-  { valor: 'warn', rotulo: t('paginas.finMetas.textos.laranja') },
-  { valor: 'pri', rotulo: t('paginas.finMetas.textos.corPrincipal') },
+const CORES = (t: TradutorDemo['t']): { value: ProgressColor; label: string }[] => ([
+  { value: 'success', label: t('paginas.finMetas.textos.verde') },
+  { value: 'info', label: t('paginas.finMetas.textos.azul') },
+  { value: 'accent', label: t('paginas.finMetas.textos.roxo') },
+  { value: 'warning', label: t('paginas.finMetas.textos.laranja') },
+  { value: 'primary', label: t('paginas.finMetas.textos.corPrincipal') },
 ]);
 const ICONES = (t: TradutorDemo['t']) => ([
-  { valor: 'piggy-bank', rotulo: t('paginas.finMetas.textos.cofrinho') },
-  { valor: 'shield-check', rotulo: t('paginas.finMetas.textos.protecao') },
-  { valor: 'plane', rotulo: t('paginas.finMetas.textos.viagem') },
-  { valor: 'car', rotulo: t('paginas.finMetas.textos.carro') },
-  { valor: 'house', rotulo: t('paginas.finMetas.textos.casa') },
-  { valor: 'graduation-cap', rotulo: t('paginas.finMetas.textos.estudos') },
-  { valor: 'camera', rotulo: t('paginas.finMetas.textos.equipamento') },
-  { valor: 'target', rotulo: t('paginas.finMetas.textos.alvo') },
+  { value: 'piggy-bank', label: t('paginas.finMetas.textos.cofrinho') },
+  { value: 'shield-check', label: t('paginas.finMetas.textos.protecao') },
+  { value: 'plane', label: t('paginas.finMetas.textos.viagem') },
+  { value: 'car', label: t('paginas.finMetas.textos.carro') },
+  { value: 'house', label: t('paginas.finMetas.textos.casa') },
+  { value: 'graduation-cap', label: t('paginas.finMetas.textos.estudos') },
+  { value: 'camera', label: t('paginas.finMetas.textos.equipamento') },
+  { value: 'target', label: t('paginas.finMetas.textos.alvo') },
 ]);
 
 /** Meses inteiros até o prazo (no mínimo 1). */
-const mesesAte = (prazo: string) => Math.max(1, Math.ceil(diasEntre(hoje(), prazo) / 30.44));
+const mesesAte = (prazo: string) => Math.max(1, Math.ceil(daysBetween(hoje(), prazo) / 30.44));
 
 function DialogoMeta({ inicial, aoFechar }: { inicial: Meta; aoFechar: () => void }) {
   const { t, tc } = useT();
@@ -62,20 +62,20 @@ function DialogoMeta({ inicial, aoFechar }: { inicial: Meta; aoFechar: () => voi
     setTentou(true);
     if (Object.values(erros).some(Boolean)) return;
     acoes.salvarMeta({ ...m, nome: m.nome.trim() });
-    toast.ok(nova ? t('paginas.finMetas.textos.metaCriada') : t('paginas.finMetas.textos.metaSalva'), tc(m.nome));
+    toast.success(nova ? t('paginas.finMetas.textos.metaCriada') : t('paginas.finMetas.textos.metaSalva'), tc(m.nome));
     aoFechar();
   };
   return (
-    <Dialogo
-      aberto
-      aoFechar={aoFechar}
-      titulo={nova ? t('paginas.finMetas.textos.novaMeta') : t('paginas.finMetas.textos.editarMeta')}
-      icone="target"
-      tamanho="pequeno"
-      rodape={
+    <Dialog
+      open
+      onClose={aoFechar}
+      title={nova ? t('paginas.finMetas.textos.novaMeta') : t('paginas.finMetas.textos.editarMeta')}
+      icon="target"
+      size="small"
+      footer={
         <>
-          <Botao rotulo={t('paginas.finMetas.textos.cancelar')} severidade="secundario" aparencia="contorno" onClick={aoFechar} />
-          <Botao rotulo={t('paginas.finMetas.textos.salvar')} icone="check" onClick={salvar} />
+          <Button label={t('paginas.finMetas.textos.cancelar')} severity="secondary" appearance="outline" onClick={aoFechar} />
+          <Button label={t('paginas.finMetas.textos.salvar')} icon="check" onClick={salvar} />
         </>
       }
     >
@@ -86,15 +86,15 @@ function DialogoMeta({ inicial, aoFechar }: { inicial: Meta; aoFechar: () => voi
           salvar();
         }}
       >
-        <CampoTexto className="fin-form-inteiro" rotulo={t('paginas.finMetas.textos.nome')} obrigatorio valor={m.nome} aoMudar={(nome) => setM({ ...m, nome })} erro={tentou ? erros.nome : undefined} autoFocus />
-        <CampoMoeda rotulo={t('paginas.finMetas.textos.quantoQuerJuntar')} obrigatorio valor={m.alvo || null} aoMudar={(v) => setM({ ...m, alvo: v ?? 0 })} erro={tentou ? erros.alvo : undefined} />
-        <CampoMoeda rotulo={t('paginas.finMetas.textos.jaGuardado')} valor={m.guardado || null} aoMudar={(v) => setM({ ...m, guardado: v ?? 0 })} />
-        <CampoData rotulo={t('paginas.finMetas.textos.ateQuando')} obrigatorio valor={m.prazo} aoMudar={(prazo) => setM({ ...m, prazo })} erro={tentou ? erros.prazo : undefined} />
-        <CampoSelect rotulo={t('paginas.finMetas.textos.icone')} opcoes={ICONES(t)} valor={m.icone} aoMudar={(icone) => icone && setM({ ...m, icone })} />
-        <CampoSelect rotulo={t('paginas.finMetas.textos.cor')} opcoes={CORES(t)} valor={m.cor as CorProgresso} aoMudar={(cor) => cor && setM({ ...m, cor })} />
+        <TextField className="fin-form-inteiro" label={t('paginas.finMetas.textos.nome')} required value={m.nome} onChange={(nome) => setM({ ...m, nome })} error={tentou ? erros.nome : undefined} autoFocus />
+        <CurrencyField label={t('paginas.finMetas.textos.quantoQuerJuntar')} required value={m.alvo || null} onChange={(v) => setM({ ...m, alvo: v ?? 0 })} error={tentou ? erros.alvo : undefined} />
+        <CurrencyField label={t('paginas.finMetas.textos.jaGuardado')} value={m.guardado || null} onChange={(v) => setM({ ...m, guardado: v ?? 0 })} />
+        <DateField label={t('paginas.finMetas.textos.ateQuando')} required value={m.prazo} onChange={(prazo) => setM({ ...m, prazo })} error={tentou ? erros.prazo : undefined} />
+        <SelectField label={t('paginas.finMetas.textos.icone')} options={ICONES(t)} value={m.icone} onChange={(icone) => icone && setM({ ...m, icone })} />
+        <SelectField label={t('paginas.finMetas.textos.cor')} options={CORES(t)} value={m.cor as ProgressColor} onChange={(cor) => cor && setM({ ...m, cor })} />
         <button type="submit" hidden />
       </form>
-    </Dialogo>
+    </Dialog>
   );
 }
 
@@ -103,24 +103,24 @@ function Guardar({ meta }: { meta: Meta }) {
   const toast = useToast();
   const [valor, setValor] = useState<number | null>(null);
   return (
-    <MenuSuspenso rotulo={t('paginas.finMetas.textos.guardar')} icone="plus" tamanho="pequeno" aparencia="suave" semSeta fechamento="fora" alinhamento="inicio">
+    <DropdownMenu label={t('paginas.finMetas.textos.guardar')} icon="plus" size="small" appearance="soft" noArrow closeOn="outside" align="start">
       {(fechar) => (
         <form
           className="fin-orc-editar"
           onSubmit={(e) => {
             e.preventDefault();
             if (!valor) return;
-            acoes.salvarMeta({ ...meta, guardado: somarMoeda([meta.guardado, valor]) });
-            toast.ok(t('paginas.finMetas.textos.valorGuardado'), t('paginas.finMetas.textos.valorEmNome', { valor: formatarMoeda(valor, { idioma }), nome: meta.nome }));
+            acoes.salvarMeta({ ...meta, guardado: sumCurrency([meta.guardado, valor]) });
+            toast.success(t('paginas.finMetas.textos.valorGuardado'), t('paginas.finMetas.textos.valorEmNome', { valor: formatCurrency(valor, { language: idioma }), nome: meta.nome }));
             setValor(null);
             fechar();
           }}
         >
-          <CampoMoeda rotulo={t('paginas.finMetas.textos.guardarEmNome', { nome: meta.nome })} valor={valor} aoMudar={setValor} autoFocus />
-          <Botao type="submit" rotulo={t('paginas.finMetas.textos.guardar')} tamanho="pequeno" disabled={!valor} />
+          <CurrencyField label={t('paginas.finMetas.textos.guardarEmNome', { nome: meta.nome })} value={valor} onChange={setValor} autoFocus />
+          <Button type="submit" label={t('paginas.finMetas.textos.guardar')} size="small" disabled={!valor} />
         </form>
       )}
-    </MenuSuspenso>
+    </DropdownMenu>
   );
 }
 
@@ -128,36 +128,36 @@ export function Metas() {
   const { t, idioma, tc } = useT();
   const { espaco, metas } = useFinancas();
   const moeda = useMoeda();
-  const confirmar = useConfirmacao();
+  const confirmar = useConfirm();
   const toast = useToast();
   const [editando, setEditando] = useState<Meta | null>(null);
   const lista = metas.filter((m) => m.espaco === espaco);
-  const alvo = somarMoeda(lista.map((m) => m.alvo));
-  const guardado = somarMoeda(lista.map((m) => Math.min(m.guardado, m.alvo)));
-  const porMes = somarMoeda(lista.filter((m) => m.guardado < m.alvo).map((m) => (m.alvo - m.guardado) / mesesAte(m.prazo)));
+  const alvo = sumCurrency(lista.map((m) => m.alvo));
+  const guardado = sumCurrency(lista.map((m) => Math.min(m.guardado, m.alvo)));
+  const porMes = sumCurrency(lista.filter((m) => m.guardado < m.alvo).map((m) => (m.alvo - m.guardado) / mesesAte(m.prazo)));
 
   const excluir = async (m: Meta) => {
-    if (!(await confirmar.remover({ titulo: t('paginas.finMetas.textos.excluirMeta'), mensagem: t('paginas.finMetas.textos.nomeSaiDaLista', { nome: m.nome }), rotuloAceitar: tc('Excluir') }))) return;
+    if (!(await confirmar.remove({ title: t('paginas.finMetas.textos.excluirMeta'), message: t('paginas.finMetas.textos.nomeSaiDaLista', { nome: m.nome }), acceptLabel: tc('Excluir') }))) return;
     acoes.excluirMeta(m.id);
-    toast.ok(t('paginas.finMetas.textos.metaExcluida'), tc(m.nome));
+    toast.success(t('paginas.finMetas.textos.metaExcluida'), tc(m.nome));
   };
   const nova = () => setEditando({ id: novoId(), espaco, nome: '', icone: 'piggy-bank', cor: 'ok', alvo: 0, guardado: 0, prazo: dia(365) });
 
   return (
     <div className="demo-pilha">
-      <CabecalhoFinancas titulo={t('paginas.finMetas.titulo')} icone="target" semPeriodo acoes={<Botao rotulo={t('paginas.finMetas.textos.novaMeta')} icone="plus" onClick={nova} />}>
+      <CabecalhoFinancas titulo={t('paginas.finMetas.titulo')} icone="target" semPeriodo acoes={<Button label={t('paginas.finMetas.textos.novaMeta')} icon="plus" onClick={nova} />}>
         {lista.length > 0 && (
           <p className="fin-metas-resumo">
-            <Valor valor={guardado} forte />{t('paginas.finMetas.textos.guardadosDe')}<Valor valor={alvo} centavos={false} /> ({formatarPercentual(alvo ? (guardado / alvo) * 100 : 0, { casas: 0 , idioma })}{t('paginas.finMetas.textos.paraCumprirOsPrazos')}<strong>{moeda(porMes, { centavos: false })}{t('paginas.finMetas.textos.porMes')}</strong>.
+            <Money value={guardado} strong />{t('paginas.finMetas.textos.guardadosDe')}<Money value={alvo} cents={false} /> ({formatPercent(alvo ? (guardado / alvo) * 100 : 0, { decimals: 0 , language: idioma })}{t('paginas.finMetas.textos.paraCumprirOsPrazos')}<strong>{moeda(porMes, { cents: false })}{t('paginas.finMetas.textos.porMes')}</strong>.
           </p>
         )}
       </CabecalhoFinancas>
 
       {lista.length === 0 ? (
         <Card>
-          <Vazio titulo={t('paginas.finMetas.textos.nenhumaMetaAinda')} descricao={t('paginas.finMetas.textos.umaMetaAjudaA')} icone="target">
-            <Botao rotulo={t('paginas.finMetas.textos.criarAPrimeiraMeta')} icone="plus" onClick={nova} />
-          </Vazio>
+          <EmptyState title={t('paginas.finMetas.textos.nenhumaMetaAinda')} description={t('paginas.finMetas.textos.umaMetaAjudaA')} icon="target">
+            <Button label={t('paginas.finMetas.textos.criarAPrimeiraMeta')} icon="plus" onClick={nova} />
+          </EmptyState>
         </Card>
       ) : (
         <div className="fin-grade fin-grade--metas">
@@ -170,47 +170,47 @@ export function Metas() {
               <Card
                 key={m.id}
                 className="fin-meta"
-                ferramentas={
-                  <MenuSuspenso
-                    icone="ellipsis"
+                tools={
+                  <DropdownMenu
+                    icon="ellipsis"
                     aria-label={t('paginas.finMetas.textos.acoesDeNome', { nome: m.nome })}
-                    semSeta
-                    aparencia="texto"
-                    severidade="secundario"
-                    tamanho="pequeno"
-                    alinhamento="fim"
-                    itens={[
-                      { id: 'editar', rotulo: t('paginas.finMetas.textos.editar'), icone: 'pencil' },
-                      { id: 'excluir', rotulo: t('paginas.finMetas.textos.excluir'), icone: 'trash-2', destrutivo: true },
+                    noArrow
+                    appearance="text"
+                    severity="secondary"
+                    size="small"
+                    align="end"
+                    items={[
+                      { id: 'editar', label: t('paginas.finMetas.textos.editar'), icon: 'pencil' },
+                      { id: 'excluir', label: t('paginas.finMetas.textos.excluir'), icon: 'trash-2', destructive: true },
                     ]}
-                    aoEscolher={(id) => (id === 'editar' ? setEditando(m) : excluir(m))}
+                    onSelect={(id) => (id === 'editar' ? setEditando(m) : excluir(m))}
                   />
                 }
-                titulo={
+                title={
                   <span className="fin-meta-titulo">
                     <span className={`fin-meta-ic fin-meta-ic--${m.cor}`} aria-hidden="true">
-                      <Icone icone={m.icone} />
+                      <Icon icon={m.icone} />
                     </span>
                     {tc(m.nome)}
                   </span>
                 }
               >
                 <div className="fin-meta-valores">
-                  <Valor valor={m.guardado} tamanho="destaque" />
-                  <span>{t('paginas.finMetas.textos.de')}<Valor valor={m.alvo} centavos={false} />
+                  <Money value={m.guardado} size="accent" />
+                  <span>{t('paginas.finMetas.textos.de')}<Money value={m.alvo} cents={false} />
                   </span>
                 </div>
-                <Progresso valor={parte * 100} cor={m.cor as CorProgresso} altura="md" mostrarValor="fim" rotulo={`${tc(m.nome)}: ${formatarPercentual(parte * 100, { casas: 0 , idioma })}`} />
+                <Progress value={parte * 100} color={m.cor as ProgressColor} height="md" showValue="end" label={`${tc(m.nome)}: ${formatPercent(parte * 100, { decimals: 0 , language: idioma })}`} />
                 <dl className="fin-meta-dados">
                   <div>
                     <dt>{t('paginas.finMetas.textos.prazo')}</dt>
                     <dd>
-                      {dataBr(m.prazo)} <small>({tempoRelativo(m.prazo, hoje(), idioma)})</small>
+                      {dataBr(m.prazo)} <small>({relativeTime(m.prazo, hoje(), idioma)})</small>
                     </dd>
                   </div>
                   <div>
                     <dt>{pronta ? tc('Situação') : tc('Guardar por mês')}</dt>
-                    <dd>{pronta ? <strong className="fin-ok">{t('paginas.finMetas.textos.metaCumprida')}</strong> : <Valor valor={falta / meses} forte />}</dd>
+                    <dd>{pronta ? <strong className="fin-ok">{t('paginas.finMetas.textos.metaCumprida')}</strong> : <Money value={falta / meses} strong />}</dd>
                   </div>
                 </dl>
                 {!pronta && <Guardar meta={m} />}

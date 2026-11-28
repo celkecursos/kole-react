@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="carregando"
       icone="loader-circle"
-      componente="Carregando"
+      componente="Loading"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.carregando.textos.bloqueanteEParaQuando'))}</li>

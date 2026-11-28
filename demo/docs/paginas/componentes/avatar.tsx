@@ -10,8 +10,8 @@ export default function Pagina() {
       pagina="avatar"
       icone="circle-user"
       componente="Avatar"
-      outros={['ComBadge', 'GrupoAvatares']}
-      tipos={['PessoaAvatar']}
+      outros={['WithBadge', 'AvatarGroup']}
+      tipos={['AvatarPerson']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.avatar.textos.semFotoOuSe'))}</li>

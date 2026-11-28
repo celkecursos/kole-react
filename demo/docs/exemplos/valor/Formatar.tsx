@@ -1,17 +1,17 @@
 import { Fragment } from 'react';
-import { dividirEmParcelas, formatarMoeda, formatarPercentual, somarMoeda, variacaoPercentual } from '../../../../src';
+import { splitInstallments, formatCurrency, formatPercent, sumCurrency, percentChange } from '../../../../src';
 
 // dentro do componente: os utilitários usam o idioma do provedor, que só existe ao desenhar
 const linhas = (): [string, string][] => [
-  ["formatarMoeda(1234.5)", formatarMoeda(1234.5)],
-  ["formatarMoeda(-80)", formatarMoeda(-80)],
-  ["formatarMoeda(10, { sinal: true })", formatarMoeda(10, { sinal: true })],
-  ["formatarMoeda(12400, { compacto: true })", formatarMoeda(12400, { compacto: true })],
-  ["formatarMoeda(99.9, { moeda: 'USD' })", formatarMoeda(99.9, { moeda: 'USD' })],
-  ["formatarPercentual(12.5, { sinal: true })", formatarPercentual(12.5, { sinal: true })],
-  ["variacaoPercentual(12, 10)", String(variacaoPercentual(12, 10))],
-  ["dividirEmParcelas(100, 3)", dividirEmParcelas(100, 3).join(' · ')],
-  ["somarMoeda([0.1, 0.2])", String(somarMoeda([0.1, 0.2]))],
+  ["formatarMoeda(1234.5)", formatCurrency(1234.5)],
+  ["formatarMoeda(-80)", formatCurrency(-80)],
+  ["formatarMoeda(10, { sinal: true })", formatCurrency(10, { sign: true })],
+  ["formatarMoeda(12400, { compacto: true })", formatCurrency(12400, { compact: true })],
+  ["formatarMoeda(99.9, { moeda: 'USD' })", formatCurrency(99.9, { currency: 'USD' })],
+  ["formatarPercentual(12.5, { sinal: true })", formatPercent(12.5, { sign: true })],
+  ["variacaoPercentual(12, 10)", String(percentChange(12, 10))],
+  ["dividirEmParcelas(100, 3)", splitInstallments(100, 3).join(' · ')],
+  ["somarMoeda([0.1, 0.2])", String(sumCurrency([0.1, 0.2]))],
 ];
 
 export default function Exemplo() {

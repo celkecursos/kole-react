@@ -1,25 +1,25 @@
-import { Botao, TelaErro } from '../../src';
+import { Button, ErrorScreen } from '../../src';
 import { useT, type TradutorDemo } from '../i18n/useT';
 
-const MARCA = (t: TradutorDemo['t']) => ({ nome: t('paginas.erro.textos.gestor'), subtitulo: t('paginas.erro.textos.gestaoComercial') });
+const MARCA = (t: TradutorDemo['t']) => ({ name: t('paginas.erro.textos.gestor'), subtitle: t('paginas.erro.textos.gestaoComercial') });
 
 export function PaginaErro({ codigo, navegar }: { codigo: '401' | '404' | '500'; navegar: (rota: string) => void }) {
   const { t, tc } = useT();
-  const inicio = <Botao rotulo={t('paginas.erro.textos.voltarAoInicio')} icone="house" formato="retangulo" onClick={() => navegar('/')} />;
+  const inicio = <Button label={t('paginas.erro.textos.voltarAoInicio')} icon="house" format="rectangle" onClick={() => navegar('/')} />;
 
   if (codigo === '401')
     return (
-      <TelaErro
-        marca={MARCA(t)}
-        codigo={401}
-        icone="lock"
-        cor="warn"
-        titulo={t('paginas.erro.textos.acessoNaoAutorizado')}
-        descricao={<p>{tc('Você precisa entrar no sistema para ver esta página. Se já entrou, a sua sessão pode ter expirado.')}</p>}
-        acoes={
+      <ErrorScreen
+        brand={MARCA(t)}
+        code={401}
+        icon="lock"
+        color="warning"
+        title={t('paginas.erro.textos.acessoNaoAutorizado')}
+        description={<p>{tc('Você precisa entrar no sistema para ver esta página. Se já entrou, a sua sessão pode ter expirado.')}</p>}
+        actions={
           <>
-            <Botao rotulo={t('paginas.erro.textos.entrar')} icone="log-in" formato="retangulo" onClick={() => navegar('/login')} />
-            <Botao rotulo={t('paginas.erro.textos.voltarAoInicio')} icone="house" aparencia="contorno" formato="retangulo" onClick={() => navegar('/')} />
+            <Button label={t('paginas.erro.textos.entrar')} icon="log-in" format="rectangle" onClick={() => navegar('/login')} />
+            <Button label={t('paginas.erro.textos.voltarAoInicio')} icon="house" appearance="outline" format="rectangle" onClick={() => navegar('/')} />
           </>
         }
       />
@@ -27,34 +27,34 @@ export function PaginaErro({ codigo, navegar }: { codigo: '401' | '404' | '500';
 
   if (codigo === '500')
     return (
-      <TelaErro
-        marca={MARCA(t)}
-        codigo={500}
-        icone="triangle-alert"
-        cor="err"
-        titulo={t('paginas.erro.textos.algoDeuErradoDo')}
-        descricao={<p>{tc('Tivemos um problema inesperado no servidor. Nada que você fez causou isso. Tente de novo em instantes.')}</p>}
-        acoes={
+      <ErrorScreen
+        brand={MARCA(t)}
+        code={500}
+        icon="triangle-alert"
+        color="danger"
+        title={t('paginas.erro.textos.algoDeuErradoDo')}
+        description={<p>{tc('Tivemos um problema inesperado no servidor. Nada que você fez causou isso. Tente de novo em instantes.')}</p>}
+        actions={
           <>
-            <Botao rotulo={t('paginas.erro.textos.tentarDeNovo')} icone="refresh-cw" formato="retangulo" onClick={() => window.location.reload()} />
-            <Botao rotulo={t('paginas.erro.textos.voltarAoInicio')} icone="house" aparencia="contorno" formato="retangulo" onClick={() => navegar('/')} />
+            <Button label={t('paginas.erro.textos.tentarDeNovo')} icon="refresh-cw" format="rectangle" onClick={() => window.location.reload()} />
+            <Button label={t('paginas.erro.textos.voltarAoInicio')} icon="house" appearance="outline" format="rectangle" onClick={() => navegar('/')} />
           </>
         }
-        detalhe={t('paginas.erro.textos.codigoDoIncidente7f3a')}
+        detail={t('paginas.erro.textos.codigoDoIncidente7f3a')}
       />
     );
 
   return (
-    <TelaErro
-      marca={MARCA(t)}
-      codigo={404}
-      icone="search"
-      titulo={t('paginas.erro.textos.paginaNaoEncontrada')}
-      descricao={<p>{tc('Ops! A página que você procura não existe ou mudou de endereço. Confira o endereço digitado ou volte ao início.')}</p>}
-      acoes={
+    <ErrorScreen
+      brand={MARCA(t)}
+      code={404}
+      icon="search"
+      title={t('paginas.erro.textos.paginaNaoEncontrada')}
+      description={<p>{tc('Ops! A página que você procura não existe ou mudou de endereço. Confira o endereço digitado ou volte ao início.')}</p>}
+      actions={
         <>
           {inicio}
-          <Botao rotulo={t('paginas.erro.textos.voltarAPaginaAnterior')} icone="arrow-left" aparencia="contorno" formato="retangulo" onClick={() => window.history.back()} />
+          <Button label={t('paginas.erro.textos.voltarAPaginaAnterior')} icon="arrow-left" appearance="outline" format="rectangle" onClick={() => window.history.back()} />
         </>
       }
     />

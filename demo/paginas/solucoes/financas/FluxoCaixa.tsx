@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alerta, Card, Escolha, GraficoLinha, Indicador, Indicadores, Tabela, Valor, paraData, somarMoeda } from '../../../../src';
+import { Alert, Card, ChoiceGroup, LineChart, Stat, StatGroup, Table, Money, toDate, sumCurrency } from '../../../../src';
 import { dia, type Lancamento } from './dados';
 import { CabecalhoFinancas, dataBr, useMoeda } from './comum';
 import { contasDo, doEspaco, efeito, saldoConta, useFinancas } from './estado';
@@ -27,30 +27,30 @@ export function FluxoCaixa() {
   const futuro = Number(horizonte);
   const todos = doEspaco(lancamentos, espaco);
   // caixa = contas com liquidez (sem investimentos nem cartões: a fatura entra quando é paga)
-  const caixa = contasDo(espaco).filter((c) => c.tipo !== 'cartao' && c.tipo !== 'investimento');
+  const caixa = contasDo(espaco).filter((c) => c.tipo !== 'card' && c.tipo !== 'investimento');
   const ids = new Set(caixa.map((c) => c.id));
-  const mexe = (l: Lancamento) => somarMoeda(caixa.map((c) => efeito(l, c.id)));
+  const mexe = (l: Lancamento) => sumCurrency(caixa.map((c) => efeito(l, c.id)));
   const toca = (l: Lancamento) => ids.has(l.conta) || (!!l.contaDestino && ids.has(l.contaDestino));
   const hoje = dia(0);
 
-  const saldoHoje = somarMoeda(caixa.map((c) => saldoConta(c, todos)));
+  const saldoHoje = sumCurrency(caixa.map((c) => saldoConta(c, todos)));
   // previstos: tudo o que está pendente; o atrasado conta como se saísse hoje
   const previstos = todos.filter((l) => !l.pago && toca(l) && l.data <= dia(futuro));
   const previstoNo = (d: string) => previstos.filter((l) => (l.data < hoje ? hoje : l.data) === d);
 
   const pontos: { dia: string; realizado: number | null; projetado: number | null }[] = [];
-  for (let i = -PASSADO; i < 0; i++) pontos.push({ dia: dia(i), realizado: somarMoeda(caixa.map((c) => saldoConta(c, todos, dia(i)))), projetado: null });
+  for (let i = -PASSADO; i < 0; i++) pontos.push({ dia: dia(i), realizado: sumCurrency(caixa.map((c) => saldoConta(c, todos, dia(i)))), projetado: null });
   let acumulado = saldoHoje;
   const projecao: { dia: string; saldo: number }[] = [];
   for (let i = 0; i <= futuro; i++) {
     const d = dia(i);
-    acumulado = somarMoeda([acumulado, ...previstoNo(d).map(mexe)]);
+    acumulado = sumCurrency([acumulado, ...previstoNo(d).map(mexe)]);
     projecao.push({ dia: d, saldo: acumulado });
     // hoje aparece nas duas linhas: uma continua a outra
     pontos.push({ dia: d, realizado: i === 0 ? saldoHoje : null, projetado: acumulado });
   }
-  const entradas = somarMoeda(previstos.map(mexe).filter((v) => v > 0));
-  const saidas = somarMoeda(previstos.map(mexe).filter((v) => v < 0).map((v) => -v));
+  const entradas = sumCurrency(previstos.map(mexe).filter((v) => v > 0));
+  const saidas = sumCurrency(previstos.map(mexe).filter((v) => v < 0).map((v) => -v));
   const menor = projecao.reduce((a, b) => (b.saldo < a.saldo ? b : a), projecao[0]);
   const final = projecao[projecao.length - 1].saldo;
 
@@ -67,8 +67,8 @@ export function FluxoCaixa() {
       id: de,
       de,
       ate,
-      entradas: somarMoeda(valores.filter((v) => v > 0)),
-      saidas: somarMoeda(valores.filter((v) => v < 0).map((v) => -v)),
+      entradas: sumCurrency(valores.filter((v) => v > 0)),
+      saidas: sumCurrency(valores.filter((v) => v < 0).map((v) => -v)),
       saldo: projecao.find((p) => p.dia === ate)!.saldo,
     });
   }
@@ -80,69 +80,69 @@ export function FluxoCaixa() {
         icone="chart-line"
         semPeriodo
         acoes={
-          <Escolha<Horizonte>
+          <ChoiceGroup<Horizonte>
             ariaLabel={tc("Projetar")}
-            opcoes={[
-              { valor: '30', rotulo: t('paginas.finFluxoCaixa.textos.t30Dias') },
-              { valor: '60', rotulo: t('paginas.finFluxoCaixa.textos.t60Dias') },
-              { valor: '90', rotulo: t('paginas.finFluxoCaixa.textos.t90Dias') },
+            options={[
+              { value: '30', label: t('paginas.finFluxoCaixa.textos.t30Dias') },
+              { value: '60', label: t('paginas.finFluxoCaixa.textos.t60Dias') },
+              { value: '90', label: t('paginas.finFluxoCaixa.textos.t90Dias') },
             ]}
-            valor={horizonte}
-            aoMudar={setHorizonte}
+            value={horizonte}
+            onChange={setHorizonte}
           />
         }
       >{t('paginas.finFluxoCaixa.textos.saldoDasContasCom')}{caixa.map((c) => tc(c.nome)).join(', ')}{t('paginas.finFluxoCaixa.textos.nosUltimosPassadoDias', { PASSADO })}</CabecalhoFinancas>
 
       {menor.saldo < 0 && (
-        <Alerta severidade="err" titulo={t('paginas.finFluxoCaixa.textos.oCaixaFicaNegativo', { valor: dataBr(menor.dia) })}>{t('paginas.finFluxoCaixa.textos.aProjecaoChegaA')}{moeda(menor.saldo)}{t('paginas.finFluxoCaixa.textos.antecipeRecebimentosAdiePagamentos')}</Alerta>
+        <Alert severity="danger" title={t('paginas.finFluxoCaixa.textos.oCaixaFicaNegativo', { valor: dataBr(menor.dia) })}>{t('paginas.finFluxoCaixa.textos.aProjecaoChegaA')}{moeda(menor.saldo)}{t('paginas.finFluxoCaixa.textos.antecipeRecebimentosAdiePagamentos')}</Alert>
       )}
 
-      <Indicadores>
-        <Indicador rotulo={t('paginas.finFluxoCaixa.textos.saldoHoje')} icone="wallet" cor="var(--graf-1)" valor={moeda(saldoHoje)} />
-        <Indicador rotulo={t('paginas.finFluxoCaixa.textos.entradasPrevistas')} icone="trending-up" cor="var(--ok-solid)" valor={moeda(entradas)} descricao={t('paginas.finFluxoCaixa.textos.proximosFuturoDias', { futuro })} />
-        <Indicador rotulo={t('paginas.finFluxoCaixa.textos.saidasPrevistas')} icone="trending-down" cor="var(--err-solid)" valor={moeda(saidas)} descricao={t('paginas.finFluxoCaixa.textos.proximosFuturoDias', { futuro })} />
-        <Indicador
-          rotulo={t('paginas.finFluxoCaixa.textos.menorSaldoPrevisto')}
-          icone={menor.saldo < 0 ? 'circle-alert' : 'shield-check'}
-          cor={menor.saldo < 0 ? 'var(--err-solid)' : 'var(--graf-3)'}
-          valor={moeda(menor.saldo)}
-          descricao={t('paginas.finFluxoCaixa.textos.emValorTerminaCom', { valor: dataBr(menor.dia), valor2: moeda(final, { centavos: false }) })}
+      <StatGroup>
+        <Stat label={t('paginas.finFluxoCaixa.textos.saldoHoje')} icon="wallet" color="var(--chart-1)" value={moeda(saldoHoje)} />
+        <Stat label={t('paginas.finFluxoCaixa.textos.entradasPrevistas')} icon="trending-up" color="var(--success-solid)" value={moeda(entradas)} description={t('paginas.finFluxoCaixa.textos.proximosFuturoDias', { futuro })} />
+        <Stat label={t('paginas.finFluxoCaixa.textos.saidasPrevistas')} icon="trending-down" color="var(--danger-solid)" value={moeda(saidas)} description={t('paginas.finFluxoCaixa.textos.proximosFuturoDias', { futuro })} />
+        <Stat
+          label={t('paginas.finFluxoCaixa.textos.menorSaldoPrevisto')}
+          icon={menor.saldo < 0 ? 'circle-alert' : 'shield-check'}
+          color={menor.saldo < 0 ? 'var(--danger-solid)' : 'var(--chart-3)'}
+          value={moeda(menor.saldo)}
+          description={t('paginas.finFluxoCaixa.textos.emValorTerminaCom', { valor: dataBr(menor.dia), valor2: moeda(final, { cents: false }) })}
         />
-      </Indicadores>
+      </StatGroup>
 
       <Card>
-        <GraficoLinha
-          titulo={t('paginas.finFluxoCaixa.textos.saldoDiarioRealizadoE')}
-          descricao={t('paginas.finFluxoCaixa.textos.saldoDeHojeValor', { valor: moeda(saldoHoje), valor2: moeda(menor.saldo), valor3: dataBr(menor.dia) })}
-          dados={pontos}
-          eixoX={{ chave: 'dia', tipo: 'data', rotulo: t('paginas.finFluxoCaixa.textos.dia') }}
-          eixoY={{ formatar: (v) => moeda(v, { compacto: true }) }}
+        <LineChart
+          title={t('paginas.finFluxoCaixa.textos.saldoDiarioRealizadoE')}
+          description={t('paginas.finFluxoCaixa.textos.saldoDeHojeValor', { valor: moeda(saldoHoje), valor2: moeda(menor.saldo), valor3: dataBr(menor.dia) })}
+          data={pontos}
+          xAxis={{ key: 'dia', type: 'date', label: t('paginas.finFluxoCaixa.textos.dia') }}
+          yAxis={{ format: (v) => moeda(v, { compact: true }) }}
           series={[
-            { chave: 'realizado', rotulo: t('paginas.finFluxoCaixa.textos.realizado'), cor: 'var(--graf-1)' },
-            { chave: 'projetado', rotulo: t('paginas.finFluxoCaixa.textos.projetado'), cor: 'var(--graf-1)', tracejada: true },
+            { key: 'realizado', label: t('paginas.finFluxoCaixa.textos.realizado'), color: 'var(--chart-1)' },
+            { key: 'projetado', label: t('paginas.finFluxoCaixa.textos.projetado'), color: 'var(--chart-1)', dashed: true },
           ]}
-          faixas={[{ de: hoje, ate: dia(futuro), rotulo: t('paginas.finFluxoCaixa.textos.projecao') }]}
-          referencias={menor.saldo < 0 ? [{ valor: 0, rotulo: t('paginas.finFluxoCaixa.textos.zero') }] : undefined}
-          pontos={false}
+          bands={[{ from: hoje, until: dia(futuro), label: t('paginas.finFluxoCaixa.textos.projecao') }]}
+          references={menor.saldo < 0 ? [{ value: 0, label: t('paginas.finFluxoCaixa.textos.zero') }] : undefined}
+          points={false}
           area
-          altura={300}
+          height={300}
         />
       </Card>
 
-      <Card titulo={t('paginas.finFluxoCaixa.secoes.semanaASemana')} corpoSemEspaco>
-        <Tabela<Semana>
-          rotulo={t('paginas.finFluxoCaixa.textos.projecaoPorSemana')}
-          registros={semanas}
-          colunas={[
+      <Card title={t('paginas.finFluxoCaixa.secoes.semanaASemana')} noBodyPadding>
+        <Table<Semana>
+          label={t('paginas.finFluxoCaixa.textos.projecaoPorSemana')}
+          rows={semanas}
+          columns={[
             {
-              campo: 'de',
-              rotulo: t('paginas.finFluxoCaixa.textos.semana'),
-              destaque: true,
-              formato: (_v, s) => `${CURTA.format(paraData(s.de))} a ${CURTA.format(paraData(s.ate))}`,
+              field: 'de',
+              label: t('paginas.finFluxoCaixa.textos.semana'),
+              featured: true,
+              format: (_v, s) => `${CURTA.format(toDate(s.de))} a ${CURTA.format(toDate(s.ate))}`,
             },
-            { campo: 'entradas', rotulo: t('paginas.finFluxoCaixa.textos.entradas'), alinhamento: 'direita', render: (s) => <Valor valor={s.entradas} tipo={s.entradas ? 'receita' : 'neutro'} /> },
-            { campo: 'saidas', rotulo: t('paginas.finFluxoCaixa.textos.saidas'), alinhamento: 'direita', render: (s) => <Valor valor={s.saidas} tipo={s.saidas ? 'despesa' : 'neutro'} /> },
-            { campo: 'saldo', rotulo: t('paginas.finFluxoCaixa.textos.saldoNoFim'), alinhamento: 'direita', render: (s) => <Valor valor={s.saldo} colorir={s.saldo < 0} forte /> },
+            { field: 'entradas', label: t('paginas.finFluxoCaixa.textos.entradas'), align: 'right', render: (s) => <Money value={s.entradas} type={s.entradas ? 'income' : 'neutral'} /> },
+            { field: 'saidas', label: t('paginas.finFluxoCaixa.textos.saidas'), align: 'right', render: (s) => <Money value={s.saidas} type={s.saidas ? 'expense' : 'neutral'} /> },
+            { field: 'saldo', label: t('paginas.finFluxoCaixa.textos.saldoNoFim'), align: 'right', render: (s) => <Money value={s.saldo} colorize={s.saldo < 0} strong /> },
           ]}
         />
       </Card>

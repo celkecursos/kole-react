@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Botao, CampoMensagem, ChatFlutuante, Conversa, InicioConversa, Mensagem, type EstadoMensagem, type SugestaoConversa } from '../../../src';
+import { Button, MessageInput, ChatWidget, Chat, ChatWelcome, Message, type MessageState, type ChatSuggestion } from '../../../src';
 import { useT, type TradutorDemo } from '../../i18n/useT';
 
 /*
@@ -9,17 +9,17 @@ import { useT, type TradutorDemo } from '../../i18n/useT';
 
 interface MsgSite {
   id: number;
-  autor: 'usuario' | 'assistente';
+  autor: 'user' | 'assistant';
   texto: string;
-  estado: EstadoMensagem;
+  estado: MessageState;
   hora: Date;
   humano?: boolean;
 }
 
-const PERGUNTAS = (t: TradutorDemo['t']): SugestaoConversa[] => ([
-  { titulo: t('paginas.site.textos.quaisSaoOsPlanos') },
-  { titulo: t('paginas.site.textos.comoFalarComO') },
-  { titulo: t('paginas.site.textos.vocesEmitemNotaFiscal') },
+const PERGUNTAS = (t: TradutorDemo['t']): ChatSuggestion[] => ([
+  { title: t('paginas.site.textos.quaisSaoOsPlanos') },
+  { title: t('paginas.site.textos.comoFalarComO') },
+  { title: t('paginas.site.textos.vocesEmitemNotaFiscal') },
 ]);
 
 function responder(texto: string): { texto: string; humano?: boolean } {
@@ -48,59 +48,59 @@ export function AtendimentoSite({ navegar }: { navegar: (rota: string) => void }
     const idR = ++seq;
     setMensagens((l) => [
       ...l,
-      { id: ++seq, autor: 'usuario', texto: t, estado: 'concluida', hora: new Date() },
-      { id: idR, autor: 'assistente', texto: '', estado: 'gerando', hora: new Date() },
+      { id: ++seq, autor: 'user', texto: t, estado: 'done', hora: new Date() },
+      { id: idR, autor: 'assistant', texto: '', estado: 'generating', hora: new Date() },
     ]);
     setTexto('');
     setGerando(true);
     timer.current = window.setTimeout(() => {
       const r = responder(t);
-      setMensagens((l) => l.map((m) => (m.id === idR ? { ...m, texto: r.texto, humano: r.humano, estado: 'concluida' } : m)));
+      setMensagens((l) => l.map((m) => (m.id === idR ? { ...m, texto: r.texto, humano: r.humano, estado: 'done' } : m)));
       setGerando(false);
     }, 900);
   };
 
   return (
-    <ChatFlutuante
-      titulo={t('paginas.site.textos.faleComAGente')}
-      subtitulo={t('paginas.site.textos.respondemosEmPoucosMinutos')}
-      rotuloBotao={t('paginas.site.textos.faleComAGente')}
-      naoLidas={lido ? 0 : 1}
-      aberto={aberto}
-      aoMudarAberto={(v) => {
+    <ChatWidget
+      title={t('paginas.site.textos.faleComAGente')}
+      subtitle={t('paginas.site.textos.respondemosEmPoucosMinutos')}
+      buttonLabel={t('paginas.site.textos.faleComAGente')}
+      unread={lido ? 0 : 1}
+      open={aberto}
+      onOpenChange={(v) => {
         setAberto(v);
         if (v) setLido(true);
       }}
     >
-      <Conversa
-        rotulo={t('paginas.site.textos.atendimento')}
-        vazio={
-          <InicioConversa
-            aparencia="pilulas"
-            icone="message-circle"
-            titulo={t('paginas.site.textos.olaComoPodemosAjudar')}
-            descricao={t('paginas.site.textos.escolhaUmaDasPerguntas')}
-            sugestoes={PERGUNTAS(t)}
-            aoEscolher={(s) => enviar(s.titulo)}
+      <Chat
+        label={t('paginas.site.textos.atendimento')}
+        empty={
+          <ChatWelcome
+            appearance="pills"
+            icon="message-circle"
+            title={t('paginas.site.textos.olaComoPodemosAjudar')}
+            description={t('paginas.site.textos.escolhaUmaDasPerguntas')}
+            suggestions={PERGUNTAS(t)}
+            onSelect={(s) => enviar(s.title)}
           />
         }
-        campo={<CampoMensagem valor={texto} aoMudar={setTexto} aoEnviar={enviar} gerando={gerando} placeholder={t('paginas.site.textos.escrevaSuaMensagem')} linhasMaximas={4} />}
+        field={<MessageInput value={texto} onChange={setTexto} onSend={enviar} generating={gerando} placeholder={t('paginas.site.textos.escrevaSuaMensagem')} maxRows={4} />}
       >
         {mensagens.map((m) => (
-          <Mensagem
+          <Message
             key={m.id}
-            autor={m.autor}
-            nome={m.autor === 'assistente' ? tc('Sua Marca') : undefined}
-            hora={m.hora}
-            estado={m.estado}
-            acoes={
+            author={m.autor}
+            name={m.autor === 'assistant' ? tc('Sua Marca') : undefined}
+            time={m.hora}
+            state={m.estado}
+            actions={
               m.humano && (
-                <Botao
-                  rotulo={t('paginas.site.textos.irParaOContato')}
-                  icone="mail"
-                  severidade="secundario"
-                  aparencia="contorno"
-                  tamanho="pequeno"
+                <Button
+                  label={t('paginas.site.textos.irParaOContato')}
+                  icon="mail"
+                  severity="secondary"
+                  appearance="outline"
+                  size="small"
                   onClick={() => {
                     setAberto(false);
                     navegar('/site/contato');
@@ -110,9 +110,9 @@ export function AtendimentoSite({ navegar }: { navegar: (rota: string) => void }
             }
           >
             {tc(m.texto) || undefined}
-          </Mensagem>
+          </Message>
         ))}
-      </Conversa>
-    </ChatFlutuante>
+      </Chat>
+    </ChatWidget>
   );
 }

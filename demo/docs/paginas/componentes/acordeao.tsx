@@ -9,8 +9,8 @@ export default function Pagina() {
     <PaginaComponente
       pagina="acordeao"
       icone="list"
-      componente="Acordeao"
-      outros={['ItemAcordeao']}
+      componente="Accordion"
+      outros={['AccordionItem']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.acordeao.textos.porPadraoAbrirUm'))}</li>

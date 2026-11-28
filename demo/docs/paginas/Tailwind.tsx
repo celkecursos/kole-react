@@ -1,20 +1,20 @@
-import { Alerta } from '../../../src';
+import { Alert } from '../../../src';
 import { Codigo } from '../Codigo';
 import { PaginaGuia, Secao } from '../PaginaDoc';
 import { useT } from '../../i18n/useT';
 import { rico } from '../../i18n/rico';
 
-const CSS_APP = `/* app.css: esta linha vem antes do @import do Tailwind */
+const CSS_APP = `/* app.css: esta row vem antes do @import do Tailwind */
 @layer theme, base, kole, components, utilities;
 @import 'tailwindcss';
 @import '@celke/kole-react/tailwind.css'; /* opcional: a ponte abaixo */`;
 
 const MAIN = `// main.tsx
 import './app.css';
-import '@celke/kole-react/estilos.css';`;
+import '@celke/kole-react/styles.css';`;
 
-const UTILITARIOS = `<Card titulo="Resumo" className="mt-4">
-  <p className="text-t3">Atualizado agora</p>
+const UTILITARIOS = `<Card title="Resumo" className="mt-4">
+  <p className="text-t3">Atualizado now</p>
   <div className="mt-2 rounded-card border border-border bg-surface p-4">
     <span className="text-ok-fg">Tudo certo</span>
   </div>
@@ -31,10 +31,10 @@ export function DocTailwind() {
         <p className="doc-p">{rico(t('docs.tailwind.textos.todoOCssDa'))}</p>
         <Codigo linguagem="css" codigo={CSS_APP} />
         <Codigo codigo={MAIN} />
-        <Alerta
-          severidade="warn"
-          titulo={t('docs.tailwind.textos.seOEstilosCss')}
-          mensagem={t('docs.tailwind.textos.aCamadaKoleFica')}
+        <Alert
+          severity="warning"
+          title={t('docs.tailwind.textos.seOEstilosCss')}
+          message={t('docs.tailwind.textos.aCamadaKoleFica')}
         />
       </Secao>
 

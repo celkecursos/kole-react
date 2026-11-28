@@ -10,8 +10,8 @@ export default function Pagina() {
     <PaginaComponente
       pagina="lista"
       icone="list"
-      componente="Lista"
-      outros={['ItemLista']}
+      componente="List"
+      outros={['ListItem']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.lista.textos.itemComOnclickVira'))}</li>

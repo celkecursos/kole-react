@@ -4,20 +4,20 @@ import { useT } from '../../../i18n/useT';
 import { rico } from '../../../i18n/rico';
 
 const USO = `import { useState } from 'react';
-import { Estrutura, type SecaoNav } from '@celke/kole-react';
+import { AppShell, type NavSection } from '@celke/kole-react';
 
-const NAV: SecaoNav[] = [
-  { itens: [{ rotulo: 'Painel', icone: 'house', rota: '/' }] },
+const NAV: NavSection[] = [
+  { items: [{ label: 'Painel', icon: 'house', route: '/' }] },
   {
-    rotulo: 'Cadastros',
-    itens: [
-      { rotulo: 'Clientes', icone: 'users', rota: '/clientes' },
+    label: 'Cadastros',
+    items: [
+      { label: 'Clientes', icon: 'users', route: '/clientes' },
       {
-        rotulo: 'Produtos',
-        icone: 'package',
-        filhos: [
-          { rotulo: 'Catálogo', rota: '/produtos' },
-          { rotulo: 'Categorias', rota: '/produtos/categorias' },
+        label: 'Produtos',
+        icon: 'package',
+        children: [
+          { label: 'Catálogo', route: '/produtos' },
+          { label: 'Categorias', route: '/produtos/categorias' },
         ],
       },
     ],
@@ -25,20 +25,20 @@ const NAV: SecaoNav[] = [
 ];
 
 export function App({ sair }: { sair: () => void }) {
-  const [rota, setRota] = useState('/');
+  const [route, setRota] = useState('/');
   return (
-    <Estrutura
-      marca={{ nome: 'Gestor', subtitulo: 'Gestão comercial' }}
+    <AppShell
+      brand={{ name: 'Gestor', subtitle: 'Gestão comercial' }}
       nav={NAV}
-      rotaAtual={rota}
-      aoNavegar={setRota}
-      usuario={{ nome: 'Ana Souza', cargo: 'Gerente' }}
-      menuUsuario={[{ id: 'sair', rotulo: 'Sair', icone: 'log-out', destrutivo: true }]}
-      aoEscolherMenuUsuario={(id) => id === 'sair' && sair()}
-      ambiente={{ rotulo: 'Homologação', severidade: 'warn' }}
+      currentRoute={route}
+      onNavigate={setRota}
+      user={{ name: 'Ana Souza', role: 'Gerente' }}
+      userMenu={[{ id: 'sair', label: 'Sair', icon: 'log-out', destructive: true }]}
+      onUserMenuSelect={(id) => id === 'sair' && sair()}
+      environment={{ label: 'Homologação', severity: 'warning' }}
     >
-      {/* a página da rota atual */}
-    </Estrutura>
+      {/* a página da route atual */}
+    </AppShell>
   );
 }`;
 
@@ -48,12 +48,12 @@ function Layout() {
   const { pathname } = useLocation();
   const navegar = useNavigate();
   return (
-    <Estrutura
-      marca={{ nome: 'Gestor' }}
+    <AppShell
+      brand={{ name: 'Gestor' }}
       nav={NAV}
-      rotaAtual={pathname}
-      aoNavegar={navegar}
-      // links de verdade: Ctrl+clique abre em nova aba
+      currentRoute={pathname}
+      onNavigate={navegar}
+      // links from verdade: Ctrl+clique abre em nova aba
       renderLink={(p) => (
         <Link to={p.href} className={p.className} onClick={p.onClick} aria-current={p['aria-current']}>
           {p.children}
@@ -61,7 +61,7 @@ function Layout() {
       )}
     >
       <Outlet />
-    </Estrutura>
+    </AppShell>
   );
 }`;
 
@@ -71,9 +71,9 @@ export default function Pagina() {
     <PaginaComponente
       pagina="estrutura"
       icone="layout-grid"
-      componente="Estrutura"
-      tipos={['ItemNav', 'Marca']}
-      importar={['type SecaoNav', 'type ItemNav']}
+      componente="AppShell"
+      tipos={['NavItem', 'Brand']}
+      importar={['type NavSection', 'type NavItem']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.estrutura.textos.contextoRecebeUmSeletor'))}</li>

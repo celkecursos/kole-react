@@ -1,0 +1,77 @@
+/* Os filhos podem ser o próprio .kl-btn ou o .kl-tooltip-target que o envolve. */
+.kl-btn-group {
+  display: inline-flex;
+  align-items: stretch;
+  isolation: isolate;
+  vertical-align: middle;
+}
+.kl-btn-group > * {
+  display: inline-flex;
+}
+.kl-btn-group > * + * {
+  margin-inline-start: calc(-1 * var(--hairline));
+}
+.kl-btn-group .kl-btn:is(:hover, :focus-visible, .is-pressionado) {
+  position: relative;
+  z-index: 1;
+}
+
+/* cantos: só as pontas do grupo ficam arredondadas */
+.kl-btn-group > .kl-btn:not(:first-child),
+.kl-btn-group > :not(:first-child) > .kl-btn {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.kl-btn-group > .kl-btn:not(:last-child),
+.kl-btn-group > :not(:last-child) > .kl-btn {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* botões sólidos colados: filete separando um do outro */
+.kl-btn-group > .kl-btn:is(.kl-btn--solid, .kl-btn--gradient):not(:first-child),
+.kl-btn-group > :not(:first-child) > .kl-btn:is(.kl-btn--solid, .kl-btn--gradient) {
+  border-inline-start-color: color-mix(in srgb, var(--btn-tint-solid) 24%, var(--btn-background));
+}
+
+/* ---- vertical ---- */
+.kl-btn-group--vertical {
+  flex-direction: column;
+}
+.kl-btn-group--vertical > * + * {
+  margin-inline-start: 0;
+  margin-block-start: calc(-1 * var(--hairline));
+}
+.kl-btn-group--vertical .kl-btn {
+  width: 100%;
+}
+.kl-btn-group--vertical > .kl-btn,
+.kl-btn-group--vertical > * > .kl-btn {
+  border-radius: 0;
+}
+.kl-btn-group--vertical > .kl-btn:first-child,
+.kl-btn-group--vertical > :first-child > .kl-btn {
+  border-start-start-radius: var(--r-btn);
+  border-start-end-radius: var(--r-btn);
+}
+.kl-btn-group--vertical > .kl-btn:last-child,
+.kl-btn-group--vertical > :last-child > .kl-btn {
+  border-end-start-radius: var(--r-btn);
+  border-end-end-radius: var(--r-btn);
+}
+.kl-btn-group--vertical > .kl-btn:is(.kl-btn--solid, .kl-btn--gradient):not(:first-child),
+.kl-btn-group--vertical > :not(:first-child) > .kl-btn:is(.kl-btn--solid, .kl-btn--gradient) {
+  border-inline-start-color: var(--btn-background);
+  border-block-start-color: color-mix(in srgb, var(--btn-tint-solid) 24%, var(--btn-background));
+}
+
+/* ---- barra de ferramentas ---- */
+.kl-toolbar-btn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.kl-toolbar-btn--between {
+  justify-content: space-between;
+}

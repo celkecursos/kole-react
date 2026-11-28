@@ -1,15 +1,15 @@
 import { useMemo, useState, type Key } from 'react';
 import {
-  AcaoLinha,
-  Botao,
-  CabecalhoPagina,
-  CampoSelect,
-  CampoTexto,
-  Filtros,
-  Tabela,
-  useConfirmacao,
+  RowAction,
+  Button,
+  PageHeader,
+  SelectField,
+  TextField,
+  FilterBar,
+  Table,
+  useConfirm,
   useToast,
-  type Ordenacao,
+  type Sort,
 } from '../../src';
 import { OPCOES_PAGAMENTO, OPCOES_SITUACAO, PEDIDOS, SEVERIDADE, type Pedido } from './dados';
 import { useT } from '../i18n/useT';
@@ -28,12 +28,12 @@ const VAZIO: Criterios = { cliente: '', pagamento: null, situacao: null };
 export function PaginaListagem({ navegar }: { navegar: (r: string) => void }) {
   const { t, tc } = useT();
   const toast = useToast();
-  const confirmar = useConfirmacao();
+  const confirmar = useConfirm();
   const [rascunho, setRascunho] = useState<Criterios>(VAZIO);
   const [aplicados, setAplicados] = useState<Criterios>(VAZIO);
   const [pagina, setPagina] = useState(1);
   const [tamanho, setTamanho] = useState(10);
-  const [ordem, setOrdem] = useState<Ordenacao | null>({ campo: 'numero', direcao: 'desc' });
+  const [ordem, setOrdem] = useState<Sort | null>({ field: 'numero', direction: 'desc' });
   const [selecionados, setSelecionados] = useState<Key[]>([]);
   const [registros, setRegistros] = useState(PEDIDOS);
 
@@ -45,8 +45,8 @@ export function PaginaListagem({ navegar }: { navegar: (r: string) => void }) {
         (!aplicados.situacao || c.situacao === aplicados.situacao),
     );
     if (ordem) {
-      const k = ordem.campo as keyof Pedido;
-      l = [...l].sort((a, b) => (a[k] > b[k] ? 1 : a[k] < b[k] ? -1 : 0) * (ordem.direcao === 'asc' ? 1 : -1));
+      const k = ordem.field as keyof Pedido;
+      l = [...l].sort((a, b) => (a[k] > b[k] ? 1 : a[k] < b[k] ? -1 : 0) * (ordem.direction === 'asc' ? 1 : -1));
     }
     return l;
   }, [registros, aplicados, ordem]);
@@ -61,80 +61,80 @@ export function PaginaListagem({ navegar }: { navegar: (r: string) => void }) {
   };
 
   const chips = [
-    aplicados.cliente && { campo: t('paginas.pedidos.textos.cliente'), rotulo: aplicados.cliente, aoRemover: () => consultar({ ...aplicados, cliente: '' }) },
-    aplicados.pagamento && { campo: t('paginas.pedidos.textos.pagamento'), rotulo: tc(aplicados.pagamento), aoRemover: () => consultar({ ...aplicados, pagamento: null }) },
-    aplicados.situacao && { campo: t('paginas.pedidos.textos.situacao'), rotulo: tc(aplicados.situacao), aoRemover: () => consultar({ ...aplicados, situacao: null }) },
-  ].filter(Boolean) as { campo: string; rotulo: string; aoRemover: () => void }[];
+    aplicados.cliente && { field: t('paginas.pedidos.textos.cliente'), label: aplicados.cliente, onRemove: () => consultar({ ...aplicados, cliente: '' }) },
+    aplicados.pagamento && { field: t('paginas.pedidos.textos.pagamento'), label: tc(aplicados.pagamento), onRemove: () => consultar({ ...aplicados, pagamento: null }) },
+    aplicados.situacao && { field: t('paginas.pedidos.textos.situacao'), label: tc(aplicados.situacao), onRemove: () => consultar({ ...aplicados, situacao: null }) },
+  ].filter(Boolean) as { field: string; label: string; onRemove: () => void }[];
 
   const excluir = async (c: Pedido) => {
-    const ok = await confirmar.remover({ titulo: t('paginas.pedidos.textos.excluirPedido'), mensagem: t('paginas.pedidos.textos.oPedidoNumeroCliente', { numero: c.numero, cliente: c.cliente }), rotuloAceitar: tc('Excluir') });
+    const ok = await confirmar.remove({ title: t('paginas.pedidos.textos.excluirPedido'), message: t('paginas.pedidos.textos.oPedidoNumeroCliente', { numero: c.numero, cliente: c.cliente }), acceptLabel: tc('Excluir') });
     if (!ok) return;
     setRegistros((l) => l.filter((x) => x.id !== c.id));
-    toast.ok(t('paginas.pedidos.textos.pedidoExcluido'), c.numero);
+    toast.success(t('paginas.pedidos.textos.pedidoExcluido'), c.numero);
   };
 
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina
-        titulo={t('paginas.pedidos.titulo')}
-        trilha
-        icone="shopping-cart"
-        acoes={
+      <PageHeader
+        title={t('paginas.pedidos.titulo')}
+        breadcrumb
+        icon="shopping-cart"
+        actions={
           <>
             {selecionados.length > 0 && (
-              <Botao rotulo={t('paginas.pedidos.textos.exportarN', { n: selecionados.length })} icone="download" severidade="secundario" onClick={() => toast.info(t('paginas.pedidos.textos.exportacaoIniciada'))} />
+              <Button label={t('paginas.pedidos.textos.exportarN', { n: selecionados.length })} icon="download" severity="secondary" onClick={() => toast.info(t('paginas.pedidos.textos.exportacaoIniciada'))} />
             )}
-            <Botao rotulo={t('paginas.pedidos.textos.novoPedido')} icone="plus" onClick={() => navegar('/pedidos/novo')} />
+            <Button label={t('paginas.pedidos.textos.novoPedido')} icon="plus" onClick={() => navegar('/pedidos/novo')} />
           </>
         }
       />
 
-      <Filtros
-        aoConsultar={() => consultar()}
-        aoLimpar={() => consultar(VAZIO)}
-        alterado={alterado}
-        aplicados={chips}
+      <FilterBar
+        onSearch={() => consultar()}
+        onClear={() => consultar(VAZIO)}
+        changed={alterado}
+        applied={chips}
       >
-        <CampoTexto variante="inline" rotulo={t('paginas.pedidos.textos.cliente')} placeholder={t('paginas.pedidos.textos.nomeOuNDo')} valor={rascunho.cliente} aoMudar={(cliente) => setRascunho({ ...rascunho, cliente })} />
-        <CampoSelect variante="inline" rotulo={t('paginas.pedidos.textos.pagamento')} placeholder={t('paginas.pedidos.textos.todos')} opcoes={OPCOES_PAGAMENTO.map((o) => ({ ...o, rotulo: tc(o.rotulo) }))} valor={rascunho.pagamento} aoMudar={(pagamento) => setRascunho({ ...rascunho, pagamento })} botaoLimpar />
-        <CampoSelect variante="inline" rotulo={t('paginas.pedidos.textos.situacao')} placeholder={t('paginas.pedidos.textos.todas')} opcoes={OPCOES_SITUACAO.map((o) => ({ ...o, rotulo: tc(o.rotulo) }))} valor={rascunho.situacao} aoMudar={(situacao) => setRascunho({ ...rascunho, situacao })} botaoLimpar />
-      </Filtros>
+        <TextField variant="inline" label={t('paginas.pedidos.textos.cliente')} placeholder={t('paginas.pedidos.textos.nomeOuNDo')} value={rascunho.cliente} onChange={(cliente) => setRascunho({ ...rascunho, cliente })} />
+        <SelectField variant="inline" label={t('paginas.pedidos.textos.pagamento')} placeholder={t('paginas.pedidos.textos.todos')} options={OPCOES_PAGAMENTO.map((o) => ({ ...o, label: tc(o.label) }))} value={rascunho.pagamento} onChange={(pagamento) => setRascunho({ ...rascunho, pagamento })} clearButton />
+        <SelectField variant="inline" label={t('paginas.pedidos.textos.situacao')} placeholder={t('paginas.pedidos.textos.todas')} options={OPCOES_SITUACAO.map((o) => ({ ...o, label: tc(o.label) }))} value={rascunho.situacao} onChange={(situacao) => setRascunho({ ...rascunho, situacao })} clearButton />
+      </FilterBar>
 
-      <Tabela<Pedido>
-        rotulo={t('paginas.pedidos.textos.pedidos')}
-        registros={paginaAtual}
-        selecao="multipla"
-        selecionados={selecionados}
-        aoMudarSelecao={setSelecionados}
-        ordenacao={ordem}
-        aoOrdenar={(campo) =>
-          setOrdem((o) => (o?.campo === campo ? { campo, direcao: o.direcao === 'asc' ? 'desc' : 'asc' } : { campo, direcao: 'asc' }))
+      <Table<Pedido>
+        label={t('paginas.pedidos.textos.pedidos')}
+        rows={paginaAtual}
+        selection="multiple"
+        selected={selecionados}
+        onSelectionChange={setSelecionados}
+        sort={ordem}
+        onSort={(campo) =>
+          setOrdem((o) => (o?.field === campo ? { field: campo, direction: o.direction === 'asc' ? 'desc' : 'asc' } : { field: campo, direction: 'asc' }))
         }
-        acoes={(c) => (
+        actions={(c) => (
           <>
-            <AcaoLinha icone="eye" rotulo={t('paginas.pedidos.textos.visualizar')} severidade="pri" onClick={() => toast.info(c.numero, c.cliente)} />
-            <AcaoLinha icone="pencil" rotulo={t('paginas.pedidos.textos.editar')} severidade="destaque" onClick={() => navegar('/pedidos/novo')} />
-            <AcaoLinha icone="trash-2" rotulo={t('paginas.pedidos.textos.excluir')} severidade="err" onClick={() => excluir(c)} />
+            <RowAction icon="eye" label={t('paginas.pedidos.textos.visualizar')} severity="primary" onClick={() => toast.info(c.numero, c.cliente)} />
+            <RowAction icon="pencil" label={t('paginas.pedidos.textos.editar')} severity="accent" onClick={() => navegar('/pedidos/novo')} />
+            <RowAction icon="trash-2" label={t('paginas.pedidos.textos.excluir')} severity="danger" onClick={() => excluir(c)} />
           </>
         )}
-        colunas={[
-          { campo: 'numero', rotulo: t('paginas.pedidos.textos.pedido'), ordenavel: true, destaque: true, largura: '9.5rem' },
-          { campo: 'cliente', rotulo: t('paginas.pedidos.textos.cliente'), ordenavel: true },
-          { campo: 'uf', rotulo: t('paginas.pedidos.textos.uf'), alinhamento: 'centro' },
-          { campo: 'itens', rotulo: t('paginas.pedidos.textos.itens'), ordenavel: true, alinhamento: 'direita' },
-          { campo: 'total', rotulo: t('paginas.pedidos.textos.total'), ordenavel: true, alinhamento: 'direita', formato: (v) => BRL.format(v as number) },
-          { campo: 'pagamento', rotulo: t('paginas.pedidos.textos.pagamento'), formato: (v) => tc(v as string) },
-          { campo: 'entrega', rotulo: t('paginas.pedidos.textos.entrega'), ordenavel: true, formato: DATA },
-          { campo: 'situacao', rotulo: t('paginas.pedidos.textos.situacao'), formato: (v) => tc(v as string), severidade: (c) => SEVERIDADE[c.situacao] },
+        columns={[
+          { field: 'numero', label: t('paginas.pedidos.textos.pedido'), sortable: true, featured: true, width: '9.5rem' },
+          { field: 'cliente', label: t('paginas.pedidos.textos.cliente'), sortable: true },
+          { field: 'uf', label: t('paginas.pedidos.textos.uf'), align: 'center' },
+          { field: 'itens', label: t('paginas.pedidos.textos.itens'), sortable: true, align: 'right' },
+          { field: 'total', label: t('paginas.pedidos.textos.total'), sortable: true, align: 'right', format: (v) => BRL.format(v as number) },
+          { field: 'pagamento', label: t('paginas.pedidos.textos.pagamento'), format: (v) => tc(v as string) },
+          { field: 'entrega', label: t('paginas.pedidos.textos.entrega'), sortable: true, format: DATA },
+          { field: 'situacao', label: t('paginas.pedidos.textos.situacao'), format: (v) => tc(v as string), severity: (c) => SEVERIDADE[c.situacao] },
         ]}
-        vazioDescricao={t('paginas.pedidos.textos.ajusteOsFiltrosE')}
-        vazioAcoes={<Botao rotulo={t('paginas.pedidos.textos.limparFiltros')} severidade="secundario" onClick={() => consultar(VAZIO)} />}
-        paginacao={{
+        emptyDescription={t('paginas.pedidos.textos.ajusteOsFiltrosE')}
+        emptyActions={<Button label={t('paginas.pedidos.textos.limparFiltros')} severity="secondary" onClick={() => consultar(VAZIO)} />}
+        pagination={{
           total: filtrados.length,
-          pagina,
-          tamanho,
-          aoMudarPagina: setPagina,
-          aoMudarTamanho: (t) => {
+          page: pagina,
+          size: tamanho,
+          onPageChange: setPagina,
+          onSizeChange: (t) => {
             setTamanho(t);
             setPagina(1);
           },

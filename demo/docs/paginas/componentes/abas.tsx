@@ -9,8 +9,8 @@ export default function Pagina() {
     <PaginaComponente
       pagina="abas"
       icone="panel-right"
-      componente="Abas"
-      outros={['Aba']}
+      componente="Tabs"
+      outros={['Tab']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.abas.textos.semAtivaComecaNa'))}</li>

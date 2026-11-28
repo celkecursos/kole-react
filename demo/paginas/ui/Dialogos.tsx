@@ -1,27 +1,27 @@
 import { useState } from 'react';
 import {
-  Botao,
-  CabecalhoPagina,
-  CampoMarcacao,
-  CampoSelect,
-  CampoTexto,
+  Button,
+  PageHeader,
+  CheckboxField,
+  SelectField,
+  TextField,
   Card,
-  Detalhes,
-  Dialogo,
-  Escolha,
+  Details,
+  Dialog,
+  ChoiceGroup,
   Form,
-  FormSecao,
+  FormSection,
   Status,
   useToast,
-  type TamanhoDialogo,
+  type DialogSize,
 } from '../../../src';
 import { Bloco } from '../Bloco';
 import { useT, type TradutorDemo } from '../../i18n/useT';
 
-const TAMANHOS_DIALOGO = (t: TradutorDemo['t']): { valor: TamanhoDialogo; rotulo: string; largura: string }[] => ([
-  { valor: 'pequeno', rotulo: t('paginas.dialogos.textos.pequeno'), largura: '28rem (448px)' },
-  { valor: 'medio', rotulo: t('paginas.dialogos.textos.medio'), largura: '42rem (672px)' },
-  { valor: 'grande', rotulo: t('paginas.dialogos.textos.grande'), largura: '60rem (960px)' },
+const TAMANHOS_DIALOGO = (t: TradutorDemo['t']): { valor: DialogSize; rotulo: string; largura: string }[] => ([
+  { valor: 'small', rotulo: t('paginas.dialogos.textos.pequeno'), largura: '28rem (448px)' },
+  { valor: 'medium', rotulo: t('paginas.dialogos.textos.medio'), largura: '42rem (672px)' },
+  { valor: 'large', rotulo: t('paginas.dialogos.textos.grande'), largura: '60rem (960px)' },
   { valor: 'full', rotulo: t('paginas.dialogos.textos.telaCheia'), largura: '96% da tela × 90% de altura' },
 ]);
 
@@ -32,31 +32,31 @@ export function PaginaDialogos() {
   const [detalhes, setDetalhes] = useState(false);
   const [formModal, setFormModal] = useState(false);
   const [lateral, setLateral] = useState(false);
-  const [dlgTamanho, setDlgTamanho] = useState<TamanhoDialogo | null>(null);
-  const [dlgTom, setDlgTom] = useState<'claro' | 'escuro'>('claro');
+  const [dlgTamanho, setDlgTamanho] = useState<DialogSize | null>(null);
+  const [dlgTom, setDlgTom] = useState<'light' | 'dark'>('light');
   const [dlgDispensavel, setDlgDispensavel] = useState(true);
   const dlgAtual = TAMANHOS_DIALOGO(t).find((t) => t.valor === dlgTamanho);
 
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina titulo={t('paginas.dialogos.titulo')} icone="app-window" trilha />
+      <PageHeader title={t('paginas.dialogos.titulo')} icon="app-window" breadcrumb />
 
       <Bloco titulo={t('paginas.dialogos.secoes.tamanhosTomEFechamento')} descricao={t('paginas.dialogos.textos.escolhaOTomDo')}>
         <div className="demo-linha">
-          <Escolha
-            rotulo={t('paginas.dialogos.textos.tomDoCabecalho')}
-            opcoes={[
-              { valor: 'claro', rotulo: t('paginas.dialogos.textos.claro') },
-              { valor: 'escuro', rotulo: t('paginas.dialogos.textos.escuro') },
+          <ChoiceGroup
+            label={t('paginas.dialogos.textos.tomDoCabecalho')}
+            options={[
+              { value: 'light', label: t('paginas.dialogos.textos.claro') },
+              { value: 'dark', label: t('paginas.dialogos.textos.escuro') },
             ]}
-            valor={dlgTom}
-            aoMudar={setDlgTom}
+            value={dlgTom}
+            onChange={setDlgTom}
           />
-          <CampoMarcacao aparencia="chave" rotulo={t('paginas.dialogos.textos.fecharComEscOu')} valor={dlgDispensavel} aoMudar={setDlgDispensavel} />
+          <CheckboxField appearance="switch" label={t('paginas.dialogos.textos.fecharComEscOu')} value={dlgDispensavel} onChange={setDlgDispensavel} />
         </div>
         <div className="demo-linha">
           {TAMANHOS_DIALOGO(t).map((t) => (
-            <Botao key={t.valor} rotulo={tc(t.rotulo)} icone="app-window" severidade="secundario" onClick={() => setDlgTamanho(t.valor)} />
+            <Button key={t.valor} label={tc(t.rotulo)} icon="app-window" severity="secondary" onClick={() => setDlgTamanho(t.valor)} />
           ))}
         </div>
       </Bloco>
@@ -64,81 +64,81 @@ export function PaginaDialogos() {
       <div className="demo-colunas">
         <Bloco titulo={t('paginas.dialogos.secoes.detalhesDoRegistro')} descricao={t('paginas.dialogos.textos.conteudoSoDeLeitura')}>
           <div>
-            <Botao rotulo={t('paginas.dialogos.textos.verPedido')} icone="shopping-cart" severidade="secundario" onClick={() => setDetalhes(true)} />
+            <Button label={t('paginas.dialogos.textos.verPedido')} icon="shopping-cart" severity="secondary" onClick={() => setDetalhes(true)} />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.dialogos.secoes.formularioEmModal')} descricao={<>Form com arranjo=&quot;modal&quot;: seções, Cancelar e Salvar prontos.</>}>
           <div>
-            <Botao rotulo={t('paginas.dialogos.textos.novoProduto')} icone="plus" severidade="secundario" onClick={() => setFormModal(true)} />
+            <Button label={t('paginas.dialogos.textos.novoProduto')} icon="plus" severity="secondary" onClick={() => setFormModal(true)} />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.dialogos.secoes.painelLateral')} descricao={<>aparencia=&quot;lateral&quot; desliza da direita.</>}>
           <div>
-            <Botao rotulo={t('paginas.dialogos.textos.notificacoes')} icone="panel-right" severidade="secundario" onClick={() => setLateral(true)} />
+            <Button label={t('paginas.dialogos.textos.notificacoes')} icon="panel-right" severity="secondary" onClick={() => setLateral(true)} />
           </div>
         </Bloco>
       </div>
 
-      <Dialogo
-        aberto={detalhes}
-        aoFechar={() => setDetalhes(false)}
-        titulo={t('paginas.dialogos.textos.detalhesDoPedido')}
-        icone="shopping-cart"
-        rodape={
+      <Dialog
+        open={detalhes}
+        onClose={() => setDetalhes(false)}
+        title={t('paginas.dialogos.textos.detalhesDoPedido')}
+        icon="shopping-cart"
+        footer={
           <>
-            <Botao rotulo={t('paginas.dialogos.textos.fechar')} severidade="secundario" onClick={() => setDetalhes(false)} />
-            <Botao rotulo={t('paginas.dialogos.textos.editar')} icone="pencil" onClick={() => setDetalhes(false)} />
+            <Button label={t('paginas.dialogos.textos.fechar')} severity="secondary" onClick={() => setDetalhes(false)} />
+            <Button label={t('paginas.dialogos.textos.editar')} icon="pencil" onClick={() => setDetalhes(false)} />
           </>
         }
       >
         <div className="demo-grade">
-          <Detalhes rotulo={t('paginas.dialogos.textos.pedido')} valor="PED-2026-0042" />
-          <Detalhes rotulo={t('paginas.dialogos.textos.cliente')} valor="Mercado Bom Preço" />
-          <Detalhes rotulo={t('paginas.dialogos.textos.pagamento')} valor="Pix" />
-          <Detalhes rotulo={t('paginas.dialogos.textos.itens')} valor="16" />
-          <Detalhes rotulo={t('paginas.dialogos.textos.entrega')} valor="15/11/2026" />
-          <Detalhes rotulo={t('paginas.dialogos.textos.situacao')}>
-            <Status rotulo={t('paginas.dialogos.textos.pago')} severidade="info" />
-          </Detalhes>
+          <Details label={t('paginas.dialogos.textos.pedido')} value="PED-2026-0042" />
+          <Details label={t('paginas.dialogos.textos.cliente')} value="Mercado Bom Preço" />
+          <Details label={t('paginas.dialogos.textos.pagamento')} value="Pix" />
+          <Details label={t('paginas.dialogos.textos.itens')} value="16" />
+          <Details label={t('paginas.dialogos.textos.entrega')} value="15/11/2026" />
+          <Details label={t('paginas.dialogos.textos.situacao')}>
+            <Status label={t('paginas.dialogos.textos.pago')} severity="info" />
+          </Details>
         </div>
-      </Dialogo>
+      </Dialog>
 
       <Form
-        arranjo="modal"
-        aberto={formModal}
-        titulo={t('paginas.dialogos.textos.novoProduto')}
-        icone="package"
-        tamanho="medio"
-        aoCancelar={() => setFormModal(false)}
-        aoSalvar={() => {
+        layout="modal"
+        open={formModal}
+        title={t('paginas.dialogos.textos.novoProduto')}
+        icon="package"
+        size="medium"
+        onCancel={() => setFormModal(false)}
+        onSave={() => {
           setFormModal(false);
-          toast.ok(t('paginas.dialogos.textos.produtoSalvo'));
+          toast.success(t('paginas.dialogos.textos.produtoSalvo'));
         }}
       >
-        <FormSecao legenda={t('paginas.dialogos.secoes.dadosProduto')} icone="package">
-          <CampoTexto className="lp-col-2" rotulo={t('paginas.dialogos.textos.nomeDoProduto')} obrigatorio />
-          <CampoSelect
-            rotulo={t('paginas.dialogos.textos.categoria')}
-            opcoes={[
-              { valor: 'ali', rotulo: t('paginas.dialogos.textos.alimentos') },
-              { valor: 'beb', rotulo: t('paginas.dialogos.textos.bebidas') },
-              { valor: 'lim', rotulo: t('paginas.dialogos.textos.limpeza') },
+        <FormSection legend={t('paginas.dialogos.secoes.dadosProduto')} icon="package">
+          <TextField className="kl-col-2" label={t('paginas.dialogos.textos.nomeDoProduto')} required />
+          <SelectField
+            label={t('paginas.dialogos.textos.categoria')}
+            options={[
+              { value: 'ali', label: t('paginas.dialogos.textos.alimentos') },
+              { value: 'beb', label: t('paginas.dialogos.textos.bebidas') },
+              { value: 'lim', label: t('paginas.dialogos.textos.limpeza') },
             ]}
           />
-        </FormSecao>
-        <FormSecao legenda={t('paginas.dialogos.secoes.variacoes')} icone="list" acoes={<Botao rotulo={t('paginas.dialogos.textos.adicionar')} icone="plus" severidade="secundario" aparencia="texto" />}>
-          <CampoTexto className="lp-col-full" rotulo={t('paginas.dialogos.textos.tamanhoOuSabor')} />
-        </FormSecao>
+        </FormSection>
+        <FormSection legend={t('paginas.dialogos.secoes.variacoes')} icon="list" actions={<Button label={t('paginas.dialogos.textos.adicionar')} icon="plus" severity="secondary" appearance="text" />}>
+          <TextField className="kl-col-full" label={t('paginas.dialogos.textos.tamanhoOuSabor')} />
+        </FormSection>
       </Form>
 
-      <Dialogo
-        aberto={lateral}
-        aoFechar={() => setLateral(false)}
-        aparencia="lateral"
-        tamanho="pequeno"
-        titulo={t('paginas.dialogos.textos.notificacoes')}
-        icone="bell"
-        rodape={<Botao rotulo={t('paginas.dialogos.textos.marcarTodasComoLidas')} severidade="secundario" onClick={() => setLateral(false)} />}
+      <Dialog
+        open={lateral}
+        onClose={() => setLateral(false)}
+        appearance="side"
+        size="small"
+        title={t('paginas.dialogos.textos.notificacoes')}
+        icon="bell"
+        footer={<Button label={t('paginas.dialogos.textos.marcarTodasComoLidas')} severity="secondary" onClick={() => setLateral(false)} />}
       >
         <div className="demo-pilha-p">
           {[tc('Pagamento confirmado — PED-2026-0042'), tc('Novo cliente cadastrado'), tc('Estoque baixo — Café 500 g'), tc('Entrega concluída — PED-2026-0038')].map((t, i) => (
@@ -150,35 +150,35 @@ export function PaginaDialogos() {
             </Card>
           ))}
         </div>
-      </Dialogo>
+      </Dialog>
 
-      <Dialogo
-        aberto={!!dlgAtual}
-        aoFechar={() => setDlgTamanho(null)}
-        titulo={t('paginas.dialogos.textos.dialogoV', { v: dlgAtual?.rotulo.toLowerCase() ?? '' })}
-        icone="app-window"
-        tamanho={dlgTamanho ?? 'medio'}
-        tom={dlgTom}
-        dispensavel={dlgDispensavel}
-        rodape={
+      <Dialog
+        open={!!dlgAtual}
+        onClose={() => setDlgTamanho(null)}
+        title={t('paginas.dialogos.textos.dialogoV', { v: dlgAtual?.rotulo.toLowerCase() ?? '' })}
+        icon="app-window"
+        size={dlgTamanho ?? 'medium'}
+        tone={dlgTom}
+        dismissible={dlgDispensavel}
+        footer={
           <>
-            <Botao rotulo={t('paginas.dialogos.textos.cancelar')} severidade="secundario" onClick={() => setDlgTamanho(null)} />
-            <Botao rotulo={t('paginas.dialogos.textos.confirmar')} icone="check" onClick={() => setDlgTamanho(null)} />
+            <Button label={t('paginas.dialogos.textos.cancelar')} severity="secondary" onClick={() => setDlgTamanho(null)} />
+            <Button label={t('paginas.dialogos.textos.confirmar')} icon="check" onClick={() => setDlgTamanho(null)} />
           </>
         }
       >
         <div className="demo-pilha-p">
           <code>
-            {`<Dialogo tamanho="${dlgTamanho}"${dlgTom === 'escuro' ? ' tom="escuro"' : ''}${dlgDispensavel ? '' : ' dispensavel={false}'} />`}
+            {`<Dialogo tamanho="${dlgTamanho}"${dlgTom === 'dark' ? ' tom="escuro"' : ''}${dlgDispensavel ? '' : ' dispensavel={false}'} />`}
           </code>
           <div className="demo-grade">
-            <Detalhes rotulo={t('paginas.dialogos.textos.tamanho')} valor={dlgAtual?.rotulo} />
-            <Detalhes rotulo={t('paginas.dialogos.textos.larguraMaxima')} valor={dlgAtual?.largura} />
-            <Detalhes rotulo={t('paginas.dialogos.textos.tom')} valor={dlgTom === 'escuro' ? tc('Escuro') : tc('Claro')} />
-            <Detalhes rotulo={t('paginas.dialogos.textos.escCliqueFora')} valor={dlgDispensavel ? tc('Fecha') : tc('Não fecha')} />
+            <Details label={t('paginas.dialogos.textos.tamanho')} value={dlgAtual?.rotulo} />
+            <Details label={t('paginas.dialogos.textos.larguraMaxima')} value={dlgAtual?.largura} />
+            <Details label={t('paginas.dialogos.textos.tom')} value={dlgTom === 'dark' ? tc('Escuro') : tc('Claro')} />
+            <Details label={t('paginas.dialogos.textos.escCliqueFora')} value={dlgDispensavel ? tc('Fecha') : tc('Não fecha')} />
           </div>
         </div>
-      </Dialogo>
+      </Dialog>
     </div>
   );
 }

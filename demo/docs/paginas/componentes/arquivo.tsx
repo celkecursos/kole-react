@@ -9,9 +9,9 @@ export default function Pagina() {
     <PaginaComponente
       pagina="arquivo"
       icone="paperclip"
-      componente="CampoAnexo"
-      outros={['Foto', 'VisualizadorArquivo', 'DialogoArquivo']}
-      importar={['type Anexo', 'type CampoAnexoRef']}
+      componente="AttachmentField"
+      outros={['Photo', 'FileViewer', 'FileDialog']}
+      importar={['type Attachment', 'type AttachmentFieldRef']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.arquivo.textos.oValorDoCampoanexo'))}</li>
@@ -22,7 +22,7 @@ export default function Pagina() {
       }
     >
       <Exemplo id="arquivo/Anexos" titulo={t('docs.arquivo.secoes.campoDeAnexos')}>{t('docs.arquivo.textos.arrasteArquivosParaO')}</Exemplo>
-      <Exemplo id="arquivo/Foto" titulo={t('docs.arquivo.secoes.foto')} />
+      <Exemplo id="arquivo/Photo" titulo={t('docs.arquivo.secoes.foto')} />
     </PaginaComponente>
   );
 }

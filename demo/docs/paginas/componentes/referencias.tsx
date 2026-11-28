@@ -9,8 +9,8 @@ export default function Pagina() {
     <PaginaComponente
       pagina="referencias"
       icone="link"
-      componente="Referencias"
-      importar={['type ItemReferencia']}
+      componente="Sources"
+      importar={['type SourceItem']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.referencias.textos.combinaComAMensagem'))}</li>

@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 // português o menu, a trilha, os títulos, as legendas, os cards e os dados.
 
 const preparar = async (page: Page, rota: string) => {
-  await page.addInitScript(() => localStorage.setItem('lp-preferencias', JSON.stringify({ tema: 'claro', densidade: 'confortavel', idioma: 'pt-BR' })));
+  await page.addInitScript(() => localStorage.setItem('kl-preferences', JSON.stringify({ theme: 'light', density: 'comfortable', language: 'pt-BR' })));
   await page.clock.setFixedTime(new Date('2026-07-01T10:00:00-03:00'));
   await page.goto(`/#${rota}`);
   await page.waitForLoadState('networkidle');
@@ -14,14 +14,14 @@ const preparar = async (page: Page, rota: string) => {
 
 test('pt-BR: tabela vazia', async ({ page }) => {
   await preparar(page, '/docs/componentes/tabela');
-  const vazia = page.locator('.lp-vazio').first();
+  const vazia = page.locator('.kl-empty').first();
   await vazia.scrollIntoViewIfNeeded();
   await expect(vazia).toHaveScreenshot('tabela-vazia.png');
 });
 
 test('pt-BR: paginação', async ({ page }) => {
   await preparar(page, '/docs/componentes/paginacao');
-  const pag = page.locator('.lp-pag').first();
+  const pag = page.locator('.kl-pagination').first();
   await pag.scrollIntoViewIfNeeded();
   // o <select> nativo varia 1 px entre capturas (desenho do navegador, não texto da lib)
   await expect(pag).toHaveScreenshot('paginacao.png', { mask: [pag.locator('select')] });
@@ -34,7 +34,7 @@ test('pt-BR: calendário', async ({ page }) => {
 
 test('pt-BR: topbar com o seletor de idioma aberto', async ({ page }) => {
   await preparar(page, '/');
-  await page.locator('.lp-topbar').getByRole('button', { name: 'Idioma: Português' }).click();
+  await page.locator('.kl-topbar').getByRole('button', { name: 'Idioma: Português' }).click();
   await expect(page.getByRole('menu')).toBeVisible();
   await expect(page).toHaveScreenshot('topbar-idioma.png', { clip: { x: 0, y: 0, width: 1440, height: 260 } });
 });

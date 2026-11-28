@@ -11,7 +11,7 @@ npm i @celke/kole-react
 ```
 
 Requisitos: React 18.2+ ou 19. A fonte Inter já vem dentro do pacote (o
-`estilos.css` carrega só os alfabetos que a página usa). O pacote é só ESM, traz
+`styles.css` carrega só os alfabetos que a página usa). O pacote é só ESM, traz
 os tipos TypeScript e já vem marcado com `'use client'`, então funciona no App
 Router do Next.js.
 
@@ -20,70 +20,70 @@ Router do Next.js.
 ```tsx
 // main.tsx
 import { createRoot } from 'react-dom/client';
-import '@celke/kole-react/estilos.css';
-import { ProvedorUi } from '@celke/kole-react';
+import '@celke/kole-react/styles.css';
+import { UiProvider } from '@celke/kole-react';
 import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(
-  <ProvedorUi>
+  <UiProvider>
     <App />
-  </ProvedorUi>,
+  </UiProvider>,
 );
 ```
 
-`ProvedorUi` liga tema/densidade (lembrados no navegador), toasts (`useToast`) e
-confirmação (`useConfirmacao`).
+`UiProvider` liga tema/densidade (lembrados no navegador), toasts (`useToast`) e
+confirmação (`useConfirm`).
 
 ### Idioma
 
 Os textos da própria biblioteca saem em inglês (padrão), português do Brasil
-ou espanhol. Para português, passe `idiomaInicial="pt-BR"` ao provedor. Ligue o
-seletor na topbar com `idiomas` e sincronize o i18n do seu sistema em
-`aoMudarIdioma` (chamado ao montar e a cada troca). A biblioteca não traduz os
+ou espanhol. Para português, passe `defaultLanguage="pt-BR"` ao provedor. Ligue o
+seletor na topbar com `languages` e sincronize o i18n do seu sistema em
+`onLanguageChange` (chamado ao montar e a cada troca). A biblioteca não traduz os
 textos do sistema: ela só informa o idioma escolhido. Os utilitários
-(`formatarMoeda`, `tempoRelativo`, `validar`…) usam o idioma do provedor quando
-o `idioma` não é passado (`idiomaAtivo()`; `en` fora do provedor).
+(`formatCurrency`, `relativeTime`, `validate`…) usam o idioma do provedor quando
+o `language` não é passado (`activeLanguage()`; `en` fora do provedor).
 
 ```tsx
-<ProvedorUi idiomaInicial={usuario.locale} aoMudarIdioma={(idioma) => i18n.changeLanguage(idioma)}>
-  <Estrutura idiomas={['pt-BR', 'en', 'es']} {...props}>…</Estrutura>
-</ProvedorUi>
+<UiProvider defaultLanguage={user.locale} onLanguageChange={(language) => i18n.changeLanguage(language)}>
+  <AppShell languages={['pt-BR', 'en', 'es']} {...props}>…</AppShell>
+</UiProvider>
 ```
 
 Prioridade dos textos: prop passada > dicionário do idioma > inglês. Para trocar
-um texto ou acrescentar um idioma, passe `textos` ao provedor
-(`{ 'pt-BR': { tabela: { rotulo: 'Lista' } } }`). Regras brasileiras (máscaras e
+um texto ou acrescentar um idioma, passe `messages` ao provedor
+(`{ 'pt-BR': { table: { label: 'Lista' } } }`). Regras brasileiras (máscaras e
 validação de CPF, CNPJ, CEP e telefone) e a moeda não mudam com o idioma; só a
 formatação e as mensagens. A demo traz a página Idioma com os exemplos de
 react-i18next e Laravel.
 
 ### Tema sem piscar ao abrir
 
-O `ProvedorUi` só aplica o tema depois que o React monta, e quem salvou o tema
+O `UiProvider` só aplica o tema depois que o React monta, e quem salvou o tema
 escuro vê a página clara piscar por um instante. Para evitar, aplique o tema no
 `<head>`, antes do CSS da página pintar:
 
 ```html
 <!-- index.html -->
 <head>
-  <script>(function(){var p={};try{p=JSON.parse(localStorage.getItem("lp-preferencias")||"{}")||{}}catch(e){}var t=p.tema||"sistema";var h=document.documentElement;h.setAttribute("data-theme",{"claro":"light","escuro":"dark","sistema":"system"}[t]||"light");var l=p.idioma||"";if(l)h.lang=l;var d={"compacta":"density-compact","confortavel":"density-comfortable","espacosa":"density-cozy"}[p.densidade||"confortavel"];if(d)h.classList.add(d)})();</script>
+  <script>(function(){var p={};try{p=JSON.parse(localStorage.getItem("kl-preferences")||localStorage.getItem("kl-preferencias")||"{}")||{}}catch(e){}var A={"light":"light","dark":"dark","system":"system","compact":"compact","comfortable":"comfortable","spacious":"spacious"};var t=p.theme||p.theme||"system";t=A[t]||t;var h=document.documentElement;h.setAttribute("data-theme",{"light":"light","dark":"dark","system":"system"}[t]||"light");var l=p.language||p.language||"";if(l)h.lang=l;var e=p.density||p.density||"comfortable";e=A[e]||e;var d={"compact":"density-compact","comfortable":"density-comfortable","spacious":"density-cozy"}[e];if(d)h.classList.add(d)})();</script>
 </head>
 ```
 
 Com Content-Security-Policy sem `'unsafe-inline'` em `script-src`, o script
 inline é bloqueado: salve o mesmo conteúdo num arquivo (por exemplo,
-`public/tema.js`) e carregue com `<script src="/tema.js"></script>` no
+`public/theme.js`) e carregue com `<script src="/theme.js"></script>` no
 `<head>`, sem `type="module"` nem `defer`, para rodar antes da pintura.
 
-Esse é o resultado de `scriptTemaInicial()`. Com SSR (Next.js, React Router em
-modo framework), gere pela função, com o mesmo `temaInicial`/`densidadeInicial`
-passado ao `ProvedorUi`:
+Esse é o resultado de `initialThemeScript()`. Com SSR (Next.js, React Router em
+modo framework), gere pela função, com o mesmo `defaultTheme`/`defaultDensity`
+passado ao `UiProvider`:
 
 ```tsx
-import { scriptTemaInicial } from '@celke/kole-react';
+import { initialThemeScript } from '@celke/kole-react';
 
 <head>
-  <script dangerouslySetInnerHTML={{ __html: scriptTemaInicial({ temaInicial: 'sistema' }) }} />
+  <script dangerouslySetInnerHTML={{ __html: initialThemeScript({ defaultTheme: 'system' }) }} />
 </head>
 ```
 
@@ -91,32 +91,32 @@ import { scriptTemaInicial } from '@celke/kole-react';
 
 ```tsx
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Estrutura } from '@celke/kole-react';
+import { AppShell } from '@celke/kole-react';
 
 export function Layout({ sair }: { sair: () => void }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   return (
-    <Estrutura
-      marca={{ nome: 'Gestor', subtitulo: 'Gestão comercial', logo: '/logo.svg' }}
+    <AppShell
+      brand={{ name: 'Gestor', subtitle: 'Gestão comercial', logo: '/logo.svg' }}
       nav={[
-        { itens: [{ rotulo: 'Painel', icone: 'house', rota: '/' }] },
+        { items: [{ label: 'Painel', icon: 'house', route: '/' }] },
         {
-          rotulo: 'Cadastros',
-          itens: [
-            { rotulo: 'Pedidos', icone: 'shopping-cart', rota: '/pedidos' },
-            { rotulo: 'Tabelas', icone: 'table', filhos: [{ rotulo: 'Categorias', rota: '/categorias' }] },
+          label: 'Cadastros',
+          items: [
+            { label: 'Pedidos', icon: 'shopping-cart', route: '/pedidos' },
+            { label: 'Tabelas', icon: 'table', children: [{ label: 'Categorias', route: '/categorias' }] },
           ],
         },
       ]}
-      rotaAtual={pathname}
-      aoNavegar={navigate}
-      usuario={{ nome: 'Gabrielly Ribeiro', cargo: 'Gerente comercial' }}
-      menuUsuario={[{ id: 'sair', rotulo: 'Sair', icone: 'log-out', destrutivo: true }]}
-      aoEscolherMenuUsuario={(id) => id === 'sair' && sair()}
+      currentRoute={pathname}
+      onNavigate={navigate}
+      user={{ name: 'Gabrielly Ribeiro', role: 'Gerente comercial' }}
+      userMenu={[{ id: 'sair', label: 'Sair', icon: 'log-out', destructive: true }]}
+      onUserMenuSelect={(id) => id === 'sair' && sair()}
     >
       <Outlet />
-    </Estrutura>
+    </AppShell>
   );
 }
 ```
@@ -127,25 +127,25 @@ Para links de verdade do roteador (ctrl+clique abre em nova aba), passe
 ### Páginas fora do React no mesmo app (Inertia + Blade)
 
 Num app Laravel com páginas Inertia e páginas Blade, o `<Link>` do Inertia só
-serve para as páginas Inertia. Marque as outras com `recarregar: true`: o link
-vira um `<a>` comum (sem `renderLink` nem `aoNavegar`) e abre com recarga
+serve para as páginas Inertia. Marque as outras com `reload: true`: o link
+vira um `<a>` comum (sem `renderLink` nem `onNavigate`) e abre com recarga
 completa. Vale para o menu, a busca do menu e a trilha. Se a marca aponta para
-uma página Blade, use `marca={{ …, recarregar: true }}`.
+uma página Blade, use `brand={{ …, reload: true }}`.
 
 ```tsx
 import { Link, router, usePage } from '@inertiajs/react';
 
-<Estrutura
+<AppShell
   nav={[
     {
-      itens: [
-        { rotulo: 'Painel', icone: 'house', rota: '/painel' },                    // Inertia
-        { rotulo: 'Relatórios', icone: 'file-text', rota: '/relatorios', recarregar: true }, // Blade
+      items: [
+        { label: 'Painel', icon: 'house', route: '/panel' },                    // Inertia
+        { label: 'Relatórios', icon: 'file-text', route: '/relatorios', reload: true }, // Blade
       ],
     },
   ]}
-  rotaAtual={usePage().url}
-  aoNavegar={(rota) => router.visit(rota)}
+  currentRoute={usePage().url}
+  onNavigate={(route) => router.visit(route)}
   renderLink={(p) => <Link href={p.href} className={p.className} onClick={p.onClick} aria-current={p['aria-current']}>{p.children}</Link>}
   …
 />
@@ -159,89 +159,89 @@ Inertia. Para as telas Blade com o mesmo layout, veja o pacote Composer
 
 | Grupo | Componentes |
 |---|---|
-| Layout | `Estrutura`, `Busca`, `CabecalhoPagina`, `BoasVindas`, `TelaLogin`, `Abas`/`Aba`, `Card` |
-| Ações | `Botao`, `AcaoLinha`, `Dica` |
-| Formulário | `Form` (página ou modal, `entidade`/`modo`), `FormSecao`, `Campo`, `CampoTexto`, `CampoTextarea`, `CampoSenha`, `CampoSelect`, `CampoSelectMultiplo`, `CampoMarcacao`, `Escolha`, `Picklist`, `Filtros` |
-| Campos prontos | `CampoCpf`, `CampoCnpj`, `CampoCpfCnpj`, `CampoCep`, `CampoTelefone`, `CampoPlaca`, `CampoRenavam`, `CampoChassi`, `CampoCnh`, `CampoImei`, `CampoEmail`, `CampoData`, `CampoHora`, `CampoDataHora`, `CampoMoeda`, `CampoInteiro`, `CampoUf`, `CampoUfMultiplo`, `CampoTipoPessoa` |
-| Busca remota | `CampoBusca`, `CampoCidade`, `useBuscaAssincrona` |
-| Arquivos | `CampoAnexo`, `VisualizadorArquivo`, `DialogoArquivo`, `Foto` |
-| Dados | `Tabela`, `ListaCards`, `Paginacao`, `Indicador`/`Indicadores`, `Detalhes`, `Status`, `Chip`, `Avatar`, `GrupoAvatares`, `Placa` |
-| Feedback | `Alerta`, `Dialogo` (central ou `lateral`), `useConfirmacao` (+ `.remover()`, `.avisar()`), `useToast`, `Vazio`, `Skeleton`, `Carregando` |
-| Conversa | `Conversa`, `Mensagem`, `CampoMensagem`, `Referencias`, `ListaConversas`, `InicioConversa`, `BlocoCodigo`, `ChatFlutuante` |
-| Site público | `EstruturaSite`, `RodapeSite`, `SecaoSite`, `DestaqueSite`, `CabecalhoSecao`, `CampoPesquisa`, `CardConteudo`, `CardRecurso`, `CardDepoimento`, `CardPlano`, `FaixaNumeros`, `FaixaChamada`, `ListaNumerada`, `FiltroPilulas`, `ConteudoArtigo`, `SumarioPagina`, `Newsletter` |
-| Calendário | `Calendario` (visões mês, semana, dia e lista, com arrastar), `MiniCalendario`, `repetirEvento` |
-| Kanban e tarefas | `Kanban`, `CartaoKanban`, `ListaTarefas`, `QuadroArrastavel`, `SeloPrioridade`, `SeloPrazo`, `Etiqueta`, `tempoRelativo`, `situacaoPrazo` |
-| Gráficos | `GraficoLinha`, `GraficoBarras`, `GraficoCombinado`, `GraficoDispersao`, `GraficoRosca`, `MapaCalor`, `Minigrafico` (e `tendencia` no `Indicador`), `regressaoLinear` |
-| Idioma | `SeletorIdioma`, `Bandeira`, `useTextos`, `useIdioma`, `textosPtBR`, `textosEn`, `textosEs`, `interpolar`, `pluralizar` (e `idiomas` na `Estrutura`) |
-| Finanças | `Valor`, `ProvedorValores`, `BotaoOcultarValores`, `NavegadorPeriodo`, `SeletorContexto`, `formatarMoeda`, `formatarPercentual`, `dividirEmParcelas`, `periodoDe`, `noPeriodo` |
+| Layout | `AppShell`, `CommandSearch`, `PageHeader`, `Welcome`, `LoginScreen`, `Tabs`/`Tab`, `Card` |
+| Ações | `Button`, `RowAction`, `Tooltip` |
+| Formulário | `Form` (página ou modal, `entity`/`mode`), `FormSection`, `Field`, `TextField`, `TextareaField`, `PasswordField`, `SelectField`, `MultiSelectField`, `CheckboxField`, `ChoiceGroup`, `Picklist`, `FilterBar` |
+| Campos prontos | `CpfField`, `CnpjField`, `CpfCnpjField`, `CepField`, `PhoneField`, `LicensePlateField`, `RenavamField`, `ChassisField`, `CnhField`, `ImeiField`, `EmailField`, `DateField`, `TimeField`, `DateTimeField`, `CurrencyField`, `IntegerField`, `StateField`, `MultiStateField`, `PersonTypeField` |
+| Busca remota | `SearchField`, `CityField`, `useAsyncSearch` |
+| Arquivos | `AttachmentField`, `FileViewer`, `FileDialog`, `Photo` |
+| Dados | `Table`, `CardList`, `Pagination`, `Stat`/`StatGroup`, `Details`, `Status`, `Chip`, `Avatar`, `AvatarGroup`, `LicensePlate` |
+| Feedback | `Alert`, `Dialog` (central ou `aside`), `useConfirm` (+ `.remove()`, `.notify()`), `useToast`, `EmptyState`, `Skeleton`, `Loading` |
+| Conversa | `Chat`, `Message`, `MessageInput`, `Sources`, `ChatList`, `ChatWelcome`, `CodeBlock`, `ChatWidget` |
+| Site público | `SiteShell`, `SiteFooter`, `SiteSection`, `HeroSection`, `SectionHeader`, `SearchInput`, `ContentCard`, `FeatureCard`, `TestimonialCard`, `PricingCard`, `StatsBar`, `CtaBanner`, `NumberedList`, `PillFilter`, `ArticleContent`, `TableOfContents`, `Newsletter` |
+| Calendário | `Calendar` (visões mês, semana, dia e lista, com arrastar), `MiniCalendar`, `expandRecurrence` |
+| Kanban e tarefas | `Kanban`, `KanbanCard`, `TaskList`, `DragBoard`, `PriorityBadge`, `DueBadge`, `Tag`, `relativeTime`, `dueStatus` |
+| Gráficos | `LineChart`, `BarChart`, `ComboChart`, `ScatterChart`, `DonutChart`, `Heatmap`, `Sparkline` (e `trend` no `Stat`), `linearRegression` |
+| Idioma | `LanguagePicker`, `Flag`, `useMessages`, `useLanguage`, `messagesPtBR`, `messagesEn`, `messagesEs`, `interpolate`, `pluralize` (e `languages` na `AppShell`) |
+| Finanças | `Money`, `AmountsProvider`, `HideAmountsButton`, `PeriodNavigator`, `ContextSwitcher`, `formatCurrency`, `formatPercent`, `splitInstallments`, `periodOf`, `inPeriod` |
 
 ### Conversa (chat)
 
-`Conversa` é a área rolável (acompanha o fim durante o streaming e para de
-puxar se a pessoa rolar para cima); `Mensagem` é a bolha; `CampoMensagem` é o
-campo de envio (Enter envia, Shift+Enter quebra a linha); `Referencias` lista
+`Chat` é a área rolável (acompanha o fim durante o streaming e para de
+puxar se a pessoa rolar para cima); `Message` é a bolha; `MessageInput` é o
+campo de envio (Enter envia, Shift+Enter quebra a linha); `Sources` lista
 as fontes de uma resposta. A conversa ocupa a altura do contêiner pai, e a
 busca da resposta (rede, streaming, Markdown) fica com o app.
 
 ```tsx
 import { useState } from 'react';
 import {
-  CampoMensagem,
-  Conversa,
-  Mensagem,
-  Referencias,
-  type AutorMensagem,
-  type EstadoMensagem,
-  type ItemReferencia,
+  MessageInput,
+  Chat,
+  Message,
+  Sources,
+  type MessageAuthor,
+  type MessageState,
+  type SourceItem,
 } from '@celke/kole-react';
 
 interface ItemChat {
   id: string;
-  autor: AutorMensagem;
-  estado: EstadoMensagem;
-  texto: string;
-  hora: Date;
-  fontes?: ItemReferencia[]; // { id, titulo, detalhe?, trecho?, href? }
+  author: MessageAuthor;
+  state: MessageState;
+  text: string;
+  time: Date;
+  fontes?: SourceItem[]; // { id, title, detail?, excerpt?, href? }
 }
 
 interface ChatProps {
-  mensagens: ItemChat[];
-  gerando: boolean;
-  enviar: (texto: string) => void;
+  messages: ItemChat[];
+  generating: boolean;
+  enviar: (text: string) => void;
   parar: () => void;
 }
 
-export function Chat({ mensagens, gerando, enviar, parar }: ChatProps) {
-  const [texto, setTexto] = useState('');
+export function Chat({ messages, generating, enviar, parar }: ChatProps) {
+  const [text, setTexto] = useState('');
   return (
     <div style={{ height: '32rem' }}>
-      <Conversa
-        campo={
-          <CampoMensagem
-            valor={texto}
-            aoMudar={setTexto}
-            aoEnviar={(t) => {
+      <Chat
+        field={
+          <MessageInput
+            value={text}
+            onChange={setTexto}
+            onSend={(t) => {
               enviar(t);
               setTexto('');
             }}
-            gerando={gerando}
-            aoParar={parar}
+            generating={generating}
+            onStop={parar}
           />
         }
       >
-        {mensagens.map((m) => (
-          <Mensagem
+        {messages.map((m) => (
+          <Message
             key={m.id}
-            autor={m.autor} // 'usuario' | 'assistente' | 'sistema'
-            estado={m.estado} // 'enviando' | 'gerando' | 'concluida' | 'erro'
-            hora={m.hora}
-            copiavel={m.autor === 'assistente'}
-            rodape={m.fontes && <Referencias itens={m.fontes} />}
+            author={m.author} // 'user' | 'assistant' | 'system'
+            state={m.state} // 'sending' | 'generating' | 'done' | 'error'
+            time={m.time}
+            copyable={m.author === 'assistant'}
+            footer={m.fontes && <Sources items={m.fontes} />}
           >
-            {m.texto}
-          </Mensagem>
+            {m.text}
+          </Message>
         ))}
-      </Conversa>
+      </Chat>
     </div>
   );
 }
@@ -253,47 +253,47 @@ A demo tem a página modelo **Assistente** (Advanced UI): histórico ao lado,
 tela inicial com sugestões, anexos, ferramentas, seletor de modo e respostas com
 tabela e código. As peças:
 
-- `ListaConversas`: histórico agrupado por data (Fixadas, Hoje, Ontem, Últimos 7
+- `ChatList`: histórico agrupado por data (Fixadas, Hoje, Ontem, Últimos 7
   dias, Últimos 30 dias e os meses), busca sem acento, renomear no próprio item
   (Enter salva, Esc cancela), fixar e excluir. Ocupa a altura do pai.
-- `InicioConversa`: saudação e sugestões, no `vazio` da `Conversa`. Em painel
-  estreito, `aparencia="pilulas"`.
-- `CampoMensagem` com `anexos` (chips com `progresso` e `erro`), `aoRemoverAnexo`
-  e `aoAdicionarArquivos` (arrastar para o campo ou colar). Com anexos, dá para
+- `ChatWelcome`: saudação e sugestões, no `empty` da `Chat`. Em painel
+  estreito, `appearance="pills"`.
+- `MessageInput` com `attachments` (chips com `progress` e `error`), `onAttachmentRemove`
+  e `onFilesAdd` (arrastar para o campo ou colar). Com anexos, dá para
   enviar sem texto; enquanto um anexo sobe, o Enviar espera.
-- `BlocoCodigo`: código com a linguagem e o botão de copiar. A `Mensagem` já
+- `CodeBlock`: código com a linguagem e o botão de copiar. A `Message` já
   estiliza o Markdown renderizado pelo app (listas, tabelas, citações).
 
 ```tsx
 import ReactMarkdown from 'react-markdown';
-import { BlocoCodigo, InicioConversa, ListaConversas, type AnexoMensagem } from '@celke/kole-react';
+import { CodeBlock, ChatWelcome, ChatList, type MessageAttachment } from '@celke/kole-react';
 
-<ListaConversas
-  itens={conversas} // { id, titulo, data, fixada? }
-  ativa={ativa}
-  aoEscolher={setAtiva}
-  aoNova={() => setAtiva(null)}
-  aoRenomear={(id, titulo) => api.renomear(id, titulo)}
-  aoExcluir={(id) => api.excluir(id)}
+<ChatList
+  items={conversas} // { id, title, date, pinned? }
+  active={active}
+  onSelect={setAtiva}
+  onNew={() => setAtiva(null)}
+  onRename={(id, title) => api.renomear(id, title)}
+  onDelete={(id) => api.excluir(id)}
 />;
 
-<Conversa
-  vazio={<InicioConversa titulo="Como posso ajudar?" sugestoes={[{ titulo: 'Resumir as vendas do mês', icone: 'chart-line' }]} aoEscolher={(s) => enviar(s.titulo)} />}
-  campo={<CampoMensagem valor={texto} aoMudar={setTexto} aoEnviar={enviar} anexos={anexos} aoRemoverAnexo={remover} aoAdicionarArquivos={subir} />}
+<Chat
+  empty={<ChatWelcome title="Como posso ajudar?" suggestions={[{ title: 'Resumir as vendas do mês', icon: 'chart-line' }]} onSelect={(s) => enviar(s.title)} />}
+  field={<MessageInput value={text} onChange={setTexto} onSend={enviar} attachments={attachments} onAttachmentRemove={remove} onFilesAdd={subir} />}
 >
-  {mensagens.map((m) => (
-    <Mensagem key={m.id} autor={m.autor} estado={m.estado}>
+  {messages.map((m) => (
+    <Message key={m.id} author={m.author} state={m.state}>
       <ReactMarkdown
         components={{
           code: ({ className, children }) =>
-            className ? <BlocoCodigo linguagem={className.replace('language-', '')} codigo={String(children).trimEnd()} /> : <code>{children}</code>,
+            className ? <CodeBlock language={className.replace('language-', '')} code={String(children).trimEnd()} /> : <code>{children}</code>,
         }}
       >
-        {m.texto}
+        {m.text}
       </ReactMarkdown>
-    </Mensagem>
+    </Message>
   ))}
-</Conversa>;
+</Chat>;
 ```
 
 A chamada à API (streaming), o histórico salvo, o envio dos anexos e o
@@ -301,30 +301,30 @@ Markdown ficam com o app.
 
 #### Chat flutuante (site)
 
-`ChatFlutuante` é o atendimento de site: botão fixo no canto ("Fale com a
-gente", com `naoLidas`) que abre um painel com a conversa. Esc fecha e o foco
+`ChatWidget` é o atendimento de site: botão fixo no canto ("Fale com a
+gente", com `unread`) que abre um painel com a conversa. Esc fecha e o foco
 volta ao botão; no celular, o painel ocupa a tela. As páginas modelo do site da
 demo já trazem um, com as perguntas frequentes como sugestões.
 
 ```tsx
-<ChatFlutuante titulo="Fale com a gente" subtitulo="Respondemos em poucos minutos" naoLidas={1}>
-  <Conversa
-    vazio={<InicioConversa aparencia="pilulas" titulo="Olá! Como podemos ajudar?" sugestoes={faq} aoEscolher={(s) => enviar(s.titulo)} />}
-    campo={<CampoMensagem valor={texto} aoMudar={setTexto} aoEnviar={enviar} />}
+<ChatWidget title="Fale com a gente" subtitle="Respondemos em poucos minutos" unread={1}>
+  <Chat
+    empty={<ChatWelcome appearance="pills" title="Olá! Como podemos ajudar?" suggestions={faq} onSelect={(s) => enviar(s.title)} />}
+    field={<MessageInput value={text} onChange={setTexto} onSend={enviar} />}
   >
-    {mensagens}
-  </Conversa>
-</ChatFlutuante>
+    {messages}
+  </Chat>
+</ChatWidget>
 ```
 
 ### Site público
 
 Para a parte aberta do sistema (site institucional, loja, portal) há uma moldura
-própria, sem o menu lateral: `EstruturaSite`, com barra de aviso opcional,
-cabeçalho fixo (marca, menu horizontal, botão de tema e as `acoes`), conteúdo e
-`RodapeSite`. No celular, o menu vai para um painel aberto pelo botão Menu. Os
-links são `<a href>` de verdade: dentro da `EstruturaSite`, os cartões, as listas e
-a `Trilha` navegam pelo `aoNavegar`/`renderLink` do app, e Ctrl+clique ou o botão
+própria, sem o menu lateral: `SiteShell`, com barra de aviso opcional,
+cabeçalho fixo (marca, menu horizontal, botão de tema e as `actions`), conteúdo e
+`SiteFooter`. No celular, o menu vai para um painel aberto pelo botão Menu. Os
+links são `<a href>` de verdade: dentro da `SiteShell`, os cartões, as listas e
+a `Breadcrumb` navegam pelo `onNavigate`/`renderLink` do app, e Ctrl+clique ou o botão
 do meio abrem em nova aba. A demo tem as páginas modelo de um site genérico (menu
 **Site**): Home (faixa escura ou clara), Sobre, Serviços e planos, Blog, Post (sem
 e com coluna lateral), Contato e as páginas legais (Termos de uso, Política de Privacidade e Política de
@@ -333,177 +333,177 @@ Cookies, com texto de exemplo a ser revisado por um advogado).
 ```tsx
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import {
-  Botao,
-  CabecalhoSecao,
-  CardConteudo,
-  CardDepoimento,
-  CardPlano,
-  CardRecurso,
-  DestaqueSite,
-  EstruturaSite,
-  FaixaChamada,
-  FaixaNumeros,
-  ListaNumerada,
+  Button,
+  SectionHeader,
+  ContentCard,
+  TestimonialCard,
+  PricingCard,
+  FeatureCard,
+  HeroSection,
+  SiteShell,
+  CtaBanner,
+  StatsBar,
+  NumberedList,
   Newsletter,
-  RodapeSite,
-  SecaoSite,
+  SiteFooter,
+  SiteSection,
 } from '@celke/kole-react';
 
 export function LayoutSite() {
   const { pathname } = useLocation();
   return (
-    <EstruturaSite
-      marca={{ nome: 'Sua Marca', href: '/', logo: '/logo.svg' }}
+    <SiteShell
+      brand={{ name: 'Sua Brand', href: '/', logo: '/logo.svg' }}
       nav={[
-        { rotulo: 'Home', rota: '/' },
-        { rotulo: 'Serviços', rota: '/servicos' },
-        { rotulo: 'Contato', rota: '/contato' },
+        { label: 'Home', route: '/' },
+        { label: 'Serviços', route: '/servicos' },
+        { label: 'Contato', route: '/contato' },
       ]}
-      rotaAtual={pathname}
+      currentRoute={pathname}
       renderLink={(p) => (
         <Link to={p.href} className={p.className} onClick={p.onClick} aria-current={p['aria-current']}>
           {p.children}
         </Link>
       )}
-      aviso={<><b>Novidade:</b> conheça a nova versão.</>}
-      acoes={<Botao rotulo="Fale conosco" />}
-      rodape={
-        <RodapeSite
-          nome="Sua Marca"
-          descricao="O que a empresa faz e para quem."
-          extra={<Newsletter aparencia="linha" rotuloBotao="Assinar" aoInscrever={async (email) => { /* envie ao servidor */ }} />}
-          colunas={[{ titulo: 'Navegação', links: [{ rotulo: 'Serviços', rota: '/servicos' }] }]}
-          copyright="© 2026 Sua Marca"
-          redes={[{ rotulo: 'Instagram', rota: 'https://instagram.com/suamarca' }]}
+      warning={<><b>Novidade:</b> conheça a nova versão.</>}
+      actions={<Button label="Fale conosco" />}
+      footer={
+        <SiteFooter
+          name="Sua Brand"
+          description="O que a empresa faz e to quem."
+          extra={<Newsletter appearance="row" buttonLabel="Assinar" onSubscribe={async (email) => { /* envie ao servidor */ }} />}
+          columns={[{ title: 'Navegação', links: [{ label: 'Serviços', route: '/servicos' }] }]}
+          copyright="© 2026 Sua Brand"
+          social={[{ label: 'Instagram', route: 'https://instagram.com/suamarca' }]}
         />
       }
     >
       <Outlet />
-    </EstruturaSite>
+    </SiteShell>
   );
 }
 
 export function Home() {
   return (
     <>
-      {/* aparencia="claro" centraliza o texto e põe a `midia` embaixo */}
-      <DestaqueSite selo="Seu slogan" titulo="Uma frase forte sobre o seu negócio." realce="negócio" lateral={<img src="/produto.png" alt="" />}>
-        <Botao rotulo="Começar agora" severidade="destaque" tamanho="grande" />
-        <FaixaNumeros aparencia="simples" itens={[{ valor: '+1.200', rotulo: 'clientes' }]} />
-      </DestaqueSite>
-      <SecaoSite>
-        <CabecalhoSecao sobretitulo="Diferenciais" titulo="Por que escolher a Sua Marca" />
-        <CardRecurso icone="shield" titulo="Seguro e confiável">Garantias e cuidados com o cliente.</CardRecurso>
-        <ListaNumerada itens={[{ titulo: 'Contato inicial', descricao: 'O cliente conta o que precisa.' }]} />
-        <FaixaNumeros itens={[{ valor: '98', sufixo: '%', rotulo: 'de satisfação' }]} />
-        <CardDepoimento texto="O atendimento foi rápido e o resultado veio." nome="Nome do Cliente" cargo="Cargo · Empresa" />
-        <CardConteudo href="/blog/post" midia={<img src="/post.jpg" alt="" />} titulo="Título do post" />
-        <CardPlano nome="Profissional" preco="99" periodo="/mês" itens={['Suporte prioritário']} destaque acao={<Botao rotulo="Assinar" bloco />} />
-        <FaixaChamada titulo="Pronto para começar?" acoes={<Botao rotulo="Solicitar contato" severidade="destaque" />} />
-      </SecaoSite>
+      {/* appearance="light" centraliza o texto e põe a `media` embaixo */}
+      <HeroSection eyebrowBadge="Seu slogan" title="Uma frase strong sobre o seu negócio." highlight="negócio" aside={<img src="/produto.png" alt="" />}>
+        <Button label="Começar now" severity="accent" size="large" />
+        <StatsBar appearance="simple" items={[{ value: '+1.200', label: 'clientes' }]} />
+      </HeroSection>
+      <SiteSection>
+        <SectionHeader eyebrow="Diferenciais" title="Por que escolher a Sua Brand" />
+        <FeatureCard icon="shield" title="Seguro e confiável">Garantias e cuidados com o cliente.</FeatureCard>
+        <NumberedList items={[{ title: 'Contato inicial', description: 'O cliente conta o que precisa.' }]} />
+        <StatsBar items={[{ value: '98', suffix: '%', label: 'de satisfação' }]} />
+        <TestimonialCard text="O atendimento foi rápido e o resultado veio." name="Nome do Cliente" role="Cargo · Empresa" />
+        <ContentCard href="/blog/post" media={<img src="/post.jpg" alt="" />} title="Título do post" />
+        <PricingCard name="Profissional" price="99" period="/mês" items={['Suporte prioritário']} featured action={<Button label="Assinar" block />} />
+        <CtaBanner title="Pronto to começar?" actions={<Button label="Solicitar contato" severity="accent" />} />
+      </SiteSection>
     </>
   );
 }
 ```
 
-`CardConteudo` tem cinco formatos: `vertical` (grade de posts), `destaque`,
-`horizontal` (post em destaque), `compacto` e `linha` (listagem com quadro à
-direita). `CardRecurso` serve para diferenciais, serviços (`formato="horizontal"`),
-valores (`numero`) e canais de contato (`sobretitulo`). `ConteudoArtigo` estiliza o
+`ContentCard` tem cinco formatos: `vertical` (grade de posts), `featured`,
+`horizontal` (post em destaque), `compact` e `row` (listagem com quadro à
+direita). `FeatureCard` serve para diferenciais, serviços (`format="horizontal"`),
+valores (`number`) e canais de contato (`eyebrow`). `ArticleContent` estiliza o
 texto de posts e páginas como termos de uso; HTML vindo de Markdown deve chegar
-sanitizado. `SumarioPagina` lista as seções de uma página longa (pelo `id` dos
+sanitizado. `TableOfContents` lista as seções de uma página longa (pelo `id` dos
 títulos), marca a seção em leitura e rola até ela sem trocar o endereço, então
-funciona também em app com rotas no `#hash`. `Newsletter` confere o e-mail antes de chamar `aoInscrever`. Para
-perguntas frequentes, use o `Acordeao` (`icone="mais"`).
+funciona também em app com rotas no `#hash`. `Newsletter` confere o e-mail antes de chamar `onSubscribe`. Para
+perguntas frequentes, use o `Accordion` (`icon="more"`).
 
-Tokens próprios do site: `--site-largura`, `--r-site`, `--r-site-2`,
-`--sombra-site`, `--fs-site-hero`, `--fs-site-titulo`, `--fs-site-secao` e os tons
-sobre o marinho (`--site-escuro-*`). A cor de ação é o `--pri` de sempre: para a cor
-da marca do cliente, redefina `--pri`, `--pri-ink`, `--pri-bg` e `--pri-bd` (veja
+Tokens próprios do site: `--site-width`, `--r-site`, `--r-site-2`,
+`--site-shadow`, `--fs-site-hero`, `--fs-site-title`, `--fs-site-section` e os tons
+sobre o marinho (`--site-dark-*`). A cor de ação é o `--primary` de sempre: para a cor
+da marca do cliente, redefina `--primary`, `--primary-ink`, `--primary-bg` e `--primary-bd` (veja
 "Tema e tokens").
 
 ### Calendário
 
-`Calendario` mostra eventos na visão **mês** (grade de 6 semanas, hoje em
-destaque, até `maxPorDia` eventos por dia e "+N mais", que abre a lista do dia),
-nas visões **semana** e **dia** (faixa de horários de `horaInicio` a `horaFim`,
+`Calendar` mostra eventos na visão **mês** (grade de 6 semanas, hoje em
+destaque, até `maxPerDay` eventos por dia e "+N mais", que abre a lista do dia),
+nas visões **semana** e **dia** (faixa de horários de `startTime` a `endTime`,
 eventos posicionados pela hora, os que se sobrepõem lado a lado, faixa de dia
 inteiro no topo e a linha vermelha do "agora") e na visão **lista** (eventos
 agrupados por dia, a melhor no celular). O app guarda
-e busca os eventos: o componente avisa o período visível em `aoMudarPeriodo` e os
-cliques em `aoClicarDia` (ex.: criar evento) e `aoClicarEvento`.
+e busca os eventos: o componente avisa o período visível em `onPeriodChange` e os
+cliques em `onDayClick` (ex.: criar evento) e `onEventClick`.
 
 ```tsx
-import { Calendario, type EventoCalendario } from '@celke/kole-react';
+import { Calendar, type CalendarEvent } from '@celke/kole-react';
 
-const eventos: EventoCalendario[] = [
-  { id: 1, titulo: 'Reunião de vendas', inicio: new Date(2026, 10, 9, 8, 30), fim: new Date(2026, 10, 9, 9, 30), cor: 'pri', categoria: 'Reunião' },
-  { id: 2, titulo: 'Promoção de Pix', inicio: new Date(2026, 10, 12), fim: new Date(2026, 10, 18), diaInteiro: true, cor: 'graf-2' },
+const events: CalendarEvent[] = [
+  { id: 1, title: 'Reunião from vendas', start: new Date(2026, 10, 9, 8, 30), end: new Date(2026, 10, 9, 9, 30), color: 'primary', category: 'Reunião' },
+  { id: 2, title: 'Promoção from Pix', start: new Date(2026, 10, 12), end: new Date(2026, 10, 18), allDay: true, color: 'chart-2' },
 ];
 
-<Calendario
-  eventos={eventos}
-  inicioSemana={1} // 0 = domingo (padrão), 1 = segunda
-  aoMudarPeriodo={({ inicio, fim }) => {
-    /* buscar os eventos de [inicio, fim) */
+<Calendar
+  events={events}
+  weekStart={1} // 0 = domingo (padrão), 1 = segunda
+  onPeriodChange={({ start, end }) => {
+    /* search os events from [start, end) */
   }}
-  aoClicarDia={(dia) => {
-    /* abrir o formulário de novo evento */
+  onDayClick={(dia) => {
+    /* abrir o formulário from new evento */
   }}
-  aoClicarEvento={(evento) => {
+  onEventClick={(evento) => {
     /* abrir o evento */
   }}
-  horaInicio={7} // semana e dia: faixa de horários (padrão 7h às 21h)
-  horaFim={21}
-  aoClicarHorario={(dataHora) => {
-    /* semana e dia: clique num horário vazio, arredondado para a meia hora */
+  startTime={7} // semana e dia: faixa from horários (padrão 7h às 21h)
+  endTime={21}
+  onTimeClick={(dataHora) => {
+    /* semana e dia: clique num horário empty, arredondado to a meia time */
   }}
 />;
 ```
 
-Cores do evento pelos tokens: `pri`, `ok`, `warn`, `err`, `info`, `destaque` e
-`graf-1` a `graf-6`. Teclado na visão mês: setas andam pelos dias, Home/End vão
+Cores do evento pelos tokens: `primary`, `success`, `warning`, `danger`, `info`, `featured` e
+`chart-1` a `chart-6`. Teclado na visão mês: setas andam pelos dias, Home/End vão
 ao começo e ao fim da semana, Page Up/Down trocam de mês e Enter equivale ao
 clique no dia. Na semana e no dia, um cursor de 30 minutos: ↑/↓ mudam o horário,
 ←/→ o dia (passando para a semana ou o dia vizinho), Home/End vão ao primeiro e
-ao último horário e Enter chama `aoClicarHorario` (sem ele, abre o evento daquele
-horário). O leitor de tela ouve o dia, a hora e os eventos do horário. `visoes` escolhe quais visões aparecem na barra (padrão: as quatro).
+ao último horário e Enter chama `onTimeClick` (sem ele, abre o evento daquele
+horário). O leitor de tela ouve o dia, a hora e os eventos do horário. `views` escolhe quais visões aparecem na barra (padrão: as quatro).
 
 #### Arrastar e esticar
 
-Com `aoAlterarEvento`, o evento é arrastado para outro dia (mês e faixa de dia
+Com `onEventChange`, o evento é arrastado para outro dia (mês e faixa de dia
 inteiro) ou horário (semana e dia, de 15 em 15 minutos), e a borda de baixo do
 bloco estica a duração. No toque, segure o evento antes de arrastar; Esc cancela.
 Pelo teclado, Alt+setas movem (←/→ um dia; ↑/↓ uma semana no mês ou 15 minutos na
 semana e no dia) e Alt+Shift+↑/↓ esticam. O calendário só avisa: o app grava e
-devolve a lista nova em `eventos`. `fixo: true` trava um evento.
+devolve a lista nova em `events`. `fixed: true` trava um evento.
 
 ```tsx
-<Calendario
-  eventos={eventos}
-  aoAlterarEvento={(evento, { inicio, fim, tipo }) => {
-    // tipo: 'mover' (mesma duração) ou 'esticar' (só o fim mudou)
-    setEventos((l) => l.map((e) => (e.id === evento.id ? { ...e, inicio, fim } : e)));
+<Calendar
+  events={events}
+  onEventChange={(evento, { start, end, type }) => {
+    // type: 'move' (mesma duração) ou 'resize' (só o end mudou)
+    setEventos((l) => l.map((e) => (e.id === evento.id ? { ...e, start, end } : e)));
   }}
 />
 ```
 
 #### Cadastrar: intervalo e rascunho
 
-Na semana e no dia, `aoSelecionarHorario` recebe `{ inicio, fim }`: arrastar sobre
+Na semana e no dia, `onTimeSelect` recebe `{ start, end }`: arrastar sobre
 horários vazios escolhe o intervalo (de 15 em 15 minutos) e um clique escolhe a
 meia hora. No cursor do teclado, Shift+↑/↓ aumentam o intervalo e Enter
-confirma. Com ele, o clique na faixa de horários não chama o `aoClicarHorario`.
-Abra o formulário do app e passe os dados em `rascunho`: o evento aparece
+confirma. Com ele, o clique na faixa de horários não chama o `onTimeClick`.
+Abra o formulário do app e passe os dados em `draft`: o evento aparece
 tracejado, em qualquer visão, enquanto o formulário está aberto.
 
 ```tsx
-const [novo, setNovo] = useState<{ inicio: Date; fim: Date; titulo: string } | null>(null);
+const [new, setNovo] = useState<{ start: Date; end: Date; title: string } | null>(null);
 
-<Calendario
-  eventos={eventos}
-  aoSelecionarHorario={({ inicio, fim }) => setNovo({ inicio, fim, titulo: '' })}
-  rascunho={novo} // { inicio, fim?, titulo?, cor?, diaInteiro? }
+<Calendar
+  events={events}
+  onTimeSelect={({ start, end }) => setNovo({ start, end, title: '' })}
+  draft={new} // { start, end?, title?, color?, allDay? }
 />;
 ```
 
@@ -513,127 +513,127 @@ traz um pronto para copiar, com título, categoria, dia inteiro, data, horários
 
 #### Eventos que se repetem
 
-A série fica no app (o evento base e a regra), e `repetirEvento` calcula as
+A série fica no app (o evento base e a regra), e `expandRecurrence` calcula as
 ocorrências do período visível. Cada ocorrência ganha `id` `"<id>@aaaa-mm-dd"`,
-`repete: true` (ícone de repetição) e `serie` com o id da base. Mensal no dia 31
+`recurrence: true` (ícone de repetição) e `series` com o id da base. Mensal no dia 31
 pula os meses sem esse dia.
 
 ```tsx
-import { repetirEvento, type PeriodoCalendario } from '@celke/kole-react';
+import { expandRecurrence, type CalendarPeriod } from '@celke/kole-react';
 
-const [periodo, setPeriodo] = useState<PeriodoCalendario | null>(null);
-const ocorrencias = periodo
-  ? repetirEvento(
-      { id: 'vendas', titulo: 'Reunião de vendas', inicio: new Date(2026, 10, 2, 9), fim: new Date(2026, 10, 2, 10) },
-      { frequencia: 'semanal', diasSemana: [1, 4], ate: new Date(2026, 11, 31), excecoes: [new Date(2026, 10, 19)] },
-      periodo,
+const [period, setPeriodo] = useState<CalendarPeriod | null>(null);
+const ocorrencias = period
+  ? expandRecurrence(
+      { id: 'vendas', title: 'Reunião from vendas', start: new Date(2026, 10, 2, 9), end: new Date(2026, 10, 2, 10) },
+      { frequency: 'weekly', weekdays: [1, 4], until: new Date(2026, 11, 31), exceptions: [new Date(2026, 10, 19)] },
+      period,
     )
   : [];
 
-<Calendario eventos={[...ocorrencias, ...avulsos]} aoMudarPeriodo={setPeriodo} />;
+<Calendar events={[...ocorrencias, ...avulsos]} onPeriodChange={setPeriodo} />;
 ```
 
-Regra: `frequencia` (`diaria`, `semanal`, `mensal`, `anual`), `intervalo` (a cada
-N), `diasSemana` (semanal, `0` = domingo), `ate`, `vezes` e `excecoes` (dias que a
+Regra: `frequency` (`daily`, `weekly`, `monthly`, `yearly`), `range` (a cada
+N), `weekdays` (semanal, `0` = domingo), `until`, `times` e `exceptions` (dias que a
 série pula). Para mudar só uma ocorrência arrastada, ponha o dia dela em
-`excecoes` e crie um evento avulso com o horário novo.
+`exceptions` e crie um evento avulso com o horário novo.
 
 #### MiniCalendario
 
 Mês pequeno para a coluna lateral: escolhe o dia, mostra bolinhas nos dias com
-evento e destaca a semana visível. Ligue o dia escolhido à prop `data` do
-`Calendario`, que leva a agenda até ele.
+evento e destaca a semana visível. Ligue o dia escolhido à prop `date` do
+`Calendar`, que leva a agenda até ele.
 
 ```tsx
-<MiniCalendario
-  valor={dia}
-  aoEscolher={setDia}
-  marcados={diasComEvento} // Date[]
-  destaque={periodo} // { inicio, fim } com fim exclusivo, ex.: a semana do Calendario
-  aoMudarMes={(mes) => {
-    /* buscar os marcados do mês */
+<MiniCalendar
+  value={dia}
+  onSelect={setDia}
+  checked={diasComEvento} // Date[]
+  featured={period} // { start, end } com end exclusivo, ex.: a semana do Calendar
+  onMonthChange={(mes) => {
+    /* search os checked do mês */
   }}
 />
-<Calendario eventos={eventos} data={dia} aoMudarPeriodo={setPeriodo} />
+<Calendar events={events} date={dia} onPeriodChange={setPeriodo} />
 ```
 No celular, a semana mostra os eventos como faixas de cor; use dia ou lista para
 ler os títulos.
 
 ### Kanban e tarefas
 
-`Kanban` é o quadro pronto: colunas com cor, contagem, `limite` de cartões e
+`Kanban` é o quadro pronto: colunas com cor, contagem, `limit` de cartões e
 menu (renomear, recolher, excluir), cartões que se arrastam entre colunas (mouse,
 toque e teclado), "Adicionar cartão", "Adicionar coluna", rolagem horizontal e
 tela vazia. Cada ação aparece quando o callback dela é passado. Durante o
-arraste o quadro mostra uma prévia; ao soltar, `aoMudar` recebe as colunas e
-`aoSoltar` o movimento, que é o que o servidor precisa para gravar.
+arraste o quadro mostra uma prévia; ao soltar, `onChange` recebe as colunas e
+`onDrop` o movimento, que é o que o servidor precisa para gravar.
 
 ```tsx
-import { CartaoKanban, Kanban, type ColunaKanban } from '@celke/kole-react';
+import { KanbanCard, Kanban, type KanbanColumn } from '@celke/kole-react';
 
-const [colunas, setColunas] = useState<ColunaKanban<Cartao>[]>(inicial);
+const [columns, setColunas] = useState<KanbanColumn<Cartao>[]>(inicial);
 
 <Kanban
-  colunas={colunas}
-  aoMudar={setColunas}
-  aoSoltar={({ item, de, para }) => api.moverCartao(item.id, para.coluna, para.indice)}
-  aoSoltarColuna={({ colunas }) => api.ordenarColunas(colunas.map((c) => c.id))} // liga o arraste das colunas
-  filtro={busca ? (c) => c.titulo.includes(busca) : undefined} // esconde sem tirar do lugar
-  nomeItem={(c) => c.titulo}
-  renderCartao={(c, alca) => (
-    <CartaoKanban
-      titulo={c.titulo}
-      etiquetas={c.etiquetas}
-      prioridade={c.prioridade} // 'baixa' | 'media' | 'alta' | 'critica'
-      vencimento={c.vencimento} // 'AAAA-MM-DD': atrasado, hoje, em breve
-      subtarefas={{ feitas: 2, total: 5 }}
-      responsaveis={c.pessoas}
-      alca={alca}
-      aoAbrir={() => abrirDetalhe(c)}
+  columns={columns}
+  onChange={setColunas}
+  onDrop={({ item, from, to }) => api.moverCartao(item.id, to.column, to.index)}
+  onColumnDrop={({ columns }) => api.ordenarColunas(columns.map((c) => c.id))} // liga o arraste das columns
+  filter={search ? (c) => c.title.includes(search) : undefined} // esconde sem tirar do lugar
+  itemName={(c) => c.title}
+  renderCard={(c, handle) => (
+    <KanbanCard
+      title={c.title}
+      tags={c.tags}
+      priority={c.priority} // 'low' | 'medium' | 'high' | 'critical'
+      dueDate={c.dueDate} // 'AAAA-MM-DD': atrasado, today, em breve
+      subtasks={{ done: 2, total: 5 }}
+      assignees={c.people}
+      handle={handle}
+      onOpen={() => abrirDetalhe(c)}
     />
   )}
-  aoAdicionarCartao={(colunaId, titulo) => criarCartao(colunaId, titulo)}
-  aoAdicionarColuna={(titulo) => criarColuna(titulo)}
-  aoRenomearColuna={renomear}
-  aoRecolherColuna={recolher}
-  aoExcluirColuna={async (id) => (await confirmar.remover()) && excluir(id)}
+  onCardAdd={(colunaId, title) => criarCartao(colunaId, title)}
+  onColumnAdd={(title) => criarColuna(title)}
+  onColumnRename={renomear}
+  onColumnCollapse={recolher}
+  onColumnDelete={async (id) => (await confirmar.remove()) && excluir(id)}
 />
 ```
 
-`ListaTarefas` mostra tarefas em linhas: marcar como feita (`aoConcluir`),
-situação, prioridade, prazo, etiquetas e responsáveis; `aoReordenar` liga o
-arraste e recebe a lista na ordem nova; `filtro` faz as visões (hoje,
+`TaskList` mostra tarefas em linhas: marcar como feita (`onComplete`),
+situação, prioridade, prazo, etiquetas e responsáveis; `onReorder` liga o
+arraste e recebe a lista na ordem nova; `filter` faz as visões (hoje,
 atrasadas, uma lista) sem perder a ordem das escondidas.
 
-Os dois são montados sobre o `QuadroArrastavel`, que também serve sozinho:
-`layout="faixa"`, `podeSoltar` (regra de destino), `visivel`,
-`colunasArrastaveis` e rolagem automática perto das bordas. A demo traz as telas
+Os dois são montados sobre o `DragBoard`, que também serve sozinho:
+`layout="band"`, `canDrop` (regra de destino), `visible`,
+`draggableColumns` e rolagem automática perto das bordas. A demo traz as telas
 completas em Aplicativos › Kanban (listagem de quadros, quadro com filtros e
 detalhe do cartão) e Aplicativos › Tarefas.
 
 ### Finanças
 
-`Valor` mostra dinheiro com o sentido certo: guarde o valor sempre positivo e
-diga o `tipo` (`receita` em verde com `+`, `despesa` em vermelho com `−`,
-`neutro` para transferência). Dentro de um `ProvedorValores`, o
-`BotaoOcultarValores` esconde todos de uma vez, como nos apps de banco.
+`Money` mostra dinheiro com o sentido certo: guarde o valor sempre positivo e
+diga o `type` (`income` em verde com `+`, `expense` em vermelho com `−`,
+`neutral` para transferência). Dentro de um `AmountsProvider`, o
+`HideAmountsButton` esconde todos de uma vez, como nos apps de banco.
 
 ```tsx
-import { BotaoOcultarValores, NavegadorPeriodo, ProvedorValores, Valor, periodoDe } from '@celke/kole-react';
+import { HideAmountsButton, PeriodNavigator, AmountsProvider, Money, periodOf } from '@celke/kole-react';
 
-const [periodo, setPeriodo] = useState(() => periodoDe('mes')); // { tipo, de: 'AAAA-MM-DD', ate }
+const [period, setPeriodo] = useState(() => periodOf('month')); // { type, from: 'AAAA-MM-DD', until }
 
-<ProvedorValores chave="financas-ocultos">
-  <NavegadorPeriodo valor={periodo} aoMudar={setPeriodo} /> {/* ‹ Novembro de 2026 › */}
-  <BotaoOcultarValores />
-  <Valor valor={2200} tipo="despesa" forte /> {/* −R$ 2.200,00 */}
-</ProvedorValores>
+<AmountsProvider key="financas-ocultos">
+  <PeriodNavigator value={period} onChange={setPeriodo} /> {/* ‹ Novembro from 2026 › */}
+  <HideAmountsButton />
+  <Money value={2200} type="expense" strong /> {/* −R$ 2.200,00 */}
+</AmountsProvider>
 ```
 
-`GraficoRosca` faz o "despesas por categoria" (com `maxFatias` e `aoEscolher`
-para abrir os lançamentos da fatia) e o `SeletorContexto`, na prop `contexto`
-da `Estrutura`, troca o sistema inteiro entre pessoal e empresa (ou filiais).
-`formatarMoeda`, `dividirEmParcelas` e `somarMoeda` cuidam do sinal de menos,
+`DonutChart` faz o "despesas por categoria" (com `maxSlices` e `onSelect`
+para abrir os lançamentos da fatia) e o `ContextSwitcher`, na prop `context`
+da `AppShell`, troca o sistema inteiro entre pessoal e empresa (ou filiais).
+`formatCurrency`, `splitInstallments` e `sumCurrency` cuidam do sinal de menos,
 dos centavos das parcelas e do erro de ponto flutuante. A demo traz a solução
 completa em Soluções › Finanças.
 
@@ -644,158 +644,158 @@ acompanha o container (o desenho é refeito no tamanho novo, sem esticar o texto
 os números e as datas saem em pt-BR (`1.234,5`, `jan/21`) e as cores vêm dos
 tokens `--graf-*`, então funcionam nos temas claro, escuro e sistema.
 
-Comum a todos: `titulo` (obrigatório; vira o nome acessível), `descricao` (resumo
-para leitor de tela), `altura` (padrão `280` px), `legenda` (padrão `true`; clicar
-esconde ou mostra a série), `carregando`, `textoVazio` e `verDados` (padrão
-`true`; alterna entre o gráfico e uma `Tabela` com os mesmos valores, o caminho
+Comum a todos: `title` (obrigatório; vira o nome acessível), `description` (resumo
+para leitor de tela), `height` (padrão `280` px), `legend` (padrão `true`; clicar
+esconde ou mostra a série), `loading`, `emptyText` e `viewData` (padrão
+`true`; alterna entre o gráfico e uma `Table` com os mesmos valores, o caminho
 completo para quem não enxerga o gráfico). Passe o mouse, toque ou foque o
 gráfico e use as setas do teclado: uma caixa mostra o valor de cada série. `null`
 é "sem dado": falha na linha, barra ausente, célula hachurada, nunca zero.
 
-**Animação** (`animacao`, padrão `false`): na entrada, as linhas se desenham da
+**Animação** (`animation`, padrão `false`): na entrada, as linhas se desenham da
 esquerda para a direita, as barras crescem a partir do zero e os pontos e as
 células surgem; rótulos e referências chegam depois. É só CSS e roda uma vez,
 quando o gráfico aparece: dados que chegam depois (atualização periódica, por
 exemplo) não reiniciam a animação. Com "reduzir movimento" ligado no sistema
-(`prefers-reduced-motion`), nada se mexe. O `Indicador` também aceita `animacao`
-para o minigráfico da `tendencia`. Prefira deixar desligado em painéis abertos
+(`prefers-reduced-motion`), nada se mexe. O `Stat` também aceita `animation`
+para o minigráfico da `trend`. Prefira deixar desligado em painéis abertos
 todo dia: a animação ajuda em apresentações, mas atrasa a leitura.
 
 ```tsx
 import {
-  GraficoBarras,
-  GraficoCombinado,
-  GraficoDispersao,
-  GraficoLinha,
-  Indicador,
-  MapaCalor,
-  regressaoLinear,
+  BarChart,
+  ComboChart,
+  ScatterChart,
+  LineChart,
+  Stat,
+  Heatmap,
+  linearRegression,
 } from '@celke/kole-react';
 
 const reais = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
-// séries no tempo: faixa sombreada no eixo X e linha de referência
-<GraficoLinha
-  titulo="Faturamento mensal"
-  dados={[{ mes: '2025-10', valor: 248000 }, { mes: '2025-11', valor: null }, { mes: '2025-12', valor: 342000 }]}
-  eixoX={{ chave: 'mes', tipo: 'data' }}
-  eixoY={{ rotulo: 'Faturamento', formatar: reais }}
-  series={[{ chave: 'valor', rotulo: 'Faturamento' }]}
+// séries no time: faixa sombreada no axis X e row from referência
+<LineChart
+  title="Faturamento mensal"
+  data={[{ mes: '2025-10', value: 248000 }, { mes: '2025-11', value: null }, { mes: '2025-12', value: 342000 }]}
+  xAxis={{ key: 'month', type: 'date' }}
+  yAxis={{ label: 'Faturamento', format: reais }}
+  series={[{ key: 'valor', label: 'Faturamento' }]}
   area
-  faixas={[{ de: '2025-11', ate: '2025-12', rotulo: 'Fim de ano' }]}
-  referencias={[{ valor: 260000, rotulo: 'Média mensal' }]}
+  bands={[{ from: '2025-11', until: '2025-12', label: 'Fim from ano' }]}
+  references={[{ value: 260000, label: 'Média mensal' }]}
 />;
 
-// barras: várias séries ficam agrupadas; `divergente` pinta acima e abaixo de zero;
-// `orientacao="horizontal"` serve para rankings (rótulo longo quebra em duas linhas)
-<GraficoBarras
-  titulo="Faturamento acima ou abaixo da meta"
-  dados={[{ mes: '2026-05', diferenca: -12 }, { mes: '2026-06', diferenca: 8.5 }]}
-  eixoX={{ chave: 'mes', tipo: 'data' }}
-  eixoY={{ unidade: 'mil R$' }}
-  series={[{ chave: 'diferenca', rotulo: 'Diferença para a meta' }]}
-  divergente
+// bars: várias séries ficam agrupadas; `diverging` pinta acima e abaixo from zero;
+// `orientation="horizontal"` serve to rankings (rótulo longo quebra em duas rows)
+<BarChart
+  title="Faturamento acima ou abaixo da meta"
+  data={[{ mes: '2026-05', diferenca: -12 }, { mes: '2026-06', diferenca: 8.5 }]}
+  xAxis={{ key: 'month', type: 'date' }}
+  yAxis={{ unit: 'mil R$' }}
+  series={[{ key: 'diferenca', label: 'Diferença to a meta' }]}
+  diverging
 />;
 
-// dois eixos: a legenda diz o eixo de cada série ("Ticket médio (R$, eixo direito)")
-<GraficoCombinado
-  titulo="Pedidos e ticket médio"
-  dados={[{ mes: '2026-05', pedidos: 1420, ticket: 198.4 }, { mes: '2026-06', pedidos: 1510, ticket: 203.1 }]}
-  eixoX={{ chave: 'mes', tipo: 'data' }}
-  eixoY={{ rotulo: 'Pedidos' }}
-  eixoYDireito={{ rotulo: 'Ticket médio', unidade: 'R$' }}
-  barras={[{ chave: 'pedidos', rotulo: 'Pedidos' }]}
-  linhas={[{ chave: 'ticket', rotulo: 'Ticket médio' }]}
+// dois eixos: a legend diz o axis from cada série ("Ticket médio (R$, axis direito)")
+<ComboChart
+  title="Pedidos e ticket médio"
+  data={[{ mes: '2026-05', pedidos: 1420, ticket: 198.4 }, { mes: '2026-06', pedidos: 1510, ticket: 203.1 }]}
+  xAxis={{ key: 'month', type: 'date' }}
+  yAxis={{ label: 'Pedidos' }}
+  rightYAxis={{ label: 'Ticket médio', unit: 'R$' }}
+  bars={[{ key: 'pedidos', label: 'Pedidos' }]}
+  rows={[{ key: 'ticket', label: 'Ticket médio' }]}
 />;
 
-// um ponto por item; `regressao` desenha a reta e mostra r, r² e n
-<GraficoDispersao
-  titulo="Preço × unidades vendidas"
-  dados={produtos} // [{ produto: 'Café torrado — 500 g', preco: 18.9, unidades: 610, promocao: false }, …]
-  eixoX={{ rotulo: 'Preço', unidade: 'R$' }}
-  eixoY={{ rotulo: 'Unidades vendidas' }}
-  chaveX="preco"
-  chaveY="unidades"
-  chaveRotulo="produto"
-  chaveDestaque="promocao"
-  regressao
-  nota="Estatísticas a mais (como o p-valor) são calculadas pelo app."
+// um dot por item; `regression` desenha a reta e mostra r, r² e n
+<ScatterChart
+  title="Preço × unidades vendidas"
+  data={produtos} // [{ produto: 'Café torrado — 500 g', price: 18.9, unidades: 610, promocao: false }, …]
+  xAxis={{ label: 'Preço', unit: 'R$' }}
+  yAxis={{ label: 'Unidades vendidas' }}
+  xKey="preco"
+  yKey="unidades"
+  labelKey="produto"
+  accentKey="promocao"
+  regression
+  rating="Estatísticas a mais (como o p-valor) são calculadas pelo app."
 />;
 
-// grade de células (ex.: hora × dia da semana); com muitas linhas, rola com os rótulos das colunas presos no topo
-<MapaCalor
-  titulo="Pedidos por hora e dia da semana"
-  linhas={['08h', '09h']}
-  colunas={['seg', 'ter']}
-  valores={[{ linha: '08h', coluna: 'seg', valor: 72 }, { linha: '08h', coluna: 'ter', valor: null }]}
-  unidade="pedidos"
+// grade from células (ex.: time × dia da semana); com muitas rows, rola com os rótulos das columns presos no top
+<Heatmap
+  title="Pedidos por time e dia da semana"
+  rows={['08h', '09h']}
+  columns={['seg', 'ter']}
+  values={[{ row: '08h', column: 'seg', value: 72 }, { row: '08h', column: 'ter', value: null }]}
+  unit="pedidos"
 />;
 
-// minigráfico abaixo do valor, na cor do indicador
-<Indicador rotulo="Pedidos em junho" valor={1510} cor="var(--graf-3)" tendencia={[1180, 1240, 1320, 1290, 1420, 1510]} />;
+// minigráfico abaixo do value, na color do indicador
+<Stat label="Pedidos em junho" value={1510} color="var(--graf-3)" trend={[1180, 1240, 1320, 1290, 1420, 1510]} />;
 
-// a mesma conta da dispersão, para usar no app: { inclinacao, intercepto, r, r2, n } ou null
-const reta = regressaoLinear([{ x: 4.99, y: 880 }, { x: 18.9, y: 610 }, { x: 39.9, y: 190 }]);
+// a mesma conta da dispersão, to usar no app: { slope, intercept, r, r2, n } ou null
+const reta = linearRegression([{ x: 4.99, y: 880 }, { x: 18.9, y: 610 }, { x: 39.9, y: 190 }]);
 ```
 
-Tipos do eixo X: `categoria` (texto, uma faixa por item), `data` (`Date`,
+Tipos do eixo X: `category` (texto, uma faixa por item), `date` (`Date`,
 timestamp ou texto `aaaa-mm-dd`/`aaaa-mm`; o rótulo se ajusta a dados diários,
-mensais ou anuais) e `numero`. Os rótulos do eixo X nunca se sobrepõem: se não
-couberem, aparece um a cada N. `eixo.formatar` troca o formato dos números
+mensais ou anuais) e `number`. Os rótulos do eixo X nunca se sobrepõem: se não
+couberem, aparece um a cada N. `axis.format` troca o formato dos números
 (eixo, caixa de detalhes e tabela).
 
 Tokens (definidos nos dois temas; redefina no CSS do app para mudar a paleta):
 
 | Token | Uso |
 |---|---|
-| `--graf-1` a `--graf-6` | Cores das séries, nessa ordem (contraste de 3:1 ou mais contra `--surface`) |
-| `--graf-pos` / `--graf-neg` | Barras divergentes, acima e abaixo de zero |
-| `--graf-seq-1` a `--graf-seq-5` | Escala do mapa de calor, do valor mais baixo ao mais alto |
-| `--graf-grade`, `--graf-eixo`, `--graf-texto` | Linhas de grade, eixos e rótulos |
-| `--graf-faixa` | Faixa sombreada de destaque |
+| `--chart-1` a `--chart-6` | Cores das séries, nessa ordem (contraste de 3:1 ou mais contra `--surface`) |
+| `--chart-pos` / `--chart-neg` | Barras divergentes, acima e abaixo de zero |
+| `--chart-seq-1` a `--chart-seq-5` | Escala do mapa de calor, do valor mais baixo ao mais alto |
+| `--chart-grid`, `--chart-axis`, `--chart-text` | Linhas de grade, eixos e rótulos |
+| `--chart-band` | Faixa sombreada de destaque |
 
 **Volume de pontos:** cada gráfico é fluido até cerca de 2.000 pontos. Séries
 maiores devem chegar agregadas (por exemplo, os pedidos de anos somados por mês
 em vez de um ponto por pedido, ou o mapa de calor em vez de uma linha só).
 
 Utilitários (lógica pura, também exportados): validadores BR (`isCpf`, `isCnpj`,
-`isCnh`, `isImei`, `validar(tipo, valor)`…), `TIPOS_CAMPO` (máscara +
-placeholder + regra por tipo), `ESTADOS`/`TIPOS_PESSOA`, por extenso
-(`numeroPorExtenso`, `valorMonetarioPorExtenso`, `listaPorExtenso`), texto
-(`normalizar`, `nomeProprio`, `nomeCurto`, `iniciais`, `formatCpfCnpj`), datas
-pt-BR (`parseDataBr`, `formatDataBr`…), `tituloDeEntidade`/`nomeDeArquivo`,
-anexos (`formatBytes`, `tipoDeArquivo`, `iconeArquivo`), senha
-(`validarSenha`, `forcaSenha`), picklist, JWT (`decodificarJwt`, `jwtExpirado`…)
-e `severidadeCor`. A demo do repositório tem uma página interativa de cada um
+`isCnh`, `isImei`, `validate(type, value)`…), `FIELD_TYPES` (máscara +
+placeholder + regra por tipo), `BR_STATES`/`PERSON_TYPES`, por extenso
+(`numberToWords`, `currencyToWords`, `joinList`), texto
+(`normalize`, `properName`, `shortName`, `initials`, `formatCpfCnpj`), datas
+pt-BR (`parseBrDate`, `formatBrDate`…), `entityTitle`/`fileName`,
+anexos (`formatBytes`, `fileKind`, `fileIcon`), senha
+(`validatePassword`, `passwordStrength`), picklist, JWT (`decodeJwt`, `isJwtExpired`…)
+e `severityColor`. A demo do repositório tem uma página interativa de cada um
 (`#/utilitarios`).
 
 Convenções:
 
-- Campos são controlados por `valor` + `aoMudar`; aceitam `rotulo`, `dica`,
-  `erro`, `aviso`, `obrigatorio` e `variante="inline"` (pílula com rótulo dentro,
+- Campos são controlados por `value` + `onChange`; aceitam `label`, `tooltip`,
+  `error`, `warning`, `required` e `variant="inline"` (pílula com rótulo dentro,
   para barras de filtro).
-- Severidades: `ok`, `info`, `warn`, `err`, `neutral` (botão: `pri`, `secundario`,
-  `ok`, `warn`, `err`).
+- Severidades: `success`, `info`, `warning`, `danger`, `neutral` (botão: `primary`, `secondary`,
+  `success`, `warning`, `danger`).
 - Ícones: [Lucide](https://lucide.dev/icons) (SVG, já incluso no pacote). Passe o
-  nome (`icone="save"`, `icone="trash-2"`) ou o componente
-  (`import { Rocket } from 'lucide-react'` → `icone={<Rocket />}`). Só os ícones
+  nome (`icon="save"`, `icon="trash-2"`) ou o componente
+  (`import { Rocket } from 'lucide-react'` → `icon={<Rocket />}`). Só os ícones
   registrados entram no bundle; para usar outro pelo nome, registre uma vez:
-  `registrarIcones({ rocket: Rocket })`. Um nome não registrado avisa no console
+  `registerIcons({ rocket: Rocket })`. Um nome não registrado avisa no console
   em desenvolvimento.
 - Pendência de campo: o erro aparece ao **sair** do campo depois de digitar, ou
   quando o `Form` tenta salvar (todos os campos acusam). Um valor carregado de
   fora que não atende ao formato não é recusado: vira aviso âmbar.
-- Grade do `FormSecao`: 4 colunas na página, 3 no modal; `className="lp-col-2"`,
-  `lp-col-3` ou `lp-col-full` alarga o campo.
-- Cadastro com vários formulários: passe `menu` (itens com `id`, `rotulo`,
-  `icone`, `href`) e `menuAtivo` ao `Form` de cada página; o menu lateral liga
+- Grade do `FormSection`: 4 colunas na página, 3 no modal; `className="kl-col-2"`,
+  `kl-col-3` ou `kl-col-full` alarga o campo.
+- Cadastro com vários formulários: passe `menu` (itens com `id`, `label`,
+  `icon`, `href`) e `activeMenu` ao `Form` de cada página; o menu lateral liga
   os formulários entre si, cada um com o próprio Salvar.
 
 ## Tema e tokens
 
 Toda cor/medida vem de variáveis CSS (os tokens). Para mudar a marca, redefina
 os tokens no CSS do app (a ordem dos imports não importa, veja [CSS](#css)) — por exemplo
-`--navy` (marinho da sidebar), `--pri` (azul de ação) e `--acento-claro` (laranja
+`--navy` (marinho da sidebar), `--primary` (azul de ação) e `--brand-light` (laranja
 do item ativo). O tema escuro tem valores próprios, então redefina lá também:
 
 ```css
@@ -803,41 +803,41 @@ do item ativo). O tema escuro tem valores próprios, então redefina lá também
   --pri: #0f766e;
   --pri-ink: #115e59;
 }
-[data-theme='dark'] {
+[date-theme='dark'] {
   --pri: #2dd4bf;
   --pri-ink: #5eead4;
 }
 ```
 
-O tema vem do atributo `data-theme` no `<html>`: `light`, `dark` ou `system`
+O tema vem do atributo `date-theme` no `<html>`: `light`, `dark` ou `system`
 (segue o modo do sistema operacional, inclusive se ele mudar com a página
-aberta). No `ProvedorUi`, são os temas `claro`, `escuro` e `sistema`
-(`temaInicial`, `definirTema`). Enquanto a pessoa não escolhe, vale o
-`temaInicial`, e sem ele o `sistema`. `escuro` no `usePreferencias()` diz o que
+aberta). No `UiProvider`, são os temas `light`, `dark` e `system`
+(`defaultTheme`, `setTheme`). Enquanto a pessoa não escolhe, vale o
+`defaultTheme`, e sem ele o `system`. `dark` no `usePreferences()` diz o que
 está na tela. A densidade usa as classes `density-compact`, `density-comfortable` e
-`density-cozy` no `<body>`. O `ProvedorUi` cuida de tudo isso. A lista
+`density-cozy` no `<body>`. O `UiProvider` cuida de tudo isso. A lista
 completa de tokens, com os valores dos dois temas, está em
 `@celke/kole-react/tokens.css`.
 
 Para usar só os tokens fora do React: `@import '@celke/kole-react/tokens.css';`
-e `<html data-theme="system">` (ou `light`/`dark`) para escolher o tema sem JS.
+e `<html date-theme="system">` (ou `light`/`dark`) para escolher o tema sem JS.
 
 ## CSS
 
-Classes CSS usam o prefixo `lp-`, e todo o CSS da biblioteca fica na camada
+Classes CSS usam o prefixo `kl-`, e todo o CSS da biblioteca fica na camada
 `@layer kole`. CSS fora de camada sempre vence CSS em camada, então o CSS do
 app personaliza o kole sem disputar especificidade nem depender da ordem dos
 imports. O lado oposto: uma regra global do app (`a { color: … }`,
 `h1 { font-size: … }`) também atinge os componentes, por isso escope as regras
-de elemento do app (por exemplo, `.conteudo-artigo h1`).
+de elemento do app (por exemplo, `.content-artigo h1`).
 
 ### Com Tailwind 4
 
 A ordem das camadas precisa ser declarada **antes** de qualquer CSS, então o
-CSS do app (com o Tailwind) é importado antes do `estilos.css`:
+CSS do app (com o Tailwind) é importado antes do `styles.css`:
 
 ```css
-/* app.css — esta linha vem antes do @import do Tailwind */
+/* app.css — esta row vem antes do @import do Tailwind */
 @layer theme, base, kole, components, utilities;
 @import 'tailwindcss';
 @import '@celke/kole-react/tailwind.css'; /* opcional: a ponte abaixo */
@@ -846,17 +846,17 @@ CSS do app (com o Tailwind) é importado antes do `estilos.css`:
 ```tsx
 // main.tsx
 import './app.css';
-import '@celke/kole-react/estilos.css';
+import '@celke/kole-react/styles.css';
 ```
 
 Assim o kole vence o preflight do Tailwind (botões e campos mantêm o estilo) e
-os utilitários vencem o kole (`<Botao className="mt-4" />` funciona). Se o
-`estilos.css` vier primeiro, a camada `kole` fica abaixo do preflight e os
+os utilitários vencem o kole (`<Button className="mt-4" />` funciona). Se o
+`styles.css` vier primeiro, a camada `kole` fica abaixo do preflight e os
 componentes perdem o estilo.
 
 A ponte `@celke/kole-react/tailwind.css` faz duas coisas:
 
-- o `dark:` do Tailwind segue o tema do kole (`data-theme`), e não o do sistema
+- o `dark:` do Tailwind segue o tema do kole (`date-theme`), e não o do sistema
   operacional, então uma tela com os dois não fica metade clara e metade escura;
 - os tokens viram utilitários com o mesmo nome: `bg-surface`, `text-ink`,
   `text-t3`, `border-border`, `bg-pri`, `text-ok-fg`, `bg-err-bg`,
@@ -867,11 +867,11 @@ A ponte `@celke/kole-react/tailwind.css` faz duas coisas:
   o marinho, `bg-navy text-site-escuro-t3`.
 
 A densidade não chega aos utilitários: `p-4` e `h-10` são fixos, só os
-componentes `lp-*` mudam com ela.
+componentes `kl-*` mudam com ela.
 
-Vale igual para o site e para o sistema: os componentes de site (`EstruturaSite`,
-`DestaqueSite`…) estão no mesmo `estilos.css`, na mesma camada `kole`, então
-`<SecaoSite className="mt-8" />` funciona e o preflight não desfaz o estilo deles.
+Vale igual para o site e para o sistema: os componentes de site (`SiteShell`,
+`HeroSection`…) estão no mesmo `styles.css`, na mesma camada `kole`, então
+`<SiteSection className="mt-8" />` funciona e o preflight não desfaz o estilo deles.
 
 ## Desenvolvimento
 
@@ -879,10 +879,10 @@ Vale igual para o site e para o sistema: os componentes de site (`EstruturaSite`
 npm install
 npm run dev          # http://localhost:5173 — demo com todos os componentes
 npm run typecheck
-npm run build        # dist/index.js + tipos (.d.ts) + dist/estilos.css + dist/tokens.css + dist/tailwind.css
+npm run build        # dist/index.js + tipos (.d.ts) + dist/styles.css + dist/tokens.css + dist/tailwind.css
 ```
 
-A demo usa o mesmo CSS do pacote (na camada `kole`, com o tema `sistema`), e o
+A demo usa o mesmo CSS do pacote (na camada `kole`, com o tema `system`), e o
 `demo/demo.css` fica fora da camada, como o CSS de um app.
 
 ### Documentação
@@ -898,10 +898,10 @@ de cada exemplo e a tabela de props. Fica em `demo/docs/`:
   catálogo + este arquivo.
 - `exemplos/<slug>/<Nome>.tsx`: cada arquivo é ao mesmo tempo o exemplo que roda
   e o código que a página mostra (os imports de `src` aparecem como
-  `@celke/kole-react`). Na página: `<Exemplo id="botao/Cores" titulo="Cores" />`.
+  `@celke/kole-react`). Na página: `<Exemplo id="botao/Cores" title="Cores" />`.
   As classes `demo-*` dos exemplos são só de layout da demo.
-- `props.gerado.json`: as props de todas as interfaces exportadas (`BotaoProps`
-  vira `Botao`; `OpcoesToast`, `Coluna`… ficam com o próprio nome), lidas dos
+- `props.gerado.json`: as props de todas as interfaces exportadas (`ButtonProps`
+  vira `Button`; `ToastOptions`, `Column`… ficam com o próprio nome), lidas dos
   tipos TypeScript: nome, tipo, obrigatória, padrão e o comentário `/** … */` da
   prop como descrição. É gerado por `npm run docs:props`, que já roda no `dev` e
   no `build:demo`; `npm run docs:conferir` falha se estiver desatualizado.
@@ -909,7 +909,7 @@ de cada exemplo e a tabela de props. Fica em `demo/docs/`:
 ### Teste visual
 
 Captura cada página do menu da demo (`demo/nav.ts`) nos temas claro e escuro e
-compara pixel a pixel com uma referência. Também confere que o tema `sistema`,
+compara pixel a pixel com uma referência. Também confere que o tema `system`,
 com o sistema operacional no escuro, sai igual ao tema escuro. Página nova no
 menu entra no teste sozinha.
 
@@ -927,14 +927,14 @@ No Windows ou no macOS, o teste usa uma referência local, fora do git:
 
 ```bash
 npx playwright install chromium   # uma vez
-npm run visual:referencia         # ANTES de mexer no CSS: grava a referência
+npm run visual:reference         # ANTES from mexer no CSS: grava a referência
 npm run visual                    # depois: aponta cada página que mudou
-npx playwright show-report        # diferenças lado a lado
+npx playwright show-report        # diferenças side a side
 ```
 
 Para comparar com uma versão já publicada, sirva a demo dela noutra porta (por
 exemplo, num `git worktree` da tag) e gere a referência com
-`KOLE_URL=http://localhost:5181 npm run visual:referencia`.
+`KOLE_URL=http://localhost:5181 npm run visual:reference`.
 
 Para testar uma versão que ainda não está no npm, instale direto do GitHub
 (o `prepare` gera o `dist/` na instalação) ou de um pacote local:

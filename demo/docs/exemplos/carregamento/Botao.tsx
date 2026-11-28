@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AcaoLinha, Botao } from '../../../../src';
+import { RowAction, Button } from '../../../../src';
 
 export default function Exemplo() {
   const [enviando, setEnviando] = useState(false);
@@ -13,8 +13,8 @@ export default function Exemplo() {
   return (
     <div className="demo-linha">
       {/* o botão continua focável e recusa o clique repetido */}
-      <Botao rotulo={enviando ? 'Enviando…' : 'Enviar pedido'} icone="send" carregando={enviando} onClick={() => simular(setEnviando)} />
-      <AcaoLinha icone="download" rotulo="Baixar nota" severidade="pri" carregando={baixando} onClick={() => simular(setBaixando)} />
+      <Button label={enviando ? 'Enviando…' : 'Enviar pedido'} icon="send" loading={enviando} onClick={() => simular(setEnviando)} />
+      <RowAction icon="download" label="Baixar nota" severity="primary" loading={baixando} onClick={() => simular(setBaixando)} />
     </div>
   );
 }

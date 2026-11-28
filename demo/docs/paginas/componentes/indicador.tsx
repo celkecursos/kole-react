@@ -9,8 +9,8 @@ export default function Pagina() {
     <PaginaComponente
       pagina="indicador"
       icone="chart-column"
-      componente="Indicador"
-      importar={['Indicadores']}
+      componente="Stat"
+      importar={['StatGroup']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.indicador.textos.coloqueOsIndicadoresDentro'))}</li>

@@ -1,6 +1,6 @@
-import { Botao, useToast } from '../../../../src';
+import { Button, useToast } from '../../../../src';
 
 export default function Exemplo() {
   const toast = useToast();
-  return <Botao rotulo="Salvar" onClick={() => toast.ok('Salvo')} />;
+  return <Button label="Salvar" onClick={() => toast.success('Salvo')} />;
 }

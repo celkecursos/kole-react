@@ -1,6 +1,6 @@
-import { GraficoCombinado, type DadoGrafico } from '../../../../src';
+import { ComboChart, type ChartDatum } from '../../../../src';
 
-const DADOS: DadoGrafico[] = [
+const DADOS: ChartDatum[] = [
   { mes: '2026-01', pedidos: 410, ticket: 182 },
   { mes: '2026-02', pedidos: 392, ticket: 188 },
   { mes: '2026-03', pedidos: 455, ticket: 179 },
@@ -11,15 +11,15 @@ const DADOS: DadoGrafico[] = [
 
 export default function Exemplo() {
   return (
-    <GraficoCombinado
-      titulo="Pedidos e ticket médio"
-      descricao="Pedidos em barras, no eixo esquerdo; ticket médio em linha, no eixo direito."
-      dados={DADOS}
-      eixoX={{ chave: 'mes', tipo: 'data', rotulo: 'Mês' }}
-      eixoY={{ rotulo: 'Pedidos' }}
-      eixoYDireito={{ rotulo: 'Ticket médio', unidade: 'R$' }}
-      barras={[{ chave: 'pedidos', rotulo: 'Pedidos' }]}
-      linhas={[{ chave: 'ticket', rotulo: 'Ticket médio', cor: 'var(--graf-2)' }]}
+    <ComboChart
+      title="Pedidos e ticket médio"
+      description="Pedidos em barras, no eixo esquerdo; ticket médio em linha, no eixo direito."
+      data={DADOS}
+      xAxis={{ key: 'mes', type: 'date', label: 'Mês' }}
+      yAxis={{ label: 'Pedidos' }}
+      rightYAxis={{ label: 'Ticket médio', unit: 'R$' }}
+      bars={[{ key: 'pedidos', label: 'Pedidos' }]}
+      rows={[{ key: 'ticket', label: 'Ticket médio', color: 'var(--chart-2)' }]}
     />
   );
 }

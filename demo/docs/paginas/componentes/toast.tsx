@@ -10,8 +10,8 @@ export default function Pagina() {
       pagina="toast"
       icone="bell"
       componente="Toast"
-      tipos={['OpcoesToast']}
-      importar={['useToast', 'type OpcoesToast']}
+      tipos={['ToastOptions']}
+      importar={['useToast', 'type ToastOptions']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.toast.textos.usetoastJaFuncionaDentro'))}</li>

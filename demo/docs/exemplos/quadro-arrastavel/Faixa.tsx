@@ -1,16 +1,16 @@
 import { useState } from 'react';
-import { Card, QuadroArrastavel, type ColunaArrastavel } from '../../../../src';
+import { Card, DragBoard, type DragColumn } from '../../../../src';
 
 interface Item {
   id: string;
   nome: string;
 }
 
-const INICIAL: ColunaArrastavel<Item>[] = [
-  { id: 'entrada', titulo: 'Entrada', itens: [{ id: 'a', nome: 'Pedido 1042' }, { id: 'b', nome: 'Pedido 1043' }, { id: 'c', nome: 'Pedido 1044' }] },
-  { id: 'separacao', titulo: 'Separação', itens: [{ id: 'd', nome: 'Pedido 1040' }] },
-  { id: 'envio', titulo: 'Envio', itens: [] },
-  { id: 'entregue', titulo: 'Entregue', itens: [{ id: 'e', nome: 'Pedido 1031' }] },
+const INICIAL: DragColumn<Item>[] = [
+  { id: 'entrada', title: 'Entrada', items: [{ id: 'a', nome: 'Pedido 1042' }, { id: 'b', nome: 'Pedido 1043' }, { id: 'c', nome: 'Pedido 1044' }] },
+  { id: 'separacao', title: 'Separação', items: [{ id: 'd', nome: 'Pedido 1040' }] },
+  { id: 'envio', title: 'Envio', items: [] },
+  { id: 'entregue', title: 'Entregue', items: [{ id: 'e', nome: 'Pedido 1031' }] },
 ];
 
 export default function Exemplo() {
@@ -19,26 +19,26 @@ export default function Exemplo() {
 
   return (
     <div className="demo-pilha">
-      <QuadroArrastavel
-        layout="faixa"
-        larguraColuna="13rem"
-        colunas={colunas}
-        aoMudar={setColunas}
+      <DragBoard
+        layout="band"
+        columnWidth="13rem"
+        columns={colunas}
+        onChange={setColunas}
         // uma vez, ao soltar: o que o servidor precisa para gravar
-        aoSoltar={({ item, de, para }) => setLog(`${item.nome}: ${de.coluna} → ${para.coluna} (posição ${para.indice + 1})`)}
+        onDrop={({ item, from: de, to: para }) => setLog(`${item.nome}: ${de.column} → ${para.column} (posição ${para.index + 1})`)}
         // regra de destino: o que foi entregue não volta
-        podeSoltar={(_item, para, de) => de.coluna !== 'entregue' || para.coluna === 'entregue'}
-        colunasArrastaveis
-        aoSoltarColuna={({ coluna, para }) => setLog(`Coluna ${coluna.titulo} na posição ${para + 1}`)}
-        cabecalhoColuna={(c, alca) => (
+        canDrop={(_item, para, de) => de.column !== 'entregue' || para.column === 'entregue'}
+        draggableColumns
+        onColumnDrop={({ column: coluna, to: para }) => setLog(`Coluna ${coluna.title} na posição ${para + 1}`)}
+        columnHeader={(c, alca) => (
           <strong className="demo-linha">
             {alca}
-            {c.titulo} ({c.itens.length})
+            {c.title} ({c.items.length})
           </strong>
         )}
-        nomeItem={(i) => i.nome}
+        itemName={(i) => i.nome}
         renderItem={(i, alca) => (
-          <Card titulo={i.nome} ferramentas={alca}>
+          <Card title={i.nome} tools={alca}>
             Cliente final
           </Card>
         )}

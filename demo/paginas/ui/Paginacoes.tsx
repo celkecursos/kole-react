@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CabecalhoPagina, Paginacao } from '../../../src';
+import { PageHeader, Pagination } from '../../../src';
 import { Bloco } from '../Bloco';
 import { useT } from '../../i18n/useT';
 
@@ -12,16 +12,16 @@ export function PaginaPaginacoes() {
 
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina titulo={t('paginas.paginacao.titulo')} icone="chevrons-right" trilha />
+      <PageHeader title={t('paginas.paginacao.titulo')} icon="chevrons-right" breadcrumb />
 
       <Bloco titulo={t('paginas.paginacao.secoes.completa')} descricao={t('paginas.paginacao.textos.totalPaginasEEscolha')}>
-        <Paginacao
+        <Pagination
           total={230}
-          pagina={pagina}
-          tamanho={tamanho}
-          tamanhoOpcoes={[10, 25, 50]}
-          aoMudarPagina={setPagina}
-          aoMudarTamanho={(t) => {
+          page={pagina}
+          size={tamanho}
+          optionsSize={[10, 25, 50]}
+          onPageChange={setPagina}
+          onSizeChange={(t) => {
             setTamanho(t);
             setPagina(1);
           }}
@@ -29,16 +29,16 @@ export function PaginaPaginacoes() {
       </Bloco>
 
       <Bloco titulo={t('paginas.paginacao.secoes.semEscolhaDeTamanho')} descricao={t('paginas.paginacao.textos.semAomudartamanhoSoA')}>
-        <Paginacao total={120} pagina={simples} tamanho={10} aoMudarPagina={setSimples} />
+        <Pagination total={120} page={simples} size={10} onPageChange={setSimples} />
       </Bloco>
 
       <Bloco titulo={t('paginas.paginacao.secoes.poucasPaginas')}>
-        <Paginacao total={32} pagina={poucas} tamanho={10} aoMudarPagina={setPoucas} />
+        <Pagination total={32} page={poucas} size={10} onPageChange={setPoucas} />
       </Bloco>
 
       <Bloco titulo={t('paginas.paginacao.secoes.embutida')} descricao={t('paginas.paginacao.textos.semBordaPropriaPara')}>
         <div style={{ border: 'var(--hairline) solid var(--border)', borderRadius: 'var(--r-card)' }}>
-          <Paginacao total={230} pagina={pagina} tamanho={tamanho} aoMudarPagina={setPagina} embutida />
+          <Pagination total={230} page={pagina} size={tamanho} onPageChange={setPagina} embedded />
         </div>
       </Bloco>
     </div>

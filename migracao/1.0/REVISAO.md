@@ -35,9 +35,9 @@ corrija nos `.tsv` desta pasta e gere de novo. A tabela final, que o script de m
 | Tipo | Nomes que mudam |
 |---|---|
 | exports | 494 |
-| campos | 509 |
-| literais | 203 |
-| classes | 1326 |
+| campos | 511 |
+| literais | 206 |
+| classes | 1379 |
 | tokens | 175 |
 | dataAttr | 11 |
 | arquivos | 269 |
@@ -1210,6 +1210,8 @@ Conflitos (dois nomes antigos virando o mesmo novo): exports 0, campos no mesmo 
 | `visivel` | `visible` | QuadroArrastavelProps |
 | `visoes` | `views` | CalendarioProps |
 | `warn` | `warning` | ApiToast |
+| `telefone` | `phone` |  |
+| `placa` | `licensePlate` |  |
 
 ### Valores de prop
 
@@ -1418,6 +1420,9 @@ Conflitos (dois nomes antigos virando o mesmo novo): exports 0, campos no mesmo 
 | `usuario` | `user` |
 | `vazia` | `empty` |
 | `warn` | `warning` |
+| `duplo` | `double` |
+| `til` | `tilde` |
+| `ponto` | `dot` |
 
 ### Blocos de classe CSS
 
@@ -1436,7 +1441,7 @@ Cada classe é `kl-` + bloco + o resto traduzido palavra a palavra (a lista das 
 | `lp-aside` | `kl-aside` |  |
 | `lp-av` | `kl-avatar` |  |
 | `lp-aval` | `kl-rating` |  |
-| `lp-avatar` | `kl-avatar` |  |
+| `lp-avatar` | `kl-user-avatar` | avatar do usuário na topbar (lp-av é o Avatar) |
 | `lp-badge` | `kl-badge` |  |
 | `lp-balao` | `kl-popover` |  |
 | `lp-bandeira` | `kl-flag` |  |

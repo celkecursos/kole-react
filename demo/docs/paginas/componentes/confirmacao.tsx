@@ -9,10 +9,10 @@ export default function Pagina() {
     <PaginaComponente
       pagina="confirmacao"
       icone="circle-question-mark"
-      componente="useConfirmacao"
+      componente="useConfirm"
       semPropsProprias
-      tipos={['OpcoesConfirmacao']}
-      importar={['type OpcoesConfirmacao']}
+      tipos={['ConfirmOptions']}
+      importar={['type ConfirmOptions']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.confirmacao.textos.oProvedoruiJaInclui'))}</li>

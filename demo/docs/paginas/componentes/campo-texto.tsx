@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="campoTexto"
       icone="pencil"
-      componente="CampoTexto"
+      componente="TextField"
       padroes={{ type: "'text'" }}
       notas={
         <ul className="doc-lista">
@@ -21,7 +21,7 @@ export default function Pagina() {
       }
     >
       <Exemplo id="campo-texto/Basico" titulo={t('docs.campoTexto.secoes.basico')} />
-      <Exemplo id="campo-texto/Mascara" titulo={t('docs.campoTexto.secoes.mascara')}>{rico(t('docs.campoTexto.textos.coringas0DigitoA'))}</Exemplo>
+      <Exemplo id="campo-texto/Mask" titulo={t('docs.campoTexto.secoes.mascara')}>{rico(t('docs.campoTexto.textos.coringas0DigitoA'))}</Exemplo>
       <Exemplo id="campo-texto/PrefixoSufixo" titulo={t('docs.campoTexto.secoes.iconePrefixoESufixo')} />
       <Exemplo id="campo-texto/Validacao" titulo={t('docs.campoTexto.secoes.validacaoAvisoEErro')} />
     </PaginaComponente>

@@ -1,24 +1,24 @@
 import { useState } from 'react';
 import {
-  Aba,
-  Abas,
+  Tab,
+  Tabs,
   Avatar,
   Badge,
-  Botao,
-  CabecalhoPagina,
-  CampoMoeda,
-  CampoTexto,
+  Button,
+  PageHeader,
+  CurrencyField,
+  TextField,
   Card,
-  Icone,
-  Indicador,
-  Indicadores,
-  ItemLista,
-  Lista,
-  MenuSuspenso,
-  Progresso,
+  Icon,
+  Stat,
+  StatGroup,
+  ListItem,
+  List,
+  DropdownMenu,
+  Progress,
   useToast,
-  type CorBadge,
-  type CorProgresso,
+  type BadgeColor,
+  type ProgressColor,
 } from '../../../src';
 import { retrato } from '../Bloco';
 import { useT } from '../../i18n/useT';
@@ -41,18 +41,18 @@ const foto = (i: number) => retrato(PESSOAS[i].cor, PESSOAS[i].nome[0]);
 function MaisOpcoes({ rotulo }: { rotulo: string }) {
   const { t } = useT();
   return (
-    <MenuSuspenso
-      icone="ellipsis"
-      semSeta
+    <DropdownMenu
+      icon="ellipsis"
+      noArrow
       aria-label={t('paginas.widgets.textos.opcoesDeRotulo', { rotulo })}
-      aparencia="texto"
-      severidade="secundario"
-      tamanho="pequeno"
-      alinhamento="fim"
-      itens={[
-        { id: 'semana', rotulo: t('paginas.widgets.textos.estaSemana') },
-        { id: 'mes', rotulo: t('paginas.widgets.textos.esteMes') },
-        { id: 'ano', rotulo: t('paginas.widgets.textos.esteAno') },
+      appearance="text"
+      severity="secondary"
+      size="small"
+      align="end"
+      items={[
+        { id: 'semana', label: t('paginas.widgets.textos.estaSemana') },
+        { id: 'mes', label: t('paginas.widgets.textos.esteMes') },
+        { id: 'ano', label: t('paginas.widgets.textos.esteAno') },
       ]}
     />
   );
@@ -94,46 +94,46 @@ export function PaginaWidgets() {
   const [conta, setConta] = useState('11 96773-1611');
   const [valor, setValor] = useState<number | null>(2000);
 
-  const TAREFAS: Array<[string, string, string, CorBadge]> = [
-    [tc('Página de tarefas do novo modelo'), '12h43', tc('Hoje'), 'pri'],
-    [tc('Corrigir a interface do novo modelo'), '11h25', tc('Amanhã'), 'destaque'],
-    [tc('Preparar os requisitos'), '09h56', tc('Hoje'), 'pri'],
-    [tc('Trocar o estilo do painel'), '08h15', tc('Hoje'), 'pri'],
-    [tc('Atualizar o tema de cores'), '16h20', tc('Amanhã'), 'destaque'],
+  const TAREFAS: Array<[string, string, string, BadgeColor]> = [
+    [tc('Página de tarefas do novo modelo'), '12h43', tc('Hoje'), 'primary'],
+    [tc('Corrigir a interface do novo modelo'), '11h25', tc('Amanhã'), 'accent'],
+    [tc('Preparar os requisitos'), '09h56', tc('Hoje'), 'primary'],
+    [tc('Trocar o estilo do painel'), '08h15', tc('Hoje'), 'primary'],
+    [tc('Atualizar o tema de cores'), '16h20', tc('Amanhã'), 'accent'],
   ];
 
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina titulo={t('paginas.widgets.titulo')} icone="layout-grid" trilha />
+      <PageHeader title={t('paginas.widgets.titulo')} icon="layout-grid" breadcrumb />
 
       {/* ---- indicadores com variação ---- */}
-      <Indicadores className="demo-wid-linha-ind">
-        <Indicador rotulo={t('paginas.widgets.textos.produtos')} valor={45280} icone="package" cor="var(--pri)" variacao={1.31} />
-        <Indicador rotulo={t('paginas.widgets.textos.pedidos')} valor={12088} icone="shopping-cart" cor="var(--err-solid)" variacao={-12.05} />
-        <Indicador rotulo={t('paginas.widgets.textos.vendas')} valor={10500} icone="chart-line" cor="var(--info-solid)" variacao={1.14} />
-        <Indicador rotulo={t('paginas.widgets.textos.receita')} valor={BRL.format(69270)} icone="wallet" cor="var(--acento)" variacao={2.58} />
-        <Indicador rotulo={t('paginas.widgets.textos.despesas')} valor={BRL.format(21520)} icone="credit-card" cor="var(--ok-solid)" variacao={-14.69} variacaoBoa="baixa" />
-      </Indicadores>
+      <StatGroup className="demo-wid-linha-ind">
+        <Stat label={t('paginas.widgets.textos.produtos')} value={45280} icon="package" color="var(--primary)" change={1.31} />
+        <Stat label={t('paginas.widgets.textos.pedidos')} value={12088} icon="shopping-cart" color="var(--danger-solid)" change={-12.05} />
+        <Stat label={t('paginas.widgets.textos.vendas')} value={10500} icon="chart-line" color="var(--info-solid)" change={1.14} />
+        <Stat label={t('paginas.widgets.textos.receita')} value={BRL.format(69270)} icon="wallet" color="var(--brand)" change={2.58} />
+        <Stat label={t('paginas.widgets.textos.despesas')} value={BRL.format(21520)} icon="credit-card" color="var(--success-solid)" change={-14.69} goodChange="low" />
+      </StatGroup>
 
-      <Indicadores>
-        <Indicador rotulo={t('paginas.widgets.textos.projetos')} valor="676,90" icone="briefcase" cor="var(--info-solid)" variacao={105.05} descricao={t('paginas.widgets.textos.ha6Min')} />
-        <Indicador rotulo={t('paginas.widgets.textos.projetosPendentes')} valor="406,90" icone="clock" cor="var(--err-solid)" variacao={-95.05} descricao={t('paginas.widgets.textos.ha30Min')} />
-        <Indicador rotulo={t('paginas.widgets.textos.projetosNovos')} valor="716,80" icone="folder" cor="var(--acento)" variacao={6.43} descricao={t('paginas.widgets.textos.ha1H')} />
-        <Indicador rotulo={t('paginas.widgets.textos.projetosConcluidos')} valor="536,80" icone="circle-check" cor="var(--ok-solid)" variacao={-396.03} descricao={t('paginas.widgets.textos.ha30Min')} />
-      </Indicadores>
+      <StatGroup>
+        <Stat label={t('paginas.widgets.textos.projetos')} value="676,90" icon="briefcase" color="var(--info-solid)" change={105.05} description={t('paginas.widgets.textos.ha6Min')} />
+        <Stat label={t('paginas.widgets.textos.projetosPendentes')} value="406,90" icon="clock" color="var(--danger-solid)" change={-95.05} description={t('paginas.widgets.textos.ha30Min')} />
+        <Stat label={t('paginas.widgets.textos.projetosNovos')} value="716,80" icon="folder" color="var(--brand)" change={6.43} description={t('paginas.widgets.textos.ha1H')} />
+        <Stat label={t('paginas.widgets.textos.projetosConcluidos')} value="536,80" icon="circle-check" color="var(--success-solid)" change={-396.03} description={t('paginas.widgets.textos.ha30Min')} />
+      </StatGroup>
 
       <div className="demo-wid-grade-6">
         {(
           [
-            [tc('Candidaturas'), 1123, 'users', 'var(--pri)', 1.26, 'alta'],
-            [tc('Pré-selecionados'), 7123, 'user-plus', 'var(--err-solid)', 4.26, 'alta'],
-            [tc('Contratados'), 8123, 'circle-check', 'var(--ok-solid)', 6.26, 'alta'],
-            [tc('Recusados'), 8123, 'circle-x', 'var(--err-solid)', 9.26, 'baixa'],
-            [tc('Localidades'), 5123, 'map-pin', 'var(--acento)', 0.86, 'alta'],
-            [tc('Currículos enviados'), 5123, 'file-text', 'var(--info-solid)', 9.68, 'alta'],
+            [tc('Candidaturas'), 1123, 'users', 'var(--primary)', 1.26, 'high'],
+            [tc('Pré-selecionados'), 7123, 'user-plus', 'var(--danger-solid)', 4.26, 'high'],
+            [tc('Contratados'), 8123, 'circle-check', 'var(--success-solid)', 6.26, 'high'],
+            [tc('Recusados'), 8123, 'circle-x', 'var(--danger-solid)', 9.26, 'low'],
+            [tc('Localidades'), 5123, 'map-pin', 'var(--brand)', 0.86, 'high'],
+            [tc('Currículos enviados'), 5123, 'file-text', 'var(--info-solid)', 9.68, 'high'],
           ] as const
         ).map(([rotulo, v, icone, cor, variacao, boa]) => (
-          <Indicador key={rotulo} rotulo={rotulo} valor={v} icone={icone} cor={cor} variacao={variacao} variacaoBoa={boa} />
+          <Stat key={rotulo} label={rotulo} value={v} icon={icone} color={cor} change={variacao} goodChange={boa} />
         ))}
       </div>
 
@@ -141,17 +141,17 @@ export function PaginaWidgets() {
       <div className="demo-wid-grade-4">
         {(
           [
-            ['candidatos', tc('Total no processo seletivo.'), 2460, 2.5, 14, 'pri'],
-            ['recrutadores', tc('Equipe ativa neste mês.'), 7539, 3.1, 55, 'destaque'],
-            ['visualizacoes', tc('Páginas de vagas abertas.'), 13693, 5.4, 24, 'ok'],
+            ['candidatos', tc('Total no processo seletivo.'), 2460, 2.5, 14, 'primary'],
+            ['recrutadores', tc('Equipe ativa neste mês.'), 7539, 3.1, 55, 'accent'],
+            ['visualizacoes', tc('Páginas de vagas abertas.'), 13693, 5.4, 24, 'success'],
             ['assinaturas', tc('Planos pagos ativos.'), 1116, -3.2, 67, 'info'],
           ] as const
         ).map(([id, desc, v, variacao, meta, cor]) => (
-          <Card key={id} ferramentas={<MaisOpcoes rotulo={t(`paginas.widgets.secoes.${id}`)} />} titulo={t(`paginas.widgets.secoes.${id}`)} subtitulo={desc}>
+          <Card key={id} tools={<MaisOpcoes rotulo={t(`paginas.widgets.secoes.${id}`)} />} title={t(`paginas.widgets.secoes.${id}`)} subtitle={desc}>
             <div className="demo-wid-meta">
               {/* o título já está no cabeçalho do card: o rótulo do indicador fica só para leitor de tela */}
-              <Indicador rotulo={t(`paginas.widgets.secoes.${id}`)} valor={v} variacao={variacao} className="demo-wid-sem-borda demo-wid-sem-rotulo" />
-              <Progresso valor={meta} cor={cor as CorProgresso} altura="sm" rotulo={t('paginas.widgets.textos.metaDaMeta', { meta })} />
+              <Stat label={t(`paginas.widgets.secoes.${id}`)} value={v} change={variacao} className="demo-wid-sem-borda demo-wid-sem-rotulo" />
+              <Progress value={meta} color={cor as ProgressColor} height="sm" label={t('paginas.widgets.textos.metaDaMeta', { meta })} />
               <small>{t('paginas.widgets.textos.metaDaMeta', { meta })}</small>
             </div>
           </Card>
@@ -160,7 +160,7 @@ export function PaginaWidgets() {
 
       {/* ---- faixa + destaque ---- */}
       <div className="demo-wid-faixa-linha">
-        <Card corpoSemEspaco>
+        <Card noBodyPadding>
           <div className="demo-wid-faixa">
             {(
               [
@@ -172,29 +172,29 @@ export function PaginaWidgets() {
             ).map(([rotulo, v, icone, variacao]) => (
               <div key={rotulo} className="demo-wid-faixa-item">
                 <span className="demo-wid-tile">
-                  <Icone icone={icone} />
+                  <Icon icon={icone} />
                 </span>
-                <Indicador rotulo={rotulo} valor={v} variacao={variacao} className="demo-wid-sem-borda demo-wid-ind-p" />
+                <Stat label={rotulo} value={v} change={variacao} className="demo-wid-sem-borda demo-wid-ind-p" />
               </div>
             ))}
           </div>
         </Card>
-        <Card cor="pri">
+        <Card color="primary">
           <div className="demo-wid-destaque">
             <span className="demo-wid-tile demo-wid-tile--claro">
-              <Icone icone="credit-card" />
+              <Icon icon="credit-card" />
             </span>
             <div>
               <strong>{BRL.format(21520)}</strong>
               <span>{t('paginas.widgets.textos.despesas')}</span>
             </div>
-            <Badge cor="ok" rotulo="↑ 14,69%" />
+            <Badge color="success" label="↑ 14,69%" />
           </div>
         </Card>
       </div>
 
       <div className="demo-wid-dois">
-        <Card titulo={t('paginas.widgets.secoes.resumoRh')} subtitulo={t('paginas.widgets.textos.comparadoAoMesAnterior')}>
+        <Card title={t('paginas.widgets.secoes.resumoRh')} subtitle={t('paginas.widgets.textos.comparadoAoMesAnterior')}>
           <div className="demo-wid-mini-grade">
             {(
               [
@@ -208,89 +208,89 @@ export function PaginaWidgets() {
             ).map(([rotulo, v, icone, variacao]) => (
               <div key={rotulo} className="demo-wid-mini">
                 <span className="demo-wid-tile">
-                  <Icone icone={icone} />
+                  <Icon icon={icone} />
                 </span>
-                <Indicador rotulo={rotulo} valor={v} variacao={variacao} className="demo-wid-sem-borda demo-wid-ind-p" />
+                <Stat label={rotulo} value={v} change={variacao} className="demo-wid-sem-borda demo-wid-ind-p" />
               </div>
             ))}
           </div>
         </Card>
         <div className="demo-pilha">
-          <Card cor="pri" titulo={t('paginas.widgets.secoes.recrutadoresPremium')} ferramentas={<Icone icone="chevron-right" />}>
+          <Card color="primary" title={t('paginas.widgets.secoes.recrutadoresPremium')} tools={<Icon icon="chevron-right" />}>
             <div className="demo-wid-premium">
               <strong>9.231</strong>
               <span>
-                <Icone icone="arrow-up" />{t('paginas.widgets.textos.t23DesdeO')}</span>
+                <Icon icon="arrow-up" />{t('paginas.widgets.textos.t23DesdeO')}</span>
             </div>
           </Card>
           <Card>
             <div className="demo-wid-cripto">
               <span className="demo-wid-tile">
-                <Icone icone="wallet" />
+                <Icon icon="wallet" />
               </span>
               <div>{rico(t('paginas.widgets.textos.bitcoin'))}<span>{BRL.format(58151.02)}</span>
               </div>
               <div className="demo-wid-cripto-var">
-                <Badge cor="ok" aparencia="suave" rotulo="↑ 2,14%" />
+                <Badge color="success" appearance="soft" label="↑ 2,14%" />
                 <span>+{BRL.format(5745.62)}</span>
               </div>
             </div>
             <div className="demo-wid-cripto-acoes">
-              <Botao rotulo={t('paginas.widgets.textos.vender')} severidade="secundario" aparencia="suave" formato="retangulo" bloco onClick={() => toast.info(t('paginas.widgets.textos.venda'), t('paginas.widgets.textos.simulacao'))} />
-              <Botao rotulo={t('paginas.widgets.textos.comprar')} aparencia="suave" formato="retangulo" bloco onClick={() => toast.ok(t('paginas.widgets.textos.compra'), t('paginas.widgets.textos.simulacao'))} />
+              <Button label={t('paginas.widgets.textos.vender')} severity="secondary" appearance="soft" format="rectangle" block onClick={() => toast.info(t('paginas.widgets.textos.venda'), t('paginas.widgets.textos.simulacao'))} />
+              <Button label={t('paginas.widgets.textos.comprar')} appearance="soft" format="rectangle" block onClick={() => toast.success(t('paginas.widgets.textos.compra'), t('paginas.widgets.textos.simulacao'))} />
             </div>
           </Card>
         </div>
       </div>
 
       <div className="demo-wid-dois">
-        <Card titulo={t('paginas.widgets.secoes.desempenhoEquipe')} rodape={<Botao rotulo={t('paginas.widgets.textos.verODesempenhoDe')} icone="arrow-right" posicaoIcone="direita" aparencia="texto" formato="retangulo" />}>
+        <Card title={t('paginas.widgets.secoes.desempenhoEquipe')} footer={<Button label={t('paginas.widgets.textos.verODesempenhoDe')} icon="arrow-right" iconPosition="right" appearance="text" format="rectangle" />}>
           <div className="demo-wid-equipe">
             <div>
-              <Avatar nome={tc(PESSOAS[0].nome)} foto={foto(0)} tamanho="3.5rem" />
+              <Avatar name={tc(PESSOAS[0].nome)} photo={foto(0)} size="3.5rem" />
               <strong>{tc(PESSOAS[0].nome)}</strong>
               <span>{t('paginas.widgets.textos.melhorVendedora')}</span>
             </div>
             <div>
               <span className="demo-wid-tile">
-                <Icone icone="shopping-cart" />
+                <Icon icon="shopping-cart" />
               </span>
               <strong>71.234</strong>
               <span>{t('paginas.widgets.textos.metasTotais')}</span>
             </div>
             <div>
               <span className="demo-wid-tile">
-                <Icone icone="chart-column" />
+                <Icon icon="chart-column" />
               </span>
               <strong>66.450</strong>
               <span>{t('paginas.widgets.textos.vendasTotais')}</span>
             </div>
           </div>
         </Card>
-        <Card titulo={t('paginas.widgets.secoes.vendasCategoria')}>
+        <Card title={t('paginas.widgets.secoes.vendasCategoria')}>
           <div className="demo-wid-categorias">
             <div>
               <span>{t('paginas.widgets.textos.vendasTotais')}</span>{rico(t('paginas.widgets.textos.t55283120Mil'))}</div>
-            <Progresso
-              altura="xl"
-              mostrarValor="dentro"
-              rotulo={t('paginas.widgets.textos.vendasPorCategoria')}
-              segmentos={[
-                { valor: 25, cor: 'pri', rotulo: t('paginas.widgets.textos.eletronicos') },
-                { valor: 40, cor: 'destaque', rotulo: t('paginas.widgets.textos.casa') },
+            <Progress
+              height="xl"
+              showValue="inside"
+              label={t('paginas.widgets.textos.vendasPorCategoria')}
+              segments={[
+                { value: 25, color: 'primary', label: t('paginas.widgets.textos.eletronicos') },
+                { value: 40, color: 'accent', label: t('paginas.widgets.textos.casa') },
               ]}
             />
             <div className="demo-wid-legenda">
               <span>
-                <i className="demo-wid-ponto" style={{ background: 'var(--pri)' }} />{t('paginas.widgets.textos.eletronicos2')}</span>
+                <i className="demo-wid-ponto" style={{ background: 'var(--primary)' }} />{t('paginas.widgets.textos.eletronicos2')}</span>
               <span>
-                <i className="demo-wid-ponto" style={{ background: 'var(--acento)' }} />{t('paginas.widgets.textos.casa2')}</span>
+                <i className="demo-wid-ponto" style={{ background: 'var(--brand)' }} />{t('paginas.widgets.textos.casa2')}</span>
             </div>
           </div>
         </Card>
       </div>
 
-      <Card titulo={t('paginas.widgets.secoes.principaisOrigens')} ferramentas={<MaisOpcoes rotulo={t('paginas.widgets.textos.principaisOrigens')} />} corpoSemEspaco>
+      <Card title={t('paginas.widgets.secoes.principaisOrigens')} tools={<MaisOpcoes rotulo={t('paginas.widgets.textos.principaisOrigens')} />} noBodyPadding>
         <table className="demo-wid-tabela">
           <thead>
             <tr>
@@ -302,26 +302,26 @@ export function PaginaWidgets() {
           <tbody>
             {(
               [
-                ['Chrome', 37098, true, 62, 'pri'],
+                ['Chrome', 37098, true, 62, 'primary'],
                 ['Safari', 37098, true, 58, 'info'],
-                ['Firefox', 54085, false, 42, 'destaque'],
-                ['Opera', 74085, true, 48, 'err'],
-                ['Edge', 54085, false, 44, 'ok'],
+                ['Firefox', 54085, false, 42, 'accent'],
+                ['Opera', 74085, true, 48, 'danger'],
+                ['Edge', 54085, false, 44, 'success'],
               ] as const
             ).map(([nav, v, subiu, pct, cor]) => (
               <tr key={nav}>
                 <td>
                   <span className="demo-wid-nav">
-                    <Avatar iniciais={nav[0]} tamanho="1.75rem" />
+                    <Avatar initials={nav[0]} size="1.75rem" />
                     {nav}
                   </span>
                 </td>
                 <td>
                   {v.toLocaleString(localeAtivo())}{' '}
-                  <Icone icone={subiu ? 'arrow-up' : 'arrow-down'} className={subiu ? 'demo-wid-sobe' : 'demo-wid-desce'} />
+                  <Icon icon={subiu ? 'arrow-up' : 'arrow-down'} className={subiu ? 'demo-wid-sobe' : 'demo-wid-desce'} />
                 </td>
                 <td className="demo-wid-col-prog">
-                  <Progresso valor={pct} cor={cor} altura="sm" rotulo={`${nav}: ${pct}%`} />
+                  <Progress value={pct} color={cor} height="sm" label={`${nav}: ${pct}%`} />
                 </td>
               </tr>
             ))}
@@ -330,45 +330,45 @@ export function PaginaWidgets() {
       </Card>
 
       <div className="demo-wid-dois demo-wid-dois--largo">
-        <Card titulo={t('paginas.widgets.secoes.listaTarefas')} ferramentas={<Botao rotulo={t('paginas.widgets.textos.novaTarefa')} icone="plus" tamanho="pequeno" aparencia="suave" formato="retangulo" />}>
-          <Abas variante="suave" rotulo={t('paginas.widgets.textos.tarefas')}>
-            <Aba valor="ativas" rotulo={t('paginas.widgets.textos.ativas')}>
-              <Lista rotulo={t('paginas.widgets.textos.tarefasAtivas')}>
+        <Card title={t('paginas.widgets.secoes.listaTarefas')} tools={<Button label={t('paginas.widgets.textos.novaTarefa')} icon="plus" size="small" appearance="soft" format="rectangle" />}>
+          <Tabs variant="soft" label={t('paginas.widgets.textos.tarefas')}>
+            <Tab value="ativas" label={t('paginas.widgets.textos.ativas')}>
+              <List label={t('paginas.widgets.textos.tarefasAtivas')}>
                 {TAREFAS.map(([t, hora, quando, cor], i) => (
-                  <ItemLista
+                  <ListItem
                     key={t}
-                    marcacao="caixa"
-                    marcado={tarefasFeitas.includes(i)}
-                    aoMarcar={(m) => setTarefasFeitas((xs) => (m ? [...xs, i] : xs.filter((x) => x !== i)))}
-                    fim={
+                    checkbox="box"
+                    checked={tarefasFeitas.includes(i)}
+                    onCheck={(m) => setTarefasFeitas((xs) => (m ? [...xs, i] : xs.filter((x) => x !== i)))}
+                    end={
                       <>
                         <span>{hora}</span>
-                        <Badge cor={cor} aparencia="suave" rotulo={quando} />
+                        <Badge color={cor} appearance="soft" label={quando} />
                       </>
                     }
                   >
                     {t}
-                  </ItemLista>
+                  </ListItem>
                 ))}
-              </Lista>
-            </Aba>
-            <Aba valor="concluidas" rotulo={t('paginas.widgets.textos.concluidas')} pendentes={tarefasFeitas.length}>
-              <Lista rotulo={t('paginas.widgets.textos.tarefasConcluidas')}>
+              </List>
+            </Tab>
+            <Tab value="concluidas" label={t('paginas.widgets.textos.concluidas')} pendingCount={tarefasFeitas.length}>
+              <List label={t('paginas.widgets.textos.tarefasConcluidas')}>
                 {tarefasFeitas.length ? (
                   tarefasFeitas.map((i) => (
-                    <ItemLista key={i} icone="circle-check">
+                    <ListItem key={i} icon="circle-check">
                       {TAREFAS[i][0]}
-                    </ItemLista>
+                    </ListItem>
                   ))
                 ) : (
-                  <ItemLista>{t('paginas.widgets.textos.nenhumaTarefaConcluida')}</ItemLista>
+                  <ListItem>{t('paginas.widgets.textos.nenhumaTarefaConcluida')}</ListItem>
                 )}
-              </Lista>
-            </Aba>
-          </Abas>
+              </List>
+            </Tab>
+          </Tabs>
         </Card>
-        <Card titulo={t('paginas.widgets.secoes.transacoesRecentes')} ferramentas={<MaisOpcoes rotulo={t('paginas.widgets.textos.transacoesRecentes')} />}>
-          <Lista variante="sem-borda">
+        <Card title={t('paginas.widgets.secoes.transacoesRecentes')} tools={<MaisOpcoes rotulo={t('paginas.widgets.textos.transacoesRecentes')} />}>
+          <List variant="no-border">
             {(
               [
                 [tc('Compras'), tc('Cartão'), -256.99, '12/03/2026', 'shopping-cart'],
@@ -378,15 +378,15 @@ export function PaginaWidgets() {
                 [tc('Empresa'), tc('Transferência'), 5746, '02/05/2026', 'briefcase'],
               ] as const
             ).map(([t, tipo, v, data, icone]) => (
-              <ItemLista
+              <ListItem
                 key={t}
-                titulo={t}
-                inicio={
+                title={t}
+                start={
                   <span className="demo-wid-tile">
-                    <Icone icone={icone} />
+                    <Icon icon={icone} />
                   </span>
                 }
-                fim={
+                end={
                   <span className="demo-wid-transacao">
                     <strong className={v < 0 ? 'demo-wid-desce' : 'demo-wid-sobe'}>{(v < 0 ? '' : '+') + BRL.format(v)}</strong>
                     <span>{data}</span>
@@ -394,76 +394,76 @@ export function PaginaWidgets() {
                 }
               >
                 {tipo}
-              </ItemLista>
+              </ListItem>
             ))}
-          </Lista>
+          </List>
         </Card>
       </div>
 
       <div className="demo-wid-tres">
         <Card
-          titulo={t('paginas.widgets.secoes.statusTarefas')}
-          ferramentas={
-            <MenuSuspenso
-              rotulo={t('paginas.widgets.textos.semanal')}
-              tamanho="pequeno"
-              aparencia="suave"
-              formato="retangulo"
-              alinhamento="fim"
-              itens={[
-                { id: 'semana', rotulo: t('paginas.widgets.textos.semanal'), ativo: true },
-                { id: 'mes', rotulo: t('paginas.widgets.textos.mensal') },
+          title={t('paginas.widgets.secoes.statusTarefas')}
+          tools={
+            <DropdownMenu
+              label={t('paginas.widgets.textos.semanal')}
+              size="small"
+              appearance="soft"
+              format="rectangle"
+              align="end"
+              items={[
+                { id: 'semana', label: t('paginas.widgets.textos.semanal'), active: true },
+                { id: 'mes', label: t('paginas.widgets.textos.mensal') },
               ]}
             />
           }
         >
-          <Lista variante="sem-borda">
+          <List variant="no-border">
             {(
               [
-                [0, tc('Novo design do site'), 90, 'pri'],
-                [1, tc('Novo projeto de anúncios'), 65, 'destaque'],
-                [2, tc('Novo design do site'), 45, 'ok'],
+                [0, tc('Novo design do site'), 90, 'primary'],
+                [1, tc('Novo projeto de anúncios'), 65, 'accent'],
+                [2, tc('Novo design do site'), 45, 'success'],
                 [3, tc('Relatório de vendas'), 75, 'info'],
-                [4, tc('Novo design do site'), 55, 'warn'],
+                [4, tc('Novo design do site'), 55, 'warning'],
               ] as const
             ).map(([i, t, pct, cor]) => (
-              <ItemLista key={i} titulo={tc(PESSOAS[i].nome)} inicio={<Avatar nome={tc(PESSOAS[i].nome)} foto={foto(i)} tamanho="2rem" />} fim={<span className="demo-wid-status">{pct}%</span>}>
+              <ListItem key={i} title={tc(PESSOAS[i].nome)} start={<Avatar name={tc(PESSOAS[i].nome)} photo={foto(i)} size="2rem" />} end={<span className="demo-wid-status">{pct}%</span>}>
                 <span className="demo-wid-status-linha">
                   {t}
-                  <Progresso valor={pct} cor={cor} altura="xs" rotulo={`${t}: ${pct}%`} />
+                  <Progress value={pct} color={cor} height="xs" label={`${t}: ${pct}%`} />
                 </span>
-              </ItemLista>
+              </ListItem>
             ))}
-          </Lista>
+          </List>
         </Card>
-        <Card titulo={t('paginas.widgets.secoes.membrosEquipe')} ferramentas={<Botao rotulo={t('paginas.widgets.textos.verTodos')} icone="arrow-right" posicaoIcone="direita" tamanho="pequeno" aparencia="suave" formato="retangulo" />}>
-          <Lista variante="sem-borda">
+        <Card title={t('paginas.widgets.secoes.membrosEquipe')} tools={<Button label={t('paginas.widgets.textos.verTodos')} icon="arrow-right" iconPosition="right" size="small" appearance="soft" format="rectangle" />}>
+          <List variant="no-border">
             {PESSOAS.map((p, i) => (
-              <ItemLista
+              <ListItem
                 key={p.nome}
-                titulo={tc(p.nome)}
-                inicio={<Avatar nome={tc(p.nome)} foto={foto(i)} tamanho="2rem" />}
-                fim={
+                title={tc(p.nome)}
+                start={<Avatar name={tc(p.nome)} photo={foto(i)} size="2rem" />}
+                end={
                   <span className="demo-wid-membro">
-                    <Badge cor="ok" aparencia="suave" icone="map-pin" rotulo={p.cidade} />
-                    <Botao icone="message-square" dica={t('paginas.widgets.textos.mensagem')} aria-label={t('paginas.widgets.textos.mensagemParaNome', { nome: p.nome })} tamanho="pequeno" aparencia="suave" severidade="destaque" formato="retangulo" />
+                    <Badge color="success" appearance="soft" icon="map-pin" label={p.cidade} />
+                    <Button icon="message-square" tooltip={t('paginas.widgets.textos.mensagem')} aria-label={t('paginas.widgets.textos.mensagemParaNome', { nome: p.nome })} size="small" appearance="soft" severity="accent" format="rectangle" />
                   </span>
                 }
-              >{t('paginas.widgets.textos.olaTudoBem')}</ItemLista>
+              >{t('paginas.widgets.textos.olaTudoBem')}</ListItem>
             ))}
-          </Lista>
+          </List>
         </Card>
-        <Card titulo={t('paginas.widgets.secoes.novosCandidatos')} ferramentas={<Badge cor="pri" aparencia="suave" rotulo={t('paginas.widgets.textos.hoje')} />}>
-          <Lista variante="sem-borda">
+        <Card title={t('paginas.widgets.secoes.novosCandidatos')} tools={<Badge color="primary" appearance="soft" label={t('paginas.widgets.textos.hoje')} />}>
+          <List variant="no-border">
             {[tc('Desenvolvedor full-stack'), tc('Designer de interface'), tc('Líder de equipe'), tc('Gerente de produto'), tc('Desenvolvedor web')].map((vaga, i) => (
-              <ItemLista key={vaga} titulo={tc(PESSOAS[i].nome)} inicio={<Avatar nome={tc(PESSOAS[i].nome)} foto={foto(i)} tamanho="2rem" />}>{t('paginas.widgets.textos.candidatouSeAVaga', { vaga })}</ItemLista>
+              <ListItem key={vaga} title={tc(PESSOAS[i].nome)} start={<Avatar name={tc(PESSOAS[i].nome)} photo={foto(i)} size="2rem" />}>{t('paginas.widgets.textos.candidatouSeAVaga', { vaga })}</ListItem>
             ))}
-          </Lista>
+          </List>
         </Card>
       </div>
 
       <div className="demo-wid-tres">
-        <Card titulo={t('paginas.widgets.secoes.transferenciaRapida')}>
+        <Card title={t('paginas.widgets.secoes.transferenciaRapida')}>
           <div className="demo-wid-transfer">
             <div className="demo-wid-transfer-pessoas" role="radiogroup" aria-label={t('paginas.widgets.textos.enviarPara')}>
               {PESSOAS.map((p, i) => (
@@ -476,22 +476,22 @@ export function PaginaWidgets() {
                   className={destino === i ? 'is-atual' : undefined}
                   onClick={() => setDestino(i)}
                 >
-                  <Avatar nome={tc(p.nome)} foto={foto(i)} tamanho="2.25rem" />
+                  <Avatar name={tc(p.nome)} photo={foto(i)} size="2.25rem" />
                 </button>
               ))}
             </div>
-            <CampoTexto rotulo={t('paginas.widgets.textos.enviarParaNome', { nome: PESSOAS[destino].nome })} valor={conta} aoMudar={setConta} sufixo={<Botao rotulo={t('paginas.widgets.textos.conferir')} tamanho="pequeno" aparencia="texto" formato="retangulo" />} />
-            <CampoMoeda rotulo={t('paginas.widgets.textos.valor')} valor={valor} aoMudar={setValor} />
-            <Botao
-              rotulo={t('paginas.widgets.textos.transferir')}
-              icone="send"
-              formato="retangulo"
-              bloco
-              onClick={() => toast.ok(t('paginas.widgets.textos.transferenciaEnviada'), t('paginas.widgets.textos.valorParaNome', { valor: BRL.format(valor ?? 0), nome: PESSOAS[destino].nome }))}
+            <TextField label={t('paginas.widgets.textos.enviarParaNome', { nome: PESSOAS[destino].nome })} value={conta} onChange={setConta} suffix={<Button label={t('paginas.widgets.textos.conferir')} size="small" appearance="text" format="rectangle" />} />
+            <CurrencyField label={t('paginas.widgets.textos.valor')} value={valor} onChange={setValor} />
+            <Button
+              label={t('paginas.widgets.textos.transferir')}
+              icon="send"
+              format="rectangle"
+              block
+              onClick={() => toast.success(t('paginas.widgets.textos.transferenciaEnviada'), t('paginas.widgets.textos.valorParaNome', { valor: BRL.format(valor ?? 0), nome: PESSOAS[destino].nome }))}
             />
           </div>
         </Card>
-        <Card titulo={t('paginas.widgets.secoes.candidatosRecentes')} subtitulo={t('paginas.widgets.textos.candidaturasEEntrevistasNa')}>
+        <Card title={t('paginas.widgets.secoes.candidatosRecentes')} subtitle={t('paginas.widgets.textos.candidaturasEEntrevistasNa')}>
           <Barras
             rotulos={['D', 'S', 'T', 'Q', 'Q', 'S', 'S']}
             dados={[
@@ -506,34 +506,34 @@ export function PaginaWidgets() {
           />
           <div className="demo-wid-legenda">
             <span>
-              <i className="demo-wid-ponto" style={{ background: 'var(--pri)' }} />{t('paginas.widgets.textos.candidaturas')}</span>
+              <i className="demo-wid-ponto" style={{ background: 'var(--primary)' }} />{t('paginas.widgets.textos.candidaturas')}</span>
             <span>
               <i className="demo-wid-ponto" style={{ background: 'var(--border-2)' }} />{t('paginas.widgets.textos.entrevistas')}</span>
           </div>
         </Card>
-        <Card titulo={t('paginas.widgets.secoes.contato')} subtitulo={t('paginas.widgets.textos.preenchaOFormularioE')}>
-          <Lista variante="sem-borda">
+        <Card title={t('paginas.widgets.secoes.contato')} subtitle={t('paginas.widgets.textos.preenchaOFormularioE')}>
+          <List variant="no-border">
             {(
               [
-                ['phone', tc('Telefone'), '(11) 3123-5678', 'pri'],
-                ['mail', tc('E-mail'), 'contato@exemplo.com', 'err'],
-                ['clock', tc('Horário'), tc('Seg a sex, 9h às 18h'), 'ok'],
-                ['map-pin', tc('Endereço'), 'Av. Paulista, 1000 · São Paulo', 'destaque'],
+                ['phone', tc('Telefone'), '(11) 3123-5678', 'primary'],
+                ['mail', tc('E-mail'), 'contato@exemplo.com', 'danger'],
+                ['clock', tc('Horário'), tc('Seg a sex, 9h às 18h'), 'success'],
+                ['map-pin', tc('Endereço'), 'Av. Paulista, 1000 · São Paulo', 'accent'],
               ] as const
             ).map(([icone, titulo, texto, cor]) => (
-              <ItemLista
+              <ListItem
                 key={titulo}
-                titulo={titulo}
-                inicio={
+                title={titulo}
+                start={
                   <span className={`demo-wid-tile demo-wid-tile--${cor}`}>
-                    <Icone icone={icone} />
+                    <Icon icon={icone} />
                   </span>
                 }
               >
                 {texto}
-              </ItemLista>
+              </ListItem>
             ))}
-          </Lista>
+          </List>
         </Card>
       </div>
     </div>

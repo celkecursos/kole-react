@@ -1,0 +1,174 @@
+.kl-chat-widget {
+  --chat-widget-margin: 1.25rem;
+  position: fixed;
+  bottom: var(--chat-widget-margin);
+  z-index: var(--z-flyout);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+  font-family: var(--font-ui);
+  pointer-events: none;
+}
+.kl-chat-widget > * {
+  pointer-events: auto;
+}
+.kl-chat-widget--right {
+  right: var(--chat-widget-margin);
+}
+.kl-chat-widget--left {
+  left: var(--chat-widget-margin);
+  align-items: flex-start;
+}
+
+/* ---- botão ---- */
+.kl-chat-widget-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3.25rem;
+  padding: 0 1.25rem 0 1rem;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  box-shadow: 0 0.5rem 1.5rem -0.375rem color-mix(in srgb, var(--primary) 55%, transparent);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.kl-chat-widget-button:hover {
+  transform: translateY(-0.0625rem);
+}
+.kl-chat-widget-button:focus-visible {
+  outline: 0.1875rem solid var(--primary-bd);
+  outline-offset: 0.1875rem;
+}
+.kl-chat-widget-button.is-aberto {
+  width: 3.25rem;
+  padding: 0;
+  justify-content: center;
+}
+.kl-chat-widget-button-icon {
+  font-size: 1.375rem;
+}
+.kl-chat-widget-badge {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  padding: 0 0.3125rem;
+  border: 0.125rem solid var(--surface);
+  border-radius: var(--r-pill);
+  background: var(--danger-solid);
+  color: #fff;
+  font-size: var(--fs-micro);
+  font-weight: 800;
+}
+
+/* ---- painel ---- */
+.kl-chat-widget-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(24rem, calc(100vw - 2 * var(--chat-widget-margin)));
+  height: min(38rem, calc(100dvh - 7rem));
+  overflow: hidden;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--overlay-shadow);
+  outline: none;
+  animation: kl-chat-widget-enter 0.18s ease;
+}
+@keyframes kl-chat-widget-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+}
+.kl-chat-widget-top {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex: none;
+  padding: 0.75rem 0.5rem 0.75rem 1rem;
+  background: var(--navy);
+  color: var(--site-dark-ink, #fff);
+}
+.kl-chat-widget-top .kl-btn {
+  color: inherit;
+}
+.kl-chat-widget-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--r-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 1.125rem;
+}
+.kl-chat-widget-top-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+.kl-chat-widget-title {
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.kl-chat-widget-subtitle {
+  font-size: var(--fs-caption);
+  opacity: 0.75;
+}
+.kl-chat-widget-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg);
+}
+
+/* celular: o painel ocupa a tela e o botão some atrás dele */
+@media (max-width: 40rem) {
+  .kl-chat-widget {
+    --chat-widget-margin: 1rem;
+  }
+  .kl-chat-widget-button-text {
+    display: none;
+  }
+  .kl-chat-widget-button {
+    width: 3.25rem;
+    padding: 0;
+    justify-content: center;
+  }
+  .kl-chat-widget.is-aberto {
+    inset: 0;
+  }
+  .kl-chat-widget-panel {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+  .kl-chat-widget.is-aberto .kl-chat-widget-button {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kl-chat-widget-panel {
+    animation: none;
+  }
+  .kl-chat-widget-button {
+    transition: none;
+  }
+}

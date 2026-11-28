@@ -1,41 +1,41 @@
 import { useState } from 'react';
-import { CampoMensagem, MenuSuspenso, useToast, type AnexoMensagem } from '../../../../src';
+import { MessageInput, DropdownMenu, useToast, type MessageAttachment } from '../../../../src';
 
 let id = 0;
 
 export default function Exemplo() {
   const toast = useToast();
   const [texto, setTexto] = useState('');
-  const [anexos, setAnexos] = useState<AnexoMensagem[]>([
-    { id: 'a', nome: 'contrato-transportadora.pdf', tamanho: 482_000, tipo: 'application/pdf' },
-    { id: 'b', nome: 'planilha-de-fretes.xlsx', tamanho: 96_000, progresso: 60 },
-    { id: 'c', nome: 'video-da-reuniao.mp4', erro: 'Maior que 20 MB' },
+  const [anexos, setAnexos] = useState<MessageAttachment[]>([
+    { id: 'a', name: 'contrato-transportadora.pdf', size: 482_000, type: 'application/pdf' },
+    { id: 'b', name: 'planilha-de-fretes.xlsx', size: 96_000, progress: 60 },
+    { id: 'c', name: 'video-da-reuniao.mp4', error: 'Maior que 20 MB' },
   ]);
   // arrastar para o campo ou colar (Ctrl+V) também chama aoAdicionarArquivos
-  const adicionar = (arquivos: File[]) => setAnexos((l) => [...l, ...arquivos.map((f) => ({ id: ++id, nome: f.name, tamanho: f.size, tipo: f.type }))]);
+  const adicionar = (arquivos: File[]) => setAnexos((l) => [...l, ...arquivos.map((f) => ({ id: ++id, name: f.name, size: f.size, type: f.type }))]);
 
   return (
-    <CampoMensagem
-      valor={texto}
-      aoMudar={setTexto}
-      aoEnviar={(t) => toast.info('Enviar', `${t || '(só anexos)'} · ${anexos.length} anexo(s)`)}
-      anexos={anexos}
-      aoRemoverAnexo={(idAnexo) => setAnexos((l) => l.filter((a) => a.id !== idAnexo))}
-      aoAdicionarArquivos={adicionar}
-      acoesExtras={
-        <MenuSuspenso
-          icone="plus"
+    <MessageInput
+      value={texto}
+      onChange={setTexto}
+      onSend={(t) => toast.info('Enviar', `${t || '(só anexos)'} · ${anexos.length} anexo(s)`)}
+      attachments={anexos}
+      onAttachmentRemove={(idAnexo) => setAnexos((l) => l.filter((a) => a.id !== idAnexo))}
+      onFilesAdd={adicionar}
+      extraActions={
+        <DropdownMenu
+          icon="plus"
           aria-label="Adicionar"
-          severidade="secundario"
-          aparencia="texto"
-          tamanho="pequeno"
-          semSeta
-          direcao="cima"
-          itens={[
-            { id: 'anexar', rotulo: 'Anexar arquivo', icone: 'paperclip' },
-            { id: 'docs', rotulo: 'Buscar nos documentos', icone: 'file-search' },
+          severity="secondary"
+          appearance="text"
+          size="small"
+          noArrow
+          direction="top"
+          items={[
+            { id: 'anexar', label: 'Anexar arquivo', icon: 'paperclip' },
+            { id: 'docs', label: 'Buscar nos documentos', icon: 'file-search' },
           ]}
-          aoEscolher={(opcao) => toast.info('Escolheu', opcao)}
+          onSelect={(opcao) => toast.info('Escolheu', opcao)}
         />
       }
     />

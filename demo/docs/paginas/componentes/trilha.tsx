@@ -10,11 +10,11 @@ export default function Pagina() {
     <PaginaComponente
       pagina="trilha"
       icone="chevrons-right"
-      componente="Trilha"
-      importar={['type ItemTrilha']}
+      componente="Breadcrumb"
+      importar={['type BreadcrumbItem']}
       notas={
         <ul className="doc-lista">
-          <li>{rico(t('docs.trilha.textos.dentroDaEstruturaPrefira'))}<C>{'<CabecalhoPagina trilha />'}</C>{t('docs.trilha.textos.queMontaOCaminho')}</li>
+          <li>{rico(t('docs.trilha.textos.dentroDaEstruturaPrefira'))}<C>{'<PageHeader breadcrumb />'}</C>{t('docs.trilha.textos.queMontaOCaminho')}</li>
           <li>{rico(t('docs.trilha.textos.oUltimoItemE'))}</li>
           <li>{rico(t('docs.trilha.textos.aAparenciaPodeValer'))}</li>
         </ul>

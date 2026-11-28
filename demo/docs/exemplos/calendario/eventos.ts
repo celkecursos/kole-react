@@ -1,15 +1,15 @@
-import type { EventoCalendario } from '../../../../src';
+import type { CalendarEvent } from '../../../../src';
 
 /** Eventos em volta de hoje (o teste visual fixa o relógio, então saem sempre iguais). */
-export function eventosExemplo(): EventoCalendario[] {
+export function eventosExemplo(): CalendarEvent[] {
   const h = new Date();
   const em = (dias: number, hora = 0, min = 0) => new Date(h.getFullYear(), h.getMonth(), h.getDate() + dias, hora, min);
   return [
-    { id: 1, titulo: 'Reunião de vendas', inicio: em(0, 9), fim: em(0, 10), cor: 'pri', categoria: 'Reunião' },
-    { id: 2, titulo: 'Visita · Mercado Bom Preço', inicio: em(0, 9, 30), fim: em(0, 11), cor: 'graf-4', categoria: 'Visita' },
-    { id: 3, titulo: 'Entrega · Padaria Pão Dourado', inicio: em(1, 14), fim: em(1, 16), cor: 'ok', categoria: 'Entrega' },
-    { id: 4, titulo: 'Promoção de Pix', inicio: em(-1), fim: em(1, 23, 59), diaInteiro: true, cor: 'graf-2', categoria: 'Marketing' },
-    { id: 5, titulo: 'Prazo · boletos', inicio: em(3), diaInteiro: true, cor: 'err', categoria: 'Financeiro' },
-    { id: 6, titulo: 'Treinamento da equipe', inicio: em(-2, 13), fim: em(-2, 17), cor: 'pri', categoria: 'Reunião' },
+    { id: 1, title: 'Reunião de vendas', start: em(0, 9), end: em(0, 10), color: 'primary', category: 'Reunião' },
+    { id: 2, title: 'Visita · Mercado Bom Preço', start: em(0, 9, 30), end: em(0, 11), color: 'chart-4', category: 'Visita' },
+    { id: 3, title: 'Entrega · Padaria Pão Dourado', start: em(1, 14), end: em(1, 16), color: 'success', category: 'Entrega' },
+    { id: 4, title: 'Promoção de Pix', start: em(-1), end: em(1, 23, 59), allDay: true, color: 'chart-2', category: 'Marketing' },
+    { id: 5, title: 'Prazo · boletos', start: em(3), allDay: true, color: 'danger', category: 'Financeiro' },
+    { id: 6, title: 'Treinamento da equipe', start: em(-2, 13), end: em(-2, 17), color: 'primary', category: 'Reunião' },
   ];
 }

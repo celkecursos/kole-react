@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Escolha, Tabela, type Coluna } from '../../../../src';
+import { ChoiceGroup, Table, type Column } from '../../../../src';
 import { PEDIDOS, type Pedido } from '../tabela/dados';
 
-const COLUNAS: Coluna<Pedido>[] = [
-  { campo: 'numero', rotulo: 'Pedido', destaque: true },
-  { campo: 'cliente', rotulo: 'Cliente' },
+const COLUNAS: Column<Pedido>[] = [
+  { field: 'numero', label: 'Pedido', featured: true },
+  { field: 'cliente', label: 'Cliente' },
 ];
 
 type Estado = 'carregando' | 'atualizando' | 'pronto';
@@ -14,23 +14,23 @@ export default function Exemplo() {
 
   return (
     <div className="demo-pilha-p">
-      <Escolha<Estado>
+      <ChoiceGroup<Estado>
         ariaLabel="Estado da tabela"
-        valor={estado}
-        aoMudar={setEstado}
-        opcoes={[
-          { valor: 'carregando', rotulo: 'Primeira carga' },
-          { valor: 'atualizando', rotulo: 'Paginando' },
-          { valor: 'pronto', rotulo: 'Pronta' },
+        value={estado}
+        onChange={setEstado}
+        options={[
+          { value: 'carregando', label: 'Primeira carga' },
+          { value: 'atualizando', label: 'Paginando' },
+          { value: 'pronto', label: 'Pronta' },
         ]}
       />
       {/* carregando = silhuetas (primeira carga) · atualizando = mantém os dados, esmaecidos */}
-      <Tabela
-        rotulo="Pedidos"
-        colunas={COLUNAS}
-        registros={PEDIDOS.slice(0, 3)}
-        carregando={estado === 'carregando'}
-        atualizando={estado === 'atualizando'}
+      <Table
+        label="Pedidos"
+        columns={COLUNAS}
+        rows={PEDIDOS.slice(0, 3)}
+        loading={estado === 'carregando'}
+        refreshing={estado === 'atualizando'}
       />
     </div>
   );

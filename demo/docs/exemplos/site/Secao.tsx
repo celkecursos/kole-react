@@ -1,29 +1,29 @@
-import { CabecalhoSecao, CardRecurso, FaixaNumeros, SecaoSite } from '../../../../src';
+import { SectionHeader, FeatureCard, StatsBar, SiteSection } from '../../../../src';
 
 export default function Exemplo() {
   return (
-    <SecaoSite fundo="superficie" espaco="compacto" rotulo="Recursos">
-      <CabecalhoSecao sobretitulo="Recursos" titulo="Tudo o que a loja precisa" alinhamento="centro" />
+    <SiteSection background="surface" spacing="compact" label="Recursos">
+      <SectionHeader eyebrow="Recursos" title="Tudo o que a loja precisa" align="center" />
       <div className="demo-grade">
-        <CardRecurso icone="shopping-cart" titulo="Pedidos">
+        <FeatureCard icon="shopping-cart" title="Pedidos">
           Do orçamento à entrega, com aviso ao cliente.
-        </CardRecurso>
-        <CardRecurso icone="package" titulo="Estoque">
+        </FeatureCard>
+        <FeatureCard icon="package" title="Estoque">
           Mínimo por produto e alerta de reposição.
-        </CardRecurso>
-        <CardRecurso icone="chart-line" titulo="Relatórios">
+        </FeatureCard>
+        <FeatureCard icon="chart-line" title="Relatórios">
           Faturamento e ticket médio em tempo real.
-        </CardRecurso>
+        </FeatureCard>
       </div>
-      <FaixaNumeros
-        rotulo="Números da plataforma"
-        aparencia="cartoes"
-        itens={[
-          { valor: '12', sufixo: 'mil', rotulo: 'lojas ativas' },
-          { valor: '98', sufixo: '%', rotulo: 'de clientes satisfeitos' },
-          { valor: '24', sufixo: 'h', rotulo: 'de suporte por dia' },
+      <StatsBar
+        label="Números da plataforma"
+        appearance="cards"
+        items={[
+          { value: '12', suffix: 'mil', label: 'lojas ativas' },
+          { value: '98', suffix: '%', label: 'de clientes satisfeitos' },
+          { value: '24', suffix: 'h', label: 'de suporte por dia' },
         ]}
       />
-    </SecaoSite>
+    </SiteSection>
   );
 }

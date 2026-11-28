@@ -1,23 +1,23 @@
 import { useState } from 'react';
-import { SeletorContexto, useToast } from '../../../../src';
+import { ContextSwitcher, useToast } from '../../../../src';
 
 export default function Exemplo() {
   const toast = useToast();
   const [espaco, setEspaco] = useState('pessoal');
   return (
-    <SeletorContexto
-      opcoes={[
-        { id: 'pessoal', nome: 'Minhas finanças', descricao: 'Pessoal', icone: 'wallet' },
-        { id: 'aurora', nome: 'Estúdio Aurora', descricao: 'CNPJ 12.345.678/0001-90', icone: 'building-2', cor: 'graf-3' },
-        { id: 'filial', nome: 'Aurora Filial Sul', descricao: 'CNPJ 12.345.678/0002-71', cor: 'ok' },
+    <ContextSwitcher
+      options={[
+        { id: 'pessoal', name: 'Minhas finanças', description: 'Pessoal', icon: 'wallet' },
+        { id: 'aurora', name: 'Estúdio Aurora', description: 'CNPJ 12.345.678/0001-90', icon: 'building-2', color: 'chart-3' },
+        { id: 'filial', name: 'Aurora Filial Sul', description: 'CNPJ 12.345.678/0002-71', color: 'success' },
       ]}
-      valor={espaco}
-      aoMudar={(id) => {
+      value={espaco}
+      onChange={(id) => {
         setEspaco(id);
         toast.info('Espaço trocado', id);
       }}
-      acoes={[{ id: 'gerenciar', rotulo: 'Gerenciar empresas', icone: 'settings' }]}
-      aoEscolherAcao={() => toast.info('Gerenciar empresas')}
+      actions={[{ id: 'gerenciar', label: 'Gerenciar empresas', icon: 'settings' }]}
+      onActionSelect={() => toast.info('Gerenciar empresas')}
     />
   );
 }

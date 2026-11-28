@@ -1,0 +1,41 @@
+.kl-row-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: none;
+  background: transparent;
+  color: var(--t3);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  outline: none;
+  transition: box-shadow 0.2s ease;
+}
+.kl-row-action .kl-ic,
+.kl-row-action .kl-icon {
+  font-size: 1.0625rem;
+  display: inline-flex;
+}
+.kl-row-action--primary {
+  color: var(--primary);
+}
+.kl-row-action--accent {
+  color: var(--accent-ink);
+}
+.kl-row-action--danger {
+  color: var(--danger-fg);
+}
+.kl-row-action:hover:not(:disabled) {
+  background: var(--surf-2);
+}
+.kl-row-action:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.0625rem;
+  box-shadow: 0 0 0 0.1875rem var(--primary-bg);
+}
+.kl-row-action:disabled {
+  color: var(--tdis);
+  background: transparent;
+  cursor: not-allowed;
+}

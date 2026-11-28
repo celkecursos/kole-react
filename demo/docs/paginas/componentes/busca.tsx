@@ -9,8 +9,8 @@ export default function Pagina() {
     <PaginaComponente
       pagina="busca"
       icone="search"
-      componente="Busca"
-      importar={['type ItemBusca']}
+      componente="CommandSearch"
+      importar={['type SearchItem']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.busca.textos.aEstruturaJaTraz'))}</li>

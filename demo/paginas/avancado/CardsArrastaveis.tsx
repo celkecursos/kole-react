@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Avatar, Badge, Botao, CabecalhoPagina, Card, QuadroArrastavel, type ColunaArrastavel } from '../../../src';
+import { Avatar, Badge, Button, PageHeader, Card, DragBoard, type DragColumn } from '../../../src';
 import { cena, retrato } from '../Bloco';
 import { useT, type TradutorDemo } from '../../i18n/useT';
 import { rico } from '../../i18n/rico';
@@ -11,11 +11,11 @@ interface ItemCard {
 
 const TEXTO = (t: TradutorDemo['t']) => (t('paginas.cardsArrastaveis.textos.existemMuitasVariacoesDe'));
 
-const INICIAL = (t: TradutorDemo['t']): ColunaArrastavel<ItemCard>[] => ([
+const INICIAL = (t: TradutorDemo['t']): DragColumn<ItemCard>[] => ([
   {
     id: 'esq',
-    titulo: t('paginas.cardsArrastaveis.textos.colunaDaEsquerda'),
-    itens: [
+    title: t('paginas.cardsArrastaveis.textos.colunaDaEsquerda'),
+    items: [
       { id: 'tela-cheia', nome: t('paginas.cardsArrastaveis.textos.cardComTelaCheia') },
       { id: 'citacao', nome: t('paginas.cardsArrastaveis.textos.cardDeCitacao') },
       { id: 'imagem-1', nome: t('paginas.cardsArrastaveis.textos.cardComImagemDe') },
@@ -24,8 +24,8 @@ const INICIAL = (t: TradutorDemo['t']): ColunaArrastavel<ItemCard>[] => ([
   },
   {
     id: 'dir',
-    titulo: t('paginas.cardsArrastaveis.textos.colunaDaDireita'),
-    itens: [
+    title: t('paginas.cardsArrastaveis.textos.colunaDaDireita'),
+    items: [
       { id: 'perfil-2', nome: t('paginas.cardsArrastaveis.textos.cardDePerfilDe2') },
       { id: 'imagem-2', nome: t('paginas.cardsArrastaveis.textos.cardComImagemDe2') },
       { id: 'licenca', nome: t('paginas.cardsArrastaveis.textos.cardDeLicenca') },
@@ -41,30 +41,30 @@ function conteudo(item: ItemCard, alca: ReactNode, t: TradutorDemo['t']) {
   switch (item.id) {
     case 'tela-cheia':
       return (
-        <Card titulo={t('paginas.cardsArrastaveis.secoes.telaCheia')} telaCheia ferramentas={alca} rodape={<Botao rotulo={t('paginas.cardsArrastaveis.textos.lerMais')} tamanho="pequeno" formato="retangulo" />}>{rico(t('paginas.cardsArrastaveis.textos.cardEmTelaCheia'))}<p className="demo-arrasta-texto">{TEXTO(t)}</p>
+        <Card title={t('paginas.cardsArrastaveis.secoes.telaCheia')} fullScreen tools={alca} footer={<Button label={t('paginas.cardsArrastaveis.textos.lerMais')} size="small" format="rectangle" />}>{rico(t('paginas.cardsArrastaveis.textos.cardEmTelaCheia'))}<p className="demo-arrasta-texto">{TEXTO(t)}</p>
         </Card>
       );
     case 'citacao':
       return (
-        <Card cor="pri" alinhamento="centro" acoes={alca}>
+        <Card color="primary" align="center" actions={alca}>
           <p className="demo-arrasta-citacao">{t('paginas.cardsArrastaveis.textos.asCoisasMaisLindas')}</p>{rico(t('paginas.cardsArrastaveis.textos.helenKeller'))}</Card>
       );
     case 'imagem-1':
     case 'imagem-2':
       return (
         <Card
-          midia={<img src={item.id === 'imagem-1' ? cena('#4fb3e8', '#15803d') : cena('#f7931e', '#7a2e0e', '#fff3c4')} alt="" />}
-          posicaoMidia="fundo"
-          titulo={t('paginas.cardsArrastaveis.secoes.imagensVeu')}
-          acoes={alca}
+          media={<img src={item.id === 'imagem-1' ? cena('#4fb3e8', '#15803d') : cena('#f7931e', '#7a2e0e', '#fff3c4')} alt="" />}
+          mediaPosition="background"
+          title={t('paginas.cardsArrastaveis.secoes.imagensVeu')}
+          actions={alca}
         >
           <p className="demo-arrasta-texto">{TEXTO(t)}</p>{rico(t('paginas.cardsArrastaveis.textos.atualizadoHa2Min'))}</Card>
       );
     case 'perfil-1':
       return (
-        <Card acoes={alca}>
+        <Card actions={alca}>
           <div className="demo-arrasta-perfil">
-            <Avatar nome="Atharva Simão" foto={retrato('#7c3aed', 'A')} tamanho="3rem" />
+            <Avatar name="Atharva Simão" photo={retrato('#7c3aed', 'A')} size="3rem" />
             <div>{rico(t('paginas.cardsArrastaveis.textos.atharvaSimao'))}<span>{t('paginas.cardsArrastaveis.textos.professorCorrespondente')}</span>
             </div>
           </div>
@@ -72,13 +72,13 @@ function conteudo(item: ItemCard, alca: ReactNode, t: TradutorDemo['t']) {
       );
     case 'perfil-2':
       return (
-        <Card borda="info" acoes={alca}>
+        <Card border="info" actions={alca}>
           <div className="demo-arrasta-perfil">
-            <Avatar nome="Alícia Keller" foto={retrato('#0b72aa', 'A')} tamanho="3rem" />
+            <Avatar name="Alícia Keller" photo={retrato('#0b72aa', 'A')} size="3rem" />
             <div>{rico(t('paginas.cardsArrastaveis.textos.aliciaKeller'))}<span>{t('paginas.cardsArrastaveis.textos.departamentoComercial')}</span>
               <span className="demo-arrasta-badges">
-                <Badge cor="info" aparencia="suave" rotulo={t('paginas.cardsArrastaveis.textos.t24Anos')} />
-                <Badge cor="destaque" aparencia="suave" rotulo={t('paginas.cardsArrastaveis.textos.vendas')} />
+                <Badge color="info" appearance="soft" label={t('paginas.cardsArrastaveis.textos.t24Anos')} />
+                <Badge color="accent" appearance="soft" label={t('paginas.cardsArrastaveis.textos.vendas')} />
               </span>
             </div>
           </div>
@@ -86,9 +86,9 @@ function conteudo(item: ItemCard, alca: ReactNode, t: TradutorDemo['t']) {
       );
     case 'licenca':
       return (
-        <Card cor="ok" acoes={alca}>
+        <Card color="success" actions={alca}>
           <div className="demo-arrasta-perfil">
-            <Avatar nome="Samanta Dias" foto={retrato('#15803d', 'S')} tamanho="3rem" />
+            <Avatar name="Samanta Dias" photo={retrato('#15803d', 'S')} size="3rem" />
             <div>{rico(t('paginas.cardsArrastaveis.textos.samantaDias'))}<span>{t('paginas.cardsArrastaveis.textos.deLicencaPor1')}</span>
             </div>
           </div>
@@ -96,12 +96,12 @@ function conteudo(item: ItemCard, alca: ReactNode, t: TradutorDemo['t']) {
       );
     case 'recolher':
       return (
-        <Card titulo={t('paginas.cardsArrastaveis.secoes.recolhivel')} recolhivel ferramentas={alca}>{rico(t('paginas.cardsArrastaveis.textos.cardRecolhivel'))}<p className="demo-arrasta-texto">{TEXTO(t)}</p>
+        <Card title={t('paginas.cardsArrastaveis.secoes.recolhivel')} collapsible tools={alca}>{rico(t('paginas.cardsArrastaveis.textos.cardRecolhivel'))}<p className="demo-arrasta-texto">{TEXTO(t)}</p>
         </Card>
       );
     default:
       return (
-        <Card titulo={t('paginas.cardsArrastaveis.secoes.fecha')} dispensavel ferramentas={alca}>{rico(t('paginas.cardsArrastaveis.textos.cardFechavel'))}<p className="demo-arrasta-texto">{TEXTO(t)}</p>
+        <Card title={t('paginas.cardsArrastaveis.secoes.fecha')} dismissible tools={alca}>{rico(t('paginas.cardsArrastaveis.textos.cardFechavel'))}<p className="demo-arrasta-texto">{TEXTO(t)}</p>
         </Card>
       );
   }
@@ -113,11 +113,11 @@ export function PaginaCardsArrastaveis() {
 
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina titulo={t('paginas.cardsArrastaveis.titulo')} icone="grip-vertical" trilha />
+      <PageHeader title={t('paginas.cardsArrastaveis.titulo')} icon="grip-vertical" breadcrumb />
       <p className="demo-bloco-desc demo-arrasta-ajuda">{t('paginas.cardsArrastaveis.textos.arrastePelaAlca')}<span aria-hidden="true">⋮⋮</span>{t('paginas.cardsArrastaveis.textos.paraReordenarOuTrocar')}</p>
-      <QuadroArrastavel colunas={colunas} aoMudar={setColunas} renderItem={(item, alca) => conteudo(item, alca, t)} nomeItem={(i) => i.nome} />
+      <DragBoard columns={colunas} onChange={setColunas} renderItem={(item, alca) => conteudo(item, alca, t)} itemName={(i) => i.nome} />
       <div>
-        <Botao rotulo={t('paginas.cardsArrastaveis.textos.voltarAOrdemInicial')} icone="rotate-cw" aparencia="texto" formato="retangulo" onClick={() => setColunas(INICIAL(t))} />
+        <Button label={t('paginas.cardsArrastaveis.textos.voltarAOrdemInicial')} icon="rotate-cw" appearance="text" format="rectangle" onClick={() => setColunas(INICIAL(t))} />
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CampoChassi, CampoCnh, CampoImei, CampoPlaca, CampoRenavam } from '../../../../src';
+import { ChassisField, CnhField, ImeiField, LicensePlateField, RenavamField } from '../../../../src';
 
 export default function Exemplo() {
   const [v, setV] = useState({ placa: '', renavam: '', chassi: '', cnh: '', imei: '' });
@@ -7,11 +7,11 @@ export default function Exemplo() {
 
   return (
     <div className="demo-grade-2">
-      <CampoPlaca rotulo="Placa" valor={v.placa} aoMudar={mudar('placa')} />
-      <CampoRenavam rotulo="Renavam" valor={v.renavam} aoMudar={mudar('renavam')} />
-      <CampoChassi rotulo="Chassi" valor={v.chassi} aoMudar={mudar('chassi')} />
-      <CampoCnh rotulo="CNH" valor={v.cnh} aoMudar={mudar('cnh')} />
-      <CampoImei rotulo="IMEI" valor={v.imei} aoMudar={mudar('imei')} />
+      <LicensePlateField label="Placa" value={v.placa} onChange={mudar('placa')} />
+      <RenavamField label="Renavam" value={v.renavam} onChange={mudar('renavam')} />
+      <ChassisField label="Chassi" value={v.chassi} onChange={mudar('chassi')} />
+      <CnhField label="CNH" value={v.cnh} onChange={mudar('cnh')} />
+      <ImeiField label="IMEI" value={v.imei} onChange={mudar('imei')} />
     </div>
   );
 }

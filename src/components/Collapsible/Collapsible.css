@@ -1,0 +1,29 @@
+/* grid 0fr → 1fr anima a altura (ou largura) até o tamanho real do conteúdo */
+.kl-collapsible {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease, visibility 0.25s;
+  visibility: hidden;
+}
+.kl-collapsible.is-aberto {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.kl-collapsible--horizontal {
+  grid-template-rows: none;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns 0.25s ease, visibility 0.25s;
+}
+.kl-collapsible--horizontal.is-aberto {
+  grid-template-columns: 1fr;
+}
+.kl-collapsible-inner {
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kl-collapsible {
+    transition: none;
+  }
+}

@@ -1,0 +1,221 @@
+.kl-accordion,
+.kl-accordion-item.kl-accordion--primary {
+  --ac-solid: var(--primary);
+  --ac-tint: var(--on-primary);
+  --ac-halo: var(--primary-bg);
+  --ac-color: var(--primary);
+}
+.kl-accordion {
+  display: flex;
+  flex-direction: column;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: var(--surface);
+  font-family: var(--font-ui);
+}
+.kl-accordion-item + .kl-accordion-item {
+  border-top: var(--hairline) solid var(--border);
+}
+.kl-accordion-head {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+.kl-accordion-button {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.kl-accordion-button:hover:not(:disabled) {
+  background: var(--surf-2);
+}
+.kl-accordion-button:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: -0.125rem;
+}
+.kl-accordion-button:disabled {
+  color: var(--t4);
+  cursor: not-allowed;
+}
+.kl-accordion-title {
+  flex: 1;
+  min-width: 0;
+}
+.kl-accordion-icon-title {
+  flex: none;
+  font-size: 1rem;
+  color: var(--ac-color);
+}
+.kl-accordion-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: var(--r-pill);
+  font-size: 0.875rem;
+  color: var(--t3);
+  transition: rotate 0.2s ease, background-color 0.15s ease;
+}
+.kl-accordion-item.is-aberto .kl-accordion-button {
+  color: var(--ac-color);
+}
+.kl-accordion-item.is-aberto .kl-accordion-indicator {
+  color: inherit;
+}
+/* a seta gira; o + vira − sem girar */
+.kl-accordion-item.is-aberto .kl-accordion-indicator--arrow {
+  rotate: 180deg;
+}
+.kl-accordion-body {
+  padding: 0.25rem 1rem 1rem;
+  font-size: var(--fs-body-2);
+  line-height: 1.55;
+  color: var(--t2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kl-accordion-indicator {
+    transition: none;
+  }
+}
+
+/* ícone à esquerda */
+.kl-accordion--icon-start .kl-accordion-indicator {
+  order: -1;
+}
+
+/* ---- sem borda ---- */
+.kl-accordion--no-border {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.kl-accordion--no-border > .kl-accordion-item:last-child {
+  border-bottom: var(--hairline) solid var(--border);
+}
+.kl-accordion--no-border .kl-accordion-button,
+.kl-accordion--no-border .kl-accordion-body {
+  padding-inline: 0.25rem;
+}
+
+/* ---- sólido: cabeçalho aberto na cor ---- */
+.kl-accordion--solid .kl-accordion-item.is-aberto .kl-accordion-button {
+  background: var(--ac-solid);
+  color: var(--ac-tint);
+}
+.kl-accordion--solid .kl-accordion-item.is-aberto .kl-accordion-icon-title {
+  color: inherit;
+}
+.kl-accordion--solid .kl-accordion-item.is-aberto .kl-accordion-indicator {
+  background: color-mix(in srgb, var(--ac-tint) 20%, transparent);
+}
+
+/* ---- suave: cabeçalho aberto em tom claro ---- */
+.kl-accordion--soft .kl-accordion-item.is-aberto .kl-accordion-button {
+  background: var(--ac-halo);
+}
+.kl-accordion--soft .kl-accordion-item.is-aberto .kl-accordion-indicator {
+  background: var(--ac-solid);
+  color: var(--ac-tint);
+}
+
+/* ---- contorno: borda na cor ---- */
+.kl-accordion--outline {
+  border-color: var(--ac-color);
+}
+.kl-accordion--outline .kl-accordion-item + .kl-accordion-item {
+  border-top-color: color-mix(in srgb, var(--ac-color) 35%, transparent);
+}
+.kl-accordion--outline .kl-accordion-button {
+  color: var(--ac-color);
+}
+.kl-accordion--outline .kl-accordion-indicator {
+  border: var(--hairline) solid currentColor;
+  color: var(--ac-color);
+}
+
+/* ---- itens separados ---- */
+.kl-accordion--separated {
+  gap: 0.5rem;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+}
+.kl-accordion--separated > .kl-accordion-item {
+  overflow: hidden;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.kl-accordion--separated > .kl-accordion-item + .kl-accordion-item {
+  border-top: var(--hairline) solid var(--border);
+}
+.kl-accordion--separated.kl-accordion--outline > .kl-accordion-item,
+.kl-accordion--separated > .kl-accordion-item[class*='kl-accordion--'] {
+  border-color: var(--ac-color);
+}
+/* item com cor própria num acordeão separado: fundo em tom claro */
+.kl-accordion--separated > .kl-accordion-item[class*='kl-accordion--'] {
+  background: var(--ac-halo);
+}
+.kl-accordion--separated > .kl-accordion-item[class*='kl-accordion--'] .kl-accordion-button {
+  color: var(--ac-color);
+}
+
+/* ---- cores ---- */
+.kl-accordion--secondary {
+  --ac-solid: var(--t3);
+  --ac-tint: var(--surface);
+  --ac-halo: var(--surf-3);
+  --ac-color: var(--t2);
+}
+.kl-accordion--success {
+  --ac-solid: var(--success-solid);
+  --ac-tint: var(--ink-on-success);
+  --ac-halo: var(--success-bg);
+  --ac-color: var(--success-fg);
+}
+.kl-accordion--warning {
+  --ac-solid: var(--warning-solid);
+  --ac-tint: var(--ink-on-warning);
+  --ac-halo: var(--warning-bg);
+  --ac-color: var(--warning-fg);
+}
+.kl-accordion--danger {
+  --ac-solid: var(--danger-solid);
+  --ac-tint: var(--ink-on-danger);
+  --ac-halo: var(--danger-bg);
+  --ac-color: var(--danger-fg);
+}
+.kl-accordion--info {
+  --ac-solid: var(--info-solid);
+  --ac-tint: var(--ink-on-info);
+  --ac-halo: var(--info-bg);
+  --ac-color: var(--info-fg);
+}
+/* laranja da marca: texto marinho no sólido (branco daria 2,3:1) */
+.kl-accordion--accent {
+  --ac-solid: var(--brand);
+  --ac-tint: var(--navy);
+  --ac-halo: color-mix(in srgb, var(--brand) 12%, var(--surface));
+  --ac-color: var(--accent-fg);
+}
+.kl-accordion--dark {
+  --ac-solid: var(--ink);
+  --ac-tint: var(--surface);
+  --ac-halo: var(--surf-3);
+  --ac-color: var(--ink);
+}

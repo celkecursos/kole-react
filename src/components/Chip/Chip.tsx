@@ -1,35 +1,35 @@
-import { Icone } from '../../utils/Icone';
+import { Icon } from '../../utils/Icon';
 import { cx } from '../../utils/cx';
 import './Chip.css';
-import { useTextos } from '../../i18n/contexto';
-import { interpolar } from '../../i18n/idiomas';
+import { useMessages } from '../../i18n/context';
+import { interpolate } from '../../i18n/languages';
 
 export interface ChipProps {
-  rotulo: string;
+  label: string;
   /** Nome do que está etiquetado (ex.: "Protocolo" → PROTOCOLO: 123). */
-  campo?: string;
-  /** Mostra o "×" e dispara `aoRemover`. */
-  aoRemover?: () => void;
+  field?: string;
+  /** Mostra o "×" e dispara `onRemove`. */
+  onRemove?: () => void;
   /** `false` tira o "×" da ordem do Tab (chips dentro de controles compostos). */
-  focavel?: boolean;
+  focusable?: boolean;
   className?: string;
 }
 
-export function Chip({ rotulo, campo, aoRemover, focavel = true, className }: ChipProps) {
-  const t = useTextos();
+export function Chip({ label: rotulo, field: campo, onRemove: aoRemover, focusable: focavel = true, className }: ChipProps) {
+  const t = useMessages();
   return (
-    <span className={cx('lp-chip', className)}>
-      {campo && <span className="lp-chip-campo">{campo}:</span>}
-      <span className="lp-chip-rotulo">{rotulo}</span>
+    <span className={cx('kl-chip', className)}>
+      {campo && <span className="kl-chip-field">{campo}:</span>}
+      <span className="kl-chip-label">{rotulo}</span>
       {aoRemover && (
         <button
           type="button"
-          className="lp-chip-remover"
+          className="kl-chip-remove"
           tabIndex={focavel ? undefined : -1}
-          aria-label={interpolar(t.filtros.removerChip, { nome: `${campo ? `${campo}: ` : ''}${rotulo}` })}
+          aria-label={interpolate(t.filtros.removerChip, { nome: `${campo ? `${campo}: ` : ''}${rotulo}` })}
           onClick={aoRemover}
         >
-          <Icone icone="x" />
+          <Icon icon="x" />
         </button>
       )}
     </span>

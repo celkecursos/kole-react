@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CampoData, CampoDataHora, CampoHora, CampoInteiro, CampoMoeda } from '../../../../src';
+import { DateField, DateTimeField, TimeField, IntegerField, CurrencyField } from '../../../../src';
 
 export default function Exemplo() {
   const [preco, setPreco] = useState<number | null>(1250.9);
@@ -11,12 +11,12 @@ export default function Exemplo() {
   return (
     <div className="demo-grade-2">
       {/* moeda e inteiro trabalham com number, não com texto */}
-      <CampoMoeda rotulo="Preço" valor={preco} aoMudar={setPreco} dica={`valor: ${preco ?? 'null'}`} />
-      <CampoInteiro rotulo="Estoque" valor={estoque} aoMudar={setEstoque} />
+      <CurrencyField label="Preço" value={preco} onChange={setPreco} tooltip={`valor: ${preco ?? 'null'}`} />
+      <IntegerField label="Estoque" value={estoque} onChange={setEstoque} />
       {/* datas em ISO: AAAA-MM-DD, HH:MM, AAAA-MM-DDTHH:MM */}
-      <CampoData rotulo="Entrega" valor={data} aoMudar={setData} />
-      <CampoHora rotulo="Horário" valor={hora} aoMudar={setHora} />
-      <CampoDataHora rotulo="Agendamento" valor={agenda} aoMudar={setAgenda} />
+      <DateField label="Entrega" value={data} onChange={setData} />
+      <TimeField label="Horário" value={hora} onChange={setHora} />
+      <DateTimeField label="Agendamento" value={agenda} onChange={setAgenda} />
     </div>
   );
 }

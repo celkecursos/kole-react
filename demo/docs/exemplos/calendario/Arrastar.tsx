@@ -1,17 +1,17 @@
 import { useState } from 'react';
-import { Calendario, type EventoCalendario } from '../../../../src';
+import { Calendar, type CalendarEvent } from '../../../../src';
 import { eventosExemplo } from './eventos';
 
 export default function Exemplo() {
   const [eventos, setEventos] = useState(eventosExemplo);
   return (
-    <Calendario
-      rotulo="Agenda editável"
-      eventos={eventos}
-      visaoInicial="semana"
+    <Calendar
+      label="Agenda editável"
+      events={eventos}
+      defaultView="week"
       // arrastar para outro dia ou horário, ou esticar pela borda de baixo
-      aoAlterarEvento={(evento: EventoCalendario, { inicio, fim }) =>
-        setEventos((lista) => lista.map((e) => (e.id === evento.id ? { ...e, inicio, fim } : e)))
+      onEventChange={(evento: CalendarEvent, { start: inicio, end: fim }) =>
+        setEventos((lista) => lista.map((e) => (e.id === evento.id ? { ...e, start: inicio, end: fim } : e)))
       }
     />
   );

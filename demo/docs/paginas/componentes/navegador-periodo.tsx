@@ -9,9 +9,9 @@ export default function Pagina() {
     <PaginaComponente
       pagina="navegadorPeriodo"
       icone="calendar-range"
-      componente="NavegadorPeriodo"
-      tipos={['Periodo', 'AtalhoPeriodo']}
-      importar={['periodoDe', 'type Periodo']}
+      componente="PeriodNavigator"
+      tipos={['Period', 'PeriodShortcut']}
+      importar={['periodOf', 'type Period']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.navegadorPeriodo.textos.periodoETipoDe'))}</li>

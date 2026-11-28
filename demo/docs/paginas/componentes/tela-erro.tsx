@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="telaErro"
       icone="triangle-alert"
-      componente="TelaErro"
+      componente="ErrorScreen"
       notas={
         <ul className="doc-lista">
           <li>{t('docs.telaErro.textos.digaOQueAconteceu')}</li>

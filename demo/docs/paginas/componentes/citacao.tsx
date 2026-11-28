@@ -10,7 +10,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="citacao"
       icone="message-square"
-      componente="Citacao"
+      componente="Quote"
       notas={
         <ul className="doc-lista">
           <li>{t('docs.citacao.textos.usa')}<C>{'<blockquote>'}</C> e <C>{'<cite>'}</C>{t('docs.citacao.textos.oLeitorDeTela')}</li>

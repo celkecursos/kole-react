@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="girador"
       icone="loader-circle"
-      componente="Girador"
+      componente="Spinner"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.girador.textos.oRotuloESempre'))}</li>

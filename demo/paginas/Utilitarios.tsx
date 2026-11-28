@@ -1,43 +1,43 @@
 import { useState, type ReactNode } from 'react';
 import {
-  CabecalhoPagina,
-  CampoMoeda,
-  CampoSelect,
-  CampoTexto,
-  ESTADOS,
-  Icone,
-  Escolha,
+  PageHeader,
+  CurrencyField,
+  SelectField,
+  TextField,
+  BR_STATES,
+  Icon,
+  ChoiceGroup,
   Status,
-  TIPOS_CAMPO,
-  TIPOS_DE_CAMPO,
-  TIPOS_PESSOA,
-  aplicarMascara,
-  decodificarJwt,
-  expiracaoJwt,
+  FIELD_TYPES,
+  FIELD_TYPE_LIST,
+  PERSON_TYPES,
+  applyMask,
+  decodeJwt,
+  jwtExpiration,
   formatBytes,
   formatCpfCnpj,
-  formatarNumero,
-  iconeArquivo,
-  iniciais,
-  jwtExpirado,
-  listaPorExtenso,
-  nomeCurto,
-  nomeDeArquivo,
-  nomeProprio,
-  normalizar,
-  numeroPorExtenso,
-  parseDataBr,
-  saudacaoPorHora,
-  situacaoPrazo,
-  tempoRelativo,
-  severidadeCor,
-  SEVERIDADES,
-  tipoDeArquivo,
-  tituloDeEntidade,
-  validar,
-  valorMonetarioPorExtenso,
-  type Modo,
-  type TipoDeCampo,
+  formatNumber,
+  fileIcon,
+  initials,
+  isJwtExpired,
+  joinList,
+  shortName,
+  fileName,
+  properName,
+  normalize,
+  numberToWords,
+  parseBrDate,
+  greetingByHour,
+  dueStatus,
+  relativeTime,
+  severityColor,
+  SEVERITIES,
+  fileKind,
+  entityTitle,
+  validate,
+  currencyToWords,
+  type Mode,
+  type FieldType,
 } from '../../src';
 import { Bloco } from './Bloco';
 import { useT, type TradutorDemo } from '../i18n/useT';
@@ -64,7 +64,7 @@ const JWT_EXEMPLO = (t: TradutorDemo['t']) => ([
 
 export function PaginaUtilitarios() {
   const { t, idioma, tc } = useT();
-  const [tipo, setTipo] = useState<TipoDeCampo | null>('cpf');
+  const [tipo, setTipo] = useState<FieldType | null>('cpf');
   const [valorTipo, setValorTipo] = useState('529.982.247-25');
   const [numero, setNumero] = useState('1234567');
   const [moeda, setMoeda] = useState<number | null>(1500.5);
@@ -76,148 +76,148 @@ export function PaginaUtilitarios() {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   });
   const [entidade, setEntidade] = useState('veículo');
-  const [modo, setModo] = useState<Modo>('novo');
+  const [modo, setModo] = useState<Mode>('create');
   const [nome, setNome] = useState('GABRIELLY RIBEIRO DA SILVA');
   const [bytes, setBytes] = useState('5242880');
   const [arquivo, setArquivo] = useState('relatorio.xlsx');
   const [jwt, setJwt] = useState(JWT_EXEMPLO(t));
 
-  const msg = tipo ? validar(tipo, valorTipo, idioma) : '';
-  const meta = tipo ? TIPOS_CAMPO[tipo] : null;
-  const payload = decodificarJwt(jwt);
-  const exp = expiracaoJwt(jwt);
-  const dataBr = parseDataBr(data);
+  const msg = tipo ? validate(tipo, valorTipo, idioma) : '';
+  const meta = tipo ? FIELD_TYPES[tipo] : null;
+  const payload = decodeJwt(jwt);
+  const exp = jwtExpiration(jwt);
+  const dataBr = parseBrDate(data);
 
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina titulo={t('paginas.utilitarios.titulo')} icone="code" trilha />
+      <PageHeader title={t('paginas.utilitarios.titulo')} icon="code" breadcrumb />
 
       <Bloco titulo={t('paginas.utilitarios.secoes.validadoresETiposDe')} descricao={t('paginas.utilitarios.textos.validarTipoValorDevolve')}>
         <div className="demo-grade">
-          <CampoSelect<TipoDeCampo> rotulo={t('paginas.utilitarios.textos.tipo')} opcoes={TIPOS_DE_CAMPO.map((t) => ({ valor: t, rotulo: t }))} valor={tipo} aoMudar={setTipo} />
-          <CampoTexto
-            className="lp-col-2"
-            rotulo={t('paginas.utilitarios.textos.valor')}
-            valor={valorTipo}
-            aoMudar={(v) => setValorTipo(meta?.mascara ? aplicarMascara(v, meta.mascara) : v)}
+          <SelectField<FieldType> label={t('paginas.utilitarios.textos.tipo')} options={FIELD_TYPE_LIST.map((t) => ({ value: t, label: t }))} value={tipo} onChange={setTipo} />
+          <TextField
+            className="kl-col-2"
+            label={t('paginas.utilitarios.textos.valor')}
+            value={valorTipo}
+            onChange={(v) => setValorTipo(meta?.mask ? applyMask(v, meta.mask) : v)}
             placeholder={meta?.placeholder}
           />
           <div style={{ alignSelf: 'end' }}>
-            {valorTipo.trim() ? <Status rotulo={msg || t('paginas.utilitarios.textos.valido')} severidade={msg ? 'err' : 'ok'} /> : <Status rotulo={t('paginas.utilitarios.textos.vazioValido')} />}
+            {valorTipo.trim() ? <Status label={msg || t('paginas.utilitarios.textos.valido')} severity={msg ? 'danger' : 'success'} /> : <Status label={t('paginas.utilitarios.textos.vazioValido')} />}
           </div>
         </div>
         <div className="demo-util">
-          <Linha codigo="TIPOS_CAMPO[tipo].mascara">{meta?.mascara ? JSON.stringify(meta.mascara) : '— (digitação livre)'}</Linha>
-          <Linha codigo="TIPOS_CAMPO[tipo].placeholder">{meta?.placeholder}</Linha>
+          <Linha codigo="FIELD_TYPES[tipo].mask">{meta?.mask ? JSON.stringify(meta.mask) : '— (digitação livre)'}</Linha>
+          <Linha codigo="FIELD_TYPES[tipo].placeholder">{meta?.placeholder}</Linha>
         </div>
       </Bloco>
 
       <Bloco titulo={t('paginas.utilitarios.secoes.porExtensoDocumentos')}>
         <div className="demo-grade">
-          <CampoTexto rotulo={t('paginas.utilitarios.textos.numero')} valor={numero} aoMudar={(v) => setNumero(v.replace(/[^\d-]/g, ''))} inputMode="numeric" />
-          <CampoMoeda rotulo={t('paginas.utilitarios.textos.valorEmReais')} valor={moeda} aoMudar={setMoeda} />
-          <CampoTexto className="lp-col-2" rotulo={t('paginas.utilitarios.textos.itensSeparadosPorVirgula')} valor={itens} aoMudar={setItens} />
+          <TextField label={t('paginas.utilitarios.textos.numero')} value={numero} onChange={(v) => setNumero(v.replace(/[^\d-]/g, ''))} inputMode="numeric" />
+          <CurrencyField label={t('paginas.utilitarios.textos.valorEmReais')} value={moeda} onChange={setMoeda} />
+          <TextField className="kl-col-2" label={t('paginas.utilitarios.textos.itensSeparadosPorVirgula')} value={itens} onChange={setItens} />
         </div>
         <div className="demo-util">
-          <Linha codigo={`numeroPorExtenso(${numero || 0})`}>{numeroPorExtenso(Number(numero) || 0)}</Linha>
-          <Linha codigo={`valorMonetarioPorExtenso(${moeda ?? 0})`}>{valorMonetarioPorExtenso(moeda ?? 0)}</Linha>
-          <Linha codigo="listaPorExtenso(itens)">{listaPorExtenso(itens.split(','), idioma)}</Linha>
-          <Linha codigo="formatarNumero(12400, { compacto: true })">{formatarNumero(12400, { compacto: true , idioma })}</Linha>
+          <Linha codigo={`numberToWords(${numero || 0})`}>{numberToWords(Number(numero) || 0)}</Linha>
+          <Linha codigo={`currencyToWords(${moeda ?? 0})`}>{currencyToWords(moeda ?? 0)}</Linha>
+          <Linha codigo="joinList(itens)">{joinList(itens.split(','), idioma)}</Linha>
+          <Linha codigo="formatNumber(12400, { compact: true })">{formatNumber(12400, { compact: true , language: idioma })}</Linha>
         </div>
       </Bloco>
 
       <Bloco titulo={t('paginas.utilitarios.secoes.textoENomes')}>
         <div className="demo-grade">
-          <CampoTexto className="lp-col-2" rotulo={t('paginas.utilitarios.textos.nome')} valor={nome} aoMudar={setNome} />
+          <TextField className="kl-col-2" label={t('paginas.utilitarios.textos.nome')} value={nome} onChange={setNome} />
         </div>
         <div className="demo-util">
-          <Linha codigo="nomeProprio(nome)">{nomeProprio(nome)}</Linha>
-          <Linha codigo="nomeCurto(nome)">{nomeCurto(nome)}</Linha>
-          <Linha codigo="iniciais(nome)">{iniciais(nome)}</Linha>
-          <Linha codigo="normalizar(nome)">{normalizar(nome)}</Linha>
-          <Linha codigo="saudacaoPorHora()">{saudacaoPorHora(undefined, idioma)}</Linha>
+          <Linha codigo="properName(nome)">{properName(nome)}</Linha>
+          <Linha codigo="shortName(nome)">{shortName(nome)}</Linha>
+          <Linha codigo="initials(nome)">{initials(nome)}</Linha>
+          <Linha codigo="normalize(nome)">{normalize(nome)}</Linha>
+          <Linha codigo="greetingByHour()">{greetingByHour(undefined, idioma)}</Linha>
           <Linha codigo="formatCpfCnpj('11222333000181')">{formatCpfCnpj('11222333000181')}</Linha>
         </div>
       </Bloco>
 
       <Bloco titulo={t('paginas.utilitarios.secoes.datasPtBr')} descricao={t('paginas.utilitarios.textos.validacaoPorIdaE')}>
         <div className="demo-grade">
-          <CampoTexto rotulo={t('paginas.utilitarios.textos.data')} mascara="00/00/0000" placeholder={t('paginas.utilitarios.textos.ddMmAaaa')} valor={data} aoMudar={setData} />
+          <TextField label={t('paginas.utilitarios.textos.data')} mask="00/00/0000" placeholder={t('paginas.utilitarios.textos.ddMmAaaa')} value={data} onChange={setData} />
         </div>
         <div className="demo-util">
-          <Linha codigo={`parseDataBr('${data}')`}>{dataBr ? dataBr.toString() : 'null'}</Linha>
+          <Linha codigo={`parseBrDate('${data}')`}>{dataBr ? dataBr.toString() : 'null'}</Linha>
         </div>
       </Bloco>
 
       <Bloco titulo={t('paginas.utilitarios.secoes.tempoRelativoEPrazos')} descricao={t('paginas.utilitarios.textos.datasAaaaMmDd')}>
         <div className="demo-grade">
-          <CampoTexto rotulo={t('paginas.utilitarios.textos.vencimento')} type="date" valor={vencimento} aoMudar={setVencimento} />
+          <TextField label={t('paginas.utilitarios.textos.vencimento')} type="date" value={vencimento} onChange={setVencimento} />
         </div>
         <div className="demo-util">
-          <Linha codigo="tempoRelativo(agora - 5 min)">{tempoRelativo(new Date(Date.now() - 5 * 60_000), undefined, idioma)}</Linha>
-          <Linha codigo="tempoRelativo(agora - 26 h)">{tempoRelativo(new Date(Date.now() - 26 * 3_600_000), undefined, idioma)}</Linha>
-          <Linha codigo="tempoRelativo(agora + 3 dias)">{tempoRelativo(new Date(Date.now() + 3 * 86_400_000), undefined, idioma)}</Linha>
+          <Linha codigo="relativeTime(agora - 5 min)">{relativeTime(new Date(Date.now() - 5 * 60_000), undefined, idioma)}</Linha>
+          <Linha codigo="relativeTime(agora - 26 h)">{relativeTime(new Date(Date.now() - 26 * 3_600_000), undefined, idioma)}</Linha>
+          <Linha codigo="relativeTime(agora + 3 dias)">{relativeTime(new Date(Date.now() + 3 * 86_400_000), undefined, idioma)}</Linha>
           {vencimento && (
-            <Linha codigo={`situacaoPrazo('${vencimento}')`}>{JSON.stringify(situacaoPrazo(vencimento, undefined, undefined, idioma))}</Linha>
+            <Linha codigo={`dueStatus('${vencimento}')`}>{JSON.stringify(dueStatus(vencimento, undefined, undefined, idioma))}</Linha>
           )}
         </div>
       </Bloco>
 
       <Bloco titulo={t('paginas.utilitarios.secoes.entidadeETitulosDe')} descricao={t('paginas.utilitarios.textos.verboSubstantivoSemArtigo')}>
         <div className="demo-grade">
-          <CampoTexto rotulo={t('paginas.utilitarios.textos.entidade')} valor={entidade} aoMudar={setEntidade} />
-          <Escolha
-            className="lp-col-2"
-            rotulo={t('paginas.utilitarios.textos.modo')}
-            valor={modo}
-            aoMudar={setModo}
-            opcoes={[
-              { valor: 'novo', rotulo: t('paginas.utilitarios.textos.novo') },
-              { valor: 'editar', rotulo: t('paginas.utilitarios.textos.editar') },
-              { valor: 'leitura', rotulo: t('paginas.utilitarios.textos.leitura') },
+          <TextField label={t('paginas.utilitarios.textos.entidade')} value={entidade} onChange={setEntidade} />
+          <ChoiceGroup
+            className="kl-col-2"
+            label={t('paginas.utilitarios.textos.modo')}
+            value={modo}
+            onChange={setModo}
+            options={[
+              { value: 'create', label: t('paginas.utilitarios.textos.novo') },
+              { value: 'edit', label: t('paginas.utilitarios.textos.editar') },
+              { value: 'view', label: t('paginas.utilitarios.textos.leitura') },
             ]}
           />
         </div>
         <div className="demo-util">
-          <Linha codigo={`tituloDeEntidade('${entidade}', '${modo}')`}>{tituloDeEntidade(entidade, modo)}</Linha>
-          <Linha codigo={`tituloDeEntidade({ nome: 'contrato', novo: 'Firmar contrato' }, '${modo}')`}>{tituloDeEntidade({ nome: 'contrato', novo: tc('Firmar contrato') }, modo)}</Linha>
-          <Linha codigo={`nomeDeArquivo('Ficha: Cliente/Fornecedor "X"')`}>{nomeDeArquivo('Ficha: Cliente/Fornecedor "X"')}</Linha>
+          <Linha codigo={`entityTitle('${entidade}', '${modo}')`}>{entityTitle(entidade, modo)}</Linha>
+          <Linha codigo={`entityTitle({ name: 'contrato', create: 'Firmar contrato' }, '${modo}')`}>{entityTitle({ name: 'contrato', create: tc('Firmar contrato') }, modo)}</Linha>
+          <Linha codigo={`fileName('Ficha: Cliente/Fornecedor "X"')`}>{fileName('Ficha: Cliente/Fornecedor "X"')}</Linha>
         </div>
       </Bloco>
 
       <Bloco titulo={t('paginas.utilitarios.secoes.anexos')}>
         <div className="demo-grade">
-          <CampoTexto rotulo={t('paginas.utilitarios.textos.bytes')} valor={bytes} aoMudar={(v) => setBytes(v.replace(/\D/g, ''))} inputMode="numeric" />
-          <CampoTexto rotulo={t('paginas.utilitarios.textos.nomeDoArquivo')} valor={arquivo} aoMudar={setArquivo} />
+          <TextField label={t('paginas.utilitarios.textos.bytes')} value={bytes} onChange={(v) => setBytes(v.replace(/\D/g, ''))} inputMode="numeric" />
+          <TextField label={t('paginas.utilitarios.textos.nomeDoArquivo')} value={arquivo} onChange={setArquivo} />
         </div>
         <div className="demo-util">
           <Linha codigo={`formatBytes(${bytes || 0})`}>{formatBytes(Number(bytes))}</Linha>
-          <Linha codigo={`tipoDeArquivo('', '${arquivo}')`}>{tipoDeArquivo('', arquivo)}</Linha>
-          <Linha codigo={`iconeArquivo('', '${arquivo}')`}>
-            <Icone icone={iconeArquivo('', arquivo)} /> {iconeArquivo('', arquivo)}
+          <Linha codigo={`fileKind('', '${arquivo}')`}>{fileKind('', arquivo)}</Linha>
+          <Linha codigo={`fileIcon('', '${arquivo}')`}>
+            <Icon icon={fileIcon('', arquivo)} /> {fileIcon('', arquivo)}
           </Linha>
         </div>
       </Bloco>
 
       <Bloco titulo={t('paginas.utilitarios.secoes.jwt')} descricao={t('paginas.utilitarios.textos.soLeOPayload')}>
-        <CampoTexto rotulo={t('paginas.utilitarios.textos.token')} valor={jwt} aoMudar={setJwt} />
+        <TextField label={t('paginas.utilitarios.textos.token')} value={jwt} onChange={setJwt} />
         <div className="demo-util">
-          <Linha codigo="decodificarJwt(token)">{payload ? JSON.stringify(payload) : 'null'}</Linha>
-          <Linha codigo="expiracaoJwt(token)">{exp ? exp.toLocaleString(localeAtivo()) : 'null'}</Linha>
-          <Linha codigo="jwtExpirado(token, 60)">{String(jwtExpirado(jwt, 60))}</Linha>
+          <Linha codigo="decodeJwt(token)">{payload ? JSON.stringify(payload) : 'null'}</Linha>
+          <Linha codigo="jwtExpiration(token)">{exp ? exp.toLocaleString(localeAtivo()) : 'null'}</Linha>
+          <Linha codigo="isJwtExpired(token, 60)">{String(isJwtExpired(jwt, 60))}</Linha>
         </div>
       </Bloco>
 
       <Bloco titulo={t('paginas.utilitarios.secoes.constantesESeveridades')}>
         <div className="demo-util">
-          <Linha codigo="ESTADOS.length">{t('paginas.utilitarios.textos.n26EstadosDf', { n: ESTADOS.length })}</Linha>
-          <Linha codigo="ESTADOS.find(e => e.uf === 'PR')">{JSON.stringify(ESTADOS.find((e) => e.uf === 'PR'))}</Linha>
-          <Linha codigo="TIPOS_PESSOA">{JSON.stringify(TIPOS_PESSOA)}</Linha>
-          <Linha codigo="severidadeCor(sev)">
+          <Linha codigo="BR_STATES.length">{t('paginas.utilitarios.textos.n26EstadosDf', { n: BR_STATES.length })}</Linha>
+          <Linha codigo="BR_STATES.find(e => e.uf === 'PR')">{JSON.stringify(BR_STATES.find((e) => e.uf === 'PR'))}</Linha>
+          <Linha codigo="PERSON_TYPES">{JSON.stringify(PERSON_TYPES)}</Linha>
+          <Linha codigo="severityColor(sev)">
             <span className="demo-linha">
-              {SEVERIDADES.map((s) => (
+              {SEVERITIES.map((s) => (
                 <span key={s} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                  <span style={{ width: 12, height: 12, borderRadius: 3, background: severidadeCor(s) }} />
+                  <span style={{ width: 12, height: 12, borderRadius: 3, background: severityColor(s) }} />
                   {s}
                 </span>
               ))}

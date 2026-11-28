@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="placa"
       icone="truck"
-      componente="Placa"
+      componente="LicensePlate"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.placa.textos.oNumeroSaiSempre'))}</li>

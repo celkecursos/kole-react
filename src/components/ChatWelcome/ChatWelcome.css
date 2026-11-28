@@ -1,0 +1,131 @@
+.kl-chat-welcome {
+  container: kl-chat-welcome / inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin: auto;
+  padding: var(--d-card) 0;
+  font-family: var(--font-ui);
+  text-align: center;
+}
+.kl-chat-welcome-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--r-card);
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-size: 1.5rem;
+}
+.kl-chat-welcome-title {
+  margin: 0;
+  font-size: var(--fs-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.kl-chat-welcome-desc {
+  max-width: 34rem;
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--t3);
+}
+.kl-chat-welcome-suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  width: 100%;
+  max-width: 40rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+@container kl-chat-welcome (max-width: 30rem) {
+  .kl-chat-welcome--cards .kl-chat-welcome-suggestions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.kl-chat-welcome-suggestion {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem 0.875rem;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.kl-chat-welcome-suggestion:hover {
+  border-color: var(--primary-bd);
+  background: var(--surf-2);
+}
+.kl-chat-welcome-suggestion:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.125rem;
+}
+.kl-chat-welcome-suggestion-icon {
+  flex: none;
+  margin-top: 0.0625rem;
+  color: var(--primary);
+  font-size: 1rem;
+}
+.kl-chat-welcome-suggestion-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.kl-chat-welcome-suggestion-title {
+  font-size: var(--fs-body-2);
+  font-weight: 600;
+}
+.kl-chat-welcome-suggestion-desc {
+  font-size: var(--fs-caption);
+  color: var(--t4);
+}
+
+/* pílulas: painel estreito, sugestões como respostas rápidas */
+.kl-chat-welcome--pills {
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: auto 0 0;
+  text-align: left;
+}
+.kl-chat-welcome--pills .kl-chat-welcome-title {
+  font-size: var(--fs-body);
+}
+.kl-chat-welcome--pills .kl-chat-welcome-desc {
+  font-size: var(--fs-body-2);
+}
+.kl-chat-welcome--pills .kl-chat-welcome-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.125rem;
+}
+.kl-chat-welcome--pills .kl-chat-welcome-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.25rem;
+}
+.kl-chat-welcome--pills .kl-chat-welcome-suggestion {
+  align-items: center;
+  width: auto;
+  padding: 0.375rem 0.75rem;
+  border-color: var(--primary-bd);
+  border-radius: var(--r-pill);
+  color: var(--primary-ink);
+}
+.kl-chat-welcome--pills .kl-chat-welcome-suggestion-title {
+  font-weight: 600;
+}

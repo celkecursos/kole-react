@@ -1,4 +1,4 @@
-import { CabecalhoPagina, Citacao, type CorCitacao } from '../../../src';
+import { PageHeader, Quote, type QuoteColor } from '../../../src';
 import { Bloco } from '../Bloco';
 import { useT, type TradutorDemo } from '../../i18n/useT';
 import { rico } from '../../i18n/rico';
@@ -7,23 +7,23 @@ import { rico } from '../../i18n/rico';
 const ESCALA = (t: TradutorDemo['t']) => ([
   ['--fs-display-2', '34px', t('paginas.tipografia.textos.heroSaudacaoDoLogin')],
   ['--fs-display', '24px', t('paginas.tipografia.textos.numerosEDestaquesDe')],
-  ['--fs-titulo', '20px', t('paginas.tipografia.textos.tituloDePaginaUnico')],
-  ['--fs-titulo-secao', '16px', t('paginas.tipografia.textos.secaoDeFormularioTitulo')],
-  ['--fs-corpo', '14px', t('paginas.tipografia.textos.corpoDeLeituraDo')],
-  ['--fs-corpo-2', '13px', t('paginas.tipografia.textos.secundarioDensoMenuTabela')],
+  ['--fs-title', '20px', t('paginas.tipografia.textos.tituloDePaginaUnico')],
+  ['--fs-title-section', '16px', t('paginas.tipografia.textos.secaoDeFormularioTitulo')],
+  ['--fs-body', '14px', t('paginas.tipografia.textos.corpoDeLeituraDo')],
+  ['--fs-body-2', '13px', t('paginas.tipografia.textos.secundarioDensoMenuTabela')],
   ['--fs-caption', '12px', t('paginas.tipografia.textos.rotuloDeCampoDica')],
   ['--fs-micro', '11px', t('paginas.tipografia.textos.caixaAltaEstruturalContadores')],
 ] as const);
 
 const FRASE = (t: TradutorDemo['t']) => (t('paginas.tipografia.textos.aMaiorGloriaDa'));
 
-const CITACOES = (t: TradutorDemo['t']): Array<[CorCitacao, string]> => ([
-  ['pri', t('paginas.tipografia.textos.primaria')],
-  ['secundario', t('paginas.tipografia.textos.secundaria')],
-  ['warn', t('paginas.tipografia.textos.deAviso')],
-  ['ok', t('paginas.tipografia.textos.deSucesso')],
+const CITACOES = (t: TradutorDemo['t']): Array<[QuoteColor, string]> => ([
+  ['primary', t('paginas.tipografia.textos.primaria')],
+  ['secondary', t('paginas.tipografia.textos.secundaria')],
+  ['warning', t('paginas.tipografia.textos.deAviso')],
+  ['success', t('paginas.tipografia.textos.deSucesso')],
   ['info', 'informativa'],
-  ['err', t('paginas.tipografia.textos.dePerigo')],
+  ['danger', t('paginas.tipografia.textos.dePerigo')],
 ]);
 
 export function PaginaTipografia() {
@@ -31,7 +31,7 @@ export function PaginaTipografia() {
   const { t } = useT();
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina titulo={t('paginas.tipografia.titulo')} icone="file-type" trilha />
+      <PageHeader title={t('paginas.tipografia.titulo')} icon="file-type" breadcrumb />
 
       <div className="demo-colunas">
         <Bloco titulo={t('paginas.tipografia.secoes.titulosH1AH6')}>
@@ -123,12 +123,12 @@ export function PaginaTipografia() {
         </Bloco>
 
         <Bloco titulo={t('paginas.tipografia.secoes.citacaoAEsquerda')}>
-          <Citacao autor="Nelson Mandela">{FRASE(t)}</Citacao>
+          <Quote author="Nelson Mandela">{FRASE(t)}</Quote>
         </Bloco>
         <Bloco titulo={t('paginas.tipografia.secoes.citacaoADireita')}>
-          <Citacao autor="Nelson Mandela" alinhamento="fim" cor="destaque">
+          <Quote author="Nelson Mandela" align="end" color="accent">
             {FRASE(t)}
-          </Citacao>
+          </Quote>
         </Bloco>
       </div>
 
@@ -136,7 +136,7 @@ export function PaginaTipografia() {
       <div className="demo-colunas-3">
         {CITACOES(t).map(([cor, nome]) => (
           <Bloco key={cor} titulo={t('paginas.tipografia.secoes.citacaoNome', { nome })}>
-            <Citacao cor={cor} aparencia="cartao" alinhamento="centro" autor="Eleanor Roosevelt">{t('paginas.tipografia.textos.oFuturoPertenceA')}</Citacao>
+            <Quote color={cor} appearance="card" align="center" author="Eleanor Roosevelt">{t('paginas.tipografia.textos.oFuturoPertenceA')}</Quote>
           </Bloco>
         ))}
       </div>

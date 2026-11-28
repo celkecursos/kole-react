@@ -4,26 +4,26 @@ import { PaginaGuia, Secao } from '../../PaginaDoc';
 import { useT } from '../../../i18n/useT';
 import { rico } from '../../../i18n/rico';
 
-const PROVEDOR = `import { Estrutura, ProvedorUi } from '@celke/kole-react';
+const PROVEDOR = `import { AppShell, UiProvider } from '@celke/kole-react';
 
-<ProvedorUi
-  idiomaInicial={usuario.locale}             // 'pt-BR' | 'en' | 'es' (sem ele: en)
-  aoMudarIdioma={(idioma) => api.salvarIdioma(idioma)}
+<UiProvider
+  defaultLanguage={user.locale}             // 'pt-BR' | 'en' | 'es' (sem ele: en)
+  onLanguageChange={(language) => api.salvarIdioma(language)}
 >
-  <Estrutura idiomas={['pt-BR', 'en', 'es']} {/* sem a prop, o seletor não aparece */}>
+  <AppShell languages={['pt-BR', 'en', 'es']} {/* sem a prop, o seletor não aparece */}>
     …
-  </Estrutura>
-</ProvedorUi>`;
+  </AppShell>
+</UiProvider>`;
 
 const I18NEXT = `import i18n from 'i18next';
-import { ProvedorUi, type Idioma } from '@celke/kole-react';
+import { UiProvider, type Language } from '@celke/kole-react';
 
-// o kole troca os textos DELE; o sistema troca os seus pelo i18next
-const sincronizar = (idioma: Idioma) => {
-  i18n.changeLanguage(idioma);          // chamado ao montar e a cada troca
+// o kole troca os messages DELE; o sistema troca os seus pelo i18next
+const sincronizar = (language: Language) => {
+  i18n.changeLanguage(language);          // chamado ao montar e a cada troca
 };
 
-<ProvedorUi aoMudarIdioma={sincronizar}>…</ProvedorUi>`;
+<UiProvider onLanguageChange={sincronizar}>…</UiProvider>`;
 
 const LARAVEL = `// routes/web.php — grava a escolha do usuário
 Route::put('/preferencias/idioma', function (Request $request) {
@@ -37,24 +37,24 @@ Route::put('/preferencias/idioma', function (Request $request) {
 
 const LARAVEL_REACT = `const { locale } = usePage().props;
 
-<ProvedorUi
-  idiomaInicial={locale}
-  aoMudarIdioma={(idioma) => idioma !== locale && axios.put('/preferencias/idioma', { idioma })}
+<UiProvider
+  defaultLanguage={locale}
+  onLanguageChange={(language) => language !== locale && axios.put('/preferencias/language', { language })}
 >`;
 
-const TEXTOS = `<ProvedorUi
-  textos={{
-    // troca um texto da biblioteca
-    'pt-BR': { tabela: { rotulo: 'Lista de registros' } },
-    // acrescenta um idioma (o que faltar sai em inglês)
-    fr: { idioma: { nome: 'Français', seletor: 'Langue', atual: 'Langue : {nome}' }, comum: { fechar: 'Fermer' } },
+const TEXTOS = `<UiProvider
+  messages={{
+    // troca um text da biblioteca
+    'pt-BR': { table: { label: 'List from rows' } },
+    // acrescenta um language (o que faltar sai em inglês)
+    fr: { language: { name: 'Français', seletor: 'Langue', atual: 'Langue : {name}' }, common: { close: 'Fermer' } },
   }}
 >
-  <Estrutura idiomas={['pt-BR', 'en', 'es', 'fr']}>…</Estrutura>
-</ProvedorUi>`;
+  <AppShell languages={['pt-BR', 'en', 'es', 'fr']}>…</AppShell>
+</UiProvider>`;
 
 const SCRIPT = `// no <head> (SSR) — define <html lang> antes da primeira pintura
-<script dangerouslySetInnerHTML={{ __html: scriptTemaInicial({ idiomaInicial: usuario.locale }) }} />`;
+<script dangerouslySetInnerHTML={{ __html: initialThemeScript({ defaultLanguage: user.locale }) }} />`;
 
 export default function DocIdioma() {
   const { t } = useT();

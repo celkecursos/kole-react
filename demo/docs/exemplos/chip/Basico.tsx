@@ -11,10 +11,10 @@ export default function Exemplo() {
   return (
     <div className="demo-linha">
       {filtros.map((f) => (
-        <Chip key={f.campo} campo={f.campo} rotulo={f.rotulo} aoRemover={() => setFiltros(filtros.filter((x) => x !== f))} />
+        <Chip key={f.campo} field={f.campo} label={f.rotulo} onRemove={() => setFiltros(filtros.filter((x) => x !== f))} />
       ))}
       {!filtros.length && <span>Nenhum filtro aplicado.</span>}
-      <Chip rotulo="Só leitura" />
+      <Chip label="Só leitura" />
     </div>
   );
 }

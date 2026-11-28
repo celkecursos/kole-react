@@ -1,52 +1,52 @@
-import { Icone, type IconeProp } from '../../utils/Icone';
+import { Icon, type IconProp } from '../../utils/Icon';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { portal } from '../../utils/portal';
 import { cx } from '../../utils/cx';
-import type { Severidade } from '../../utils/tipos';
+import type { Severity } from '../../utils/types';
 import './Toast.css';
-import { useTextos } from '../../i18n/contexto';
+import { useMessages } from '../../i18n/context';
 
-type SevToast = Exclude<Severidade, 'neutral'>;
+type SevToast = Exclude<Severity, 'neutral'>;
 
-export type CorToast = 'pri' | 'secundario' | 'ok' | 'warn' | 'err' | 'info' | 'destaque' | 'escuro';
-/** `suave` (padrão) = fundo claro da cor · `padrao` = fundo neutro, ícone na cor · `solido` · `translucido` = vidro fosco. */
-export type AparenciaToast = 'suave' | 'padrao' | 'solido' | 'translucido';
-export type PosicaoToast =
-  | 'topo-esquerda'
-  | 'topo-centro'
-  | 'topo-direita'
-  | 'meio-esquerda'
-  | 'meio-centro'
-  | 'meio-direita'
-  | 'base-esquerda'
-  | 'base-centro'
-  | 'base-direita';
+export type ToastColor = 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'accent' | 'dark';
+/** `soft` (padrão) = fundo claro da cor · `default` = fundo neutro, ícone na cor · `solid` · `translucent` = vidro fosco. */
+export type ToastAppearance = 'soft' | 'default' | 'solid' | 'translucent';
+export type ToastPosition =
+  | 'top-left'
+  | 'top-center'
+  | 'top-right'
+  | 'middle-left'
+  | 'middle-center'
+  | 'middle-right'
+  | 'bottom-left'
+  | 'bottom-center'
+  | 'bottom-right';
 
 const ICONE: Record<SevToast, string> = {
-  ok: 'circle-check',
+  success: 'circle-check',
   info: 'info',
-  warn: 'triangle-alert',
-  err: 'circle-x',
+  warning: 'triangle-alert',
+  danger: 'circle-x',
 };
 
 export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Dá o ícone e a cor padrão. */
-  severidade?: SevToast;
+  severity?: SevToast;
   /** Cor no lugar da que vem da severidade. */
-  cor?: CorToast;
-  aparencia?: AparenciaToast;
-  titulo?: ReactNode;
-  detalhe?: ReactNode;
+  color?: ToastColor;
+  appearance?: ToastAppearance;
+  title?: ReactNode;
+  detail?: ReactNode;
   /** Ícone no lugar do da severidade; `false` tira. */
-  icone?: IconeProp | false;
-  /** `cabecalho` = linha de cima com ícone, título, tempo e ×; o detalhe vai embaixo. */
-  modelo?: 'compacto' | 'cabecalho';
+  icon?: IconProp | false;
+  /** `header` = linha de cima com ícone, título, tempo e ×; o detalhe vai embaixo. */
+  variant?: 'compact' | 'header';
   /** Quando aconteceu (ex.: "há 11 min"), no modelo com cabeçalho. */
-  tempo?: string;
+  time?: string;
   /** Botões ou links abaixo do texto. */
-  acoes?: ReactNode;
+  actions?: ReactNode;
   /** Mostra o × e é chamado ao fechar. */
-  aoFechar?: () => void;
+  onClose?: () => void;
 }
 
 /**
@@ -54,53 +54,53 @@ export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
  * aviso fixo na página.
  */
 export function Toast({
-  severidade,
-  cor,
-  aparencia = 'suave',
-  titulo,
-  detalhe,
-  icone,
-  modelo = 'compacto',
-  tempo,
-  acoes,
-  aoFechar,
+  severity: severidade,
+  color: cor,
+  appearance: aparencia = 'soft',
+  title: titulo,
+  detail: detalhe,
+  icon: icone,
+  variant: modelo = 'compact',
+  time: tempo,
+  actions: acoes,
+  onClose: aoFechar,
   children,
   className,
   ...resto
 }: ToastProps) {
-  const t = useTextos();
-  const tom = cor ?? severidade ?? 'pri';
+  const t = useMessages();
+  const tom = cor ?? severidade ?? 'primary';
   const ic = icone === false ? null : (icone ?? (severidade ? ICONE[severidade] : null));
   const fechar = aoFechar && (
-    <button type="button" className="lp-toast-fechar" aria-label={t.toast.fechar} onClick={aoFechar}>
-      <Icone icone="x" />
+    <button type="button" className="kl-toast-close" aria-label={t.toast.fechar} onClick={aoFechar}>
+      <Icon icon="x" />
     </button>
   );
   const corpo = (
     <>
-      {detalhe && <span className="lp-toast-detalhe">{detalhe}</span>}
+      {detalhe && <span className="kl-toast-detail">{detalhe}</span>}
       {children}
-      {acoes && <div className="lp-toast-acoes">{acoes}</div>}
+      {acoes && <div className="kl-toast-actions">{acoes}</div>}
     </>
   );
 
   return (
-    <div className={cx('lp-toast', `lp-toast--${tom}`, `lp-toast--${aparencia}`, modelo === 'cabecalho' && 'lp-toast--cabecalho', className)} {...resto}>
-      {modelo === 'cabecalho' ? (
+    <div className={cx('kl-toast', `kl-toast--${tom}`, `kl-toast--${aparencia}`, modelo === 'header' && 'kl-toast--header', className)} {...resto}>
+      {modelo === 'header' ? (
         <>
-          <div className="lp-toast-cab">
-            {ic && <Icone icone={ic} className="lp-toast-ic" />}
-            <strong className="lp-toast-titulo">{titulo}</strong>
-            {tempo && <small className="lp-toast-tempo">{tempo}</small>}
+          <div className="kl-toast-head">
+            {ic && <Icon icon={ic} className="kl-toast-icon" />}
+            <strong className="kl-toast-title">{titulo}</strong>
+            {tempo && <small className="kl-toast-time">{tempo}</small>}
             {fechar}
           </div>
-          <div className="lp-toast-corpo">{corpo}</div>
+          <div className="kl-toast-body">{corpo}</div>
         </>
       ) : (
         <>
-          {ic && <Icone icone={ic} className="lp-toast-ic" />}
-          <div className="lp-toast-corpo">
-            {titulo && <strong className="lp-toast-titulo">{titulo}</strong>}
+          {ic && <Icon icon={ic} className="kl-toast-icon" />}
+          <div className="kl-toast-body">
+            {titulo && <strong className="kl-toast-title">{titulo}</strong>}
             {corpo}
           </div>
           {fechar}
@@ -110,45 +110,45 @@ export function Toast({
   );
 }
 
-export interface OpcoesToast {
-  severidade?: SevToast;
-  titulo: string;
-  detalhe?: string;
+export interface ToastOptions {
+  severity?: SevToast;
+  title: string;
+  detail?: string;
   /** ms até sumir sozinho. 0 = só fecha no ×. */
-  duracao?: number;
-  /** Canto/lado da tela. Padrão: `topo-direita`. */
-  posicao?: PosicaoToast;
-  cor?: CorToast;
-  aparencia?: AparenciaToast;
+  duration?: number;
+  /** Canto/lado da tela. Padrão: `top-direita`. */
+  position?: ToastPosition;
+  color?: ToastColor;
+  appearance?: ToastAppearance;
   /** Ícone no lugar do da severidade; `false` tira. */
-  icone?: IconeProp | false;
+  icon?: IconProp | false;
 }
 
-interface ItemToast extends OpcoesToast {
+interface ItemToast extends ToastOptions {
   id: number;
-  severidade: SevToast;
-  posicao: PosicaoToast;
+  severity: SevToast;
+  position: ToastPosition;
   saindo: boolean;
 }
 
-export interface ApiToast {
-  mostrar: (o: OpcoesToast) => number;
-  ok: (titulo: string, detalhe?: string) => number;
+export interface ToastApi {
+  show: (o: ToastOptions) => number;
+  success: (titulo: string, detalhe?: string) => number;
   info: (titulo: string, detalhe?: string) => number;
-  warn: (titulo: string, detalhe?: string) => number;
-  err: (titulo: string, detalhe?: string) => number;
-  fechar: (id: number) => void;
+  warning: (titulo: string, detalhe?: string) => number;
+  danger: (titulo: string, detalhe?: string) => number;
+  close: (id: number) => void;
 }
 
-const Ctx = createContext<ApiToast | null>(null);
+const Ctx = createContext<ToastApi | null>(null);
 
 const MAX_VISIVEIS = 4;
 let seq = 0;
 
-/** Fornece `useToast()` e renderiza a pilha. Já incluso no `ProvedorUi`. */
-export function ProvedorToast({ children }: { children: ReactNode }) {
+/** Fornece `useToast()` e renderiza a pilha. Já incluso no `UiProvider`. */
+export function ToastProvider({ children }: { children: ReactNode }) {
   const [itens, setItens] = useState<ItemToast[]>([]);
-  const timers = useRef(new Map<number, { t?: number; resta: number; inicio: number }>());
+  const timers = useRef(new Map<number, { t?: number; resta: number; start: number }>());
 
   const remover = useCallback((id: number) => {
     setItens((l) => l.map((t) => (t.id === id ? { ...t, saindo: true } : t)));
@@ -162,7 +162,7 @@ export function ProvedorToast({ children }: { children: ReactNode }) {
     (id: number, ms: number) => {
       if (ms <= 0) return;
       const t = window.setTimeout(() => remover(id), ms);
-      timers.current.set(id, { t, resta: ms, inicio: Date.now() });
+      timers.current.set(id, { t, resta: ms, start: Date.now() });
     },
     [remover],
   );
@@ -171,7 +171,7 @@ export function ProvedorToast({ children }: { children: ReactNode }) {
     const tm = timers.current.get(id);
     if (!tm?.t) return;
     window.clearTimeout(tm.t);
-    timers.current.set(id, { resta: tm.resta - (Date.now() - tm.inicio), inicio: Date.now() });
+    timers.current.set(id, { resta: tm.resta - (Date.now() - tm.start), start: Date.now() });
   };
   const retomar = (id: number) => {
     const tm = timers.current.get(id);
@@ -179,25 +179,25 @@ export function ProvedorToast({ children }: { children: ReactNode }) {
   };
 
   const mostrar = useCallback(
-    (o: OpcoesToast) => {
+    (o: ToastOptions) => {
       const id = ++seq;
-      const severidade = o.severidade ?? 'info';
-      const duracao = o.duracao ?? (severidade === 'err' ? 8000 : 5000);
-      setItens((l) => [...l, { ...o, id, severidade, duracao, posicao: o.posicao ?? 'topo-direita', saindo: false }]);
+      const severidade = o.severity ?? 'info';
+      const duracao = o.duration ?? (severidade === 'danger' ? 8000 : 5000);
+      setItens((l) => [...l, { ...o, id, severity: severidade, duration: duracao, position: o.position ?? 'top-right', saindo: false }]);
       agendar(id, duracao);
       return id;
     },
     [agendar],
   );
 
-  const api = useMemo<ApiToast>(
+  const api = useMemo<ToastApi>(
     () => ({
-      mostrar,
-      ok: (titulo, detalhe) => mostrar({ severidade: 'ok', titulo, detalhe }),
-      info: (titulo, detalhe) => mostrar({ severidade: 'info', titulo, detalhe }),
-      warn: (titulo, detalhe) => mostrar({ severidade: 'warn', titulo, detalhe }),
-      err: (titulo, detalhe) => mostrar({ severidade: 'err', titulo, detalhe }),
-      fechar: remover,
+      show: mostrar,
+      success: (titulo, detalhe) => mostrar({ severity: 'success', title: titulo, detail: detalhe }),
+      info: (titulo, detalhe) => mostrar({ severity: 'info', title: titulo, detail: detalhe }),
+      warning: (titulo, detalhe) => mostrar({ severity: 'warning', title: titulo, detail: detalhe }),
+      danger: (titulo, detalhe) => mostrar({ severity: 'danger', title: titulo, detail: detalhe }),
+      close: remover,
     }),
     [mostrar, remover],
   );
@@ -209,42 +209,42 @@ export function ProvedorToast({ children }: { children: ReactNode }) {
 
   const ultimo = itens[itens.length - 1];
   // uma pilha por posição, na ordem em que aparecem
-  const posicoes = [...new Set(itens.map((t) => t.posicao))];
+  const posicoes = [...new Set(itens.map((t) => t.position))];
 
   return (
     <Ctx.Provider value={api}>
       {children}
       {portal(
         <>
-          <div className="lp-sr" aria-live="polite">
-            {ultimo && ultimo.severidade !== 'err' ? `${ultimo.titulo}. ${ultimo.detalhe ?? ''}` : ''}
+          <div className="kl-sr" aria-live="polite">
+            {ultimo && ultimo.severity !== 'danger' ? `${ultimo.title}. ${ultimo.detail ?? ''}` : ''}
           </div>
           {posicoes.map((pos) => {
-            const daqui = itens.filter((t) => t.posicao === pos);
+            const daqui = itens.filter((t) => t.position === pos);
             const visiveis = daqui.slice(-MAX_VISIVEIS);
             const ocultos = daqui.length - visiveis.length;
             return (
-              <div key={pos} className={cx('lp-toasts', `lp-toasts--${pos}`)}>
+              <div key={pos} className={cx('kl-toasts', `kl-toasts--${pos}`)}>
                 {visiveis.map((t) => (
                   <Toast
                     key={t.id}
-                    severidade={t.severidade}
-                    cor={t.cor}
-                    aparencia={t.aparencia}
-                    icone={t.icone}
-                    titulo={t.titulo}
-                    detalhe={t.detalhe}
+                    severity={t.severity}
+                    color={t.color}
+                    appearance={t.appearance}
+                    icon={t.icon}
+                    title={t.title}
+                    detail={t.detail}
                     className={t.saindo ? 'is-saindo' : undefined}
-                    role={t.severidade === 'err' ? 'alert' : undefined}
+                    role={t.severity === 'danger' ? 'alert' : undefined}
                     onMouseEnter={() => pausar(t.id)}
                     onMouseLeave={() => retomar(t.id)}
                     onFocus={() => pausar(t.id)}
                     onBlur={() => retomar(t.id)}
-                    aoFechar={() => remover(t.id)}
+                    onClose={() => remover(t.id)}
                   />
                 ))}
                 {ocultos > 0 && (
-                  <div className="lp-toast-mais">
+                  <div className="kl-toast-more">
                     e mais {ocultos} {ocultos === 1 ? 'aviso' : 'avisos'}
                   </div>
                 )}
@@ -257,14 +257,14 @@ export function ProvedorToast({ children }: { children: ReactNode }) {
   );
 }
 
-/** `const toast = useToast(); toast.ok('Salvo com sucesso');` */
-export function useToast(): ApiToast {
+/** `const toast = useToast(); toast.success('Salvo com sucesso');` */
+export function useToast(): ToastApi {
   const ctx = useContext(Ctx);
   if (!ctx) throw new Error('useToast precisa de <ProvedorToast> (ou <ProvedorUi>) acima na árvore.');
   return ctx;
 }
 
 /** Igual a `useToast`, mas devolve `null` fora do provedor. */
-export function useToastOpcional(): ApiToast | null {
+export function useToastOpcional(): ToastApi | null {
   return useContext(Ctx);
 }

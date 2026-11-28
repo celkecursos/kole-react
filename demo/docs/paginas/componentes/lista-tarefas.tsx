@@ -9,9 +9,9 @@ export default function Pagina() {
     <PaginaComponente
       pagina="listaTarefas"
       icone="list-todo"
-      componente="ListaTarefas"
-      tipos={['TarefaLista', 'ReordenarTarefa']}
-      importar={['type TarefaLista']}
+      componente="TaskList"
+      tipos={['TaskItem', 'TaskReorder']}
+      importar={['type TaskItem']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.listaTarefas.textos.controladaAoconcluirRecebeA'))}</li>

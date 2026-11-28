@@ -10,7 +10,7 @@ artigo	article
 aside	aside
 av	avatar
 aval	rating
-avatar	avatar
+avatar	user-avatar	avatar do usuário na topbar (lp-av é o Avatar)
 badge	badge
 balao	popover
 bandeira	flag

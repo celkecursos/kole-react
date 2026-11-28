@@ -10,7 +10,7 @@ export default function Pagina() {
       pagina="picklist"
       icone="arrow-up-down"
       componente="Picklist"
-      importar={['type PicklistValor']}
+      importar={['type PicklistValue']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.picklist.textos.oValorGuardaAs'))}</li>

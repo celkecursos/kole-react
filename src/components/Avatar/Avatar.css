@@ -1,26 +1,26 @@
-.lp-av {
+.kl-avatar {
   display: inline-flex;
   flex: none;
   overflow: hidden;
 }
-.lp-av--circulo {
+.kl-avatar--circle {
   width: var(--av-size, 2rem);
   height: var(--av-size, 2rem);
   border-radius: var(--r-pill);
 }
-.lp-av--quadrado {
+.kl-avatar--square {
   width: var(--av-size, 3.375rem);
   height: var(--av-size, 3.375rem);
   border-radius: var(--r-card);
 }
-.lp-av img {
+.kl-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: var(--av-obj, center);
+  object-position: var(--avatar-obj, center);
   display: block;
 }
-.lp-av-ini {
+.kl-avatar-initials {
   width: 100%;
   height: 100%;
   display: inline-flex;
@@ -29,38 +29,38 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1;
-  font-size: var(--av-fs, calc(var(--av-size, 2rem) * 0.4));
+  font-size: var(--avatar-fs, calc(var(--av-size, 2rem) * 0.4));
 }
-.lp-av--claro {
+.kl-avatar--light {
   border: var(--hairline) solid var(--border);
 }
-.lp-av--claro .lp-av-ini {
+.kl-avatar--light .kl-avatar-initials {
   background: var(--surf-2);
   color: var(--t3);
 }
-.lp-av--escuro .lp-av-ini {
+.kl-avatar--dark .kl-avatar-initials {
   background: var(--navy);
   color: var(--ink-on-solid);
 }
 
 /* ---- GrupoAvatares: sobrepostos, com "+N" ---- */
-.lp-av-grupo {
+.kl-avatar-group {
   display: inline-flex;
   align-items: center;
   vertical-align: middle;
 }
-.lp-av-grupo > .lp-av {
+.kl-avatar-group > .kl-avatar {
   box-shadow: 0 0 0 0.125rem var(--surface);
 }
-.lp-av-grupo > .lp-av + .lp-av {
+.kl-avatar-group > .kl-avatar + .kl-avatar {
   margin-left: calc(var(--av-size, 2rem) * -0.2);
 }
 /* iniciais menores: o vizinho cobre a borda direita de cada avatar */
-.lp-av-grupo .lp-av-ini {
+.kl-avatar-group .kl-avatar-initials {
   font-size: calc(var(--av-size, 2rem) * 0.34);
   letter-spacing: 0;
   padding-right: calc(var(--av-size, 2rem) * 0.12);
 }
-.lp-av-grupo > .lp-av:last-child .lp-av-ini {
+.kl-avatar-group > .kl-avatar:last-child .kl-avatar-initials {
   padding-right: 0;
 }

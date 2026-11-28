@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Botao, CampoTexto, Form, FormSecao, useToast } from '../../../../src';
+import { Button, TextField, Form, FormSection, useToast } from '../../../../src';
 
 export default function Exemplo() {
   const toast = useToast();
@@ -13,17 +13,17 @@ export default function Exemplo() {
     await new Promise((ok) => setTimeout(ok, 1500));
     setSalvando(false);
     setAberto(false);
-    toast.ok('Categoria salva');
+    toast.success('Categoria salva');
   };
 
   return (
     <>
-      <Botao rotulo="Editar categoria" icone="pencil" aparencia="contorno" onClick={() => setAberto(true)} />
+      <Button label="Editar categoria" icon="pencil" appearance="outline" onClick={() => setAberto(true)} />
       {/* salvando: o Salvar gira e recusa o clique; o Cancelar fica desabilitado */}
-      <Form arranjo="modal" entidade="categoria" modo="editar" tamanho="pequeno" aberto={aberto} salvando={salvando} aoSalvar={salvar} aoCancelar={() => setAberto(false)}>
-        <FormSecao legenda="Categoria">
-          <CampoTexto className="lp-col-full" rotulo="Nome" obrigatorio valor={nome} aoMudar={setNome} />
-        </FormSecao>
+      <Form layout="modal" entity="categoria" mode="edit" size="small" open={aberto} saving={salvando} onSave={salvar} onCancel={() => setAberto(false)}>
+        <FormSection legend="Categoria">
+          <TextField className="kl-col-full" label="Nome" required value={nome} onChange={setNome} />
+        </FormSection>
       </Form>
     </>
   );

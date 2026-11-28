@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="acaoLinha"
       icone="pencil"
-      componente="AcaoLinha"
+      componente="RowAction"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.acaoLinha.textos.useDentroDaProp'))}</li>

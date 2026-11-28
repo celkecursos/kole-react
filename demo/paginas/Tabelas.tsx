@@ -2,16 +2,16 @@ import { useMemo, useState, type Key, type ReactNode } from 'react';
 import type { ChaveTexto } from '../i18n/tipos';
 import { useT, type TradutorDemo } from '../i18n/useT';
 import {
-  AcaoLinha,
-  Botao,
-  CabecalhoPagina,
-  Escolha,
-  Tabela,
-  valorDoCampo,
-  useConfirmacao,
+  RowAction,
+  Button,
+  PageHeader,
+  ChoiceGroup,
+  Table,
+  fieldValue,
+  useConfirm,
   useToast,
-  type Coluna,
-  type Ordenacao,
+  type Column,
+  type Sort,
 } from '../../src';
 import {
   TABELA_CATEGORIAS,
@@ -44,7 +44,7 @@ interface ConfigTabela<T> {
   /** Nome do registro no singular, para mensagens. */
   item: string;
   registros: T[];
-  colunas: Coluna<T>[];
+  colunas: Column<T>[];
   /** Texto que identifica o registro em toasts e confirmações. */
   descrever: (linha: T) => string;
   ordemInicial: string;
@@ -61,11 +61,11 @@ const CATEGORIAS = (t: TradutorDemo['t'], tc: TradutorDemo['tc']): ConfigTabela<
   descrever: (c) => tc(c.nome),
   ordemInicial: 'nome',
   colunas: [
-    { campo: 'codigo', rotulo: t('paginas.tabelas.textos.codigo'), ordenavel: true, largura: '6rem' },
-    { campo: 'nome', rotulo: t('paginas.tabelas.textos.categoria'), ordenavel: true, destaque: true, formato: (v) => tc(v as string) },
-    { campo: 'descricao', rotulo: t('paginas.tabelas.textos.descricao'), formato: (v) => tc(v as string) },
-    { campo: 'produtos', rotulo: t('paginas.tabelas.textos.produtos'), ordenavel: true, alinhamento: 'direita' },
-    { campo: 'ativa', rotulo: t('paginas.tabelas.textos.situacao'), formato: (v) => (v ? t('paginas.tabelas.textos.ativa') : t('paginas.tabelas.textos.inativa')), severidade: (c) => (c.ativa ? 'ok' : 'neutral') },
+    { field: 'codigo', label: t('paginas.tabelas.textos.codigo'), sortable: true, width: '6rem' },
+    { field: 'nome', label: t('paginas.tabelas.textos.categoria'), sortable: true, featured: true, format: (v) => tc(v as string) },
+    { field: 'descricao', label: t('paginas.tabelas.textos.descricao'), format: (v) => tc(v as string) },
+    { field: 'produtos', label: t('paginas.tabelas.textos.produtos'), sortable: true, align: 'right' },
+    { field: 'ativa', label: t('paginas.tabelas.textos.situacao'), format: (v) => (v ? t('paginas.tabelas.textos.ativa') : t('paginas.tabelas.textos.inativa')), severity: (c) => (c.ativa ? 'success' : 'neutral') },
   ],
 });
 
@@ -78,10 +78,10 @@ const PAGAMENTOS = (t: TradutorDemo['t'], tc: TradutorDemo['tc']): ConfigTabela<
   descrever: (f) => tc(f.nome),
   ordemInicial: 'nome',
   colunas: [
-    { campo: 'nome', rotulo: t('paginas.tabelas.textos.formaDePagamento2'), ordenavel: true, destaque: true, formato: (v) => tc(v as string) },
-    { campo: 'tipo', rotulo: t('paginas.tabelas.textos.tipo'), ordenavel: true, formato: (v) => tc(v as string), severidade: (f) => (f.tipo === 'À vista' ? 'ok' : 'info') },
-    { campo: 'taxa', rotulo: t('paginas.tabelas.textos.taxa'), ordenavel: true, alinhamento: 'direita', formato: (v) => `${PCT.format(v as number)}%` },
-    { campo: 'prazo', rotulo: t('paginas.tabelas.textos.recebimento'), ordenavel: true, alinhamento: 'direita', formato: (v) => (v ? t('paginas.tabelas.textos.vDias', { v: v as number }) : t('paginas.tabelas.textos.naHora')) },
+    { field: 'nome', label: t('paginas.tabelas.textos.formaDePagamento2'), sortable: true, featured: true, format: (v) => tc(v as string) },
+    { field: 'tipo', label: t('paginas.tabelas.textos.tipo'), sortable: true, format: (v) => tc(v as string), severity: (f) => (f.tipo === 'À vista' ? 'success' : 'info') },
+    { field: 'taxa', label: t('paginas.tabelas.textos.taxa'), sortable: true, align: 'right', format: (v) => `${PCT.format(v as number)}%` },
+    { field: 'prazo', label: t('paginas.tabelas.textos.recebimento'), sortable: true, align: 'right', format: (v) => (v ? t('paginas.tabelas.textos.vDias', { v: v as number }) : t('paginas.tabelas.textos.naHora')) },
   ],
 });
 
@@ -94,10 +94,10 @@ const ESTADOS = (t: TradutorDemo['t'], tc: TradutorDemo['tc']): ConfigTabela<Est
   descrever: (e) => e.nome,
   ordemInicial: 'sigla',
   colunas: [
-    { campo: 'sigla', rotulo: t('paginas.tabelas.textos.uf'), ordenavel: true, destaque: true, alinhamento: 'centro', largura: '5rem' },
-    { campo: 'nome', rotulo: t('paginas.tabelas.textos.nome'), ordenavel: true },
-    { campo: 'regiao', rotulo: t('paginas.tabelas.textos.regiao'), ordenavel: true, formato: (v) => tc(v as string) },
-    { campo: 'capital', rotulo: t('paginas.tabelas.textos.capital'), ordenavel: true },
+    { field: 'sigla', label: t('paginas.tabelas.textos.uf'), sortable: true, featured: true, align: 'center', width: '5rem' },
+    { field: 'nome', label: t('paginas.tabelas.textos.nome'), sortable: true },
+    { field: 'regiao', label: t('paginas.tabelas.textos.regiao'), sortable: true, format: (v) => tc(v as string) },
+    { field: 'capital', label: t('paginas.tabelas.textos.capital'), sortable: true },
   ],
 });
 
@@ -110,19 +110,19 @@ const CIDADES = (t: TradutorDemo['t']): ConfigTabela<Cidade> => ({
   descrever: (c) => `${c.nome}/${c.uf}`,
   ordemInicial: 'nome',
   colunas: [
-    { campo: 'nome', rotulo: t('paginas.tabelas.textos.cidade'), ordenavel: true, destaque: true },
-    { campo: 'uf', rotulo: t('paginas.tabelas.textos.uf'), ordenavel: true, alinhamento: 'centro', largura: '5rem' },
-    { campo: 'populacao', rotulo: t('paginas.tabelas.textos.populacao'), ordenavel: true, alinhamento: 'direita', formato: (v) => NUM.format(v as number) },
-    { campo: 'capital', rotulo: t('paginas.tabelas.textos.capital'), formato: (v) => (v ? t('paginas.tabelas.textos.sim') : t('paginas.tabelas.textos.nao')), severidade: (c) => (c.capital ? 'info' : 'neutral') },
+    { field: 'nome', label: t('paginas.tabelas.textos.cidade'), sortable: true, featured: true },
+    { field: 'uf', label: t('paginas.tabelas.textos.uf'), sortable: true, align: 'center', width: '5rem' },
+    { field: 'populacao', label: t('paginas.tabelas.textos.populacao'), sortable: true, align: 'right', format: (v) => NUM.format(v as number) },
+    { field: 'capital', label: t('paginas.tabelas.textos.capital'), format: (v) => (v ? t('paginas.tabelas.textos.sim') : t('paginas.tabelas.textos.nao')), severity: (c) => (c.capital ? 'info' : 'neutral') },
   ],
 });
 
 function ExemplosTabela<T extends { id: number }>({ config }: { config: ConfigTabela<T> }) {
   const { t, tc } = useT();
   const toast = useToast();
-  const confirmar = useConfirmacao();
+  const confirmar = useConfirm();
   const [registros, setRegistros] = useState(config.registros);
-  const [ordem, setOrdem] = useState<Ordenacao | null>({ campo: config.ordemInicial, direcao: 'asc' });
+  const [ordem, setOrdem] = useState<Sort | null>({ field: config.ordemInicial, direction: 'asc' });
   const [pagina, setPagina] = useState(1);
   const [tamanho, setTamanho] = useState(5);
   const [selUnica, setSelUnica] = useState<Key[]>([]);
@@ -132,27 +132,27 @@ function ExemplosTabela<T extends { id: number }>({ config }: { config: ConfigTa
   const ordenados = useMemo(() => {
     if (!ordem) return registros;
     return [...registros].sort((a, b) => {
-      const va = valorDoCampo(a, ordem.campo);
-      const vb = valorDoCampo(b, ordem.campo);
+      const va = fieldValue(a, ordem.field);
+      const vb = fieldValue(b, ordem.field);
       const r = typeof va === 'string' ? va.localeCompare(String(vb), 'pt-BR') : Number(va) - Number(vb);
-      return ordem.direcao === 'asc' ? r : -r;
+      return ordem.direction === 'asc' ? r : -r;
     });
   }, [registros, ordem]);
 
   const aoOrdenar = (campo: string) =>
-    setOrdem((o) => (o?.campo === campo ? { campo, direcao: o.direcao === 'asc' ? 'desc' : 'asc' } : { campo, direcao: 'asc' }));
+    setOrdem((o) => (o?.field === campo ? { field: campo, direction: o.direction === 'asc' ? 'desc' : 'asc' } : { field: campo, direction: 'asc' }));
 
   const excluir = async (linha: T) => {
     const ok = await confirmar({
-      titulo: t('paginas.tabelas.textos.excluirItem', { item: config.item }),
-      mensagem: t('paginas.tabelas.textos.valorSeraRemovidoDefinitivamente', { valor: config.descrever(linha) }),
-      severidade: 'err',
-      rotuloAceitar: tc('Excluir'),
-      iconeAceitar: 'trash-2',
+      title: t('paginas.tabelas.textos.excluirItem', { item: config.item }),
+      message: t('paginas.tabelas.textos.valorSeraRemovidoDefinitivamente', { valor: config.descrever(linha) }),
+      severity: 'danger',
+      acceptLabel: tc('Excluir'),
+      acceptIcon: 'trash-2',
     });
     if (!ok) return;
     setRegistros((l) => l.filter((x) => x.id !== linha.id));
-    toast.ok(t('paginas.tabelas.textos.registroExcluido'), config.descrever(linha));
+    toast.success(t('paginas.tabelas.textos.registroExcluido'), config.descrever(linha));
   };
 
   const selecionado = registros.find((r) => r.id === selUnica[0]);
@@ -160,26 +160,26 @@ function ExemplosTabela<T extends { id: number }>({ config }: { config: ConfigTa
   return (
     <>
       <Bloco titulo={t('paginas.tabelas.secoes.listradaOrdenacaoPaginacaoE')}>
-        <Tabela<T>
-          rotulo={tc(config.titulo)}
-          registros={ordenados.slice((pagina - 1) * tamanho, pagina * tamanho)}
-          colunas={config.colunas}
-          ordenacao={ordem}
-          aoOrdenar={aoOrdenar}
-          acoes={(l) => (
+        <Table<T>
+          label={tc(config.titulo)}
+          rows={ordenados.slice((pagina - 1) * tamanho, pagina * tamanho)}
+          columns={config.colunas}
+          sort={ordem}
+          onSort={aoOrdenar}
+          actions={(l) => (
             <>
-              <AcaoLinha icone="pencil" rotulo={t('paginas.tabelas.textos.editar')} severidade="destaque" onClick={() => toast.info(t('paginas.tabelas.textos.editar'), config.descrever(l))} />
-              <AcaoLinha icone="trash-2" rotulo={t('paginas.tabelas.textos.excluir')} severidade="err" onClick={() => excluir(l)} />
+              <RowAction icon="pencil" label={t('paginas.tabelas.textos.editar')} severity="accent" onClick={() => toast.info(t('paginas.tabelas.textos.editar'), config.descrever(l))} />
+              <RowAction icon="trash-2" label={t('paginas.tabelas.textos.excluir')} severity="danger" onClick={() => excluir(l)} />
             </>
           )}
-          vazioAcoes={<Botao rotulo={t('paginas.tabelas.textos.restaurarRegistros')} severidade="secundario" onClick={() => setRegistros(config.registros)} />}
-          paginacao={{
+          emptyActions={<Button label={t('paginas.tabelas.textos.restaurarRegistros')} severity="secondary" onClick={() => setRegistros(config.registros)} />}
+          pagination={{
             total: ordenados.length,
-            pagina,
-            tamanho,
-            tamanhoOpcoes: [5, 10, 20],
-            aoMudarPagina: setPagina,
-            aoMudarTamanho: (t) => {
+            page: pagina,
+            size: tamanho,
+            optionsSize: [5, 10, 20],
+            onPageChange: setPagina,
+            onSizeChange: (t) => {
               setTamanho(t);
               setPagina(1);
             },
@@ -188,59 +188,59 @@ function ExemplosTabela<T extends { id: number }>({ config }: { config: ConfigTa
       </Bloco>
 
       <Bloco titulo={t('paginas.tabelas.secoes.gradeSelecaoUnica')}>
-        <Tabela<T>
-          aparencia="grade"
-          rotulo={t('paginas.tabelas.textos.tituloSelecaoUnica', { titulo: config.titulo })}
-          registros={ordenados.slice(0, 5)}
-          colunas={config.colunas}
-          selecao="unica"
-          selecionados={selUnica}
-          aoMudarSelecao={setSelUnica}
+        <Table<T>
+          appearance="grid"
+          label={t('paginas.tabelas.textos.tituloSelecaoUnica', { titulo: config.titulo })}
+          rows={ordenados.slice(0, 5)}
+          columns={config.colunas}
+          selection="single"
+          selected={selUnica}
+          onSelectionChange={setSelUnica}
         />
         <span>{t('paginas.tabelas.textos.selecionado')}{selecionado ? config.descrever(selecionado) : 'nenhum'}</span>
       </Bloco>
 
       <Bloco titulo={t('paginas.tabelas.secoes.selecaoMultiplaELinha')}>
-        <Tabela<T>
-          rotulo={t('paginas.tabelas.textos.tituloSelecaoMultipla', { titulo: config.titulo })}
-          registros={ordenados.slice(0, 5)}
-          colunas={config.colunas}
-          selecao="multipla"
-          selecionados={selMultipla}
-          aoMudarSelecao={setSelMultipla}
+        <Table<T>
+          label={t('paginas.tabelas.textos.tituloSelecaoMultipla', { titulo: config.titulo })}
+          rows={ordenados.slice(0, 5)}
+          columns={config.colunas}
+          selection="multiple"
+          selected={selMultipla}
+          onSelectionChange={setSelMultipla}
         />
         <span>{t('paginas.tabelas.textos.nSelecionadoS', { n: selMultipla.length })}</span>
-        <Tabela<T>
-          rotulo={t('paginas.tabelas.textos.tituloLinhaClicavel', { titulo: config.titulo })}
-          registros={ordenados.slice(0, 3)}
-          colunas={config.colunas}
-          aoClicarLinha={(l) => toast.info(t('paginas.tabelas.textos.linhaClicada'), config.descrever(l))}
+        <Table<T>
+          label={t('paginas.tabelas.textos.tituloLinhaClicavel', { titulo: config.titulo })}
+          rows={ordenados.slice(0, 3)}
+          columns={config.colunas}
+          onRowClick={(l) => toast.info(t('paginas.tabelas.textos.linhaClicada'), config.descrever(l))}
         />
       </Bloco>
 
       <Bloco titulo={t('paginas.tabelas.secoes.estados')}>
-        <Escolha
-          rotulo={t('paginas.tabelas.textos.estadoDaTabela')}
-          valor={estado}
-          aoMudar={setEstado}
-          opcoes={[
-            { valor: 'carregando', rotulo: t('paginas.tabelas.textos.carregando') },
-            { valor: 'atualizando', rotulo: t('paginas.tabelas.textos.atualizando') },
-            { valor: 'erro', rotulo: t('paginas.tabelas.textos.erro') },
-            { valor: 'vazio', rotulo: t('paginas.tabelas.textos.vazio') },
+        <ChoiceGroup
+          label={t('paginas.tabelas.textos.estadoDaTabela')}
+          value={estado}
+          onChange={setEstado}
+          options={[
+            { value: 'carregando', label: t('paginas.tabelas.textos.carregando') },
+            { value: 'atualizando', label: t('paginas.tabelas.textos.atualizando') },
+            { value: 'erro', label: t('paginas.tabelas.textos.erro') },
+            { value: 'vazio', label: t('paginas.tabelas.textos.vazio') },
           ]}
         />
-        <Tabela<T>
-          rotulo={`${tc(config.titulo)} (${estado})`}
-          registros={estado === 'vazio' ? [] : ordenados.slice(0, 5)}
-          colunas={config.colunas}
-          carregando={estado === 'carregando'}
-          atualizando={estado === 'atualizando'}
-          erro={estado === 'erro'}
-          aoRecarregar={() => setEstado('atualizando')}
-          vazioTitulo={t('paginas.tabelas.textos.nenhumRegistroCadastrado')}
-          vazioDescricao={t('paginas.tabelas.textos.cadastreOPrimeiroRegistro')}
-          vazioAcoes={<Botao rotulo={t('paginas.tabelas.textos.cadastrar')} icone="plus" onClick={() => toast.info(t('paginas.tabelas.textos.cadastrar'))} />}
+        <Table<T>
+          label={`${tc(config.titulo)} (${estado})`}
+          rows={estado === 'vazio' ? [] : ordenados.slice(0, 5)}
+          columns={config.colunas}
+          loading={estado === 'carregando'}
+          refreshing={estado === 'atualizando'}
+          error={estado === 'erro'}
+          onReload={() => setEstado('atualizando')}
+          emptyTitle={t('paginas.tabelas.textos.nenhumRegistroCadastrado')}
+          emptyDescription={t('paginas.tabelas.textos.cadastreOPrimeiroRegistro')}
+          emptyActions={<Button label={t('paginas.tabelas.textos.cadastrar')} icon="plus" onClick={() => toast.info(t('paginas.tabelas.textos.cadastrar'))} />}
         />
       </Bloco>
     </>
@@ -254,11 +254,11 @@ export function PaginaTabelas({ tabela }: { tabela: string }) {
 
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina
-        titulo={t(config.chaveTitulo)}
-        trilha
-        icone={config.icone}
-        acoes={<Botao rotulo={t('paginas.tabelas.textos.adicionar')} icone="plus" onClick={() => toast.info(t('paginas.tabelas.textos.adicionarItem', { item: config.item }))} />}
+      <PageHeader
+        title={t(config.chaveTitulo)}
+        breadcrumb
+        icon={config.icone}
+        actions={<Button label={t('paginas.tabelas.textos.adicionar')} icon="plus" onClick={() => toast.info(t('paginas.tabelas.textos.adicionarItem', { item: config.item }))} />}
       />
       {/* `key` reinicia o estado ao trocar de tabela. */}
       <ExemplosTabela key={tabela} config={config as unknown as ConfigTabela<{ id: number }>} />

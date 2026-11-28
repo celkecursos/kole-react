@@ -1,29 +1,29 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import {
-  Botao,
-  CabecalhoPagina,
-  CampoData,
-  CampoMarcacao,
-  CampoSelect,
-  CampoSelectMultiplo,
-  CampoTextarea,
-  CampoTexto,
+  Button,
+  PageHeader,
+  DateField,
+  CheckboxField,
+  SelectField,
+  MultiSelectField,
+  TextareaField,
+  TextField,
   Card,
-  CartaoKanban,
-  Dialogo,
-  Escolha,
-  GrupoAvatares,
+  KanbanCard,
+  Dialog,
+  ChoiceGroup,
+  AvatarGroup,
   Kanban,
-  ListaCards,
-  PRIORIDADES,
-  Progresso,
-  Vazio,
-  normalizar,
-  tempoRelativo,
-  useConfirmacao,
+  CardList,
+  PRIORITIES,
+  Progress,
+  EmptyState,
+  normalize,
+  relativeTime,
+  useConfirm,
   useToast,
-  type CorKanban,
-  type Prioridade,
+  type KanbanColor,
+  type Priority,
 } from '../../../src';
 import {
   ETIQUETAS,
@@ -41,19 +41,19 @@ import {
 import './apps.css';
 import { useT, type TradutorDemo } from '../../i18n/useT';
 
-const OPCOES_PRIORIDADE = (Object.keys(PRIORIDADES) as Prioridade[]).map((p) => ({ valor: p, rotulo: PRIORIDADES[p].rotulo }));
-const OPCOES_PESSOAS = PESSOAS.map((p) => ({ valor: p.id, rotulo: p.nome }));
-const OPCOES_ETIQUETAS = ETIQUETAS.map((e) => ({ valor: e.id, rotulo: e.rotulo }));
-const CORES_QUADRO = (t: TradutorDemo['t']): { valor: CorKanban; rotulo: string }[] => ([
-  { valor: 'pri', rotulo: t('paginas.kanban.textos.azul') },
-  { valor: 'graf-3', rotulo: t('paginas.kanban.textos.verde') },
-  { valor: 'graf-2', rotulo: t('paginas.kanban.textos.laranja') },
-  { valor: 'graf-4', rotulo: t('paginas.kanban.textos.roxo') },
-  { valor: 'graf-5', rotulo: t('paginas.kanban.textos.rosa') },
+const OPCOES_PRIORIDADE = (Object.keys(PRIORITIES) as Priority[]).map((p) => ({ value: p, label: PRIORITIES[p].label }));
+const OPCOES_PESSOAS = PESSOAS.map((p) => ({ value: p.id, label: p.name }));
+const OPCOES_ETIQUETAS = ETIQUETAS.map((e) => ({ value: e.id, label: e.label }));
+const CORES_QUADRO = (t: TradutorDemo['t']): { value: KanbanColor; label: string }[] => ([
+  { value: 'primary', label: t('paginas.kanban.textos.azul') },
+  { value: 'chart-3', label: t('paginas.kanban.textos.verde') },
+  { value: 'chart-2', label: t('paginas.kanban.textos.laranja') },
+  { value: 'chart-4', label: t('paginas.kanban.textos.roxo') },
+  { value: 'chart-5', label: t('paginas.kanban.textos.rosa') },
 ]);
 
-const contarCartoes = (q: QuadroDemo) => q.colunas.reduce((n, c) => n + c.itens.length, 0);
-const concluidos = (q: QuadroDemo) => q.colunas.find((c) => c.id === q.colunaConcluida)?.itens.length ?? 0;
+const contarCartoes = (q: QuadroDemo) => q.colunas.reduce((n, c) => n + c.items.length, 0);
+const concluidos = (q: QuadroDemo) => q.colunas.find((c) => c.id === q.colunaConcluida)?.items.length ?? 0;
 const novoId = (prefixo: string) => `${prefixo}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 
 /** Listagem (/apps/kanban) e quadro (/apps/kanban/<id>), com os quadros guardados aqui enquanto a demo está aberta. */
@@ -81,10 +81,10 @@ export function PaginaKanban({ rota, navegar }: { rota: string; navegar: (rota: 
   if (!quadro)
     return (
       <div className="demo-pilha">
-        <CabecalhoPagina titulo={t('paginas.kanban.textos.naoEncontrado')} icone="square-kanban" />
-        <Vazio titulo={t('paginas.kanban.textos.naoEncontrado')} descricao={t('paginas.kanban.textos.oQuadroQueVoce')} icone="square-kanban">
-          <Botao rotulo={t('paginas.kanban.textos.voltarParaOsQuadros')} icone="arrow-left" onClick={() => navegar('/apps/kanban')} />
-        </Vazio>
+        <PageHeader title={t('paginas.kanban.textos.naoEncontrado')} icon="square-kanban" />
+        <EmptyState title={t('paginas.kanban.textos.naoEncontrado')} description={t('paginas.kanban.textos.oQuadroQueVoce')} icon="square-kanban">
+          <Button label={t('paginas.kanban.textos.voltarParaOsQuadros')} icon="arrow-left" onClick={() => navegar('/apps/kanban')} />
+        </EmptyState>
       </div>
     );
 
@@ -107,8 +107,8 @@ function ListaQuadros({
   const { t, idioma, tc } = useT();
   const [busca, setBusca] = useState('');
   const [criando, setCriando] = useState(false);
-  const termo = normalizar(busca);
-  const achados = quadros.filter((q) => !termo || normalizar(`${tc(q.nome)} ${tc(q.descricao)}`).includes(termo));
+  const termo = normalize(busca);
+  const achados = quadros.filter((q) => !termo || normalize(`${tc(q.nome)} ${tc(q.descricao)}`).includes(termo));
   const favoritos = achados.filter((q) => q.favorito);
 
   const card = (q: QuadroDemo) => {
@@ -116,28 +116,28 @@ function ListaQuadros({
     const feitos = concluidos(q);
     return (
       <Card
-        className={`demo-quadro lp-kb-cor--${q.cor}`}
-        aoClicar={() => abrir(q)}
+        className={`demo-quadro kl-kanban-color--${q.cor}`}
+        onClick={() => abrir(q)}
         aria-label={t('paginas.kanban.textos.abrirOQuadroNome', { nome: q.nome })}
-        titulo={tc(q.nome)}
-        subtitulo={tc(q.descricao)}
-        ferramentas={
-          <Botao
-            icone="star"
-            aparencia="texto"
-            severidade={q.favorito ? 'destaque' : 'secundario'}
-            tamanho="pequeno"
-            pressionado={q.favorito}
+        title={tc(q.nome)}
+        subtitle={tc(q.descricao)}
+        tools={
+          <Button
+            icon="star"
+            appearance="text"
+            severity={q.favorito ? 'accent' : 'secondary'}
+            size="small"
+            pressed={q.favorito}
             aria-label={q.favorito ? t('paginas.kanban.textos.tirarNomeDosFavoritos', { nome: q.nome }) : t('paginas.kanban.textos.favoritarNome', { nome: q.nome })}
-            dica={q.favorito ? t('paginas.kanban.textos.tirarDosFavoritos') : t('paginas.kanban.textos.favoritar')}
+            tooltip={q.favorito ? t('paginas.kanban.textos.tirarDosFavoritos') : t('paginas.kanban.textos.favoritar')}
             className={q.favorito ? 'demo-favorito is-favorito' : 'demo-favorito'}
             onClick={() => alternarFavorito(q.id)}
           />
         }
-        rodape={
+        footer={
           <div className="demo-quadro-rodape">
-            <GrupoAvatares pessoas={pessoas(q.membros)} rotulo={t('paginas.kanban.textos.membros')} />
-            <small>{t('paginas.kanban.textos.atualizado')}{tempoRelativo(q.atualizado, undefined, idioma)}</small>
+            <AvatarGroup people={pessoas(q.membros)} label={t('paginas.kanban.textos.membros')} />
+            <small>{t('paginas.kanban.textos.atualizado')}{relativeTime(q.atualizado, undefined, idioma)}</small>
           </div>
         }
       >
@@ -150,7 +150,7 @@ function ListaQuadros({
           </span>
         </div>
         {total > 0 && q.colunaConcluida && (
-          <Progresso valor={feitos} max={total} altura="sm" mostrarValor="fim" cor="ok" rotulo={t('paginas.kanban.textos.concluidosEmNome', { nome: q.nome })} />
+          <Progress value={feitos} max={total} height="sm" showValue="end" color="success" label={t('paginas.kanban.textos.concluidosEmNome', { nome: q.nome })} />
         )}
       </Card>
     );
@@ -158,32 +158,32 @@ function ListaQuadros({
 
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina
-        titulo={t('paginas.kanban.titulo')}
-        icone="square-kanban"
-        trilha
-        acoes={<Botao rotulo={t('paginas.kanban.textos.criarQuadro')} icone="plus" onClick={() => setCriando(true)} />}
-      >{t('paginas.kanban.textos.organizeProjetosETarefas')}</CabecalhoPagina>
+      <PageHeader
+        title={t('paginas.kanban.titulo')}
+        icon="square-kanban"
+        breadcrumb
+        actions={<Button label={t('paginas.kanban.textos.criarQuadro')} icon="plus" onClick={() => setCriando(true)} />}
+      >{t('paginas.kanban.textos.organizeProjetosETarefas')}</PageHeader>
       <div className="demo-apps-barra">
-        <CampoTexto icone="search" placeholder={t('paginas.kanban.textos.buscarQuadro')} aria-label={t('paginas.kanban.textos.buscarQuadro')} valor={busca} aoMudar={setBusca} />
+        <TextField icon="search" placeholder={t('paginas.kanban.textos.buscarQuadro')} aria-label={t('paginas.kanban.textos.buscarQuadro')} value={busca} onChange={setBusca} />
       </div>
       {favoritos.length > 0 && (
         <section className="demo-apps-secao" aria-labelledby="quadros-favoritos">
           <h2 id="quadros-favoritos" className="demo-apps-secao-titulo">{t('paginas.kanban.textos.favoritos')}</h2>
-          <ListaCards itens={favoritos} card={card} chave={(q) => q.id} larguraMin="17rem" rotulo={t('paginas.kanban.textos.quadrosFavoritos')} />
+          <CardList items={favoritos} card={card} getKey={(q) => q.id} minWidth="17rem" label={t('paginas.kanban.textos.quadrosFavoritos')} />
         </section>
       )}
       <section className="demo-apps-secao" aria-labelledby="quadros-todos">
         <h2 id="quadros-todos" className="demo-apps-secao-titulo">{t('paginas.kanban.textos.todosOsQuadros')}</h2>
-        <ListaCards
-          itens={achados}
+        <CardList
+          items={achados}
           card={card}
-          chave={(q) => q.id}
-          larguraMin="17rem"
-          rotulo={t('paginas.kanban.textos.todosOsQuadros')}
-          vazioTitulo={busca ? t('paginas.kanban.textos.nenhumQuadroEncontrado') : t('paginas.kanban.textos.nenhumQuadroAinda')}
-          vazioDescricao={busca ? t('paginas.kanban.textos.tenteOutraBusca') : t('paginas.kanban.textos.crieOPrimeiroQuadro')}
-          vazioIcone="square-kanban"
+          getKey={(q) => q.id}
+          minWidth="17rem"
+          label={t('paginas.kanban.textos.todosOsQuadros')}
+          emptyTitle={busca ? t('paginas.kanban.textos.nenhumQuadroEncontrado') : t('paginas.kanban.textos.nenhumQuadroAinda')}
+          emptyDescription={busca ? t('paginas.kanban.textos.tenteOutraBusca') : t('paginas.kanban.textos.crieOPrimeiroQuadro')}
+          emptyIcon="square-kanban"
         />
       </section>
       <DialogoNovoQuadro aberto={criando} aoFechar={() => setCriando(false)} aoCriar={criar} />
@@ -195,7 +195,7 @@ function DialogoNovoQuadro({ aberto, aoFechar, aoCriar }: { aberto: boolean; aoF
   const { t, tc } = useT();
   const [nome, setNome] = useState('');
   const [descricao, setDescricao] = useState('');
-  const [cor, setCor] = useState<CorKanban>('pri');
+  const [cor, setCor] = useState<KanbanColor>('primary');
   const [modelo, setModelo] = useState<'basico' | 'vazio'>('basico');
   const [erro, setErro] = useState('');
   const fechar = () => {
@@ -209,9 +209,9 @@ function DialogoNovoQuadro({ aberto, aoFechar, aoCriar }: { aberto: boolean; aoF
     const colunas: ColunaDemo[] =
       modelo === 'basico'
         ? [
-            { id: novoId('col'), titulo: t('paginas.kanban.textos.aFazer'), cor: 'neutro', itens: [] },
-            { id: novoId('col'), titulo: t('paginas.kanban.textos.emAndamento'), cor: 'info', itens: [] },
-            { id: 'feito', titulo: t('paginas.kanban.textos.concluido'), cor: 'ok', itens: [] },
+            { id: novoId('col'), title: t('paginas.kanban.textos.aFazer'), color: 'neutral', items: [] },
+            { id: novoId('col'), title: t('paginas.kanban.textos.emAndamento'), color: 'info', items: [] },
+            { id: 'feito', title: t('paginas.kanban.textos.concluido'), color: 'success', items: [] },
           ]
         : [];
     aoCriar({
@@ -228,34 +228,34 @@ function DialogoNovoQuadro({ aberto, aoFechar, aoCriar }: { aberto: boolean; aoF
     fechar();
   };
   return (
-    <Dialogo
-      aberto={aberto}
-      aoFechar={fechar}
-      titulo={t('paginas.kanban.textos.criarQuadro')}
-      icone="square-kanban"
-      rodape={
+    <Dialog
+      open={aberto}
+      onClose={fechar}
+      title={t('paginas.kanban.textos.criarQuadro')}
+      icon="square-kanban"
+      footer={
         <>
-          <Botao rotulo={t('paginas.kanban.textos.cancelar')} aparencia="contorno" severidade="secundario" onClick={fechar} />
-          <Botao rotulo={t('paginas.kanban.textos.criarQuadro')} icone="plus" onClick={criar} />
+          <Button label={t('paginas.kanban.textos.cancelar')} appearance="outline" severity="secondary" onClick={fechar} />
+          <Button label={t('paginas.kanban.textos.criarQuadro')} icon="plus" onClick={criar} />
         </>
       }
     >
       <div className="demo-apps-form">
-        <CampoTexto rotulo={t('paginas.kanban.textos.nome')} obrigatorio valor={nome} aoMudar={(v) => (setNome(v), setErro(''))} erro={erro} autoFocus />
-        <CampoTextarea rotulo={t('paginas.kanban.textos.descricao')} valor={descricao} aoMudar={setDescricao} rows={2} />
-        <CampoSelect rotulo={t('paginas.kanban.textos.cor')} opcoes={CORES_QUADRO(t)} valor={cor} aoMudar={(v) => v && setCor(v)} />
-        <Escolha
-          rotulo={t('paginas.kanban.textos.colunas')}
-          opcoes={[
-            { valor: 'basico', rotulo: t('paginas.kanban.textos.aFazerEmAndamento') },
-            { valor: 'vazio', rotulo: t('paginas.kanban.textos.comecarSemColunas') },
+        <TextField label={t('paginas.kanban.textos.nome')} required value={nome} onChange={(v) => (setNome(v), setErro(''))} error={erro} autoFocus />
+        <TextareaField label={t('paginas.kanban.textos.descricao')} value={descricao} onChange={setDescricao} rows={2} />
+        <SelectField label={t('paginas.kanban.textos.cor')} options={CORES_QUADRO(t)} value={cor} onChange={(v) => v && setCor(v)} />
+        <ChoiceGroup
+          label={t('paginas.kanban.textos.colunas')}
+          options={[
+            { value: 'basico', label: t('paginas.kanban.textos.aFazerEmAndamento') },
+            { value: 'vazio', label: t('paginas.kanban.textos.comecarSemColunas') },
           ]}
-          valor={modelo}
-          aoMudar={(v) => setModelo(v as 'basico' | 'vazio')}
-          aparencia="radio"
+          value={modelo}
+          onChange={(v) => setModelo(v as 'basico' | 'vazio')}
+          appearance="radio"
         />
       </div>
-    </Dialogo>
+    </Dialog>
   );
 }
 
@@ -272,20 +272,20 @@ function PaginaQuadro({
 }) {
   const { t, tc } = useT();
   const toast = useToast();
-  const confirmar = useConfirmacao();
+  const confirmar = useConfirm();
   const [busca, setBusca] = useState('');
   const [filtroEtiquetas, setFiltroEtiquetas] = useState<string[]>([]);
   const [filtroPessoas, setFiltroPessoas] = useState<string[]>([]);
-  const [filtroPrioridades, setFiltroPrioridades] = useState<Prioridade[]>([]);
+  const [filtroPrioridades, setFiltroPrioridades] = useState<Priority[]>([]);
   // cartão aberto no detalhe: id existente, ou { coluna } para um novo
   const [aberto, setAberto] = useState<{ id?: string; coluna: string } | null>(null);
 
   const temFiltro = !!(busca || filtroEtiquetas.length || filtroPessoas.length || filtroPrioridades.length);
-  const termo = normalizar(busca);
+  const termo = normalize(busca);
   const filtro = useMemo(() => {
     if (!temFiltro) return undefined;
     return (c: CartaoDemo) =>
-      (!termo || normalizar(`${tc(c.titulo)} ${tc(c.descricao) ?? ''} ${c.negocio?.empresa ?? ''}`).includes(termo)) &&
+      (!termo || normalize(`${tc(c.titulo)} ${tc(c.descricao) ?? ''} ${c.negocio?.empresa ?? ''}`).includes(termo)) &&
       (!filtroEtiquetas.length || filtroEtiquetas.some((e) => c.etiquetas.includes(e))) &&
       (!filtroPessoas.length || filtroPessoas.some((p) => c.responsaveis.includes(p))) &&
       (!filtroPrioridades.length || (!!c.prioridade && filtroPrioridades.includes(c.prioridade)));
@@ -299,107 +299,107 @@ function PaginaQuadro({
 
   const colunas = quadro.colunas;
   // títulos das colunas de exemplo no idioma; ao mudar, volta o título guardado (o que a pessoa digitou fica como está)
-  const colunasNoIdioma = useMemo(() => colunas.map((c) => ({ ...c, titulo: tc(c.titulo) })), [colunas, tc]);
-  const tituloGuardado = (cs: ColunaDemo[]) => cs.map((c) => ({ ...c, titulo: colunas.find((o) => o.id === c.id)?.titulo ?? c.titulo }));
+  const colunasNoIdioma = useMemo(() => colunas.map((c) => ({ ...c, title: tc(c.title) })), [colunas, tc]);
+  const tituloGuardado = (cs: ColunaDemo[]) => cs.map((c) => ({ ...c, title: colunas.find((o) => o.id === c.id)?.title ?? c.title }));
   const mudarColunas = (f: (cs: ColunaDemo[]) => ColunaDemo[]) => alterar((q) => ({ ...q, colunas: f(q.colunas) }));
-  const colunaDe = (id: string) => colunas.find((c) => c.itens.some((i) => i.id === id));
-  const cartaoAberto = aberto?.id ? colunas.flatMap((c) => c.itens).find((i) => i.id === aberto.id) : undefined;
+  const colunaDe = (id: string) => colunas.find((c) => c.items.some((i) => i.id === id));
+  const cartaoAberto = aberto?.id ? colunas.flatMap((c) => c.items).find((i) => i.id === aberto.id) : undefined;
 
   const salvarCartao = (c: CartaoDemo, colunaId: string) => {
     mudarColunas((cs) => {
-      const semEle = cs.map((col) => ({ ...col, itens: col.itens.filter((i) => i.id !== c.id) }));
-      const daqui = cs.find((col) => col.itens.some((i) => i.id === c.id));
+      const semEle = cs.map((col) => ({ ...col, items: col.items.filter((i) => i.id !== c.id) }));
+      const daqui = cs.find((col) => col.items.some((i) => i.id === c.id));
       return semEle.map((col) => {
         if (col.id !== colunaId) return col;
         // na mesma coluna, fica no lugar; em outra, vai para o fim
         if (daqui?.id === colunaId) {
-          const i = daqui.itens.findIndex((x) => x.id === c.id);
-          const itens = [...col.itens];
+          const i = daqui.items.findIndex((x) => x.id === c.id);
+          const itens = [...col.items];
           itens.splice(i, 0, c);
-          return { ...col, itens };
+          return { ...col, items: itens };
         }
-        return { ...col, itens: [...col.itens, c] };
+        return { ...col, items: [...col.items, c] };
       });
     });
-    toast.ok(aberto?.id ? t('paginas.kanban.textos.cartaoSalvo') : t('paginas.kanban.textos.cartaoCriado'));
+    toast.success(aberto?.id ? t('paginas.kanban.textos.cartaoSalvo') : t('paginas.kanban.textos.cartaoCriado'));
     setAberto(null);
   };
 
   const excluirCartao = async (c: CartaoDemo) => {
-    if (!(await confirmar.remover({ titulo: t('paginas.kanban.textos.excluirOCartao'), mensagem: t('paginas.kanban.textos.tituloSeraExcluido', { titulo: c.titulo }), rotuloAceitar: tc('Excluir') }))) return;
-    mudarColunas((cs) => cs.map((col) => ({ ...col, itens: col.itens.filter((i) => i.id !== c.id) })));
+    if (!(await confirmar.remove({ title: t('paginas.kanban.textos.excluirOCartao'), message: t('paginas.kanban.textos.tituloSeraExcluido', { titulo: c.titulo }), acceptLabel: tc('Excluir') }))) return;
+    mudarColunas((cs) => cs.map((col) => ({ ...col, items: col.items.filter((i) => i.id !== c.id) })));
     setAberto(null);
-    toast.ok(t('paginas.kanban.textos.cartaoExcluido'));
+    toast.success(t('paginas.kanban.textos.cartaoExcluido'));
   };
 
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina
-        titulo={tc(quadro.nome)}
-        icone="square-kanban"
-        trilha
-        acoes={
+      <PageHeader
+        title={tc(quadro.nome)}
+        icon="square-kanban"
+        breadcrumb
+        actions={
           <div className="demo-apps-acoes">
-            <GrupoAvatares pessoas={pessoas(quadro.membros)} rotulo={t('paginas.kanban.textos.membros')} max={4} tamanho="2rem" />
-            <Botao
-              icone="star"
-              aparencia="contorno"
-              severidade={quadro.favorito ? 'destaque' : 'secundario'}
-              pressionado={quadro.favorito}
+            <AvatarGroup people={pessoas(quadro.membros)} label={t('paginas.kanban.textos.membros')} max={4} size="2rem" />
+            <Button
+              icon="star"
+              appearance="outline"
+              severity={quadro.favorito ? 'accent' : 'secondary'}
+              pressed={quadro.favorito}
               aria-label={quadro.favorito ? t('paginas.kanban.textos.tirarDosFavoritos') : t('paginas.kanban.textos.favoritar')}
-              dica={quadro.favorito ? t('paginas.kanban.textos.tirarDosFavoritos') : t('paginas.kanban.textos.favoritar')}
+              tooltip={quadro.favorito ? t('paginas.kanban.textos.tirarDosFavoritos') : t('paginas.kanban.textos.favoritar')}
               className={quadro.favorito ? 'demo-favorito is-favorito' : 'demo-favorito'}
               onClick={alternarFavorito}
             />
-            {colunas.length > 0 && <Botao rotulo={t('paginas.kanban.textos.novoCartao')} icone="plus" onClick={() => setAberto({ coluna: colunas[0].id })} />}
+            {colunas.length > 0 && <Button label={t('paginas.kanban.textos.novoCartao')} icon="plus" onClick={() => setAberto({ coluna: colunas[0].id })} />}
           </div>
         }
       >
         {tc(quadro.descricao)}
-      </CabecalhoPagina>
+      </PageHeader>
 
       {colunas.length > 0 && (
         <div className="demo-apps-filtros" role="search" aria-label={t('paginas.kanban.textos.filtrarCartoes')}>
-          <CampoTexto icone="search" placeholder={t('paginas.kanban.textos.buscarCartoes')} aria-label={t('paginas.kanban.textos.buscarCartoes')} valor={busca} aoMudar={setBusca} />
-          <CampoSelectMultiplo placeholder={t('paginas.kanban.textos.etiquetas')} aria-label={t('paginas.kanban.textos.etiquetas')} opcoes={OPCOES_ETIQUETAS} valor={filtroEtiquetas} aoMudar={setFiltroEtiquetas} />
-          <CampoSelectMultiplo placeholder={t('paginas.kanban.textos.responsaveis')} aria-label={t('paginas.kanban.textos.responsaveis')} opcoes={OPCOES_PESSOAS} valor={filtroPessoas} aoMudar={setFiltroPessoas} />
-          <CampoSelectMultiplo placeholder={t('paginas.kanban.textos.prioridade')} aria-label={t('paginas.kanban.textos.prioridade')} opcoes={OPCOES_PRIORIDADE} valor={filtroPrioridades} aoMudar={setFiltroPrioridades} />
-          {temFiltro && <Botao rotulo={t('paginas.kanban.textos.limpar')} icone="funnel-x" aparencia="texto" severidade="secundario" onClick={limpar} />}
+          <TextField icon="search" placeholder={t('paginas.kanban.textos.buscarCartoes')} aria-label={t('paginas.kanban.textos.buscarCartoes')} value={busca} onChange={setBusca} />
+          <MultiSelectField placeholder={t('paginas.kanban.textos.etiquetas')} aria-label={t('paginas.kanban.textos.etiquetas')} options={OPCOES_ETIQUETAS} value={filtroEtiquetas} onChange={setFiltroEtiquetas} />
+          <MultiSelectField placeholder={t('paginas.kanban.textos.responsaveis')} aria-label={t('paginas.kanban.textos.responsaveis')} options={OPCOES_PESSOAS} value={filtroPessoas} onChange={setFiltroPessoas} />
+          <MultiSelectField placeholder={t('paginas.kanban.textos.prioridade')} aria-label={t('paginas.kanban.textos.prioridade')} options={OPCOES_PRIORIDADE} value={filtroPrioridades} onChange={setFiltroPrioridades} />
+          {temFiltro && <Button label={t('paginas.kanban.textos.limpar')} icon="funnel-x" appearance="text" severity="secondary" onClick={limpar} />}
         </div>
       )}
 
       <Kanban<CartaoDemo, ColunaDemo>
-        rotulo={t('paginas.kanban.textos.quadroNome', { nome: quadro.nome })}
-        colunas={colunasNoIdioma}
-        aoMudar={(cs) => mudarColunas(() => tituloGuardado(cs))}
-        aoSoltar={({ item, para, de }) => {
-          if (para.coluna !== de.coluna) toast.info(t('paginas.kanban.textos.tituloFoiParaTitulo2', { titulo: item.titulo, titulo2: tc(colunas.find((c) => c.id === para.coluna)?.titulo) ?? '' }));
+        label={t('paginas.kanban.textos.quadroNome', { nome: quadro.nome })}
+        columns={colunasNoIdioma}
+        onChange={(cs) => mudarColunas(() => tituloGuardado(cs))}
+        onDrop={({ item, to: para, from: de }) => {
+          if (para.column !== de.column) toast.info(t('paginas.kanban.textos.tituloFoiParaTitulo2', { titulo: item.titulo, titulo2: tc(colunas.find((c) => c.id === para.column)?.title) ?? '' }));
         }}
-        aoSoltarColuna={() => toast.info(t('paginas.kanban.textos.ordemDasColunasSalva'))}
-        filtro={filtro}
-        nomeItem={(c) => c.titulo}
-        renderCartao={(c, alca) => (
+        onColumnDrop={() => toast.info(t('paginas.kanban.textos.ordemDasColunasSalva'))}
+        filter={filtro}
+        itemName={(c) => c.titulo}
+        renderCard={(c, alca) => (
           <CartaoQuadro cartao={c} alca={alca} concluido={colunaDe(c.id)?.id === quadro.colunaConcluida} abrir={() => setAberto({ id: c.id, coluna: colunaDe(c.id)!.id })} />
         )}
-        aoAdicionarCartao={(colunaId, titulo) =>
-          mudarColunas((cs) => cs.map((c) => (c.id === colunaId ? { ...c, itens: [...c.itens, { id: novoId('c'), titulo, etiquetas: [], responsaveis: [], subtarefas: [], comentarios: [] }] } : c)))
+        onCardAdd={(colunaId, titulo) =>
+          mudarColunas((cs) => cs.map((c) => (c.id === colunaId ? { ...c, items: [...c.items, { id: novoId('c'), titulo, etiquetas: [], responsaveis: [], subtarefas: [], comentarios: [] }] } : c)))
         }
-        aoAdicionarColuna={(titulo) => mudarColunas((cs) => [...cs, { id: novoId('col'), titulo, itens: [] }])}
-        aoRenomearColuna={(cid, titulo) => mudarColunas((cs) => cs.map((c) => (c.id === cid ? { ...c, titulo } : c)))}
-        aoRecolherColuna={(cid, recolhida) => mudarColunas((cs) => cs.map((c) => (c.id === cid ? { ...c, recolhida } : c)))}
-        aoExcluirColuna={async (cid) => {
+        onColumnAdd={(titulo) => mudarColunas((cs) => [...cs, { id: novoId('col'), title: titulo, items: [] }])}
+        onColumnRename={(cid, titulo) => mudarColunas((cs) => cs.map((c) => (c.id === cid ? { ...c, title: titulo } : c)))}
+        onColumnCollapse={(cid, recolhida) => mudarColunas((cs) => cs.map((c) => (c.id === cid ? { ...c, collapsed: recolhida } : c)))}
+        onColumnDelete={async (cid) => {
           const col = colunas.find((c) => c.id === cid)!;
-          const n = col.itens.length;
-          const ok = await confirmar.remover({
-            titulo: t('paginas.kanban.textos.excluirAColunaTitulo', { titulo: col.titulo }),
-            mensagem: n ? t('paginas.kanban.textos.osV', { v: n === 1 ? 'cartão dela também será excluído' : `${n} cartões dela também serão excluídos` }) : t('paginas.kanban.textos.aColunaEstaVazia'),
-            rotuloAceitar: tc('Excluir coluna'),
+          const n = col.items.length;
+          const ok = await confirmar.remove({
+            title: t('paginas.kanban.textos.excluirAColunaTitulo', { titulo: col.title }),
+            message: n ? t('paginas.kanban.textos.osV', { v: n === 1 ? 'cartão dela também será excluído' : `${n} cartões dela também serão excluídos` }) : t('paginas.kanban.textos.aColunaEstaVazia'),
+            acceptLabel: tc('Excluir coluna'),
           });
           if (ok) mudarColunas((cs) => cs.filter((c) => c.id !== cid));
         }}
-        acoesColuna={(c) => [{ id: 'limite', rotulo: c.limite ? t('paginas.kanban.textos.tirarOLimiteLimite', { limite: c.limite }) : t('paginas.kanban.textos.limitarA3Cartoes'), icone: 'sliders-horizontal' }]}
-        aoEscolherAcaoColuna={(acao, c) => {
-          if (acao === 'limite') mudarColunas((cs) => cs.map((x) => (x.id === c.id ? { ...x, limite: x.limite ? undefined : 3 } : x)));
+        columnActions={(c) => [{ id: 'limite', label: c.limit ? t('paginas.kanban.textos.tirarOLimiteLimite', { limite: c.limit }) : t('paginas.kanban.textos.limitarA3Cartoes'), icon: 'sliders-horizontal' }]}
+        onColumnActionSelect={(acao, c) => {
+          if (acao === 'limite') mudarColunas((cs) => cs.map((x) => (x.id === c.id ? { ...x, limit: x.limit ? undefined : 3 } : x)));
         }}
       />
 
@@ -423,26 +423,26 @@ function CartaoQuadro({ cartao: c, alca, concluido, abrir }: { cartao: CartaoDem
   const { t, tc } = useT();
   const feitas = c.subtarefas.filter((s) => s.feita).length;
   return (
-    <CartaoKanban
-      titulo={tc(c.titulo)}
-      descricao={tc(c.descricao)}
-      capa={c.capa}
-      etiquetas={etiquetas(c.etiquetas)}
-      prioridade={c.prioridade}
-      vencimento={c.vencimento}
-      concluido={concluido}
-      subtarefas={c.subtarefas.length ? { feitas, total: c.subtarefas.length } : undefined}
-      anexos={c.anexos}
-      comentarios={c.comentarios.length}
-      responsaveis={pessoas(c.responsaveis)}
-      alca={alca}
-      aoAbrir={abrir}
+    <KanbanCard
+      title={tc(c.titulo)}
+      description={tc(c.descricao)}
+      cover={c.capa}
+      tags={etiquetas(c.etiquetas)}
+      priority={c.prioridade}
+      dueDate={c.vencimento}
+      done={concluido}
+      subtasks={c.subtarefas.length ? { done: feitas, total: c.subtarefas.length } : undefined}
+      attachments={c.anexos}
+      comments={c.comentarios.length}
+      assignees={pessoas(c.responsaveis)}
+      handle={alca}
+      onOpen={abrir}
       extra={
         c.negocio && (
           <div className="demo-negocio">
             <span>{c.negocio.empresa}</span>
             <strong>{formatarMoeda(c.negocio.valor)}</strong>
-            <Progresso valor={c.negocio.chance} altura="xs" cor={c.negocio.chance >= 70 ? 'ok' : 'pri'} rotulo={t('paginas.kanban.textos.chanceDeFechar')} />
+            <Progress value={c.negocio.chance} height="xs" color={c.negocio.chance >= 70 ? 'success' : 'primary'} label={t('paginas.kanban.textos.chanceDeFechar')} />
             <small>{t('paginas.kanban.textos.chanceDeChance', { chance: c.negocio.chance })}</small>
           </div>
         )
@@ -493,52 +493,52 @@ function DialogoCartao({
   const feitas = c.subtarefas.filter((s) => s.feita).length;
 
   return (
-    <Dialogo
-      aberto
-      aoFechar={aoFechar}
-      titulo={cartao ? t('paginas.kanban.textos.detalhesDoCartao') : t('paginas.kanban.textos.novoCartao')}
-      subtitulo={cartao ? t('paginas.kanban.textos.emTitulo', { titulo: colunas.find((x) => x.id === colunaInicial)?.titulo ?? '' }) : undefined}
-      icone="square-kanban"
-      tamanho="grande"
-      telaCheiaAbaixo="md"
-      rodape={
+    <Dialog
+      open
+      onClose={aoFechar}
+      title={cartao ? t('paginas.kanban.textos.detalhesDoCartao') : t('paginas.kanban.textos.novoCartao')}
+      subtitle={cartao ? t('paginas.kanban.textos.emTitulo', { titulo: colunas.find((x) => x.id === colunaInicial)?.title ?? '' }) : undefined}
+      icon="square-kanban"
+      size="large"
+      fullScreenBelow="md"
+      footer={
         <>
-          {cartao && <Botao rotulo={t('paginas.kanban.textos.excluir')} icone="trash-2" aparencia="texto" severidade="err" className="demo-apps-rodape-esq" onClick={() => aoExcluir(cartao)} />}
-          <Botao rotulo={t('paginas.kanban.textos.cancelar')} aparencia="contorno" severidade="secundario" onClick={aoFechar} />
-          <Botao rotulo={cartao ? t('paginas.kanban.textos.salvar') : t('paginas.kanban.textos.criarCartao')} icone="save" onClick={salvar} />
+          {cartao && <Button label={t('paginas.kanban.textos.excluir')} icon="trash-2" appearance="text" severity="danger" className="demo-apps-rodape-esq" onClick={() => aoExcluir(cartao)} />}
+          <Button label={t('paginas.kanban.textos.cancelar')} appearance="outline" severity="secondary" onClick={aoFechar} />
+          <Button label={cartao ? t('paginas.kanban.textos.salvar') : t('paginas.kanban.textos.criarCartao')} icon="save" onClick={salvar} />
         </>
       }
     >
       <div className="demo-cartao-detalhe">
         <div className="demo-apps-form">
-          <CampoTexto rotulo={t('paginas.kanban.textos.titulo')} obrigatorio valor={c.titulo} aoMudar={(v) => (mudar({ titulo: v }), setErro(''))} erro={erro} autoFocus={!cartao} />
-          <CampoTextarea rotulo={t('paginas.kanban.textos.descricao')} placeholder={t('paginas.kanban.textos.adicioneUmaDescricao')} valor={c.descricao ?? ''} aoMudar={(v) => mudar({ descricao: v || undefined })} rows={3} />
+          <TextField label={t('paginas.kanban.textos.titulo')} required value={c.titulo} onChange={(v) => (mudar({ titulo: v }), setErro(''))} error={erro} autoFocus={!cartao} />
+          <TextareaField label={t('paginas.kanban.textos.descricao')} placeholder={t('paginas.kanban.textos.adicioneUmaDescricao')} value={c.descricao ?? ''} onChange={(v) => mudar({ descricao: v || undefined })} rows={3} />
 
           <fieldset className="demo-apps-grupo">
             <legend>{t('paginas.kanban.textos.subtarefas')}{c.subtarefas.length > 0 && (
                 <small>{t('paginas.kanban.textos.feitasDeN', { feitas, n: c.subtarefas.length })}</small>
               )}
             </legend>
-            {c.subtarefas.length > 0 && <Progresso valor={feitas} max={c.subtarefas.length} altura="xs" cor={feitas === c.subtarefas.length ? 'ok' : 'pri'} rotulo={t('paginas.kanban.textos.subtarefasFeitas')} />}
+            {c.subtarefas.length > 0 && <Progress value={feitas} max={c.subtarefas.length} height="xs" color={feitas === c.subtarefas.length ? 'success' : 'primary'} label={t('paginas.kanban.textos.subtarefasFeitas')} />}
             {c.subtarefas.map((s) => (
               <div key={s.id} className="demo-sub">
-                <CampoMarcacao rotulo={tc(s.texto)} valor={s.feita} aoMudar={(v) => mudar({ subtarefas: c.subtarefas.map((x) => (x.id === s.id ? { ...x, feita: v } : x)) })} />
-                <Botao
-                  icone="x"
-                  aparencia="texto"
-                  severidade="secundario"
-                  tamanho="pequeno"
+                <CheckboxField label={tc(s.texto)} value={s.feita} onChange={(v) => mudar({ subtarefas: c.subtarefas.map((x) => (x.id === s.id ? { ...x, feita: v } : x)) })} />
+                <Button
+                  icon="x"
+                  appearance="text"
+                  severity="secondary"
+                  size="small"
                   aria-label={t('paginas.kanban.textos.removerASubtarefaTexto', { texto: s.texto })}
                   onClick={() => mudar({ subtarefas: c.subtarefas.filter((x) => x.id !== s.id) })}
                 />
               </div>
             ))}
             <div className="demo-apps-linha">
-              <CampoTexto
+              <TextField
                 placeholder={t('paginas.kanban.textos.novaSubtarefa')}
                 aria-label={t('paginas.kanban.textos.novaSubtarefa')}
-                valor={novaSub}
-                aoMudar={setNovaSub}
+                value={novaSub}
+                onChange={setNovaSub}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     e.preventDefault();
@@ -546,7 +546,7 @@ function DialogoCartao({
                   }
                 }}
               />
-              <Botao rotulo={t('paginas.kanban.textos.adicionar')} icone="plus" aparencia="contorno" severidade="secundario" onClick={adicionarSub} disabled={!novaSub.trim()} />
+              <Button label={t('paginas.kanban.textos.adicionar')} icon="plus" appearance="outline" severity="secondary" onClick={adicionarSub} disabled={!novaSub.trim()} />
             </div>
           </fieldset>
 
@@ -556,42 +556,42 @@ function DialogoCartao({
             <ul className="demo-comentarios">
               {c.comentarios.map((m, i) => (
                 <li key={i}>
-                  <GrupoAvatares pessoas={[pessoa(m.autor)]} tamanho="1.75rem" rotulo={t('paginas.kanban.textos.autor')} />
+                  <AvatarGroup people={[pessoa(m.autor)]} size="1.75rem" label={t('paginas.kanban.textos.autor')} />
                   <div>
-                    <strong>{tc(pessoa(m.autor).nome)}</strong> <small>{tempoRelativo(m.quando, undefined, idioma)}</small>
+                    <strong>{tc(pessoa(m.autor).name)}</strong> <small>{relativeTime(m.quando, undefined, idioma)}</small>
                     <p>{tc(m.texto)}</p>
                   </div>
                 </li>
               ))}
             </ul>
-            <CampoTextarea placeholder={t('paginas.kanban.textos.escrevaUmComentario')} aria-label={t('paginas.kanban.textos.comentario')} valor={comentario} aoMudar={setComentario} rows={2} />
+            <TextareaField placeholder={t('paginas.kanban.textos.escrevaUmComentario')} aria-label={t('paginas.kanban.textos.comentario')} value={comentario} onChange={setComentario} rows={2} />
             <div>
-              <Botao rotulo={t('paginas.kanban.textos.comentar')} icone="send" tamanho="pequeno" onClick={comentar} disabled={!comentario.trim()} />
+              <Button label={t('paginas.kanban.textos.comentar')} icon="send" size="small" onClick={comentar} disabled={!comentario.trim()} />
             </div>
           </fieldset>
         </div>
 
         <aside className="demo-apps-form demo-cartao-lado" aria-label={t('paginas.kanban.textos.propriedadesDoCartao')}>
-          <CampoSelect rotulo={t('paginas.kanban.textos.coluna')} opcoes={colunas.map((x) => ({ valor: x.id, rotulo: tc(x.titulo) }))} valor={coluna} aoMudar={(v) => v && setColuna(v)} />
-          <CampoSelect rotulo={t('paginas.kanban.textos.prioridade')} opcoes={OPCOES_PRIORIDADE} valor={c.prioridade ?? null} aoMudar={(v) => mudar({ prioridade: v ?? undefined })} botaoLimpar placeholder={t('paginas.kanban.textos.semPrioridade')} />
-          <CampoData rotulo={t('paginas.kanban.textos.vencimento')} valor={c.vencimento ?? ''} aoMudar={(v) => mudar({ vencimento: v || undefined })} />
+          <SelectField label={t('paginas.kanban.textos.coluna')} options={colunas.map((x) => ({ value: x.id, label: tc(x.title) }))} value={coluna} onChange={(v) => v && setColuna(v)} />
+          <SelectField label={t('paginas.kanban.textos.prioridade')} options={OPCOES_PRIORIDADE} value={c.prioridade ?? null} onChange={(v) => mudar({ prioridade: v ?? undefined })} clearButton placeholder={t('paginas.kanban.textos.semPrioridade')} />
+          <DateField label={t('paginas.kanban.textos.vencimento')} value={c.vencimento ?? ''} onChange={(v) => mudar({ vencimento: v || undefined })} />
           <div className="demo-apps-linha">
-            <Botao rotulo={t('paginas.kanban.textos.hoje')} aparencia="texto" tamanho="pequeno" onClick={() => mudar({ vencimento: dia(0) })} />
-            <Botao rotulo={t('paginas.kanban.textos.amanha')} aparencia="texto" tamanho="pequeno" onClick={() => mudar({ vencimento: dia(1) })} />
-            <Botao rotulo={t('paginas.kanban.textos.em1Semana')} aparencia="texto" tamanho="pequeno" onClick={() => mudar({ vencimento: dia(7) })} />
+            <Button label={t('paginas.kanban.textos.hoje')} appearance="text" size="small" onClick={() => mudar({ vencimento: dia(0) })} />
+            <Button label={t('paginas.kanban.textos.amanha')} appearance="text" size="small" onClick={() => mudar({ vencimento: dia(1) })} />
+            <Button label={t('paginas.kanban.textos.em1Semana')} appearance="text" size="small" onClick={() => mudar({ vencimento: dia(7) })} />
           </div>
-          <CampoSelectMultiplo rotulo={t('paginas.kanban.textos.responsaveis')} opcoes={OPCOES_PESSOAS} valor={c.responsaveis} aoMudar={(v) => mudar({ responsaveis: v })} comBusca />
-          <CampoSelectMultiplo rotulo={t('paginas.kanban.textos.etiquetas')} opcoes={OPCOES_ETIQUETAS} valor={c.etiquetas} aoMudar={(v) => mudar({ etiquetas: v })} />
-          <CampoTexto
-            rotulo={t('paginas.kanban.textos.anexos')}
+          <MultiSelectField label={t('paginas.kanban.textos.responsaveis')} options={OPCOES_PESSOAS} value={c.responsaveis} onChange={(v) => mudar({ responsaveis: v })} withSearch />
+          <MultiSelectField label={t('paginas.kanban.textos.etiquetas')} options={OPCOES_ETIQUETAS} value={c.etiquetas} onChange={(v) => mudar({ etiquetas: v })} />
+          <TextField
+            label={t('paginas.kanban.textos.anexos')}
             type="number"
             min={0}
-            valor={String(c.anexos ?? 0)}
-            aoMudar={(v) => mudar({ anexos: Number(v) || undefined })}
-            dica={t('paginas.kanban.textos.naDemoSoA')}
+            value={String(c.anexos ?? 0)}
+            onChange={(v) => mudar({ anexos: Number(v) || undefined })}
+            tooltip={t('paginas.kanban.textos.naDemoSoA')}
           />
         </aside>
       </div>
-    </Dialogo>
+    </Dialog>
   );
 }

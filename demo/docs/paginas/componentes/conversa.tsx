@@ -9,10 +9,10 @@ export default function Pagina() {
     <PaginaComponente
       pagina="conversa"
       icone="message-square"
-      componente="Conversa"
-      outros={['Mensagem', 'CampoMensagem', 'ListaConversas', 'InicioConversa', 'BlocoCodigo', 'ChatFlutuante']}
-      tipos={['AnexoMensagem', 'ItemConversa', 'SugestaoConversa']}
-      importar={['Referencias']}
+      componente="Chat"
+      outros={['Message', 'MessageInput', 'ChatList', 'ChatWelcome', 'CodeBlock', 'ChatWidget']}
+      tipos={['MessageAttachment', 'ChatItem', 'ChatSuggestion']}
+      importar={['Sources']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.conversa.textos.aConversaDesceSozinha'))}</li>

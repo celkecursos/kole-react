@@ -1,6 +1,6 @@
-import { GraficoLinha, type DadoGrafico } from '../../../../src';
+import { LineChart, type ChartDatum } from '../../../../src';
 
-const DADOS: DadoGrafico[] = [
+const DADOS: ChartDatum[] = [
   { mes: '2026-01', vendas: 142, meta: 150 },
   { mes: '2026-02', vendas: 138, meta: 150 },
   { mes: '2026-03', vendas: 161, meta: 155 },
@@ -11,15 +11,15 @@ const DADOS: DadoGrafico[] = [
 
 export default function Exemplo() {
   return (
-    <GraficoLinha
-      titulo="Vendas no 1º semestre"
-      descricao="Vendas por mês, em mil reais, com a meta tracejada."
-      dados={DADOS}
-      eixoX={{ chave: 'mes', tipo: 'data', rotulo: 'Mês' }}
-      eixoY={{ rotulo: 'Vendas', unidade: 'mil R$' }}
+    <LineChart
+      title="Vendas no 1º semestre"
+      description="Vendas por mês, em mil reais, com a meta tracejada."
+      data={DADOS}
+      xAxis={{ key: 'mes', type: 'date', label: 'Mês' }}
+      yAxis={{ label: 'Vendas', unit: 'mil R$' }}
       series={[
-        { chave: 'vendas', rotulo: 'Vendas' },
-        { chave: 'meta', rotulo: 'Meta', tracejada: true },
+        { key: 'vendas', label: 'Vendas' },
+        { key: 'meta', label: 'Meta', dashed: true },
       ]}
       area
     />

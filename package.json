@@ -46,9 +46,13 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./styles.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/styles.css"
+    },
     "./estilos.css": {
       "types": "./dist/css.d.ts",
-      "default": "./dist/estilos.css"
+      "default": "./dist/styles.css"
     },
     "./tokens.css": {
       "types": "./dist/css.d.ts",
@@ -86,6 +90,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.0",
+    "kole-react-0x": "npm:@celke/kole-react@^0.7.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "typescript": "~6.0.3",

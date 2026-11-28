@@ -1,4 +1,4 @@
-import { ProvedorValores } from '../../../../src';
+import { AmountsProvider } from '../../../../src';
 import { ProvedorEditor } from './comum';
 import { Contas } from './Contas';
 import { FluxoCaixa } from './FluxoCaixa';
@@ -27,8 +27,8 @@ export function PaginaFinancas({ rota, navegar }: { rota: string; navegar: (r: s
   else pagina = <VisaoGeral navegar={navegar} />;
   return (
     // o "ocultar valores" fica lembrado no navegador
-    <ProvedorValores chave="demo-financas-ocultos">
+    <AmountsProvider storageKey="demo-financas-ocultos">
       <ProvedorEditor>{pagina}</ProvedorEditor>
-    </ProvedorValores>
+    </AmountsProvider>
   );
 }

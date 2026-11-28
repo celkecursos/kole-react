@@ -1,21 +1,21 @@
 import { useEffect, useMemo, useState, type Key } from 'react';
 import {
-  AcaoLinha,
+  RowAction,
   Badge,
-  Botao,
-  CampoSelect,
-  CampoTexto,
-  FiltroPilulas,
-  Icone,
+  Button,
+  SelectField,
+  TextField,
+  PillFilter,
+  Icon,
   Status,
-  Tabela,
-  Valor,
-  formatarMoeda,
-  normalizar,
-  rotuloPeriodo,
-  useConfirmacao,
+  Table,
+  Money,
+  formatCurrency,
+  normalize,
+  periodLabel,
+  useConfirm,
   useToast,
-  type Ordenacao,
+  type Sort,
 } from '../../../../src';
 import { CENTROS_CUSTO, CONTATOS, type Lancamento, type TipoLancamento } from './dados';
 import { CabecalhoFinancas, IconeCategoria, dataBr, useEditorLancamento } from './comum';
@@ -23,7 +23,7 @@ import { SITUACOES, acoes, categoria, categoriasDo, conta, contasDo, doEspaco, n
 import { useT } from '../../../i18n/useT';
 import { rico } from '../../../i18n/rico';
 
-type FiltroTipo = 'todos' | TipoLancamento;
+type FiltroTipo = 'all' | TipoLancamento;
 type FiltroSituacao = 'pagos' | 'pendentes' | 'atrasados';
 
 interface Criterios {
@@ -36,22 +36,22 @@ interface Criterios {
   contato: string | null;
 }
 
-const VAZIO: Criterios = { busca: '', tipo: 'todos', conta: null, categoria: null, situacao: null, centro: null, contato: null };
+const VAZIO: Criterios = { busca: '', tipo: 'all', conta: null, categoria: null, situacao: null, centro: null, contato: null };
 const POR_PAGINA = 15;
 
-const naSituacao = (f: FiltroSituacao, s: Situacao) => (f === 'pagos' ? s === 'pago' || s === 'recebido' : f === 'atrasados' ? s === 'atrasado' : s === 'pendente' || s === 'hoje' || s === 'atrasado');
+const naSituacao = (f: FiltroSituacao, s: Situacao) => (f === 'pagos' ? s === 'pago' || s === 'recebido' : f === 'atrasados' ? s === 'overdue' : s === 'pendente' || s === 'today' || s === 'overdue');
 
 export function Lancamentos() {
   const { t, idioma, tc } = useT();
   const { espaco, periodo, lancamentos, filtroInicial } = useFinancas();
   const toast = useToast();
-  const confirmar = useConfirmacao();
+  const confirmar = useConfirm();
   const abrir = useEditorLancamento();
   const empresa = espaco === 'empresa';
   // um filtro pedido por outra tela (fatia do gráfico, conta) vale ao abrir
   const [f, setF] = useState<Criterios>(() => ({ ...VAZIO, ...filtroInicial }));
   const [pagina, setPagina] = useState(1);
-  const [ordem, setOrdem] = useState<Ordenacao | null>({ campo: 'data', direcao: 'desc' });
+  const [ordem, setOrdem] = useState<Sort | null>({ field: 'data', direction: 'desc' });
   const [selecionados, setSelecionados] = useState<Key[]>([]);
   useEffect(() => {
     if (filtroInicial) acoes.pedirFiltro(null);
@@ -73,20 +73,20 @@ export function Lancamentos() {
 
   const doPeriodo = noIntervalo(doEspaco(lancamentos, espaco), periodo);
   const filtrados = useMemo(() => {
-    const termo = normalizar(f.busca.trim());
+    const termo = normalize(f.busca.trim());
     let l = doPeriodo.filter(
       (x) =>
-        (f.tipo === 'todos' || x.tipo === f.tipo) &&
+        (f.tipo === 'all' || x.tipo === f.tipo) &&
         (!f.conta || x.conta === f.conta || x.contaDestino === f.conta) &&
         (!f.categoria || x.categoria === f.categoria) &&
         (!f.situacao || naSituacao(f.situacao, situacao(x))) &&
         (!f.centro || x.centroCusto === f.centro) &&
         (!f.contato || x.contato === f.contato) &&
-        (!termo || normalizar(`${tc(x.descricao)} ${tc(categoria(x.categoria)?.nome) ?? ''} ${x.observacao ?? ''}`).includes(termo)),
+        (!termo || normalize(`${tc(x.descricao)} ${tc(categoria(x.categoria)?.nome) ?? ''} ${x.observacao ?? ''}`).includes(termo)),
     );
     if (ordem) {
-      const dir = ordem.direcao === 'asc' ? 1 : -1;
-      const chave = (x: Lancamento) => (ordem.campo === 'valor' ? (x.tipo === 'despesa' ? -x.valor : x.valor) : ordem.campo === 'descricao' ? normalizar(x.descricao) : x.data);
+      const dir = ordem.direction === 'asc' ? 1 : -1;
+      const chave = (x: Lancamento) => (ordem.field === 'valor' ? (x.tipo === 'expense' ? -x.value : x.value) : ordem.field === 'descricao' ? normalize(x.descricao) : x.data);
       l = [...l].sort((a, b) => (chave(a) > chave(b) ? 1 : chave(a) < chave(b) ? -1 : 0) * dir);
     }
     return l;
@@ -99,20 +99,20 @@ export function Lancamentos() {
   const filtrando = JSON.stringify(f) !== JSON.stringify(VAZIO);
 
   const contas = contasDo(espaco);
-  const categorias = categoriasDo(espaco, f.tipo === 'receita' || f.tipo === 'despesa' ? f.tipo : undefined);
+  const categorias = categoriasDo(espaco, f.tipo === 'income' || f.tipo === 'expense' ? f.tipo : undefined);
 
   const pagarSelecionados = () => {
     const ids = selecionadosL.filter((x) => !x.pago).map((x) => x.id);
     acoes.marcarPago(ids);
-    toast.ok(`${ids.length} ${ids.length === 1 ? tc('lançamento baixado') : tc('lançamentos baixados')}`);
+    toast.success(`${ids.length} ${ids.length === 1 ? tc('lançamento baixado') : tc('lançamentos baixados')}`);
     setSelecionados([]);
   };
   const excluirSelecionados = async () => {
     const n = selecionadosL.length;
-    const sim = await confirmar.remover({ titulo: t('paginas.finLancamentos.textos.excluirNV', { n, v: n === 1 ? 'lançamento' : 'lançamentos' }), mensagem: t('paginas.finLancamentos.textos.elesSaemDosSaldos'), rotuloAceitar: tc('Excluir') });
+    const sim = await confirmar.remove({ title: t('paginas.finLancamentos.textos.excluirNV', { n, v: n === 1 ? 'lançamento' : 'lançamentos' }), message: t('paginas.finLancamentos.textos.elesSaemDosSaldos'), acceptLabel: tc('Excluir') });
     if (!sim) return;
     acoes.excluir(selecionadosL.map((x) => x.id));
-    toast.ok(`${n} ${n === 1 ? tc('lançamento excluído') : tc('lançamentos excluídos')}`);
+    toast.success(`${n} ${n === 1 ? tc('lançamento excluído') : tc('lançamentos excluídos')}`);
     setSelecionados([]);
   };
 
@@ -120,84 +120,84 @@ export function Lancamentos() {
     <div className="demo-pilha">
       <CabecalhoFinancas titulo={t('paginas.finLancamentos.titulo')} icone="list" />
 
-      <div className="fin-resumo" aria-label={t('paginas.finLancamentos.textos.resumoDeValor', { valor: rotuloPeriodo(periodo, { idioma }) })}>
-        <div>{rico(t('paginas.finLancamentos.textos.receitas'))}<Valor valor={soma.receitas} tipo="receita" tamanho="grande" />
+      <div className="fin-resumo" aria-label={t('paginas.finLancamentos.textos.resumoDeValor', { valor: periodLabel(periodo, { language: idioma }) })}>
+        <div>{rico(t('paginas.finLancamentos.textos.receitas'))}<Money value={soma.receitas} type="income" size="large" />
         </div>
-        <div>{rico(t('paginas.finLancamentos.textos.despesas'))}<Valor valor={soma.despesas} tipo="despesa" tamanho="grande" />
+        <div>{rico(t('paginas.finLancamentos.textos.despesas'))}<Money value={soma.despesas} type="expense" size="large" />
         </div>
-        <div>{rico(t('paginas.finLancamentos.textos.resultado'))}<Valor valor={soma.saldo} colorir sinal tamanho="grande" />
+        <div>{rico(t('paginas.finLancamentos.textos.resultado'))}<Money value={soma.saldo} colorize sign size="large" />
         </div>
         <div>{rico(t('paginas.finLancamentos.textos.pendentes'))}<strong className="fin-resumo-n">{pendentes}</strong>
         </div>
       </div>
 
       <div className="fin-filtros">
-        <FiltroPilulas<FiltroTipo>
-          rotulo={t('paginas.finLancamentos.textos.tipo')}
-          valor={f.tipo}
-          aoMudar={(tipo) => mudar({ tipo, categoria: null })}
-          opcoes={[
-            { valor: 'todos', rotulo: t('paginas.finLancamentos.textos.todos') },
-            { valor: 'receita', rotulo: t('paginas.finLancamentos.textos.receitas2') },
-            { valor: 'despesa', rotulo: t('paginas.finLancamentos.textos.despesas2') },
-            { valor: 'transferencia', rotulo: t('paginas.finLancamentos.textos.transferencias') },
+        <PillFilter<FiltroTipo>
+          label={t('paginas.finLancamentos.textos.tipo')}
+          value={f.tipo}
+          onChange={(tipo) => mudar({ tipo, categoria: null })}
+          options={[
+            { value: 'all', label: t('paginas.finLancamentos.textos.todos') },
+            { value: 'income', label: t('paginas.finLancamentos.textos.receitas2') },
+            { value: 'expense', label: t('paginas.finLancamentos.textos.despesas2') },
+            { value: 'transferencia', label: t('paginas.finLancamentos.textos.transferencias') },
           ]}
         />
         <div className="fin-filtros-campos">
-          <CampoTexto icone="search" aria-label={t('paginas.finLancamentos.textos.buscarLancamento')} placeholder={t('paginas.finLancamentos.textos.buscarDescricao')} valor={f.busca} aoMudar={(busca) => mudar({ busca })} />
-          <CampoSelect aria-label={t('paginas.finLancamentos.textos.conta')} placeholder={t('paginas.finLancamentos.textos.todasAsContas')} botaoLimpar opcoes={contas.map((c) => ({ valor: c.id, rotulo: tc(c.nome) }))} valor={f.conta} aoMudar={(v) => mudar({ conta: v })} />
+          <TextField icon="search" aria-label={t('paginas.finLancamentos.textos.buscarLancamento')} placeholder={t('paginas.finLancamentos.textos.buscarDescricao')} value={f.busca} onChange={(busca) => mudar({ busca })} />
+          <SelectField aria-label={t('paginas.finLancamentos.textos.conta')} placeholder={t('paginas.finLancamentos.textos.todasAsContas')} clearButton options={contas.map((c) => ({ value: c.id, label: tc(c.nome) }))} value={f.conta} onChange={(v) => mudar({ conta: v })} />
           {f.tipo !== 'transferencia' && (
-            <CampoSelect aria-label={t('paginas.finLancamentos.textos.categoria')} placeholder={t('paginas.finLancamentos.textos.todasAsCategorias')} botaoLimpar comBusca opcoes={categorias.map((c) => ({ valor: c.id, rotulo: tc(c.nome) }))} valor={f.categoria} aoMudar={(v) => mudar({ categoria: v })} />
+            <SelectField aria-label={t('paginas.finLancamentos.textos.categoria')} placeholder={t('paginas.finLancamentos.textos.todasAsCategorias')} clearButton withSearch options={categorias.map((c) => ({ value: c.id, label: tc(c.nome) }))} value={f.categoria} onChange={(v) => mudar({ categoria: v })} />
           )}
-          <CampoSelect<FiltroSituacao>
+          <SelectField<FiltroSituacao>
             aria-label={t('paginas.finLancamentos.textos.situacao')}
             placeholder={t('paginas.finLancamentos.textos.qualquerSituacao')}
-            botaoLimpar
-            opcoes={[
-              { valor: 'pagos', rotulo: t('paginas.finLancamentos.textos.pagosERecebidos') },
-              { valor: 'pendentes', rotulo: t('paginas.finLancamentos.textos.pendentes2') },
-              { valor: 'atrasados', rotulo: t('paginas.finLancamentos.textos.atrasados') },
+            clearButton
+            options={[
+              { value: 'pagos', label: t('paginas.finLancamentos.textos.pagosERecebidos') },
+              { value: 'pendentes', label: t('paginas.finLancamentos.textos.pendentes2') },
+              { value: 'atrasados', label: t('paginas.finLancamentos.textos.atrasados') },
             ]}
-            valor={f.situacao}
-            aoMudar={(v) => mudar({ situacao: v })}
+            value={f.situacao}
+            onChange={(v) => mudar({ situacao: v })}
           />
           {empresa && (
             <>
-              <CampoSelect aria-label={t('paginas.finLancamentos.textos.centroDeCusto')} placeholder={t('paginas.finLancamentos.textos.todosOsCentros')} botaoLimpar opcoes={CENTROS_CUSTO.map((c) => ({ valor: c.id, rotulo: tc(c.nome) }))} valor={f.centro} aoMudar={(v) => mudar({ centro: v })} />
-              <CampoSelect aria-label={t('paginas.finLancamentos.textos.clienteOuFornecedor')} placeholder={t('paginas.finLancamentos.textos.clientesEFornecedores')} botaoLimpar comBusca opcoes={CONTATOS.map((c) => ({ valor: c.id, rotulo: tc(c.nome) }))} valor={f.contato} aoMudar={(v) => mudar({ contato: v })} />
+              <SelectField aria-label={t('paginas.finLancamentos.textos.centroDeCusto')} placeholder={t('paginas.finLancamentos.textos.todosOsCentros')} clearButton options={CENTROS_CUSTO.map((c) => ({ value: c.id, label: tc(c.nome) }))} value={f.centro} onChange={(v) => mudar({ centro: v })} />
+              <SelectField aria-label={t('paginas.finLancamentos.textos.clienteOuFornecedor')} placeholder={t('paginas.finLancamentos.textos.clientesEFornecedores')} clearButton withSearch options={CONTATOS.map((c) => ({ value: c.id, label: tc(c.nome) }))} value={f.contato} onChange={(v) => mudar({ contato: v })} />
             </>
           )}
-          {filtrando && <Botao rotulo={t('paginas.finLancamentos.textos.limpar')} icone="funnel-x" aparencia="texto" severidade="secundario" onClick={() => mudar(VAZIO)} />}
+          {filtrando && <Button label={t('paginas.finLancamentos.textos.limpar')} icon="funnel-x" appearance="text" severity="secondary" onClick={() => mudar(VAZIO)} />}
         </div>
       </div>
 
       {selecionadosL.length > 0 && (
         <div className="fin-selecao" role="region" aria-label={t('paginas.finLancamentos.textos.acoesDosSelecionados')}>
           <span>
-            <strong>{selecionadosL.length}</strong>{t('paginas.finLancamentos.textos.selecionados')}<Valor valor={totais(selecionadosL).saldo} colorir sinal forte />
+            <strong>{selecionadosL.length}</strong>{t('paginas.finLancamentos.textos.selecionados')}<Money value={totais(selecionadosL).saldo} colorize sign strong />
           </span>
-          <Botao rotulo={t('paginas.finLancamentos.textos.marcarComoPago')} icone="check" severidade="ok" tamanho="pequeno" disabled={selecionadosL.every((x) => x.pago)} onClick={pagarSelecionados} />
-          <Botao rotulo={t('paginas.finLancamentos.textos.excluir')} icone="trash-2" severidade="err" aparencia="contorno" tamanho="pequeno" onClick={excluirSelecionados} />
-          <Botao rotulo={t('paginas.finLancamentos.textos.desmarcar')} aparencia="texto" severidade="secundario" tamanho="pequeno" onClick={() => setSelecionados([])} />
+          <Button label={t('paginas.finLancamentos.textos.marcarComoPago')} icon="check" severity="success" size="small" disabled={selecionadosL.every((x) => x.pago)} onClick={pagarSelecionados} />
+          <Button label={t('paginas.finLancamentos.textos.excluir')} icon="trash-2" severity="danger" appearance="outline" size="small" onClick={excluirSelecionados} />
+          <Button label={t('paginas.finLancamentos.textos.desmarcar')} appearance="text" severity="secondary" size="small" onClick={() => setSelecionados([])} />
         </div>
       )}
 
-      <Tabela<Lancamento>
-        rotulo={t('paginas.finLancamentos.textos.lancamentosDeValor', { valor: rotuloPeriodo(periodo, { idioma }) })}
+      <Table<Lancamento>
+        label={t('paginas.finLancamentos.textos.lancamentosDeValor', { valor: periodLabel(periodo, { language: idioma }) })}
         className="fin-tabela"
-        registros={nestaPagina}
-        selecao="multipla"
-        selecionados={selecionados}
-        aoMudarSelecao={setSelecionados}
-        aoClicarLinha={abrir}
-        ordenacao={ordem}
-        aoOrdenar={(campo) => setOrdem((o) => (o?.campo === campo ? { campo, direcao: o.direcao === 'asc' ? 'desc' : 'asc' } : { campo, direcao: campo === 'descricao' ? 'asc' : 'desc' }))}
-        colunas={[
-          { campo: 'data', rotulo: t('paginas.finLancamentos.textos.data'), ordenavel: true, largura: '7rem', formato: (v) => dataBr(v as string) },
+        rows={nestaPagina}
+        selection="multiple"
+        selected={selecionados}
+        onSelectionChange={setSelecionados}
+        onRowClick={abrir}
+        sort={ordem}
+        onSort={(campo) => setOrdem((o) => (o?.field === campo ? { field: campo, direction: o.direction === 'asc' ? 'desc' : 'asc' } : { field: campo, direction: campo === 'descricao' ? 'asc' : 'desc' }))}
+        columns={[
+          { field: 'data', label: t('paginas.finLancamentos.textos.data'), sortable: true, width: '7rem', format: (v) => dataBr(v as string) },
           {
-            campo: 'descricao',
-            rotulo: t('paginas.finLancamentos.textos.descricao'),
-            ordenavel: true,
+            field: 'descricao',
+            label: t('paginas.finLancamentos.textos.descricao'),
+            sortable: true,
             render: (l) => {
               const cat = categoria(l.categoria);
               const contato = CONTATOS.find((c) => c.id === l.contato);
@@ -210,45 +210,45 @@ export function Lancamentos() {
                       {l.tipo === 'transferencia' ? `${tc(conta(l.conta)?.nome)} → ${tc(conta(l.contaDestino)?.nome)}` : tc(cat?.nome)}
                       {contato && ` · ${tc(contato.nome)}`}
                       {l.parcela && (
-                        <Badge cor="neutral" aparencia="suave">
+                        <Badge color="neutral" appearance="soft">
                           {l.parcela.numero}/{l.parcela.total}
                         </Badge>
                       )}
-                      {l.recorrente && <Icone icone="repeat" className="fin-recorrente" />}
+                      {l.recorrente && <Icon icon="repeat" className="fin-recorrente" />}
                     </small>
                   </span>
                 </span>
               );
             },
           },
-          { campo: 'conta', rotulo: t('paginas.finLancamentos.textos.conta'), formato: (_v, l) => (l.tipo === 'transferencia' ? '—' : tc(conta(l.conta)?.nome)) },
+          { field: 'conta', label: t('paginas.finLancamentos.textos.conta'), format: (_v, l) => (l.tipo === 'transferencia' ? '—' : tc(conta(l.conta)?.nome)) },
           {
-            campo: 'pago',
-            rotulo: t('paginas.finLancamentos.textos.situacao'),
+            field: 'pago',
+            label: t('paginas.finLancamentos.textos.situacao'),
             render: (l) => {
               const s = SITUACOES[situacao(l)];
-              return <Status rotulo={tc(s.rotulo)} severidade={s.severidade} icone={s.icone} />;
+              return <Status label={tc(s.rotulo)} severity={s.severidade} icon={s.icone} />;
             },
           },
-          { campo: 'valor', rotulo: t('paginas.finLancamentos.textos.valor'), ordenavel: true, alinhamento: 'direita', render: (l) => <Valor valor={l.valor} tipo={l.tipo === 'transferencia' ? 'neutro' : l.tipo} forte /> },
+          { field: 'valor', label: t('paginas.finLancamentos.textos.valor'), sortable: true, align: 'right', render: (l) => <Money value={l.value} type={l.tipo === 'transferencia' ? 'neutral' : l.tipo} strong /> },
         ]}
-        acoes={(l) =>
+        actions={(l) =>
           !l.pago ? (
-            <AcaoLinha
-              icone="check"
-              rotulo={l.tipo === 'receita' ? t('paginas.finLancamentos.textos.marcarComoRecebido') : t('paginas.finLancamentos.textos.marcarComoPago')}
-              severidade="pri"
+            <RowAction
+              icon="check"
+              label={l.tipo === 'income' ? t('paginas.finLancamentos.textos.marcarComoRecebido') : t('paginas.finLancamentos.textos.marcarComoPago')}
+              severity="primary"
               onClick={(e) => {
                 e.stopPropagation();
                 acoes.marcarPago([l.id]);
-                toast.ok(l.tipo === 'receita' ? t('paginas.finLancamentos.textos.recebimentoRegistrado') : t('paginas.finLancamentos.textos.pagamentoRegistrado'), `${tc(l.descricao)} · ${formatarMoeda(l.valor, { idioma })}`);
+                toast.success(l.tipo === 'income' ? t('paginas.finLancamentos.textos.recebimentoRegistrado') : t('paginas.finLancamentos.textos.pagamentoRegistrado'), `${tc(l.descricao)} · ${formatCurrency(l.value, { language: idioma })}`);
               }}
             />
           ) : (
-            <AcaoLinha
-              icone="pencil"
-              rotulo={t('paginas.finLancamentos.textos.editar')}
-              severidade="pri"
+            <RowAction
+              icon="pencil"
+              label={t('paginas.finLancamentos.textos.editar')}
+              severity="primary"
               onClick={(e) => {
                 e.stopPropagation();
                 abrir(l);
@@ -256,11 +256,11 @@ export function Lancamentos() {
             />
           )
         }
-        vazioTitulo={filtrando ? t('paginas.finLancamentos.textos.nadaComEssesFiltros') : t('paginas.finLancamentos.textos.nenhumLancamentoNoPeriodo')}
-        vazioDescricao={filtrando ? t('paginas.finLancamentos.textos.mudeOsFiltrosOu') : t('paginas.finLancamentos.textos.registreUmaReceitaOu')}
-        vazioIcone="receipt"
-        vazioAcoes={filtrando ? <Botao rotulo={t('paginas.finLancamentos.textos.limparFiltros')} severidade="secundario" onClick={() => mudar(VAZIO)} /> : <Botao rotulo={t('paginas.finLancamentos.textos.novaDespesa')} icone="plus" onClick={() => abrir('despesa')} />}
-        paginacao={filtrados.length > POR_PAGINA ? { total: filtrados.length, pagina, tamanho: POR_PAGINA, aoMudarPagina: setPagina } : undefined}
+        emptyTitle={filtrando ? t('paginas.finLancamentos.textos.nadaComEssesFiltros') : t('paginas.finLancamentos.textos.nenhumLancamentoNoPeriodo')}
+        emptyDescription={filtrando ? t('paginas.finLancamentos.textos.mudeOsFiltrosOu') : t('paginas.finLancamentos.textos.registreUmaReceitaOu')}
+        emptyIcon="receipt"
+        emptyActions={filtrando ? <Button label={t('paginas.finLancamentos.textos.limparFiltros')} severity="secondary" onClick={() => mudar(VAZIO)} /> : <Button label={t('paginas.finLancamentos.textos.novaDespesa')} icon="plus" onClick={() => abrir('expense')} />}
+        pagination={filtrados.length > POR_PAGINA ? { total: filtrados.length, page: pagina, size: POR_PAGINA, onPageChange: setPagina } : undefined}
       />
     </div>
   );

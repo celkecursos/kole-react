@@ -1,27 +1,27 @@
-import { Botao, useConfirmacao, useToast } from '../../../../src';
+import { Button, useConfirm, useToast } from '../../../../src';
 
 export default function Exemplo() {
-  const confirmar = useConfirmacao();
+  const confirmar = useConfirm();
   const toast = useToast();
 
   // cada chamada devolve uma Promise: true (aceitou) ou false (recusou/fechou)
   const enviar = async () => {
-    const ok = await confirmar({ titulo: 'Enviar pedido?', mensagem: 'O cliente recebe a confirmação por e-mail.', rotuloAceitar: 'Enviar' });
-    if (ok) toast.ok('Pedido enviado');
+    const ok = await confirmar({ title: 'Enviar pedido?', message: 'O cliente recebe a confirmação por e-mail.', acceptLabel: 'Enviar' });
+    if (ok) toast.success('Pedido enviado');
   };
 
   const excluir = async () => {
-    const ok = await confirmar.remover({ titulo: 'Excluir pedido?', mensagem: 'O pedido PED-2026-0042 será removido definitivamente.' });
-    if (ok) toast.ok('Pedido excluído');
+    const ok = await confirmar.remove({ title: 'Excluir pedido?', message: 'O pedido PED-2026-0042 será removido definitivamente.' });
+    if (ok) toast.success('Pedido excluído');
   };
 
-  const avisar = () => confirmar.avisar({ titulo: 'Limite atingido', mensagem: 'Este plano permite até 5 usuários.', severidade: 'warn' });
+  const avisar = () => confirmar.notify({ title: 'Limite atingido', message: 'Este plano permite até 5 usuários.', severity: 'warning' });
 
   return (
     <div className="demo-linha">
-      <Botao rotulo="Confirmar" onClick={enviar} />
-      <Botao rotulo="Remover" severidade="err" aparencia="contorno" onClick={excluir} />
-      <Botao rotulo="Só avisar" severidade="warn" aparencia="contorno" onClick={avisar} />
+      <Button label="Confirmar" onClick={enviar} />
+      <Button label="Remover" severity="danger" appearance="outline" onClick={excluir} />
+      <Button label="Só avisar" severity="warning" appearance="outline" onClick={avisar} />
     </div>
   );
 }

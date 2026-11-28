@@ -1,45 +1,45 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
-  Botao,
-  CabecalhoPagina,
-  CampoMensagem,
+  Button,
+  PageHeader,
+  MessageInput,
   Card,
-  Conversa,
-  Mensagem,
-  Referencias,
-  Vazio,
-  type AutorMensagem,
-  type EstadoMensagem,
-  type ItemReferencia,
+  Chat,
+  Message,
+  Sources,
+  EmptyState,
+  type MessageAuthor,
+  type MessageState,
+  type SourceItem,
 } from '../../../src';
 import { Bloco } from '../Bloco';
 import { useT, type TradutorDemo } from '../../i18n/useT';
 
 interface Msg {
   id: number;
-  autor: AutorMensagem;
+  autor: MessageAuthor;
   texto: string;
-  estado: EstadoMensagem;
+  estado: MessageState;
   hora: Date;
   erro?: string;
-  referencias?: ItemReferencia[];
+  referencias?: SourceItem[];
 }
 
 interface Resposta {
   texto: string;
-  referencias?: ItemReferencia[];
+  referencias?: SourceItem[];
 }
 
-const FONTES_FRETE: ItemReferencia[] = [
+const FONTES_FRETE: SourceItem[] = [
   {
     id: 'f1',
-    titulo: 'Política comercial 2026.pdf',
-    detalhe: 'Página 3',
-    trecho:
+    title: 'Política comercial 2026.pdf',
+    detail: 'Página 3',
+    excerpt:
       'Pedidos acima de R$ 500,00 têm frete grátis para as regiões Sul e Sudeste. Nas demais regiões, o frete é calculado pela tabela da transportadora parceira e aparece no carrinho antes da confirmação do pagamento. Pedidos com itens sob encomenda seguem o prazo do fornecedor.',
   },
-  { id: 'f2', titulo: 'Tabela de fretes', detalhe: 'Aba "Regiões"', trecho: 'Norte e Nordeste: R$ 39,90 até 10 kg.' },
-  { id: 'f3', titulo: 'Central de ajuda', detalhe: 'Artigo', href: 'https://example.com/ajuda/frete' },
+  { id: 'f2', title: 'Tabela de fretes', detail: 'Aba "Regiões"', excerpt: 'Norte e Nordeste: R$ 39,90 até 10 kg.' },
+  { id: 'f3', title: 'Central de ajuda', detail: 'Artigo', href: 'https://example.com/ajuda/frete' },
 ];
 
 const RESPOSTAS: Resposta[] = [
@@ -62,18 +62,18 @@ const AGORA = Date.now();
 const minutosAtras = (m: number) => new Date(AGORA - m * 60_000);
 
 const INICIAIS = (t: TradutorDemo['t']): Msg[] => ([
-  { id: 1, autor: 'sistema', texto: t('paginas.conversas.textos.conversaIniciadaHoje'), estado: 'concluida', hora: minutosAtras(12) },
-  { id: 2, autor: 'usuario', texto: t('paginas.conversas.textos.comoFuncionaOFrete'), estado: 'concluida', hora: minutosAtras(11) },
-  { id: 3, autor: 'assistente', texto: RESPOSTAS[0].texto, referencias: FONTES_FRETE, estado: 'concluida', hora: minutosAtras(11) },
-  { id: 4, autor: 'usuario', texto: t('paginas.conversas.textos.eParaMudarO'), estado: 'concluida', hora: minutosAtras(10) },
-  { id: 5, autor: 'assistente', texto: RESPOSTAS[1].texto, estado: 'concluida', hora: minutosAtras(10) },
+  { id: 1, autor: 'system', texto: t('paginas.conversas.textos.conversaIniciadaHoje'), estado: 'done', hora: minutosAtras(12) },
+  { id: 2, autor: 'user', texto: t('paginas.conversas.textos.comoFuncionaOFrete'), estado: 'done', hora: minutosAtras(11) },
+  { id: 3, autor: 'assistant', texto: RESPOSTAS[0].texto, referencias: FONTES_FRETE, estado: 'done', hora: minutosAtras(11) },
+  { id: 4, autor: 'user', texto: t('paginas.conversas.textos.eParaMudarO'), estado: 'done', hora: minutosAtras(10) },
+  { id: 5, autor: 'assistant', texto: RESPOSTAS[1].texto, estado: 'done', hora: minutosAtras(10) },
 ]);
 
 let seq = 100;
 
 /** Fontes no idioma (os dados de exemplo ficam em pt-BR). */
-const fontesNoIdioma = (itens: ItemReferencia[], tc: TradutorDemo['tc']) =>
-  itens.map((r) => ({ ...r, titulo: tc(r.titulo), detalhe: tc(r.detalhe), trecho: tc(r.trecho) }));
+const fontesNoIdioma = (itens: SourceItem[], tc: TradutorDemo['tc']) =>
+  itens.map((r) => ({ ...r, title: tc(r.title), detail: tc(r.detail), excerpt: tc(r.excerpt) }));
 
 /**
  * Chat simulado, sem rede: a resposta chega em pedaços por `setInterval`.
@@ -110,7 +110,7 @@ function useChatSimulado(inicial: Msg[], falhar = false) {
           return;
         }
         limpar();
-        mudar(id, { texto: final, estado: 'concluida', referencias: resposta.referencias });
+        mudar(id, { texto: final, estado: 'done', referencias: resposta.referencias });
         setGerando(false);
       }, 60);
     }, 700);
@@ -121,7 +121,7 @@ function useChatSimulado(inicial: Msg[], falhar = false) {
       falhou.current = true;
       setGerando(true);
       timer.current = window.setTimeout(() => {
-        mudar(id, { estado: 'erro', erro: tc('A resposta não chegou. Verifique a conexão e tente de novo.') });
+        mudar(id, { estado: 'error', erro: tc('A resposta não chegou. Verifique a conexão e tente de novo.') });
         setGerando(false);
       }, 1200);
       return;
@@ -134,10 +134,10 @@ function useChatSimulado(inicial: Msg[], falhar = false) {
     const idResposta = ++seq;
     setMensagens((l) => [
       ...l,
-      { id: idUsuario, autor: 'usuario', texto, estado: 'enviando', hora: new Date() },
-      { id: idResposta, autor: 'assistente', texto: '', estado: 'gerando', hora: new Date() },
+      { id: idUsuario, autor: 'user', texto, estado: 'sending', hora: new Date() },
+      { id: idResposta, autor: 'assistant', texto: '', estado: 'generating', hora: new Date() },
     ]);
-    window.setTimeout(() => mudar(idUsuario, { estado: 'concluida' }), 400);
+    window.setTimeout(() => mudar(idUsuario, { estado: 'done' }), 400);
     responder(idResposta);
   };
 
@@ -145,13 +145,13 @@ function useChatSimulado(inicial: Msg[], falhar = false) {
     limpar();
     setGerando(false);
     setMensagens((l) => [
-      ...l.map((x): Msg => (x.estado === 'gerando' ? { ...x, estado: 'concluida' } : x)),
-      { id: ++seq, autor: 'sistema', texto: tc('Resposta interrompida'), estado: 'concluida', hora: new Date() },
+      ...l.map((x): Msg => (x.estado === 'generating' ? { ...x, estado: 'done' } : x)),
+      { id: ++seq, autor: 'system', texto: tc('Resposta interrompida'), estado: 'done', hora: new Date() },
     ]);
   };
 
   const tentarNovamente = (id: number) => {
-    mudar(id, { estado: 'gerando', texto: '', erro: undefined });
+    mudar(id, { estado: 'generating', texto: '', erro: undefined });
     responder(id);
   };
 
@@ -165,41 +165,41 @@ function ChatDemo({ inicial, falhar, larguraMaxima, vazio }: { inicial: Msg[]; f
   const [texto, setTexto] = useState('');
 
   return (
-    <Conversa
-      larguraMaxima={larguraMaxima}
-      vazio={vazio}
-      campo={
-        <CampoMensagem
-          valor={texto}
-          aoMudar={setTexto}
-          aoEnviar={(t) => {
+    <Chat
+      maxWidth={larguraMaxima}
+      empty={vazio}
+      field={
+        <MessageInput
+          value={texto}
+          onChange={setTexto}
+          onSend={(t) => {
             chat.enviar(t);
             setTexto('');
           }}
-          gerando={chat.gerando}
-          aoParar={chat.parar}
-          maxCaracteres={500}
-          acoesExtras={<Botao icone="paperclip" aria-label={t('paginas.conversas.textos.anexarArquivo')} dica={t('paginas.conversas.textos.anexarArquivo')} severidade="secundario" aparencia="texto" tamanho="pequeno" />}
+          generating={chat.gerando}
+          onStop={chat.parar}
+          maxChars={500}
+          extraActions={<Button icon="paperclip" aria-label={t('paginas.conversas.textos.anexarArquivo')} tooltip={t('paginas.conversas.textos.anexarArquivo')} severity="secondary" appearance="text" size="small" />}
         />
       }
     >
       {chat.mensagens.map((m) => (
-        <Mensagem
+        <Message
           key={m.id}
-          autor={m.autor}
-          nome={m.autor === 'usuario' ? tc('Você') : m.autor === 'assistente' ? tc('Assistente') : undefined}
-          avatar={m.autor === 'assistente' ? true : undefined}
-          hora={m.autor === 'sistema' ? undefined : m.hora}
-          estado={m.estado}
-          erro={m.erro}
-          aoTentarNovamente={() => chat.tentarNovamente(m.id)}
-          copiavel={m.autor === 'assistente'}
-          rodape={m.referencias && <Referencias itens={fontesNoIdioma(m.referencias, tc)} />}
+          author={m.autor}
+          name={m.autor === 'user' ? tc('Você') : m.autor === 'assistant' ? tc('Assistente') : undefined}
+          avatar={m.autor === 'assistant' ? true : undefined}
+          time={m.autor === 'system' ? undefined : m.hora}
+          state={m.estado}
+          error={m.erro}
+          onRetry={() => chat.tentarNovamente(m.id)}
+          copyable={m.autor === 'assistant'}
+          footer={m.referencias && <Sources items={fontesNoIdioma(m.referencias, tc)} />}
         >
           {tc(m.texto)}
-        </Mensagem>
+        </Message>
       ))}
-    </Conversa>
+    </Chat>
   );
 }
 
@@ -207,7 +207,7 @@ export function PaginaConversas() {
   const { t, tc } = useT();
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina titulo={t('paginas.conversas.titulo')} icone="message-square" trilha />
+      <PageHeader title={t('paginas.conversas.titulo')} icon="message-square" breadcrumb />
 
       <Bloco
         titulo={t('paginas.conversas.secoes.conversaOcupandoAPagina')}
@@ -219,12 +219,12 @@ export function PaginaConversas() {
       </Bloco>
 
       <div className="demo-colunas">
-        <Card titulo={t('paginas.conversas.secoes.erro')} subtitulo={t('paginas.conversas.textos.aPrimeiraRespostaFalha')} corpoSemEspaco>
+        <Card title={t('paginas.conversas.secoes.erro')} subtitle={t('paginas.conversas.textos.aPrimeiraRespostaFalha')} noBodyPadding>
           <div className="demo-chat-card">
-            <ChatDemo inicial={[]} falhar vazio={<Vazio titulo={t('paginas.conversas.textos.facaUmaPergunta')} descricao={t('paginas.conversas.textos.aPrimeiraRespostaVai')} icone="message-square" />} />
+            <ChatDemo inicial={[]} falhar vazio={<EmptyState title={t('paginas.conversas.textos.facaUmaPergunta')} description={t('paginas.conversas.textos.aPrimeiraRespostaVai')} icon="message-square" />} />
           </div>
         </Card>
-        <Card titulo={t('paginas.conversas.secoes.vazio')} subtitulo={t('paginas.conversas.textos.cardComAlturaFixa')} corpoSemEspaco>
+        <Card title={t('paginas.conversas.secoes.vazio')} subtitle={t('paginas.conversas.textos.cardComAlturaFixa')} noBodyPadding>
           <div className="demo-chat-card">
             <ChatDemo inicial={[]} />
           </div>
@@ -232,12 +232,12 @@ export function PaginaConversas() {
       </div>
 
       <Bloco titulo={t('paginas.conversas.secoes.mensagensSoltas')} descricao={t('paginas.conversas.textos.todosOsEstadosSem')}>
-        <Mensagem autor="usuario" nome={tc("Você")} hora={new Date()} estado="enviando">{t('paginas.conversas.textos.mensagemAindaSendoEnviada')}</Mensagem>
-        <Mensagem autor="assistente" nome={tc("Assistente")} avatar estado="gerando" />
-        <Mensagem autor="assistente" nome={tc("Assistente")} avatar estado="gerando">{t('paginas.conversas.textos.textoParcialComO')}</Mensagem>
-        <Mensagem autor="assistente" nome={tc("Assistente")} avatar estado="erro" erro={t('paginas.conversas.textos.oServicoDemorouDemais')} aoTentarNovamente={() => undefined}>{t('paginas.conversas.textos.comecoDeRespostaQue')}</Mensagem>
-        <Mensagem autor="assistente" nome={tc("Assistente")} avatar copiavel rodape={<Referencias itens={fontesNoIdioma(FONTES_FRETE, tc)} abertoInicial />}>{t('paginas.conversas.textos.respostaConcluidaComAs')}</Mensagem>
-        <Mensagem autor="sistema">{t('paginas.conversas.textos.anaPereiraEntrouNa')}</Mensagem>
+        <Message author="user" name={tc("Você")} time={new Date()} state="sending">{t('paginas.conversas.textos.mensagemAindaSendoEnviada')}</Message>
+        <Message author="assistant" name={tc("Assistente")} avatar state="generating" />
+        <Message author="assistant" name={tc("Assistente")} avatar state="generating">{t('paginas.conversas.textos.textoParcialComO')}</Message>
+        <Message author="assistant" name={tc("Assistente")} avatar state="error" error={t('paginas.conversas.textos.oServicoDemorouDemais')} onRetry={() => undefined}>{t('paginas.conversas.textos.comecoDeRespostaQue')}</Message>
+        <Message author="assistant" name={tc("Assistente")} avatar copyable footer={<Sources items={fontesNoIdioma(FONTES_FRETE, tc)} defaultOpen />}>{t('paginas.conversas.textos.respostaConcluidaComAs')}</Message>
+        <Message author="system">{t('paginas.conversas.textos.anaPereiraEntrouNa')}</Message>
       </Bloco>
     </div>
   );

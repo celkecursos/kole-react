@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CampoTextarea } from '../../../../src';
+import { TextareaField } from '../../../../src';
 
 export default function Exemplo() {
   const [obs, setObs] = useState('Entregar no período da manhã.');
@@ -7,8 +7,8 @@ export default function Exemplo() {
   return (
     <div className="demo-grade-2">
       {/* com maxLength, o contador mostra o que falta */}
-      <CampoTextarea rotulo="Observações" maxLength={200} rows={4} valor={obs} aoMudar={setObs} dica="Aparece na nota de entrega." />
-      <CampoTextarea rotulo="Motivo do cancelamento" obrigatorio rows={4} valor="" erro="Informe o motivo." />
+      <TextareaField label="Observações" maxLength={200} rows={4} value={obs} onChange={setObs} tooltip="Aparece na nota de entrega." />
+      <TextareaField label="Motivo do cancelamento" required rows={4} value="" error="Informe o motivo." />
     </div>
   );
 }

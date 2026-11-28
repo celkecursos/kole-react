@@ -9,23 +9,23 @@ export default function Pagina() {
     <PaginaComponente
       pagina="camposProntos"
       icone="id-card"
-      componente="CampoTelefone"
+      componente="PhoneField"
       importar={[
-        'CampoCpf',
-        'CampoCnpj',
-        'CampoCpfCnpj',
-        'CampoCep',
-        'CampoEmail',
-        'CampoMoeda',
-        'CampoInteiro',
-        'CampoData',
-        'CampoHora',
-        'CampoDataHora',
-        'CampoPlaca',
-        'CampoRenavam',
-        'CampoChassi',
-        'CampoCnh',
-        'CampoImei',
+        'CpfField',
+        'CnpjField',
+        'CpfCnpjField',
+        'CepField',
+        'EmailField',
+        'CurrencyField',
+        'IntegerField',
+        'DateField',
+        'TimeField',
+        'DateTimeField',
+        'LicensePlateField',
+        'RenavamField',
+        'ChassisField',
+        'CnhField',
+        'ImeiField',
       ]}
       notas={
         <ul className="doc-lista">

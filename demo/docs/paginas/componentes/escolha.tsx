@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="escolha"
       icone="list"
-      componente="Escolha"
+      componente="ChoiceGroup"
       notas={
         <ul className="doc-lista">
           <li>{t('docs.escolha.textos.segmentadoParaDuasA')}</li>

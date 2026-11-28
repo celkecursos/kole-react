@@ -1,29 +1,29 @@
 import { useState } from 'react';
-import { CampoCep, CampoSelect, CampoTexto, CampoUf, FormSecao } from '../../../../src';
+import { CepField, SelectField, TextField, StateField, FormSection } from '../../../../src';
 
 export default function Exemplo() {
   const [f, setF] = useState({ nome: '', categoria: null as string | null, cep: '', uf: null as string | null, cidade: '' });
 
   return (
     <div className="demo-pilha">
-      {/* a seção monta a grade: colunas={3} e as classes lp-col-2, lp-col-3 e lp-col-full */}
-      <FormSecao legenda="Produto" icone="package">
-        <CampoTexto className="lp-col-2" rotulo="Nome" obrigatorio valor={f.nome} aoMudar={(nome) => setF({ ...f, nome })} />
-        <CampoSelect
-          rotulo="Categoria"
-          valor={f.categoria}
-          aoMudar={(categoria) => setF({ ...f, categoria })}
-          opcoes={[
-            { valor: 'bebidas', rotulo: 'Bebidas' },
-            { valor: 'limpeza', rotulo: 'Limpeza' },
+      {/* a seção monta a grade: colunas={3} e as classes kl-col-2, kl-col-3 e kl-col-full */}
+      <FormSection legend="Produto" icon="package">
+        <TextField className="kl-col-2" label="Nome" required value={f.nome} onChange={(nome) => setF({ ...f, nome })} />
+        <SelectField
+          label="Categoria"
+          value={f.categoria}
+          onChange={(categoria) => setF({ ...f, categoria })}
+          options={[
+            { value: 'bebidas', label: 'Bebidas' },
+            { value: 'limpeza', label: 'Limpeza' },
           ]}
         />
-      </FormSecao>
-      <FormSecao legenda="Endereço do depósito" icone="map-pin">
-        <CampoCep rotulo="CEP" valor={f.cep} aoMudar={(cep) => setF({ ...f, cep })} />
-        <CampoUf rotulo="UF" valor={f.uf} aoMudar={(uf) => setF({ ...f, uf })} />
-        <CampoTexto rotulo="Cidade" valor={f.cidade} aoMudar={(cidade) => setF({ ...f, cidade })} />
-      </FormSecao>
+      </FormSection>
+      <FormSection legend="Endereço do depósito" icon="map-pin">
+        <CepField label="CEP" value={f.cep} onChange={(cep) => setF({ ...f, cep })} />
+        <StateField label="UF" value={f.uf} onChange={(uf) => setF({ ...f, uf })} />
+        <TextField label="Cidade" value={f.cidade} onChange={(cidade) => setF({ ...f, cidade })} />
+      </FormSection>
     </div>
   );
 }

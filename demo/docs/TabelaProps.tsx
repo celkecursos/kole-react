@@ -1,4 +1,4 @@
-import { Alerta, Tabela } from '../../src';
+import { Alert, Table } from '../../src';
 import { C } from './Codigo';
 import PROPS from './props.gerado.json';
 import PROPS_EN from './props.en.json';
@@ -44,7 +44,7 @@ export function TabelaProps({ componente, padroes = {} }: { componente: string; 
   const { t, idioma } = useT();
   const descricao = (pt: string) => TRADUCOES[idioma]?.[pt] ?? pt;
   const entrada = TODAS[componente];
-  if (!entrada) return <Alerta severidade="err" mensagem={t('docs.comum.textos.semPropsGeradasPara', { componente })} />;
+  if (!entrada) return <Alert severity="danger" message={t('docs.comum.textos.semPropsGeradasPara', { componente })} />;
   if (!entrada.props.length)
     return (
       <p className="doc-props-nota">
@@ -54,14 +54,14 @@ export function TabelaProps({ componente, padroes = {} }: { componente: string; 
 
   return (
     <div className="doc-props">
-      <Tabela
-        rotulo={t('docs.comum.textos.propsDeComponente', { componente })}
-        registros={registros}
-        colunas={[
+      <Table
+        label={t('docs.comum.textos.propsDeComponente', { componente })}
+        rows={registros}
+        columns={[
           {
-            campo: 'nome',
-            rotulo: t('docs.comum.textos.prop'),
-            largura: '11rem',
+            field: 'nome',
+            label: t('docs.comum.textos.prop'),
+            width: '11rem',
             render: (p) => (
               <span className="doc-props-nome">
                 <C>{p.nome}</C>
@@ -69,11 +69,11 @@ export function TabelaProps({ componente, padroes = {} }: { componente: string; 
               </span>
             ),
           },
-          { campo: 'tipo', rotulo: t('docs.comum.textos.tipo'), render: (p) => <C>{p.tipo}</C> },
-          { campo: 'padrao', rotulo: t('docs.comum.textos.padrao'), largura: '8rem', render: (p) => (p.padrao ? <C>{p.padrao}</C> : <span className="doc-props-vazio">—</span>) },
+          { field: 'tipo', label: t('docs.comum.textos.tipo'), render: (p) => <C>{p.tipo}</C> },
+          { field: 'padrao', label: t('docs.comum.textos.padrao'), width: '8rem', render: (p) => (p.padrao ? <C>{p.padrao}</C> : <span className="doc-props-vazio">—</span>) },
           {
-            campo: 'descricao',
-            rotulo: t('docs.comum.textos.descricao'),
+            field: 'descricao',
+            label: t('docs.comum.textos.descricao'),
             render: (p) => (
               <>
                 <Texto texto={descricao(p.descricao)} />

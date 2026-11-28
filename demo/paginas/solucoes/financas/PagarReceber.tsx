@@ -1,19 +1,19 @@
 import { useState } from 'react';
-import { Botao, Card, Escolha, FiltroPilulas, Indicador, Indicadores, Status, Valor, Vazio, diasEntre, formatarMoeda, paraData, somarMoeda, useToast } from '../../../../src';
+import { Button, Card, ChoiceGroup, PillFilter, Stat, StatGroup, Status, Money, EmptyState, daysBetween, formatCurrency, toDate, sumCurrency, useToast } from '../../../../src';
 import { CONTATOS, hoje, type Lancamento } from './dados';
 import { CabecalhoFinancas, IconeCategoria, useEditorLancamento, useMoeda } from './comum';
 import { SITUACOES, acoes, aReceber, categoria, conta, doEspaco, qtdLancamentos, situacao, useFinancas, vencePorSi } from './estado';
 import { useT } from '../../../i18n/useT';
 
 type Lado = 'pagar' | 'receber';
-type Janela = 'atrasados' | 'hoje' | 'semana' | 'mes' | 'todos';
+type Janela = 'atrasados' | 'today' | 'week' | 'month' | 'all';
 
 const JANELAS: { valor: Janela; rotulo: string; ate?: number; de?: number }[] = [
   { valor: 'atrasados', rotulo: 'Atrasados', ate: -1 },
-  { valor: 'hoje', rotulo: 'Hoje', de: 0, ate: 0 },
-  { valor: 'semana', rotulo: 'Próximos 7 dias', ate: 7 },
-  { valor: 'mes', rotulo: 'Próximos 30 dias', ate: 30 },
-  { valor: 'todos', rotulo: 'Todos' },
+  { valor: 'today', rotulo: 'Hoje', de: 0, ate: 0 },
+  { valor: 'week', rotulo: 'Próximos 7 dias', ate: 7 },
+  { valor: 'month', rotulo: 'Próximos 30 dias', ate: 30 },
+  { valor: 'all', rotulo: 'Todos' },
 ];
 
 const naJanela = (j: Janela, dias: number) => {
@@ -28,13 +28,13 @@ export function PagarReceber() {
   const toast = useToast();
   const abrir = useEditorLancamento();
   const [lado, setLado] = useState<Lado>('pagar');
-  const [janela, setJanela] = useState<Janela>('mes');
+  const [janela, setJanela] = useState<Janela>('month');
   const agora = hoje();
 
   const pendentes = doEspaco(lancamentos, espaco).filter((l) => !l.pago && vencePorSi(l));
   const doLado = pendentes.filter((l) => (lado === 'receber' ? aReceber(l) : !aReceber(l)));
-  const dias = (l: Lancamento) => diasEntre(agora, l.data);
-  const soma = (lista: Lancamento[]) => somarMoeda(lista.map((l) => l.valor));
+  const dias = (l: Lancamento) => daysBetween(agora, l.data);
+  const soma = (lista: Lancamento[]) => sumCurrency(lista.map((l) => l.value));
   const contar = (j: Janela) => doLado.filter((l) => naJanela(j, dias(l)));
   const visiveis = contar(janela);
 
@@ -46,7 +46,7 @@ export function PagarReceber() {
     let g = grupos.find((x) => x.chave === chave);
     if (!g) {
       const d = dias(l);
-      const nome = atrasado ? tc('Atrasados') : d === 0 ? tc('Hoje') : d === 1 ? tc('Amanhã') : new Intl.DateTimeFormat(idioma, { weekday: 'long', day: 'numeric', month: 'long' }).format(paraData(l.data));
+      const nome = atrasado ? tc('Atrasados') : d === 0 ? tc('Hoje') : d === 1 ? tc('Amanhã') : new Intl.DateTimeFormat(idioma, { weekday: 'long', day: 'numeric', month: 'long' }).format(toDate(l.data));
       g = { chave, titulo: nome[0].toUpperCase() + nome.slice(1), itens: [], atrasado };
       grupos.push(g);
     }
@@ -55,7 +55,7 @@ export function PagarReceber() {
 
   const baixar = (l: Lancamento) => {
     acoes.marcarPago([l.id]);
-    toast.ok(l.tipo === 'receita' ? t('paginas.finPagarReceber.textos.recebimentoRegistrado') : t('paginas.finPagarReceber.textos.pagamentoRegistrado'), `${tc(l.descricao)} · ${formatarMoeda(l.valor, { idioma })}`);
+    toast.success(l.tipo === 'income' ? t('paginas.finPagarReceber.textos.recebimentoRegistrado') : t('paginas.finPagarReceber.textos.pagamentoRegistrado'), `${tc(l.descricao)} · ${formatCurrency(l.value, { language: idioma })}`);
   };
 
   const totalPagar = soma(pendentes.filter((l) => !aReceber(l) && dias(l) <= 30));
@@ -65,48 +65,48 @@ export function PagarReceber() {
     <div className="demo-pilha">
       <CabecalhoFinancas titulo={t('paginas.finPagarReceber.titulo')} icone="calendar-range" semPeriodo />
 
-      <Escolha<Lado>
+      <ChoiceGroup<Lado>
         ariaLabel={tc("Mostrar")}
         className="fin-lado"
-        opcoes={[
-          { valor: 'pagar', rotulo: t('paginas.finPagarReceber.textos.aPagarValor', { valor: moeda(totalPagar, { centavos: false }) }) },
-          { valor: 'receber', rotulo: t('paginas.finPagarReceber.textos.aReceberValor', { valor: moeda(totalReceber, { centavos: false }) }) },
+        options={[
+          { value: 'pagar', label: t('paginas.finPagarReceber.textos.aPagarValor', { valor: moeda(totalPagar, { cents: false }) }) },
+          { value: 'receber', label: t('paginas.finPagarReceber.textos.aReceberValor', { valor: moeda(totalReceber, { cents: false }) }) },
         ]}
-        valor={lado}
-        aoMudar={setLado}
+        value={lado}
+        onChange={setLado}
       />
 
-      <Indicadores>
-        <Indicador rotulo={t('paginas.finPagarReceber.textos.atrasados')} icone="circle-alert" cor="var(--err-solid)" valor={moeda(soma(contar('atrasados')))} descricao={qtdLancamentos(contar('atrasados').length, tc)} aoClicar={() => setJanela('atrasados')} />
-        <Indicador rotulo={t('paginas.finPagarReceber.textos.vencemHoje')} icone="clock" cor="var(--warn-solid)" valor={moeda(soma(contar('hoje')))} descricao={qtdLancamentos(contar('hoje').length, tc)} aoClicar={() => setJanela('hoje')} />
-        <Indicador rotulo={t('paginas.finPagarReceber.textos.proximos7Dias')} icone="calendar" cor="var(--info-solid)" valor={moeda(soma(contar('semana').filter((l) => dias(l) >= 0)))} descricao={qtdLancamentos(contar('semana').filter((l) => dias(l) >= 0).length, tc)} aoClicar={() => setJanela('semana')} />
-        <Indicador rotulo={t('paginas.finPagarReceber.textos.proximos30Dias')} icone="calendar-range" cor="var(--graf-1)" valor={moeda(soma(contar('mes').filter((l) => dias(l) >= 0)))} descricao={qtdLancamentos(contar('mes').filter((l) => dias(l) >= 0).length, tc)} aoClicar={() => setJanela('mes')} />
-      </Indicadores>
+      <StatGroup>
+        <Stat label={t('paginas.finPagarReceber.textos.atrasados')} icon="circle-alert" color="var(--danger-solid)" value={moeda(soma(contar('atrasados')))} description={qtdLancamentos(contar('atrasados').length, tc)} onClick={() => setJanela('atrasados')} />
+        <Stat label={t('paginas.finPagarReceber.textos.vencemHoje')} icon="clock" color="var(--warning-solid)" value={moeda(soma(contar('today')))} description={qtdLancamentos(contar('today').length, tc)} onClick={() => setJanela('today')} />
+        <Stat label={t('paginas.finPagarReceber.textos.proximos7Dias')} icon="calendar" color="var(--info-solid)" value={moeda(soma(contar('week').filter((l) => dias(l) >= 0)))} description={qtdLancamentos(contar('week').filter((l) => dias(l) >= 0).length, tc)} onClick={() => setJanela('week')} />
+        <Stat label={t('paginas.finPagarReceber.textos.proximos30Dias')} icon="calendar-range" color="var(--chart-1)" value={moeda(soma(contar('month').filter((l) => dias(l) >= 0)))} description={qtdLancamentos(contar('month').filter((l) => dias(l) >= 0).length, tc)} onClick={() => setJanela('month')} />
+      </StatGroup>
 
-      <FiltroPilulas<Janela>
-        rotulo={t('paginas.finPagarReceber.textos.vencimento')}
-        disposicao="rolar"
-        valor={janela}
-        aoMudar={setJanela}
-        opcoes={JANELAS.map((j) => ({ valor: j.valor, rotulo: `${tc(j.rotulo)} (${contar(j.valor).length})` }))}
+      <PillFilter<Janela>
+        label={t('paginas.finPagarReceber.textos.vencimento')}
+        layout="scroll"
+        value={janela}
+        onChange={setJanela}
+        options={JANELAS.map((j) => ({ value: j.valor, label: `${tc(j.rotulo)} (${contar(j.valor).length})` }))}
       />
 
-      <Card corpoSemEspaco>
+      <Card noBodyPadding>
         {grupos.length === 0 ? (
-          <Vazio
-            titulo={lado === 'pagar' ? t('paginas.finPagarReceber.textos.nadaAPagarAqui') : t('paginas.finPagarReceber.textos.nadaAReceberAqui')}
-            descricao={t('paginas.finPagarReceber.textos.nenhumLancamentoPendenteNesta')}
-            icone="circle-check"
+          <EmptyState
+            title={lado === 'pagar' ? t('paginas.finPagarReceber.textos.nadaAPagarAqui') : t('paginas.finPagarReceber.textos.nadaAReceberAqui')}
+            description={t('paginas.finPagarReceber.textos.nenhumLancamentoPendenteNesta')}
+            icon="circle-check"
           >
-            <Botao rotulo={lado === 'pagar' ? t('paginas.finPagarReceber.textos.novaDespesa') : t('paginas.finPagarReceber.textos.novaReceita')} icone="plus" onClick={() => abrir(lado === 'pagar' ? 'despesa' : 'receita', { pago: false })} />
-          </Vazio>
+            <Button label={lado === 'pagar' ? t('paginas.finPagarReceber.textos.novaDespesa') : t('paginas.finPagarReceber.textos.novaReceita')} icon="plus" onClick={() => abrir(lado === 'pagar' ? 'expense' : 'income', { pago: false })} />
+          </EmptyState>
         ) : (
           grupos.map((g) => (
             <section key={g.chave} className="fin-grupo" aria-labelledby={`fin-g-${g.chave}`}>
               <header className={`fin-grupo-cab${g.atrasado ? ' is-atrasado' : ''}`}>
                 <h3 id={`fin-g-${g.chave}`}>{tc(g.titulo)}</h3>
                 <span>
-                  {g.itens.length} · <Valor valor={soma(g.itens)} forte />
+                  {g.itens.length} · <Money value={soma(g.itens)} strong />
                 </span>
               </header>
               <ul className="fin-linhas">
@@ -124,9 +124,9 @@ export function PagarReceber() {
                           {l.parcela && ` · ${t('paginas.finPagarReceber.textos.parcelaN', { numero: l.parcela.numero, total: l.parcela.total })}`}
                         </small>
                       </button>
-                      {d < 0 && <Status rotulo={t('paginas.finPagarReceber.textos.rotuloHaVV2', { rotulo: s.rotulo, v: -d, v2: d === -1 ? 'dia' : 'dias' })} severidade={s.severidade} icone={s.icone} className="fin-linha-status" />}
-                      <Valor valor={l.valor} tipo={lado === 'receber' ? 'receita' : 'despesa'} forte />
-                      <Botao rotulo={lado === 'receber' ? t('paginas.finPagarReceber.textos.receber') : t('paginas.finPagarReceber.textos.pagar')} icone="check" tamanho="pequeno" aparencia="suave" severidade="ok" onClick={() => baixar(l)} aria-label={`${lado === 'receber' ? tc('Receber') : tc('Pagar')} ${tc(l.descricao)}`} />
+                      {d < 0 && <Status label={t('paginas.finPagarReceber.textos.rotuloHaVV2', { rotulo: s.rotulo, v: -d, v2: d === -1 ? 'dia' : 'dias' })} severity={s.severidade} icon={s.icone} className="fin-linha-status" />}
+                      <Money value={l.value} type={lado === 'receber' ? 'income' : 'expense'} strong />
+                      <Button label={lado === 'receber' ? t('paginas.finPagarReceber.textos.receber') : t('paginas.finPagarReceber.textos.pagar')} icon="check" size="small" appearance="soft" severity="success" onClick={() => baixar(l)} aria-label={`${lado === 'receber' ? tc('Receber') : tc('Pagar')} ${tc(l.descricao)}`} />
                     </li>
                   );
                 })}

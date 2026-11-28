@@ -4,15 +4,15 @@ export default function Exemplo() {
   return (
     <div className="demo-pilha-p">
       <div className="demo-linha">
-        <Badge rotulo="Sólido" cor="ok" />
-        <Badge rotulo="Suave" cor="ok" aparencia="suave" />
-        <Badge rotulo="Contorno" cor="ok" aparencia="contorno" />
-        <Badge rotulo="Gradiente" cor="ok" aparencia="gradiente" />
+        <Badge label="Sólido" color="success" />
+        <Badge label="Suave" color="success" appearance="soft" />
+        <Badge label="Contorno" color="success" appearance="outline" />
+        <Badge label="Gradiente" color="success" appearance="gradient" />
       </div>
       <div className="demo-linha">
-        <Badge rotulo="Pílula" formato="pilula" />
-        <Badge rotulo="Com ícone" icone="star" cor="destaque" aparencia="suave" formato="pilula" />
-        <Badge rotulo="Médio" tamanho="medio" cor="info" />
+        <Badge label="Pílula" format="pill" />
+        <Badge label="Com ícone" icon="star" color="accent" appearance="soft" format="pill" />
+        <Badge label="Médio" size="medium" color="info" />
       </div>
     </div>
   );

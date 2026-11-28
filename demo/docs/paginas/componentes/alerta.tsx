@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="alerta"
       icone="triangle-alert"
-      componente="Alerta"
+      componente="Alert"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.alerta.textos.dispensavelSomeSozinhoAo'))}</li>

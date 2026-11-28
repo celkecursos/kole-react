@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { useIdioma } from '../../src/i18n/contexto';
-import type { Idioma } from '../../src/i18n/idiomas';
+import { useLanguage } from '../../src/i18n/context';
+import type { Language } from '../../src/i18n/languages';
 import { traduzirConteudo } from './conteudo';
 import { traduzir, traduzirPlural } from './traduzir';
 import type { ChavePlural, ChaveTexto } from './tipos';
@@ -9,7 +9,7 @@ type Valores = Record<string, string | number>;
 
 export interface TradutorDemo {
   /** O idioma ativo (o mesmo do `useIdioma()` da biblioteca). */
-  idioma: Idioma;
+  idioma: Language;
   /** `t('docs.instalacao.titulo')`, `t('chave', { nome: 'Ana' })` para `{nome}`. */
   t: (chave: ChaveTexto, valores?: Valores) => string;
   /** `tp('docs.indice.textos.resumo', 12)` → `12 páginas, cada uma…`. */
@@ -23,7 +23,7 @@ export interface TradutorDemo {
  * biblioteca: trocar o idioma rerenderiza quem usa o hook, sem recarregar.
  */
 export function useT(): TradutorDemo {
-  const idioma = useIdioma();
+  const idioma = useLanguage();
   return useMemo(
     () => ({
       idioma,

@@ -1,7 +1,7 @@
 // Pós-build da fonte: põe a Inter variável (do @fontsource) dentro do pacote,
 // para quem instala a biblioteca não precisar instalar nem importar a fonte.
 // - copia os .woff2 para dist/fonts/;
-// - coloca os @font-face no topo do dist/estilos.css apontando para eles.
+// - coloca os @font-face no topo do dist/styles.css apontando para eles.
 // Fica fora do Vite porque, no modo biblioteca, ele embute toda fonte em base64
 // (o CSS triplicava e o navegador baixava todos os alfabetos, mesmo sem usar).
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -21,7 +21,7 @@ for (const arquivo of arquivos) copyFileSync(join(ORIGEM, 'files', arquivo), joi
 // a SIL OFL exige a licença junto da fonte redistribuída
 copyFileSync(join(ORIGEM, 'LICENSE'), join(DIST, 'fonts', 'LICENSE'));
 
-const estilos = join(DIST, 'estilos.css');
+const estilos = join(DIST, 'styles.css');
 const faces = fonteCss.replace(/url\(\.\/files\//g, 'url(./fonts/');
 writeFileSync(estilos, `/* Inter variável (@fontsource-variable/inter, SIL OFL 1.1) */\n${faces}\n${readFileSync(estilos, 'utf8')}`);
 

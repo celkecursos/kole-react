@@ -9,8 +9,8 @@ export default function Pagina() {
     <PaginaComponente
       pagina="seletorContexto"
       icone="building-2"
-      componente="SeletorContexto"
-      tipos={['OpcaoContexto']}
+      componente="ContextSwitcher"
+      tipos={['ContextOption']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.seletorContexto.textos.naEstruturaPasseEm'))}</li>

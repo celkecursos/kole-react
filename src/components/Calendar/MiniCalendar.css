@@ -1,0 +1,104 @@
+.kl-minical {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 17.5rem;
+  font-family: var(--font-ui);
+  color: var(--ink);
+}
+.kl-minical-top {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+.kl-minical-title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.kl-minical-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+.kl-minical-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.kl-minical-head {
+  padding: 0.25rem 0;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  text-align: center;
+  color: var(--t4);
+}
+.kl-minical-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 2.125rem;
+  cursor: pointer;
+  outline: none;
+}
+.density-compact .kl-minical-day {
+  height: 1.875rem;
+}
+.kl-minical-num {
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+}
+.density-compact .kl-minical-num {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+.kl-minical-day:hover .kl-minical-num {
+  background: var(--surf-2);
+}
+.kl-minical-day:focus-visible .kl-minical-num {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.0625rem;
+}
+.kl-minical-day.is-fora .kl-minical-num {
+  color: var(--t4);
+}
+.kl-minical-day.is-hoje .kl-minical-num {
+  color: var(--primary);
+  font-weight: 800;
+}
+/* faixa (ex.: a semana visível no calendário grande) */
+.kl-minical-day.is-faixa {
+  background: var(--primary-bg);
+}
+.kl-minical-day.is-faixa-ini {
+  border-radius: var(--r-pill) 0 0 var(--r-pill);
+}
+.kl-minical-day.is-faixa-fim {
+  border-radius: 0 var(--r-pill) var(--r-pill) 0;
+}
+.kl-minical-day.is-faixa-ini.is-faixa-fim {
+  border-radius: var(--r-pill);
+}
+.kl-minical-day.is-escolhido .kl-minical-num {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+}
+/* bolinha dos dias com evento */
+.kl-minical-day.is-marcado::after {
+  content: '';
+  position: absolute;
+  bottom: 0.125rem;
+  left: 50%;
+  width: 0.25rem;
+  height: 0.25rem;
+  margin-left: -0.125rem;
+  border-radius: var(--r-pill);
+  background: var(--brand);
+}

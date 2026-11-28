@@ -9,9 +9,9 @@ export default function Pagina() {
     <PaginaComponente
       pagina="tabela"
       icone="table"
-      componente="Tabela"
-      tipos={['Coluna']}
-      importar={['type Coluna', 'type Ordenacao']}
+      componente="Table"
+      tipos={['Column']}
+      importar={['type Column', 'type Sort']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.tabela.textos.aTabelaNaoOrdena'))}</li>

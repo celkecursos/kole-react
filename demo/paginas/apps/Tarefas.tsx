@@ -1,58 +1,58 @@
 import { useState } from 'react';
 import {
   Badge,
-  Botao,
-  CabecalhoPagina,
-  CampoData,
-  CampoMarcacao,
-  CampoSelect,
-  CampoSelectMultiplo,
-  CampoTextarea,
-  CampoTexto,
-  Dialogo,
-  Etiqueta,
-  FiltroPilulas,
-  Icone,
-  ListaTarefas,
-  PRIORIDADES,
-  SITUACOES_TAREFA,
+  Button,
+  PageHeader,
+  DateField,
+  CheckboxField,
+  SelectField,
+  MultiSelectField,
+  TextareaField,
+  TextField,
+  Dialog,
+  Tag,
+  PillFilter,
+  Icon,
+  TaskList,
+  PRIORITIES,
+  TASK_STATUSES,
   Status,
-  diasEntre,
-  normalizar,
-  tempoRelativo,
-  useConfirmacao,
+  daysBetween,
+  normalize,
+  relativeTime,
+  useConfirm,
   useToast,
-  type Prioridade,
-  type SituacaoTarefa,
+  type Priority,
+  type TaskStatus,
 } from '../../../src';
 import { ETIQUETAS, LISTAS, PESSOAS, dia, etiquetas, pessoa, tarefasIniciais, type TarefaDemo } from './dados';
 import './apps.css';
 import { useT } from '../../i18n/useT';
 
-type Visao = { tipo: 'meu-dia' } | { tipo: 'todas' } | { tipo: 'concluidas' } | { tipo: 'lista'; id: string } | { tipo: 'etiqueta'; id: string };
-type Prazo = 'todas' | 'atrasadas' | 'hoje' | 'semana';
+type Visao = { tipo: 'meu-dia' } | { tipo: 'todas' } | { tipo: 'concluidas' } | { tipo: 'list'; id: string } | { tipo: 'etiqueta'; id: string };
+type Prazo = 'todas' | 'atrasadas' | 'today' | 'week';
 
-const OPCOES_PRIORIDADE = (['baixa', 'media', 'alta'] as Prioridade[]).map((p) => ({ valor: p, rotulo: PRIORIDADES[p].rotulo }));
-const OPCOES_SITUACAO = (Object.keys(SITUACOES_TAREFA) as SituacaoTarefa[]).map((s) => ({ valor: s, rotulo: SITUACOES_TAREFA[s].rotulo }));
-const feita = (t: TarefaDemo) => t.situacao === 'concluida';
+const OPCOES_PRIORIDADE = (['low', 'medium', 'high'] as Priority[]).map((p) => ({ value: p, label: PRIORITIES[p].label }));
+const OPCOES_SITUACAO = (Object.keys(TASK_STATUSES) as TaskStatus[]).map((s) => ({ value: s, label: TASK_STATUSES[s].label }));
+const feita = (t: TarefaDemo) => t.status === 'done';
 const novoId = () => `t-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 
 const naVisao = (v: Visao) => (t: TarefaDemo) => {
   if (v.tipo === 'meu-dia') return !!t.meuDia;
   if (v.tipo === 'todas') return !feita(t);
   if (v.tipo === 'concluidas') return feita(t);
-  if (v.tipo === 'lista') return t.lista === v.id;
+  if (v.tipo === 'list') return t.lista === v.id;
   return t.idsEtiquetas.includes(v.id);
 };
 
 /** Dias até o vencimento (`null` sem data). */
-const diasAte = (t: TarefaDemo) => (t.vencimento ? diasEntre(new Date(), t.vencimento) : null);
+const diasAte = (t: TarefaDemo) => (t.dueDate ? daysBetween(new Date(), t.dueDate) : null);
 const noPrazo = (p: Prazo) => (t: TarefaDemo) => {
   if (p === 'todas') return true;
   const d = diasAte(t);
   if (d === null || feita(t)) return false;
   if (p === 'atrasadas') return d < 0;
-  if (p === 'hoje') return d === 0;
+  if (p === 'today') return d === 0;
   return d >= 0 && d <= 6;
 };
 
@@ -60,11 +60,11 @@ export function PaginaTarefas() {
   const { t: tx, tc, idioma } = useT();
   const { t } = useT();
   const toast = useToast();
-  const confirmar = useConfirmacao();
+  const confirmar = useConfirm();
   const [tarefas, setTarefas] = useState(tarefasIniciais);
   const [visao, setVisao] = useState<Visao>({ tipo: 'meu-dia' });
   const [prazo, setPrazo] = useState<Prazo>('todas');
-  const [prioridades, setPrioridades] = useState<Prioridade[]>([]);
+  const [prioridades, setPrioridades] = useState<Priority[]>([]);
   const [busca, setBusca] = useState('');
   const [nova, setNova] = useState('');
   // tarefa aberta no painel: id, ou 'nova'
@@ -72,9 +72,9 @@ export function PaginaTarefas() {
 
   const daVisao = tarefas.filter(naVisao(visao));
   const contar = (p: Prazo) => daVisao.filter(noPrazo(p)).length;
-  const termo = normalizar(busca);
+  const termo = normalize(busca);
   const filtro = (t: TarefaDemo) =>
-    naVisao(visao)(t) && noPrazo(prazo)(t) && (!prioridades.length || (!!t.prioridade && prioridades.includes(t.prioridade))) && (!termo || normalizar(t.titulo).includes(termo));
+    naVisao(visao)(t) && noPrazo(prazo)(t) && (!prioridades.length || (!!t.priority && prioridades.includes(t.priority))) && (!termo || normalize(t.title).includes(termo));
 
   const tituloVisao =
     visao.tipo === 'meu-dia'
@@ -83,16 +83,16 @@ export function PaginaTarefas() {
         ? t('paginas.tarefas.titulo')
         : visao.tipo === 'concluidas'
           ? t('paginas.tarefas.textos.concluidas')
-          : visao.tipo === 'lista'
+          : visao.tipo === 'list'
             ? LISTAS.find((l) => l.id === visao.id)!.rotulo
-            : t('paginas.tarefas.textos.etiqueta', { nome: ETIQUETAS.find((e) => e.id === visao.id)!.rotulo });
+            : t('paginas.tarefas.textos.etiqueta', { nome: ETIQUETAS.find((e) => e.id === visao.id)!.label });
 
   // a linha da lista: etiquetas e responsável saem dos ids
   const linhas = tarefas.map((t) => ({
     ...t,
-    concluida: feita(t),
-    etiquetas: etiquetas(t.idsEtiquetas),
-    responsaveis: t.idResponsavel ? [pessoa(t.idResponsavel)] : [],
+    done: feita(t),
+    tags: etiquetas(t.idsEtiquetas),
+    assignees: t.idResponsavel ? [pessoa(t.idResponsavel)] : [],
   }));
 
   const mudar = (id: string, parcial: Partial<TarefaDemo>) => setTarefas((ts) => ts.map((t) => (t.id === id ? { ...t, ...parcial } : t)));
@@ -102,11 +102,11 @@ export function PaginaTarefas() {
     setTarefas((ts) => [
       {
         id: novoId(),
-        titulo,
-        situacao: 'aberta',
-        prioridade: 'media',
+        title: titulo,
+        status: 'open',
+        priority: 'medium',
         idsEtiquetas: visao.tipo === 'etiqueta' ? [visao.id] : [],
-        lista: visao.tipo === 'lista' ? visao.id : undefined,
+        lista: visao.tipo === 'list' ? visao.id : undefined,
         meuDia: visao.tipo === 'meu-dia',
         idResponsavel: 'ana',
         criadaEm: new Date(),
@@ -114,13 +114,13 @@ export function PaginaTarefas() {
       ...ts,
     ]);
     setNova('');
-    toast.ok(t('paginas.tarefas.textos.tarefaCriada'));
+    toast.success(t('paginas.tarefas.textos.tarefaCriada'));
   };
   const excluir = async (t: TarefaDemo) => {
-    if (!(await confirmar.remover({ titulo: tx('paginas.tarefas.textos.excluirATarefa'), mensagem: tx('paginas.tarefas.textos.tituloSeraExcluida', { titulo: t.titulo }), rotuloAceitar: tc('Excluir') }))) return;
+    if (!(await confirmar.remove({ title: tx('paginas.tarefas.textos.excluirATarefa'), message: tx('paginas.tarefas.textos.tituloSeraExcluida', { titulo: t.title }), acceptLabel: tc('Excluir') }))) return;
     setTarefas((ts) => ts.filter((x) => x.id !== t.id));
     setAberta(null);
-    toast.ok(tx('paginas.tarefas.textos.tarefaExcluida'));
+    toast.success(tx('paginas.tarefas.textos.tarefaExcluida'));
   };
 
   const itemVisao = (v: Visao, rotulo: string, icone: string, n: number, cor?: string) => {
@@ -128,9 +128,9 @@ export function PaginaTarefas() {
     return (
       <li key={rotulo}>
         <button type="button" className={`demo-tarefas-visao${ativo ? ' is-ativo' : ''}`} aria-current={ativo ? 'page' : undefined} onClick={() => setVisao(v)}>
-          {cor ? <span className={`demo-tarefas-ponto lp-kb-cor--${cor}`} aria-hidden="true" /> : <Icone icone={icone} className="demo-tarefas-ic" />}
+          {cor ? <span className={`demo-tarefas-ponto kl-kanban-color--${cor}`} aria-hidden="true" /> : <Icon icon={icone} className="demo-tarefas-ic" />}
           <span className="demo-tarefas-visao-rotulo">{rotulo}</span>
-          {n > 0 && <Badge cor="neutral" aparencia="suave" formato="pilula" rotulo={String(n)} />}
+          {n > 0 && <Badge color="neutral" appearance="soft" format="pill" label={String(n)} />}
         </button>
       </li>
     );
@@ -148,7 +148,7 @@ export function PaginaTarefas() {
           {itemVisao({ tipo: 'concluidas' }, t('paginas.tarefas.textos.concluidas'), 'circle-check', tarefas.filter(feita).length)}
         </ul>
         <h2 className="demo-tarefas-lado-titulo">{t('paginas.tarefas.textos.minhasListas')}</h2>
-        <ul>{LISTAS.map((l) => itemVisao({ tipo: 'lista', id: l.id }, l.rotulo, '', tarefas.filter((t) => t.lista === l.id && !feita(t)).length, l.cor))}</ul>
+        <ul>{LISTAS.map((l) => itemVisao({ tipo: 'list', id: l.id }, l.rotulo, '', tarefas.filter((t) => t.lista === l.id && !feita(t)).length, l.cor))}</ul>
         <h2 className="demo-tarefas-lado-titulo">{t('paginas.tarefas.textos.etiquetas')}</h2>
         <div className="demo-tarefas-etiquetas">
           {ETIQUETAS.filter((e) => tarefas.some((t) => t.idsEtiquetas.includes(e.id))).map((e) => {
@@ -161,7 +161,7 @@ export function PaginaTarefas() {
                 aria-pressed={ativo}
                 onClick={() => setVisao(ativo ? { tipo: 'todas' } : { tipo: 'etiqueta', id: e.id })}
               >
-                <Etiqueta rotulo={tc(e.rotulo)} cor={e.cor} />
+                <Tag label={tc(e.label)} color={e.color} />
               </button>
             );
           })}
@@ -169,14 +169,14 @@ export function PaginaTarefas() {
       </nav>
 
       <div className="demo-pilha demo-tarefas-principal">
-        <CabecalhoPagina
-          titulo={tituloVisao}
-          icone={visao.tipo === 'meu-dia' ? 'sun' : 'list-todo'}
-          trilha
-          acoes={<Botao rotulo={t('paginas.tarefas.textos.novaTarefa')} icone="plus" onClick={() => setAberta('nova')} />}
+        <PageHeader
+          title={tituloVisao}
+          icon={visao.tipo === 'meu-dia' ? 'sun' : 'list-todo'}
+          breadcrumb
+          actions={<Button label={t('paginas.tarefas.textos.novaTarefa')} icon="plus" onClick={() => setAberta('nova')} />}
         >
           {visao.tipo === 'meu-dia' ? t('paginas.tarefas.textos.diaOQueVocePlanejou', { dia: `${hoje.charAt(0).toUpperCase()}${hoje.slice(1)}` }) : tc('Arraste pela alça para mudar a ordem.')}
-        </CabecalhoPagina>
+        </PageHeader>
 
         <form
           className="demo-tarefas-nova"
@@ -185,43 +185,43 @@ export function PaginaTarefas() {
             adicionar();
           }}
         >
-          <CampoTexto icone="plus" placeholder={t('paginas.tarefas.textos.adicionarTarefaEEnter')} aria-label={t('paginas.tarefas.textos.tituloDaNovaTarefa')} valor={nova} aoMudar={setNova} />
-          <Botao type="submit" rotulo={t('paginas.tarefas.textos.adicionar')} disabled={!nova.trim()} />
+          <TextField icon="plus" placeholder={t('paginas.tarefas.textos.adicionarTarefaEEnter')} aria-label={t('paginas.tarefas.textos.tituloDaNovaTarefa')} value={nova} onChange={setNova} />
+          <Button type="submit" label={t('paginas.tarefas.textos.adicionar')} disabled={!nova.trim()} />
         </form>
 
         <div className="demo-apps-filtros">
-          <FiltroPilulas<Prazo>
-            rotulo={t('paginas.tarefas.textos.prazo')}
-            valor={prazo}
-            aoMudar={setPrazo}
-            disposicao="rolar"
-            opcoes={[
-              { valor: 'todas', rotulo: t('paginas.tarefas.textos.todasValor', { valor: contar('todas') }) },
-              { valor: 'atrasadas', rotulo: t('paginas.tarefas.textos.atrasadasValor', { valor: contar('atrasadas') }) },
-              { valor: 'hoje', rotulo: t('paginas.tarefas.textos.hojeValor', { valor: contar('hoje') }) },
-              { valor: 'semana', rotulo: t('paginas.tarefas.textos.estaSemanaValor', { valor: contar('semana') }) },
+          <PillFilter<Prazo>
+            label={t('paginas.tarefas.textos.prazo')}
+            value={prazo}
+            onChange={setPrazo}
+            layout="scroll"
+            options={[
+              { value: 'todas', label: t('paginas.tarefas.textos.todasValor', { valor: contar('todas') }) },
+              { value: 'atrasadas', label: t('paginas.tarefas.textos.atrasadasValor', { valor: contar('atrasadas') }) },
+              { value: 'today', label: t('paginas.tarefas.textos.hojeValor', { valor: contar('today') }) },
+              { value: 'week', label: t('paginas.tarefas.textos.estaSemanaValor', { valor: contar('week') }) },
             ]}
           />
-          <CampoSelectMultiplo placeholder={t('paginas.tarefas.textos.prioridade')} aria-label={t('paginas.tarefas.textos.prioridade')} opcoes={OPCOES_PRIORIDADE} valor={prioridades} aoMudar={setPrioridades} />
-          <CampoTexto icone="search" placeholder={t('paginas.tarefas.textos.buscarTarefa')} aria-label={t('paginas.tarefas.textos.buscarTarefa')} valor={busca} aoMudar={setBusca} />
+          <MultiSelectField placeholder={t('paginas.tarefas.textos.prioridade')} aria-label={t('paginas.tarefas.textos.prioridade')} options={OPCOES_PRIORIDADE} value={prioridades} onChange={setPrioridades} />
+          <TextField icon="search" placeholder={t('paginas.tarefas.textos.buscarTarefa')} aria-label={t('paginas.tarefas.textos.buscarTarefa')} value={busca} onChange={setBusca} />
         </div>
 
-        <ListaTarefas
-          rotulo={tituloVisao}
-          tarefas={linhas}
-          filtro={filtro}
-          selecionada={aberta ?? undefined}
-          aoAbrir={(t) => setAberta(t.id)}
-          aoConcluir={(t, c) => {
-            mudar(t.id, { situacao: c ? 'concluida' : 'aberta' });
-            toast.ok(c ? tx('paginas.tarefas.textos.tarefaConcluida') : tx('paginas.tarefas.textos.tarefaReaberta'));
+        <TaskList
+          label={tituloVisao}
+          tasks={linhas}
+          filter={filtro}
+          selected={aberta ?? undefined}
+          onOpen={(t) => setAberta(t.id)}
+          onComplete={(t, c) => {
+            mudar(t.id, { status: c ? 'done' : 'open' });
+            toast.success(c ? tx('paginas.tarefas.textos.tarefaConcluida') : tx('paginas.tarefas.textos.tarefaReaberta'));
           }}
-          aoReordenar={(nova) => {
+          onReorder={(nova) => {
             setTarefas(nova);
             toast.info(t('paginas.tarefas.textos.ordemDasTarefasSalva'));
           }}
-          vazioTitulo={visao.tipo === 'meu-dia' && !busca ? t('paginas.tarefas.textos.seuDiaEstaLivre') : t('paginas.tarefas.textos.nenhumaTarefaEncontrada')}
-          vazioDescricao={visao.tipo === 'meu-dia' && !busca ? t('paginas.tarefas.textos.adicioneTarefasAoMeu') : t('paginas.tarefas.textos.crieUmaTarefaOu')}
+          emptyTitle={visao.tipo === 'meu-dia' && !busca ? t('paginas.tarefas.textos.seuDiaEstaLivre') : t('paginas.tarefas.textos.nenhumaTarefaEncontrada')}
+          emptyDescription={visao.tipo === 'meu-dia' && !busca ? t('paginas.tarefas.textos.adicioneTarefasAoMeu') : t('paginas.tarefas.textos.crieUmaTarefaOu')}
         />
       </div>
 
@@ -232,7 +232,7 @@ export function PaginaTarefas() {
           aoFechar={() => setAberta(null)}
           aoSalvar={(t) => {
             setTarefas((ts) => (ts.some((x) => x.id === t.id) ? ts.map((x) => (x.id === t.id ? t : x)) : [t, ...ts]));
-            toast.ok(tarefaAberta ? tx('paginas.tarefas.textos.tarefaSalva') : tx('paginas.tarefas.textos.tarefaCriada'));
+            toast.success(tarefaAberta ? tx('paginas.tarefas.textos.tarefaSalva') : tx('paginas.tarefas.textos.tarefaCriada'));
             setAberta(null);
           }}
           aoExcluir={excluir}
@@ -255,76 +255,76 @@ function PainelTarefa({
 }) {
   const { t: tx, idioma, tc } = useT();
   const [t, setT] = useState<TarefaDemo>(
-    () => tarefa ?? { id: novoId(), titulo: '', situacao: 'aberta', prioridade: 'media', idsEtiquetas: [], idResponsavel: 'ana', criadaEm: new Date() },
+    () => tarefa ?? { id: novoId(), title: '', status: 'open', priority: 'medium', idsEtiquetas: [], idResponsavel: 'ana', criadaEm: new Date() },
   );
   const [erro, setErro] = useState('');
   const mudar = (p: Partial<TarefaDemo>) => setT((x) => ({ ...x, ...p }));
-  const s = SITUACOES_TAREFA[t.situacao];
+  const s = TASK_STATUSES[t.status];
   const salvar = (extra: Partial<TarefaDemo> = {}) => {
-    if (!t.titulo.trim()) return setErro(tc('Informe o título da tarefa.'));
-    aoSalvar({ ...t, ...extra, titulo: t.titulo.trim() });
+    if (!t.title.trim()) return setErro(tc('Informe o título da tarefa.'));
+    aoSalvar({ ...t, ...extra, title: t.title.trim() });
   };
 
   return (
-    <Dialogo
-      aberto
-      aparencia="lateral"
-      tamanho="medio"
-      aoFechar={aoFechar}
-      titulo={tarefa ? tx('paginas.tarefas.textos.detalhesDaTarefa') : tx('paginas.tarefas.textos.novaTarefa')}
-      subtitulo={tarefa ? tx('paginas.tarefas.textos.criadaValor', { valor: tempoRelativo(tarefa.criadaEm, undefined, idioma) }) : undefined}
-      icone="list-todo"
-      rodape={
+    <Dialog
+      open
+      appearance="side"
+      size="medium"
+      onClose={aoFechar}
+      title={tarefa ? tx('paginas.tarefas.textos.detalhesDaTarefa') : tx('paginas.tarefas.textos.novaTarefa')}
+      subtitle={tarefa ? tx('paginas.tarefas.textos.criadaValor', { valor: relativeTime(tarefa.criadaEm, undefined, idioma) }) : undefined}
+      icon="list-todo"
+      footer={
         <>
-          {tarefa && <Botao rotulo={tx('paginas.tarefas.textos.excluir')} icone="trash-2" aparencia="texto" severidade="err" className="demo-apps-rodape-esq" onClick={() => aoExcluir(tarefa)} />}
-          <Botao rotulo={tx('paginas.tarefas.textos.cancelar')} aparencia="contorno" severidade="secundario" onClick={aoFechar} />
-          <Botao rotulo={tx('paginas.tarefas.textos.salvar')} icone="save" onClick={() => salvar()} />
+          {tarefa && <Button label={tx('paginas.tarefas.textos.excluir')} icon="trash-2" appearance="text" severity="danger" className="demo-apps-rodape-esq" onClick={() => aoExcluir(tarefa)} />}
+          <Button label={tx('paginas.tarefas.textos.cancelar')} appearance="outline" severity="secondary" onClick={aoFechar} />
+          <Button label={tx('paginas.tarefas.textos.salvar')} icon="save" onClick={() => salvar()} />
         </>
       }
     >
       <div className="demo-apps-form">
         {tarefa && (
           <div className="demo-tarefa-situacao">
-            <Status rotulo={tc(s.rotulo)} severidade={s.severidade} icone={s.icone} />
+            <Status label={tc(s.label)} severity={s.severity} icon={s.icon} />
             <div className="demo-apps-linha">
-              {t.situacao !== 'andamento' && t.situacao !== 'concluida' && (
-                <Botao rotulo={tx('paginas.tarefas.textos.iniciar')} icone="play" aparencia="contorno" tamanho="pequeno" onClick={() => salvar({ situacao: 'andamento' })} />
+              {t.status !== 'in-progress' && t.status !== 'done' && (
+                <Button label={tx('paginas.tarefas.textos.iniciar')} icon="play" appearance="outline" size="small" onClick={() => salvar({ status: 'in-progress' })} />
               )}
-              {t.situacao !== 'bloqueada' && t.situacao !== 'concluida' && (
-                <Botao rotulo={tx('paginas.tarefas.textos.bloquear')} icone="lock" aparencia="contorno" severidade="err" tamanho="pequeno" onClick={() => salvar({ situacao: 'bloqueada' })} />
+              {t.status !== 'locked' && t.status !== 'done' && (
+                <Button label={tx('paginas.tarefas.textos.bloquear')} icon="lock" appearance="outline" severity="danger" size="small" onClick={() => salvar({ status: 'locked' })} />
               )}
-              {t.situacao === 'concluida' ? (
-                <Botao rotulo={tx('paginas.tarefas.textos.reabrir')} icone="rotate-cw" aparencia="contorno" severidade="secundario" tamanho="pequeno" onClick={() => salvar({ situacao: 'aberta' })} />
+              {t.status === 'done' ? (
+                <Button label={tx('paginas.tarefas.textos.reabrir')} icon="rotate-cw" appearance="outline" severity="secondary" size="small" onClick={() => salvar({ status: 'open' })} />
               ) : (
-                <Botao rotulo={tx('paginas.tarefas.textos.concluir')} icone="circle-check" severidade="ok" tamanho="pequeno" onClick={() => salvar({ situacao: 'concluida' })} />
+                <Button label={tx('paginas.tarefas.textos.concluir')} icon="circle-check" severity="success" size="small" onClick={() => salvar({ status: 'done' })} />
               )}
             </div>
           </div>
         )}
-        <CampoTexto rotulo={tx('paginas.tarefas.textos.titulo')} obrigatorio valor={t.titulo} aoMudar={(v) => (mudar({ titulo: v }), setErro(''))} erro={erro} autoFocus={!tarefa} />
-        <CampoTextarea rotulo={tx('paginas.tarefas.textos.descricao')} placeholder={tx('paginas.tarefas.textos.detalhesContextoLinks')} valor={t.descricao ?? ''} aoMudar={(v) => mudar({ descricao: v || undefined })} rows={3} />
+        <TextField label={tx('paginas.tarefas.textos.titulo')} required value={t.title} onChange={(v) => (mudar({ title: v }), setErro(''))} error={erro} autoFocus={!tarefa} />
+        <TextareaField label={tx('paginas.tarefas.textos.descricao')} placeholder={tx('paginas.tarefas.textos.detalhesContextoLinks')} value={t.descricao ?? ''} onChange={(v) => mudar({ descricao: v || undefined })} rows={3} />
         <div className="demo-grade-2 demo-tarefa-campos">
-          <CampoSelect rotulo={tx('paginas.tarefas.textos.situacao')} opcoes={OPCOES_SITUACAO} valor={t.situacao} aoMudar={(v) => v && mudar({ situacao: v })} />
-          <CampoSelect rotulo={tx('paginas.tarefas.textos.prioridade')} opcoes={OPCOES_PRIORIDADE} valor={t.prioridade ?? null} aoMudar={(v) => mudar({ prioridade: v ?? undefined })} botaoLimpar placeholder={tx('paginas.tarefas.textos.semPrioridade')} />
-          <CampoData rotulo={tx('paginas.tarefas.textos.vencimento')} valor={typeof t.vencimento === 'string' ? t.vencimento : ''} aoMudar={(v) => mudar({ vencimento: v || undefined })} />
-          <CampoSelect
-            rotulo={tx('paginas.tarefas.textos.responsavel')}
-            opcoes={PESSOAS.map((p) => ({ valor: p.id, rotulo: tc(p.nome) }))}
-            valor={t.idResponsavel ?? null}
-            aoMudar={(v) => mudar({ idResponsavel: v ?? undefined })}
-            botaoLimpar
+          <SelectField label={tx('paginas.tarefas.textos.situacao')} options={OPCOES_SITUACAO} value={t.status} onChange={(v) => v && mudar({ status: v })} />
+          <SelectField label={tx('paginas.tarefas.textos.prioridade')} options={OPCOES_PRIORIDADE} value={t.priority ?? null} onChange={(v) => mudar({ priority: v ?? undefined })} clearButton placeholder={tx('paginas.tarefas.textos.semPrioridade')} />
+          <DateField label={tx('paginas.tarefas.textos.vencimento')} value={typeof t.dueDate === 'string' ? t.dueDate : ''} onChange={(v) => mudar({ dueDate: v || undefined })} />
+          <SelectField
+            label={tx('paginas.tarefas.textos.responsavel')}
+            options={PESSOAS.map((p) => ({ value: p.id, label: tc(p.name) }))}
+            value={t.idResponsavel ?? null}
+            onChange={(v) => mudar({ idResponsavel: v ?? undefined })}
+            clearButton
             placeholder={tx('paginas.tarefas.textos.ninguem')}
           />
-          <CampoSelect rotulo={tx('paginas.tarefas.textos.lista')} opcoes={LISTAS.map((l) => ({ valor: l.id, rotulo: tc(l.rotulo) }))} valor={t.lista ?? null} aoMudar={(v) => mudar({ lista: v ?? undefined })} botaoLimpar placeholder={tx('paginas.tarefas.textos.semLista')} />
-          <CampoSelectMultiplo rotulo={tx('paginas.tarefas.textos.etiquetas')} opcoes={ETIQUETAS.map((e) => ({ valor: e.id, rotulo: tc(e.rotulo) }))} valor={t.idsEtiquetas} aoMudar={(v) => mudar({ idsEtiquetas: v })} />
+          <SelectField label={tx('paginas.tarefas.textos.lista')} options={LISTAS.map((l) => ({ value: l.id, label: tc(l.rotulo) }))} value={t.lista ?? null} onChange={(v) => mudar({ lista: v ?? undefined })} clearButton placeholder={tx('paginas.tarefas.textos.semLista')} />
+          <MultiSelectField label={tx('paginas.tarefas.textos.etiquetas')} options={ETIQUETAS.map((e) => ({ value: e.id, label: tc(e.label) }))} value={t.idsEtiquetas} onChange={(v) => mudar({ idsEtiquetas: v })} />
         </div>
         <div className="demo-apps-linha">
-          <Botao rotulo={tx('paginas.tarefas.textos.hoje')} aparencia="texto" tamanho="pequeno" onClick={() => mudar({ vencimento: dia(0) })} />
-          <Botao rotulo={tx('paginas.tarefas.textos.amanha')} aparencia="texto" tamanho="pequeno" onClick={() => mudar({ vencimento: dia(1) })} />
-          <Botao rotulo={tx('paginas.tarefas.textos.proximaSemana')} aparencia="texto" tamanho="pequeno" onClick={() => mudar({ vencimento: dia(7) })} />
+          <Button label={tx('paginas.tarefas.textos.hoje')} appearance="text" size="small" onClick={() => mudar({ dueDate: dia(0) })} />
+          <Button label={tx('paginas.tarefas.textos.amanha')} appearance="text" size="small" onClick={() => mudar({ dueDate: dia(1) })} />
+          <Button label={tx('paginas.tarefas.textos.proximaSemana')} appearance="text" size="small" onClick={() => mudar({ dueDate: dia(7) })} />
         </div>
-        <CampoMarcacao rotulo={tx('paginas.tarefas.textos.noMeuDia')} aparencia="chave" valor={!!t.meuDia} aoMudar={(v) => mudar({ meuDia: v })} />
+        <CheckboxField label={tx('paginas.tarefas.textos.noMeuDia')} appearance="switch" value={!!t.meuDia} onChange={(v) => mudar({ meuDia: v })} />
       </div>
-    </Dialogo>
+    </Dialog>
   );
 }

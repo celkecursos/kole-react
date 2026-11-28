@@ -1,4 +1,4 @@
-import { CartaoKanban, MenuSuspenso, Progresso, useToast } from '../../../../src';
+import { KanbanCard, DropdownMenu, Progress, useToast } from '../../../../src';
 
 // datas a partir de hoje, no formato AAAA-MM-DD
 const dia = (n: number) => {
@@ -13,59 +13,59 @@ export default function Exemplo() {
   const toast = useToast();
   return (
     <div className="demo-grade-2">
-      <CartaoKanban
-        titulo="Layout da página inicial"
-        descricao="Faixa principal, destaques de produto e depoimentos."
-        capa={capa}
-        etiquetas={[
-          { rotulo: 'Design', cor: 'graf-4' },
-          { rotulo: 'Urgente', cor: 'warn' },
+      <KanbanCard
+        title="Layout da página inicial"
+        description="Faixa principal, destaques de produto e depoimentos."
+        cover={capa}
+        tags={[
+          { label: 'Design', color: 'chart-4' },
+          { label: 'Urgente', color: 'warning' },
         ]}
-        prioridade="critica"
-        vencimento={dia(-1)}
-        subtarefas={{ feitas: 2, total: 4 }}
-        anexos={3}
-        comentarios={2}
-        responsaveis={[{ nome: 'Ana Souza' }, { nome: 'Bruno Lima' }, { nome: 'Carla Mendes' }, { nome: 'Diego Rocha' }]}
-        aoAbrir={() => toast.info('Abrir o detalhe do cartão')}
-        acoes={
-          <MenuSuspenso
-            icone="ellipsis"
+        priority="critical"
+        dueDate={dia(-1)}
+        subtasks={{ done: 2, total: 4 }}
+        attachments={3}
+        comments={2}
+        assignees={[{ name: 'Ana Souza' }, { name: 'Bruno Lima' }, { name: 'Carla Mendes' }, { name: 'Diego Rocha' }]}
+        onOpen={() => toast.info('Abrir o detalhe do cartão')}
+        actions={
+          <DropdownMenu
+            icon="ellipsis"
             aria-label="Ações do cartão"
-            semSeta
-            aparencia="texto"
-            severidade="secundario"
-            tamanho="pequeno"
-            alinhamento="fim"
-            itens={[
-              { id: 'editar', rotulo: 'Editar', icone: 'pencil' },
-              { id: 'excluir', rotulo: 'Excluir', icone: 'trash-2', destrutivo: true },
+            noArrow
+            appearance="text"
+            severity="secondary"
+            size="small"
+            align="end"
+            items={[
+              { id: 'editar', label: 'Editar', icon: 'pencil' },
+              { id: 'excluir', label: 'Excluir', icon: 'trash-2', destructive: true },
             ]}
-            aoEscolher={(id) => toast.info(`Ação: ${id}`)}
+            onSelect={(id) => toast.info(`Ação: ${id}`)}
           />
         }
       />
-      <CartaoKanban
-        titulo="Carrinho e checkout"
-        etiquetas={[{ rotulo: 'Front-end', cor: 'pri' }]}
-        prioridade="alta"
-        vencimento={dia(0)}
-        subtarefas={{ feitas: 3, total: 3 }}
-        responsaveis={[{ nome: 'Bruno Lima' }]}
-        cor="info"
+      <KanbanCard
+        title="Carrinho e checkout"
+        tags={[{ label: 'Front-end', color: 'primary' }]}
+        priority="high"
+        dueDate={dia(0)}
+        subtasks={{ done: 3, total: 3 }}
+        assignees={[{ name: 'Bruno Lima' }]}
+        color="info"
       />
-      <CartaoKanban titulo="Identidade visual" vencimento={dia(-6)} concluido responsaveis={[{ nome: 'Elisa Prado' }]} />
+      <KanbanCard title="Identidade visual" dueDate={dia(-6)} done assignees={[{ name: 'Elisa Prado' }]} />
       {/* versão CRM: o espaço `extra` recebe o que o seu negócio precisar */}
-      <CartaoKanban
-        titulo="Integração com o ERP"
-        prioridade="alta"
-        vencimento={dia(3)}
-        responsaveis={[{ nome: 'Fábio Nunes' }]}
+      <KanbanCard
+        title="Integração com o ERP"
+        priority="high"
+        dueDate={dia(3)}
+        assignees={[{ name: 'Fábio Nunes' }]}
         extra={
           <div className="demo-negocio">
             <span>Distribuidora Litoral</span>
             <strong>R$ 46.000</strong>
-            <Progresso valor={75} altura="xs" cor="ok" rotulo="Chance de fechar" />
+            <Progress value={75} height="xs" color="success" label="Chance de fechar" />
             <small>75% de chance</small>
           </div>
         }

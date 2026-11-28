@@ -1,8 +1,8 @@
 /* ============================================================
    Celke Kole — controles de formulário e utilitárias globais.
 
-   `.lp-input`     — <input>/<textarea> com o visual de campo.
-   `.lp-ctl-frame` — moldura para controles ricos SEM borda própria
+   `.kl-input`     — <input>/<textarea> com o visual de campo.
+   `.kl-ctl-frame` — moldura para controles ricos SEM borda própria
                      (select, grupos com sufixo): a moldura desenha
                      borda/altura/foco; o controle dentro é transparente.
    Tudo token-driven — zero hex/px solto.
@@ -19,10 +19,10 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-ui);
-  font-size: var(--fs-corpo);
+  font-size: var(--fs-body);
 }
 
-.lp-input {
+.kl-input {
   appearance: none;
   width: 100%;
   height: var(--d-h);
@@ -36,53 +36,53 @@ body {
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.lp-input::placeholder {
+.kl-input::placeholder {
   color: var(--t5);
 }
-.lp-input:hover:not(:disabled):not(:focus) {
+.kl-input:hover:not(:disabled):not(:focus) {
   border-color: var(--t4);
 }
-.lp-input:focus {
-  border-color: var(--pri);
-  box-shadow: 0 0 0 0.1875rem var(--pri-bg);
+.kl-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.1875rem var(--primary-bg);
 }
-.lp-input[aria-invalid='true'] {
-  border-color: var(--err-solid);
+.kl-input[aria-invalid='true'] {
+  border-color: var(--danger-solid);
 }
-.lp-input[aria-invalid='true']:focus {
-  box-shadow: 0 0 0 0.1875rem var(--err-bg);
+.kl-input[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 0.1875rem var(--danger-bg);
 }
-.lp-input:disabled {
+.kl-input:disabled {
   background: var(--surf-3);
   color: var(--tdis);
   cursor: not-allowed;
 }
 /* pista de somente-leitura só no input solto */
-.lp-input:read-only:not(:disabled):not(.lp-input--bare) {
+.kl-input:read-only:not(:disabled):not(.kl-input--bare) {
   background: var(--surf-2);
   border-style: dashed;
 }
 /* ícones nativos de data/hora seguem a tinta do tema */
-.lp-input::-webkit-calendar-picker-indicator {
+.kl-input::-webkit-calendar-picker-indicator {
   opacity: 0.6;
   cursor: pointer;
 }
-[data-theme='dark'] .lp-input::-webkit-calendar-picker-indicator {
+[data-theme='dark'] .kl-input::-webkit-calendar-picker-indicator {
   filter: invert(1);
 }
 @media (prefers-color-scheme: dark) {
-  [data-theme='system'] .lp-input::-webkit-calendar-picker-indicator {
+  [data-theme='system'] .kl-input::-webkit-calendar-picker-indicator {
     filter: invert(1);
   }
 }
 
-/* BARE: dentro de moldura alheia (pill inline, .lp-ctl-frame) */
-.lp-input--bare,
-.lp-input--bare:hover,
-.lp-input--bare:focus,
-.lp-input--bare[aria-invalid='true'],
-.lp-input--bare[aria-invalid='true']:focus,
-.lp-input--bare:disabled {
+/* BARE: dentro de moldura alheia (pill inline, .kl-ctl-frame) */
+.kl-input--bare,
+.kl-input--bare:hover,
+.kl-input--bare:focus,
+.kl-input--bare[aria-invalid='true'],
+.kl-input--bare[aria-invalid='true']:focus,
+.kl-input--bare:disabled {
   border: none;
   background: transparent;
   box-shadow: none;
@@ -93,7 +93,7 @@ body {
   width: 100%;
 }
 
-textarea.lp-input {
+textarea.kl-input {
   height: auto;
   min-height: calc(var(--d-h) * 2);
   padding: var(--d-row) var(--d-px);
@@ -102,7 +102,7 @@ textarea.lp-input {
 }
 
 /* ---- moldura p/ controles ricos ---- */
-.lp-ctl-frame {
+.kl-ctl-frame {
   display: flex;
   align-items: center;
   width: 100%;
@@ -113,28 +113,28 @@ textarea.lp-input {
   border-radius: var(--r-field);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.lp-ctl-frame:hover:not(.is-disabled) {
+.kl-ctl-frame:hover:not(.is-disabled) {
   border-color: var(--t4);
 }
-.lp-ctl-frame:focus-within {
-  border-color: var(--pri);
-  box-shadow: 0 0 0 0.1875rem var(--pri-bg);
+.kl-ctl-frame:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.1875rem var(--primary-bg);
 }
-.lp-ctl-frame.is-invalid,
-.lp-ctl-frame.is-invalid:hover {
-  border-color: var(--err-solid);
+.kl-ctl-frame.is-invalid,
+.kl-ctl-frame.is-invalid:hover {
+  border-color: var(--danger-solid);
 }
-.lp-ctl-frame.is-invalid:focus-within {
-  box-shadow: 0 0 0 0.1875rem var(--err-bg);
+.kl-ctl-frame.is-invalid:focus-within {
+  box-shadow: 0 0 0 0.1875rem var(--danger-bg);
 }
-.lp-ctl-frame.is-disabled {
+.kl-ctl-frame.is-disabled {
   background: var(--surf-3);
   pointer-events: none;
 }
-.lp-ctl-frame.is-disabled > * {
+.kl-ctl-frame.is-disabled > * {
   color: var(--tdis);
 }
-.lp-ctl-frame input {
+.kl-ctl-frame input {
   flex: 1;
   min-width: 0;
   height: auto;
@@ -148,12 +148,12 @@ textarea.lp-input {
   font-size: var(--d-fs);
   color: var(--ink);
 }
-.lp-ctl-frame input::placeholder {
+.kl-ctl-frame input::placeholder {
   color: var(--t5);
 }
 
 /* ícone-sufixo clicável (lupa, chevron, limpar) */
-.lp-ctl-suffix {
+.kl-ctl-suffix {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -168,16 +168,16 @@ textarea.lp-input {
   cursor: pointer;
   font-size: var(--d-fs);
 }
-.lp-ctl-suffix:hover {
-  color: var(--pri);
+.kl-ctl-suffix:hover {
+  color: var(--primary);
 }
-.lp-ctl-suffix:disabled {
+.kl-ctl-suffix:disabled {
   color: var(--tdis);
   cursor: default;
 }
 
 /* ---- selo numérico ---- */
-.lp-contador {
+.kl-counter {
   display: inline-flex;
   align-items: center;
   font-size: var(--fs-micro);
@@ -188,13 +188,13 @@ textarea.lp-input {
   background: var(--t3);
   color: var(--surface);
 }
-.lp-contador--err {
-  background: var(--err-solid);
+.kl-counter--danger {
+  background: var(--danger-solid);
   color: var(--ink-on-solid);
 }
 
 /* ---- texto só para leitor de tela ---- */
-.lp-sr {
+.kl-sr {
   position: absolute;
   width: 0.0625rem;
   height: 0.0625rem;
@@ -207,21 +207,21 @@ textarea.lp-input {
 }
 
 /* ---- pintura por severidade (compartilhada: alerta, status, toast) ---- */
-[data-sev='ok'] {
-  background: var(--ok-bg);
-  border-color: var(--ok-bd);
+[data-sev='success'] {
+  background: var(--success-bg);
+  border-color: var(--success-bd);
 }
 [data-sev='info'] {
   background: var(--info-bg);
   border-color: var(--info-bd);
 }
-[data-sev='warn'] {
-  background: var(--warn-bg);
-  border-color: var(--warn-bd);
+[data-sev='warning'] {
+  background: var(--warning-bg);
+  border-color: var(--warning-bd);
 }
-[data-sev='err'] {
-  background: var(--err-bg);
-  border-color: var(--err-bd);
+[data-sev='danger'] {
+  background: var(--danger-bg);
+  border-color: var(--danger-bd);
 }
 [data-sev='neutral'] {
   background: var(--border);
@@ -231,98 +231,98 @@ textarea.lp-input {
 /* ---- cores de componente (alerta, badge): cada um lê só estas 5 variáveis ----
    fg = texto/ícone sobre fundo claro · bg/bd = fundo e borda suaves ·
    solid = cor cheia · ink = texto sobre a cor cheia */
-[data-cor='pri'] {
-  --cor-fg: var(--pri);
-  --cor-bg: var(--pri-bg);
-  --cor-bd: var(--pri-bd);
-  --cor-solid: var(--pri);
-  --cor-ink: var(--on-pri);
+[data-color='primary'] {
+  --tone-fg: var(--primary);
+  --tone-bg: var(--primary-bg);
+  --tone-bd: var(--primary-bd);
+  --tone-solid: var(--primary);
+  --tone-ink: var(--on-primary);
 }
-[data-cor='destaque'] {
-  --cor-fg: var(--destaque-fg);
-  --cor-bg: color-mix(in srgb, var(--acento) 12%, var(--surface));
-  --cor-bd: color-mix(in srgb, var(--acento) 38%, var(--surface));
-  --cor-solid: var(--acento);
-  --cor-ink: var(--navy); /* marinho sobre laranja: 8,2:1 (branco daria 2,3:1) */
+[data-color='accent'] {
+  --tone-fg: var(--accent-fg);
+  --tone-bg: color-mix(in srgb, var(--brand) 12%, var(--surface));
+  --tone-bd: color-mix(in srgb, var(--brand) 38%, var(--surface));
+  --tone-solid: var(--brand);
+  --tone-ink: var(--navy); /* marinho sobre laranja: 8,2:1 (branco daria 2,3:1) */
 }
-[data-cor='ok'] {
-  --cor-fg: var(--ok-fg);
-  --cor-bg: var(--ok-bg);
-  --cor-bd: var(--ok-bd);
-  --cor-solid: var(--ok-solid);
-  --cor-ink: var(--ink-on-ok);
+[data-color='success'] {
+  --tone-fg: var(--success-fg);
+  --tone-bg: var(--success-bg);
+  --tone-bd: var(--success-bd);
+  --tone-solid: var(--success-solid);
+  --tone-ink: var(--ink-on-success);
 }
-[data-cor='info'] {
-  --cor-fg: var(--info-fg);
-  --cor-bg: var(--info-bg);
-  --cor-bd: var(--info-bd);
-  --cor-solid: var(--info-solid);
-  --cor-ink: var(--ink-on-info);
+[data-color='info'] {
+  --tone-fg: var(--info-fg);
+  --tone-bg: var(--info-bg);
+  --tone-bd: var(--info-bd);
+  --tone-solid: var(--info-solid);
+  --tone-ink: var(--ink-on-info);
 }
-[data-cor='warn'] {
-  --cor-fg: var(--warn-fg);
-  --cor-bg: var(--warn-bg);
-  --cor-bd: var(--warn-bd);
-  --cor-solid: var(--warn-solid);
-  --cor-ink: var(--ink-on-warn);
+[data-color='warning'] {
+  --tone-fg: var(--warning-fg);
+  --tone-bg: var(--warning-bg);
+  --tone-bd: var(--warning-bd);
+  --tone-solid: var(--warning-solid);
+  --tone-ink: var(--ink-on-warning);
 }
-[data-cor='err'] {
-  --cor-fg: var(--err-fg);
-  --cor-bg: var(--err-bg);
-  --cor-bd: var(--err-bd);
-  --cor-solid: var(--err-solid);
-  --cor-ink: var(--ink-on-err);
+[data-color='danger'] {
+  --tone-fg: var(--danger-fg);
+  --tone-bg: var(--danger-bg);
+  --tone-bd: var(--danger-bd);
+  --tone-solid: var(--danger-solid);
+  --tone-ink: var(--ink-on-danger);
 }
-[data-cor='neutral'] {
-  --cor-fg: var(--t2);
-  --cor-bg: var(--surf-3);
-  --cor-bd: var(--border-2);
-  --cor-solid: var(--ink);
-  --cor-ink: var(--surface);
+[data-color='neutral'] {
+  --tone-fg: var(--t2);
+  --tone-bg: var(--surf-3);
+  --tone-bd: var(--border-2);
+  --tone-solid: var(--ink);
+  --tone-ink: var(--surface);
 }
 
 /* ---- grade de formulário: larguras de coluna ---- */
-.lp-col-2 {
+.kl-col-2 {
   grid-column: span 2;
 }
-.lp-col-3 {
+.kl-col-3 {
   grid-column: span 3;
 }
-.lp-col-full {
+.kl-col-full {
   grid-column: 1 / -1;
 }
 
 /* ---- ícones (Lucide, SVG) ----
    O SVG mede 1em: o tamanho vem do font-size de quem o contém, e o traço
    usa currentColor — as mesmas regras de cor/tamanho que valiam para a fonte. */
-.lp-ic {
+.kl-ic {
   display: inline-block;
   flex: none;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
 }
-.lp-icone {
+.kl-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
   line-height: 1;
 }
-.lp-icone > svg {
+.kl-icon > svg {
   width: 1em;
   height: 1em;
 }
-.lp-ic--girar {
-  animation: lp-ic-gira 0.9s linear infinite;
+.kl-ic--rotate {
+  animation: kl-ic-rotate 0.9s linear infinite;
 }
-@keyframes lp-ic-gira {
+@keyframes kl-ic-rotate {
   to {
     transform: rotate(360deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lp-ic--girar {
+  .kl-ic--rotate {
     animation-duration: 2.4s;
   }
 }

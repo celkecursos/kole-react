@@ -10,7 +10,7 @@ export default function Pagina() {
       pagina="card"
       icone="layers"
       componente="Card"
-      importar={['GrupoCards']}
+      importar={['CardGroup']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.card.textos.grupocardsColaOsCards'))}</li>

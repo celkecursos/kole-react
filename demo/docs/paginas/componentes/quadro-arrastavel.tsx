@@ -9,9 +9,9 @@ export default function Pagina() {
     <PaginaComponente
       pagina="quadroArrastavel"
       icone="grip-vertical"
-      componente="QuadroArrastavel"
-      tipos={['ColunaArrastavel', 'PosicaoQuadro', 'SoltarItem', 'SoltarColuna']}
-      importar={['type ColunaArrastavel']}
+      componente="DragBoard"
+      tipos={['DragColumn', 'BoardPosition', 'ItemDrop', 'ColumnDrop']}
+      importar={['type DragColumn']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.quadroArrastavel.textos.arrastePelaAlcaNo'))}</li>

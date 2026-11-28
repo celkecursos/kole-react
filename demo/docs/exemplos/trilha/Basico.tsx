@@ -1,18 +1,18 @@
-import { Trilha, type ItemTrilha } from '../../../../src';
+import { Breadcrumb, type BreadcrumbItem } from '../../../../src';
 
-const ITENS: ItemTrilha[] = [
-  { rotulo: 'Início', rota: '/', icone: 'house' },
-  { rotulo: 'Cadastros', rota: '/cadastros' },
-  { rotulo: 'Clientes', rota: '/clientes' },
-  { rotulo: 'Mercado Bom Preço' },
+const ITENS: BreadcrumbItem[] = [
+  { label: 'Início', route: '/', icon: 'house' },
+  { label: 'Cadastros', route: '/cadastros' },
+  { label: 'Clientes', route: '/clientes' },
+  { label: 'Mercado Bom Preço' },
 ];
 
 export default function Exemplo() {
   return (
     <div className="demo-pilha-p">
-      <Trilha itens={ITENS} />
-      <Trilha itens={ITENS} separador="barra" icones="nenhum" />
-      <Trilha itens={ITENS} separador="seta" aparencia="fundo" />
+      <Breadcrumb items={ITENS} />
+      <Breadcrumb items={ITENS} separator="bar" icons="none" />
+      <Breadcrumb items={ITENS} separator="arrow" appearance="background" />
     </div>
   );
 }

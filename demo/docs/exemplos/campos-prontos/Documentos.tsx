@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CampoCep, CampoCnpj, CampoCpf, CampoCpfCnpj, CampoEmail, CampoTelefone } from '../../../../src';
+import { CepField, CnpjField, CpfField, CpfCnpjField, EmailField, PhoneField } from '../../../../src';
 
 export default function Exemplo() {
   const [d, setD] = useState({ cpf: '529.982.247-24', cnpj: '', cpfCnpj: '', cep: '', email: '', celular: '' });
@@ -8,12 +8,12 @@ export default function Exemplo() {
   return (
     // máscara, placeholder e validação (inclusive dígito verificador) já vêm prontos
     <div className="demo-grade-2">
-      <CampoCpf rotulo="CPF" valor={d.cpf} aoMudar={mudar('cpf')} />
-      <CampoCnpj rotulo="CNPJ" valor={d.cnpj} aoMudar={mudar('cnpj')} />
-      <CampoCpfCnpj rotulo="CPF ou CNPJ" valor={d.cpfCnpj} aoMudar={mudar('cpfCnpj')} />
-      <CampoCep rotulo="CEP" valor={d.cep} aoMudar={mudar('cep')} />
-      <CampoEmail rotulo="E-mail" valor={d.email} aoMudar={mudar('email')} />
-      <CampoTelefone rotulo="Celular" tipo="celular" valor={d.celular} aoMudar={mudar('celular')} />
+      <CpfField label="CPF" value={d.cpf} onChange={mudar('cpf')} />
+      <CnpjField label="CNPJ" value={d.cnpj} onChange={mudar('cnpj')} />
+      <CpfCnpjField label="CPF ou CNPJ" value={d.cpfCnpj} onChange={mudar('cpfCnpj')} />
+      <CepField label="CEP" value={d.cep} onChange={mudar('cep')} />
+      <EmailField label="E-mail" value={d.email} onChange={mudar('email')} />
+      <PhoneField label="Celular" type="mobile" value={d.celular} onChange={mudar('celular')} />
     </div>
   );
 }

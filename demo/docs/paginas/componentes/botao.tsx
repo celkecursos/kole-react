@@ -9,8 +9,8 @@ export default function Pagina() {
     <PaginaComponente
       pagina="botao"
       icone="square-mouse-pointer"
-      componente="Botao"
-      padroes={{ severidade: "'pri'", aparencia: "'solido'", formato: "'pilula'", tamanho: "'medio'", type: "'button'" }}
+      componente="Button"
+      padroes={{ severity: "'primary'", appearance: "'solid'", format: "'pill'", size: "'medium'", type: "'button'" }}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.botao.textos.useUmaUnicaAcao'))}</li>

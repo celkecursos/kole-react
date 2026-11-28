@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Botao, Card } from '../../../../src';
+import { Button, Card } from '../../../../src';
 
 export default function Exemplo() {
   const [visivel, setVisivel] = useState(true);
@@ -7,15 +7,15 @@ export default function Exemplo() {
   return (
     <div className="demo-grade-2">
       {/* recolhivel e telaCheia: botões no cabeçalho */}
-      <Card titulo="Vendas por vendedor" recolhivel telaCheia>
+      <Card title="Vendas por vendedor" collapsible fullScreen>
         Ana: R$ 12,4 mil · Carlos: R$ 9,8 mil · Beatriz: R$ 7,1 mil
       </Card>
       {visivel ? (
-        <Card titulo="Dica do sistema" cor="info" dispensavel aoFechar={() => setVisivel(false)}>
+        <Card title="Dica do sistema" color="info" dismissible onClose={() => setVisivel(false)}>
           Use Ctrl K para buscar qualquer página.
         </Card>
       ) : (
-        <Botao rotulo="Mostrar a dica de novo" aparencia="texto" onClick={() => setVisivel(true)} />
+        <Button label="Mostrar a dica de novo" appearance="text" onClick={() => setVisivel(true)} />
       )}
     </div>
   );

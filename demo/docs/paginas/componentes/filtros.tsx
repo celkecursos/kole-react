@@ -10,8 +10,8 @@ export default function Pagina() {
     <PaginaComponente
       pagina="filtros"
       icone="funnel"
-      componente="Filtros"
-      importar={['type FiltroAplicado']}
+      componente="FilterBar"
+      importar={['type AppliedFilter']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.filtros.textos.separeORascunhoO'))}</li>

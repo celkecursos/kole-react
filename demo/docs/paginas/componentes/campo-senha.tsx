@@ -9,8 +9,8 @@ export default function Pagina() {
     <PaginaComponente
       pagina="campoSenha"
       icone="key"
-      componente="CampoSenha"
-      importar={['type PoliticaSenha']}
+      componente="PasswordField"
+      importar={['type PasswordPolicy']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.campoSenha.textos.noLoginDeixeSem'))}</li>

@@ -1,24 +1,24 @@
-import { Aba, Abas, Detalhes } from '../../../../src';
+import { Tab, Tabs, Details } from '../../../../src';
 
 export default function Exemplo() {
   return (
-    <Abas rotulo="Dados do cliente">
-      <Aba valor="geral" rotulo="Geral" icone="user">
+    <Tabs label="Dados do cliente">
+      <Tab value="geral" label="Geral" icon="user">
         <div className="demo-grade">
-          <Detalhes rotulo="Nome" valor="Mercado Bom Preço" />
-          <Detalhes rotulo="CNPJ" valor="12.345.678/0001-95" />
+          <Details label="Nome" value="Mercado Bom Preço" />
+          <Details label="CNPJ" value="12.345.678/0001-95" />
         </div>
-      </Aba>
-      <Aba valor="enderecos" rotulo="Endereços" icone="map-pin">
+      </Tab>
+      <Tab value="enderecos" label="Endereços" icon="map-pin">
         Rua das Flores, 120 — Curitiba/PR
-      </Aba>
+      </Tab>
       {/* pendentes: chip âmbar com o número de pendências */}
-      <Aba valor="documentos" rotulo="Documentos" icone="paperclip" pendentes={2}>
+      <Tab value="documentos" label="Documentos" icon="paperclip" pendingCount={2}>
         Dois documentos aguardam envio.
-      </Aba>
-      <Aba valor="historico" rotulo="Histórico" icone="history" desabilitada>
+      </Tab>
+      <Tab value="historico" label="Histórico" icon="history" disabled>
         —
-      </Aba>
-    </Abas>
+      </Tab>
+    </Tabs>
   );
 }

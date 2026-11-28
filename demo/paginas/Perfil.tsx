@@ -1,27 +1,27 @@
 import { useState } from 'react';
 import {
   Avatar,
-  Botao,
-  CabecalhoPagina,
-  CampoAnexo,
-  CampoCpf,
-  CampoEmail,
-  CampoSenha,
-  CampoTexto,
+  Button,
+  PageHeader,
+  AttachmentField,
+  CpfField,
+  EmailField,
+  PasswordField,
+  TextField,
   Card,
-  Detalhes,
-  Escolha,
+  Details,
+  ChoiceGroup,
   Form,
-  FormSecao,
-  Foto,
-  Icone,
+  FormSection,
+  Photo,
+  Icon,
   Status,
-  formatarNumero,
+  formatNumber,
   isCpf,
   isEmail,
   useToast,
-  type Anexo,
-  type ItemMenuForm,
+  type Attachment,
+  type FormMenuItem,
 } from '../../src';
 import { retrato } from './Bloco';
 import type { ChaveTexto } from '../i18n/tipos';
@@ -98,11 +98,11 @@ function VisualizarPerfil({ navegar, perfil }: PaginaPerfilProps) {
   const atendidos = 1248;
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina
-        titulo={t('paginas.perfil.titulo')}
-        trilha
-        icone="user"
-        acoes={<Botao rotulo={t('paginas.perfil.textos.editar')} icone="pencil" severidade="warn" onClick={() => navegar('/perfil/editar')} />}
+      <PageHeader
+        title={t('paginas.perfil.titulo')}
+        breadcrumb
+        icon="user"
+        actions={<Button label={t('paginas.perfil.textos.editar')} icon="pencil" severity="warning" onClick={() => navegar('/perfil/editar')} />}
       />
 
       <div className="demo-perfil">
@@ -110,18 +110,18 @@ function VisualizarPerfil({ navegar, perfil }: PaginaPerfilProps) {
           <Card>
             <div className="demo-perfil-id">
               <div className="demo-perfil-foto">
-                {perfil.foto ? <Foto nome={tc(perfil.nome)} fotos={perfil.foto} tamanho="md" ampliavel /> : <Avatar nome={tc(perfil.nome)} tom="escuro" tamanho="7.5rem" />}
+                {perfil.foto ? <Photo name={tc(perfil.nome)} photos={perfil.foto} size="md" zoomable /> : <Avatar name={tc(perfil.nome)} tone="dark" size="7.5rem" />}
                 <button type="button" className="demo-perfil-camera" aria-label={t('paginas.perfil.textos.editarFoto')} title={t('paginas.perfil.textos.editarFoto')} onClick={() => navegar('/perfil/foto')}>
-                  <Icone icone="camera" />
+                  <Icon icon="camera" />
                 </button>
               </div>
               <div className="demo-perfil-nome">
                 <h2>{tc(perfil.nome)}</h2>
-                {perfil.verificado && <Status rotulo={t('paginas.perfil.textos.verificado')} severidade="ok" icone="circle-check" />}
+                {perfil.verificado && <Status label={t('paginas.perfil.textos.verificado')} severity="success" icon="circle-check" />}
               </div>
               <span className="demo-perfil-cargo">{tc(perfil.cargo)}</span>
               <div className="demo-perfil-stat">
-                <strong title={String(atendidos)}>{formatarNumero(atendidos, { idioma })}</strong>
+                <strong title={String(atendidos)}>{formatNumber(atendidos, { language: idioma })}</strong>
                 <span>{t('paginas.perfil.textos.pedidosAtendidos')}</span>
               </div>
             </div>
@@ -129,12 +129,12 @@ function VisualizarPerfil({ navegar, perfil }: PaginaPerfilProps) {
 
           <Card>
             <div className="demo-perfil-secao-titulo">
-              <Icone icone="user" />{t('paginas.perfil.textos.sobreMim')}</div>
+              <Icon icon="user" />{t('paginas.perfil.textos.sobreMim')}</div>
             <div className="demo-pilha-p">
-              <Detalhes rotulo={t('paginas.perfil.textos.apelido')} valor={perfil.apelido || tc('Não informado')} disposicao="linha" />
-              <Detalhes rotulo={t('paginas.perfil.textos.eMail')} valor={perfil.email} disposicao="linha" />
-              <Detalhes rotulo={t('paginas.perfil.textos.cpf')} valor={perfil.cpf || tc('Não informado')} disposicao="linha" />
-              <Detalhes rotulo={t('paginas.perfil.textos.fotoParaAEquipe')} valor={perfil.fotoVisivel ? tc('Visível') : tc('Oculta')} disposicao="linha" />
+              <Details label={t('paginas.perfil.textos.apelido')} value={perfil.apelido || tc('Não informado')} layout="row" />
+              <Details label={t('paginas.perfil.textos.eMail')} value={perfil.email} layout="row" />
+              <Details label={t('paginas.perfil.textos.cpf')} value={perfil.cpf || tc('Não informado')} layout="row" />
+              <Details label={t('paginas.perfil.textos.fotoParaAEquipe')} value={perfil.fotoVisivel ? tc('Visível') : tc('Oculta')} layout="row" />
             </div>
           </Card>
         </div>
@@ -142,13 +142,13 @@ function VisualizarPerfil({ navegar, perfil }: PaginaPerfilProps) {
         <div className="demo-perfil-dir">
           <Card>
             <div className="demo-perfil-secao-titulo">
-              <span style={{ color: 'var(--pri)', display: 'inline-flex' }}>
-                <Icone icone="shopping-cart" />
+              <span style={{ color: 'var(--primary)', display: 'inline-flex' }}>
+                <Icon icon="shopping-cart" />
               </span>{t('paginas.perfil.textos.meusUltimosPedidos')}</div>
             <ul className="demo-perfil-lista">
               {PEDIDOS_RECENTES.map((p) => (
                 <li key={p.numero}>
-                  <Icone icone="file" />
+                  <Icon icon="file" />
                   <span style={{ flex: 1 }}>
                     <a href="#/pedidos" className="demo-perfil-lista-tit">
                       {p.numero} — {p.cliente}
@@ -159,19 +159,19 @@ function VisualizarPerfil({ navegar, perfil }: PaginaPerfilProps) {
               ))}
             </ul>
             <div className="demo-perfil-mais">
-              <Botao rotulo={t('paginas.perfil.textos.verMeus128Pedidos')} icone="list" severidade="secundario" onClick={() => navegar('/pedidos')} />
+              <Button label={t('paginas.perfil.textos.verMeus128Pedidos')} icon="list" severity="secondary" onClick={() => navegar('/pedidos')} />
             </div>
           </Card>
 
           <Card>
             <div className="demo-perfil-secao-titulo">
-              <span style={{ color: 'var(--destaque-ink)', display: 'inline-flex' }}>
-                <Icone icone="history" />
+              <span style={{ color: 'var(--accent-ink)', display: 'inline-flex' }}>
+                <Icon icon="history" />
               </span>{t('paginas.perfil.textos.atividadesRecentes')}</div>
             <ul className="demo-perfil-lista">
               {ATIVIDADES(t).map((a) => (
                 <li key={a.texto}>
-                  <Icone icone={a.icone} />
+                  <Icon icon={a.icone} />
                   <span>
                     <span className="demo-perfil-lista-tit">{tc(a.texto)}</span>
                     <span className="demo-perfil-lista-sub">{a.tempo}</span>
@@ -194,10 +194,10 @@ function EditarPerfil({ atual, navegar, perfil, aoSalvar }: PaginaPerfilProps & 
   const [salvando, setSalvando] = useState(false);
   const [dados, setDados] = useState({ nome: perfil.nome, email: perfil.email, cpf: perfil.cpf, apelido: perfil.apelido });
   const [senha, setSenha] = useState({ atual: '', nova: '', confirmar: '' });
-  const [novaFoto, setNovaFoto] = useState<Anexo[]>([]);
+  const [novaFoto, setNovaFoto] = useState<Attachment[]>([]);
   const [fotoVisivel, setFotoNoRanking] = useState(perfil.fotoVisivel ? 'sim' : 'nao');
 
-  const menu: ItemMenuForm[] = FORMULARIOS.map((f) => ({ id: f.id, rotulo: t(ROTULO_FORMULARIO[f.id]), icone: f.icone, href: `#${f.rota}` }));
+  const menu: FormMenuItem[] = FORMULARIOS.map((f) => ({ id: f.id, label: t(ROTULO_FORMULARIO[f.id]), icon: f.icone, href: `#${f.rota}` }));
 
   // pendências do formulário aberto (os campos mostram as mensagens sozinhos)
   const pendencias = {
@@ -208,7 +208,7 @@ function EditarPerfil({ atual, navegar, perfil, aoSalvar }: PaginaPerfilProps & 
 
   const salvar = () => {
     if (pendencias) {
-      toast.warn(t('paginas.perfil.textos.haCamposACorrigir'), t('paginas.perfil.textos.pendenciasCampoSA', { pendencias }));
+      toast.warning(t('paginas.perfil.textos.haCamposACorrigir'), t('paginas.perfil.textos.pendenciasCampoSA', { pendencias }));
       return;
     }
     setSalvando(true);
@@ -216,127 +216,127 @@ function EditarPerfil({ atual, navegar, perfil, aoSalvar }: PaginaPerfilProps & 
       setSalvando(false);
       if (atual === 'editar') {
         aoSalvar({ ...perfil, ...dados });
-        toast.ok(t('paginas.perfil.textos.perfilAtualizado'));
+        toast.success(t('paginas.perfil.textos.perfilAtualizado'));
       } else if (atual === 'senha') {
         setSenha({ atual: '', nova: '', confirmar: '' });
-        toast.ok(t('paginas.perfil.textos.senhaAlterada'), t('paginas.perfil.textos.useANovaSenha'));
+        toast.success(t('paginas.perfil.textos.senhaAlterada'), t('paginas.perfil.textos.useANovaSenha'));
       } else {
         aoSalvar({ ...perfil, foto: novaFoto[0]?.url ?? perfil.foto, fotoVisivel: fotoVisivel === 'sim' });
         setNovaFoto([]);
-        toast.ok(t('paginas.perfil.textos.fotoAtualizada'));
+        toast.success(t('paginas.perfil.textos.fotoAtualizada'));
       }
     }, 900);
   };
 
   return (
     <Form
-      titulo={t('paginas.perfil.titulo')}
-      icone="user"
-      trilha={[{ rotulo: t(ROTULO_FORMULARIO[atual]) }]}
+      title={t('paginas.perfil.titulo')}
+      icon="user"
+      breadcrumb={[{ label: t(ROTULO_FORMULARIO[atual]) }]}
       menu={menu}
-      menuTitulo={t('paginas.perfil.textos.configuracoes')}
-      menuAtivo={atual}
-      aoSalvar={salvar}
-      aoCancelar={() => navegar('/perfil')}
-      salvando={salvando}
-      acoes={<Botao rotulo={t('paginas.perfil.textos.verPerfil')} icone="eye" severidade="secundario" aparencia="texto" onClick={() => navegar('/perfil')} />}
+      menuTitle={t('paginas.perfil.textos.configuracoes')}
+      activeMenu={atual}
+      onSave={salvar}
+      onCancel={() => navegar('/perfil')}
+      saving={salvando}
+      actions={<Button label={t('paginas.perfil.textos.verPerfil')} icon="eye" severity="secondary" appearance="text" onClick={() => navegar('/perfil')} />}
     >
       {atual === 'editar' && (
-        <FormSecao legenda={t('paginas.perfil.secoes.editarPerfil')} icone="user-pen">
-          <CampoTexto
-            className="lp-col-2"
-            rotulo={t('paginas.perfil.textos.nome')}
-            obrigatorio
+        <FormSection legend={t('paginas.perfil.secoes.editarPerfil')} icon="user-pen">
+          <TextField
+            className="kl-col-2"
+            label={t('paginas.perfil.textos.nome')}
+            required
             placeholder={t('paginas.perfil.textos.nomeCompletoDoUsuario')}
-            valor={dados.nome}
-            aoMudar={(nome) => setDados((d) => ({ ...d, nome }))}
+            value={dados.nome}
+            onChange={(nome) => setDados((d) => ({ ...d, nome }))}
           />
-          <CampoEmail
-            className="lp-col-2"
-            rotulo={t('paginas.perfil.textos.eMail')}
-            obrigatorio
+          <EmailField
+            className="kl-col-2"
+            label={t('paginas.perfil.textos.eMail')}
+            required
             placeholder={t('paginas.perfil.textos.melhorEMailDo')}
-            valor={dados.email}
-            aoMudar={(email) => setDados((d) => ({ ...d, email }))}
+            value={dados.email}
+            onChange={(email) => setDados((d) => ({ ...d, email }))}
           />
-          <CampoCpf className="lp-col-2" rotulo={t('paginas.perfil.textos.cpf')} obrigatorio valor={dados.cpf} aoMudar={(cpf) => setDados((d) => ({ ...d, cpf }))} />
-          <CampoTexto
-            className="lp-col-2"
-            rotulo={t('paginas.perfil.textos.apelido')}
-            obrigatorio
+          <CpfField className="kl-col-2" label={t('paginas.perfil.textos.cpf')} required value={dados.cpf} onChange={(cpf) => setDados((d) => ({ ...d, cpf }))} />
+          <TextField
+            className="kl-col-2"
+            label={t('paginas.perfil.textos.apelido')}
+            required
             placeholder={t('paginas.perfil.textos.comoPrefereSerChamado')}
-            dica={t('paginas.perfil.textos.apareceParaAEquipe')}
-            valor={dados.apelido}
-            aoMudar={(apelido) => setDados((d) => ({ ...d, apelido }))}
+            tooltip={t('paginas.perfil.textos.apareceParaAEquipe')}
+            value={dados.apelido}
+            onChange={(apelido) => setDados((d) => ({ ...d, apelido }))}
           />
-        </FormSecao>
+        </FormSection>
       )}
 
       {atual === 'senha' && (
-        <FormSecao legenda={t('paginas.perfil.secoes.alterarSenha')} icone="lock">
-          <CampoSenha
-            className="lp-col-2"
-            rotulo={t('paginas.perfil.textos.senhaAtual')}
-            obrigatorio
+        <FormSection legend={t('paginas.perfil.secoes.alterarSenha')} icon="lock">
+          <PasswordField
+            className="kl-col-2"
+            label={t('paginas.perfil.textos.senhaAtual')}
+            required
             placeholder={t('paginas.perfil.textos.digiteSuaSenhaAtual')}
-            valor={senha.atual}
-            aoMudar={(v) => setSenha((s) => ({ ...s, atual: v }))}
+            value={senha.atual}
+            onChange={(v) => setSenha((s) => ({ ...s, atual: v }))}
           />
-          <div className="lp-col-2" />
-          <CampoSenha
-            className="lp-col-2"
-            rotulo={t('paginas.perfil.textos.novaSenha')}
-            obrigatorio
-            forca
+          <div className="kl-col-2" />
+          <PasswordField
+            className="kl-col-2"
+            label={t('paginas.perfil.textos.novaSenha')}
+            required
+            strength
             autoComplete="new-password"
             placeholder={t('paginas.perfil.textos.minimoDe8Caracteres')}
-            valor={senha.nova}
-            aoMudar={(v) => setSenha((s) => ({ ...s, nova: v }))}
+            value={senha.nova}
+            onChange={(v) => setSenha((s) => ({ ...s, nova: v }))}
           />
-          <CampoSenha
-            className="lp-col-2"
-            rotulo={t('paginas.perfil.textos.confirmarNovaSenha')}
-            obrigatorio
+          <PasswordField
+            className="kl-col-2"
+            label={t('paginas.perfil.textos.confirmarNovaSenha')}
+            required
             autoComplete="new-password"
             placeholder={t('paginas.perfil.textos.repitaANovaSenha')}
-            valor={senha.confirmar}
-            aoMudar={(v) => setSenha((s) => ({ ...s, confirmar: v }))}
-            validar={(v) => (v === senha.nova ? '' : tc('As senhas não conferem'))}
+            value={senha.confirmar}
+            onChange={(v) => setSenha((s) => ({ ...s, confirmar: v }))}
+            validate={(v) => (v === senha.nova ? '' : tc('As senhas não conferem'))}
           />
-        </FormSecao>
+        </FormSection>
       )}
 
       {atual === 'foto' && (
         <>
-          <FormSecao legenda={t('paginas.perfil.secoes.foto')} icone="image">
+          <FormSection legend={t('paginas.perfil.secoes.foto')} icon="image">
             <div className="demo-perfil-foto-atual">
-              <Foto nome={tc(perfil.nome)} fotos={novaFoto[0]?.url ?? perfil.foto} tamanho="md" />
+              <Photo name={tc(perfil.nome)} photos={novaFoto[0]?.url ?? perfil.foto} size="md" />
               <span>{novaFoto.length ? tc('Pré-visualização') : tc('Foto atual')}</span>
             </div>
-            <CampoAnexo
-              className="lp-col-3"
-              rotulo={t('paginas.perfil.textos.escolherNovaFoto')}
-              dica={t('paginas.perfil.textos.jpgPngOuWebp')}
+            <AttachmentField
+              className="kl-col-3"
+              label={t('paginas.perfil.textos.escolherNovaFoto')}
+              tooltip={t('paginas.perfil.textos.jpgPngOuWebp')}
               accept="image/*"
               multiple={false}
-              maxTamanho={2 * 1024 * 1024}
-              valor={novaFoto}
-              aoMudar={setNovaFoto}
+              maxSize={2 * 1024 * 1024}
+              value={novaFoto}
+              onChange={setNovaFoto}
             />
-          </FormSecao>
-          <FormSecao legenda={t('paginas.perfil.secoes.visibilidadeFoto')} icone="eye">
-            <Escolha
-              className="lp-col-full"
-              aparencia="radio"
-              rotulo={t('paginas.perfil.textos.mostrarMinhaFotoPara')}
-              valor={fotoVisivel}
-              aoMudar={setFotoNoRanking}
-              opcoes={[
-                { valor: 'sim', rotulo: t('paginas.perfil.textos.exibirParaAEquipe') },
-                { valor: 'nao', rotulo: t('paginas.perfil.textos.naoExibir') },
+          </FormSection>
+          <FormSection legend={t('paginas.perfil.secoes.visibilidadeFoto')} icon="eye">
+            <ChoiceGroup
+              className="kl-col-full"
+              appearance="radio"
+              label={t('paginas.perfil.textos.mostrarMinhaFotoPara')}
+              value={fotoVisivel}
+              onChange={setFotoNoRanking}
+              options={[
+                { value: 'sim', label: t('paginas.perfil.textos.exibirParaAEquipe') },
+                { value: 'nao', label: t('paginas.perfil.textos.naoExibir') },
               ]}
             />
-          </FormSecao>
+          </FormSection>
         </>
       )}
     </Form>

@@ -6,12 +6,12 @@
  * ela passar a compilar (o tipo ficou frouxo), o próprio tsc acusa a diretiva
  * sem uso e o typecheck falha.
  */
-import type { Idioma } from '../../src/i18n/idiomas';
+import type { Language } from '../../src/i18n/languages';
 import { traduzir, traduzirPlural } from './traduzir';
 import type { ChavePlural, ChaveTexto, TextosDemoParciais } from './tipos';
 import type { TradutorDemo } from './useT';
 
-export function testeChaves(idioma: Idioma, { t, tp }: TradutorDemo): string[] {
+export function testeChaves(idioma: Language, { t, tp }: TradutorDemo): string[] {
   return [
     // chaves que existem no pt-BR, em cada grupo da convenção
     t('menu.itens.painel'),

@@ -9,9 +9,9 @@ export default function Pagina() {
     <PaginaComponente
       pagina="campoUf"
       icone="map-pin"
-      componente="CampoUf"
-      outros={['CampoUfMultiplo', 'CampoCidade']}
-      importar={['CampoTipoPessoa', 'type Municipio']}
+      componente="StateField"
+      outros={['MultiStateField', 'CityField']}
+      importar={['PersonTypeField', 'type City']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.campoUf.textos.campoufGuardaASigla'))}</li>

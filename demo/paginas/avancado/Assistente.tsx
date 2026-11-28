@@ -1,26 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  BlocoCodigo,
-  Botao,
-  CabecalhoPagina,
-  CampoMensagem,
+  CodeBlock,
+  Button,
+  PageHeader,
+  MessageInput,
   Card,
   Chip,
-  Conversa,
-  Dialogo,
-  Icone,
-  InicioConversa,
-  ListaConversas,
-  MenuSuspenso,
-  Mensagem,
-  Referencias,
-  saudacaoPorHora,
-  useConfirmacao,
+  Chat,
+  Dialog,
+  Icon,
+  ChatWelcome,
+  ChatList,
+  DropdownMenu,
+  Message,
+  Sources,
+  greetingByHour,
+  useConfirm,
   useToast,
-  type AnexoMensagem,
-  type EstadoMensagem,
-  type ItemReferencia,
-  type SugestaoConversa,
+  type MessageAttachment,
+  type MessageState,
+  type SourceItem,
+  type ChatSuggestion,
 } from '../../../src';
 import { useT, type TradutorDemo } from '../../i18n/useT';
 import { rico } from '../../i18n/rico';
@@ -34,26 +34,26 @@ import { rico } from '../../i18n/rico';
 
 type BlocoResposta =
   | { tipo: 'p'; texto: string }
-  | { tipo: 'titulo'; texto: string }
-  | { tipo: 'lista'; itens: string[]; ordenada?: boolean }
+  | { tipo: 'title'; texto: string }
+  | { tipo: 'list'; itens: string[]; ordenada?: boolean }
   | { tipo: 'tabela'; colunas: string[]; linhas: string[][]; numericas?: number[] }
-  | { tipo: 'codigo'; linguagem: string; codigo: string };
+  | { tipo: 'code'; linguagem: string; codigo: string };
 
 interface Resposta {
   blocos: BlocoResposta[];
-  referencias?: ItemReferencia[];
+  referencias?: SourceItem[];
 }
 
 interface MsgIA {
   id: number;
-  autor: 'usuario' | 'assistente';
+  autor: 'user' | 'assistant';
   texto?: string;
   resposta?: Resposta;
   /** Quantos blocos já chegaram (a resposta aparece aos poucos). */
   visiveis?: number;
-  anexos?: AnexoMensagem[];
+  anexos?: MessageAttachment[];
   ferramentas?: string[];
-  estado: EstadoMensagem;
+  estado: MessageState;
   hora: Date;
   avaliacao?: 'boa' | 'ruim';
 }
@@ -61,16 +61,16 @@ interface MsgIA {
 interface ConversaIA {
   id: string;
   titulo: string;
-  data: Date;
+  date: Date;
   fixada?: boolean;
   mensagens: MsgIA[];
 }
 
 /* ---------- respostas prontas ---------- */
 
-const FONTE_VENDAS: ItemReferencia[] = [
-  { id: 'v1', titulo: 'Relatório de vendas · outubro', detalhe: 'Módulo Vendas', trecho: 'Faturamento consolidado por região, com pedidos faturados entre 01/10 e 31/10.' },
-  { id: 'v2', titulo: 'Metas comerciais 2026.xlsx', detalhe: 'Aba "Regiões"' },
+const FONTE_VENDAS: SourceItem[] = [
+  { id: 'v1', title: 'Relatório de vendas · outubro', detail: 'Módulo Vendas', excerpt: 'Faturamento consolidado por região, com pedidos faturados entre 01/10 e 31/10.' },
+  { id: 'v2', title: 'Metas comerciais 2026.xlsx', detail: 'Aba "Regiões"' },
 ];
 
 const VENDAS: Resposta = {
@@ -89,7 +89,7 @@ const VENDAS: Resposta = {
       numericas: [1, 2, 3],
     },
     {
-      tipo: 'lista',
+      tipo: 'list',
       itens: [
         'O <strong>Sul</strong> teve o melhor resultado sobre a meta, puxado pela promoção de Pix.',
         'Norte e Centro-Oeste ficaram abaixo da meta; o frete subiu 12% nessas regiões.',
@@ -104,7 +104,7 @@ const SQL: Resposta = {
   blocos: [
     { tipo: 'p', texto: 'Esta é a consulta que soma o faturamento por região no mês:' },
     {
-      tipo: 'codigo',
+      tipo: 'code',
       linguagem: 'sql',
       codigo: `SELECT c.regiao,
        SUM(p.valor_total)   AS faturamento,
@@ -141,7 +141,7 @@ const ATRASADOS: Resposta = {
 
 const EMAIL: Resposta = {
   blocos: [
-    { tipo: 'titulo', texto: 'Assunto: boleto em aberto' },
+    { tipo: 'title', texto: 'Assunto: boleto em aberto' },
     { tipo: 'p', texto: 'Olá, tudo bem? Notamos que o boleto do pedido #10482, vencido em 05/11, ainda está em aberto.' },
     { tipo: 'p', texto: 'Se o pagamento já foi feito, desconsidere esta mensagem. Se precisar de uma segunda via, é só responder este e-mail.' },
     { tipo: 'p', texto: 'Obrigado!' },
@@ -152,14 +152,14 @@ const GENERICA: Resposta = {
   blocos: [
     { tipo: 'p', texto: 'Posso ajudar com os dados do sistema. Por exemplo:' },
     {
-      tipo: 'lista',
+      tipo: 'list',
       ordenada: true,
       itens: ['Resumir vendas, pedidos e estoque de um período.', 'Gerar consultas e relatórios.', 'Escrever e-mails e avisos para clientes.'],
     },
   ],
 };
 
-function responderA(texto: string, anexos: AnexoMensagem[], tx: TradutorDemo['t']): Resposta {
+function responderA(texto: string, anexos: MessageAttachment[], tx: TradutorDemo['t']): Resposta {
   const t = texto.toLowerCase();
   if (anexos.length) {
     return {
@@ -167,10 +167,10 @@ function responderA(texto: string, anexos: AnexoMensagem[], tx: TradutorDemo['t'
         {
           tipo: 'p',
           texto: anexos.length === 1
-            ? tx('paginas.assistente.textos.liOArquivo', { nome: anexos[0].nome })
+            ? tx('paginas.assistente.textos.liOArquivo', { nome: anexos[0].name })
             : tx('paginas.assistente.textos.liOsArquivos', { n: anexos.length }),
         },
-        { tipo: 'lista', itens: ['O documento trata de prazos e condições de entrega.', 'Há uma tabela de valores por região na página 2.', 'Nenhuma cláusula conflita com a política atual.'] },
+        { tipo: 'list', itens: ['O documento trata de prazos e condições de entrega.', 'Há uma tabela de valores por região na página 2.', 'Nenhuma cláusula conflita com a política atual.'] },
       ],
     };
   }
@@ -186,11 +186,11 @@ function textoDe(r: Resposta, tc: TradutorDemo['tc']): string {
   const tx = (n: string): string => tc(n).replace(/<[^>]+>/g, '');
   return r.blocos
     .map((b) =>
-      b.tipo === 'codigo'
+      b.tipo === 'code'
         ? b.codigo
         : b.tipo === 'tabela'
           ? [b.colunas, ...b.linhas].map((l) => l.map(tx).join(' | ')).join('\n')
-          : b.tipo === 'lista'
+          : b.tipo === 'list'
             ? b.itens.map((i, n) => `${b.ordenada ? `${n + 1}.` : '-'} ${tx(i)}`).join('\n')
             : tx(b.texto),
     )
@@ -204,9 +204,9 @@ function ConteudoResposta({ resposta, visiveis }: { resposta: Resposta; visiveis
     <>
       {resposta.blocos.slice(0, visiveis).map((b, i) => {
         if (b.tipo === 'p') return <p key={i}>{rico(tc(b.texto))}</p>;
-        if (b.tipo === 'titulo') return <h3 key={i}>{tc(b.texto)}</h3>;
-        if (b.tipo === 'codigo') return <BlocoCodigo key={i} linguagem={b.linguagem} codigo={b.codigo} />;
-        if (b.tipo === 'lista') {
+        if (b.tipo === 'title') return <h3 key={i}>{tc(b.texto)}</h3>;
+        if (b.tipo === 'code') return <CodeBlock key={i} language={b.linguagem} code={b.codigo} />;
+        if (b.tipo === 'list') {
           const L = b.ordenada ? 'ol' : 'ul';
           return (
             <L key={i}>
@@ -251,8 +251,8 @@ const AGORA = new Date();
 const horasAtras = (h: number) => new Date(AGORA.getTime() - h * 3600000);
 const diasAtras = (d: number, h = 10) => new Date(AGORA.getFullYear(), AGORA.getMonth(), AGORA.getDate() - d, h);
 const curta = (pergunta: string, resposta: Resposta, quando: Date, id: number): MsgIA[] => [
-  { id, autor: 'usuario', texto: pergunta, estado: 'concluida', hora: quando },
-  { id: id + 1, autor: 'assistente', resposta, visiveis: resposta.blocos.length, estado: 'concluida', hora: quando },
+  { id, autor: 'user', texto: pergunta, estado: 'done', hora: quando },
+  { id: id + 1, autor: 'assistant', resposta, visiveis: resposta.blocos.length, estado: 'done', hora: quando },
 ];
 
 function historicoInicial(): ConversaIA[] {
@@ -260,26 +260,26 @@ function historicoInicial(): ConversaIA[] {
     {
       id: 'c1',
       titulo: 'Vendas de outubro por região',
-      data: horasAtras(0.5),
+      date: horasAtras(0.5),
       mensagens: [
         ...curta('Resuma as vendas de outubro por região.', VENDAS, horasAtras(0.6), 1),
         ...curta('Qual consulta você usou?', SQL, horasAtras(0.5), 3),
       ],
     },
-    { id: 'c2', titulo: 'Pedidos atrasados da semana', data: horasAtras(3), mensagens: curta('Liste os pedidos atrasados.', ATRASADOS, horasAtras(3), 10) },
-    { id: 'c3', titulo: 'E-mail de cobrança', data: diasAtras(1), mensagens: curta('Escreva um e-mail de cobrança educado.', EMAIL, diasAtras(1), 20) },
-    { id: 'c4', titulo: 'Fretes do Sul e do Nordeste', data: diasAtras(3), mensagens: curta('Compare os fretes do Sul e do Nordeste.', GENERICA, diasAtras(3), 30) },
-    { id: 'c5', titulo: 'Metas do trimestre', data: diasAtras(12), fixada: true, mensagens: curta('Quais são as metas do trimestre?', GENERICA, diasAtras(12), 40) },
-    { id: 'c6', titulo: 'Política de devolução', data: diasAtras(20), mensagens: curta('Resuma a política de devolução.', GENERICA, diasAtras(20), 50) },
-    { id: 'c7', titulo: 'Planejamento de estoque', data: diasAtras(48), mensagens: curta('Como planejar o estoque de dezembro?', GENERICA, diasAtras(48), 60) },
+    { id: 'c2', titulo: 'Pedidos atrasados da semana', date: horasAtras(3), mensagens: curta('Liste os pedidos atrasados.', ATRASADOS, horasAtras(3), 10) },
+    { id: 'c3', titulo: 'E-mail de cobrança', date: diasAtras(1), mensagens: curta('Escreva um e-mail de cobrança educado.', EMAIL, diasAtras(1), 20) },
+    { id: 'c4', titulo: 'Fretes do Sul e do Nordeste', date: diasAtras(3), mensagens: curta('Compare os fretes do Sul e do Nordeste.', GENERICA, diasAtras(3), 30) },
+    { id: 'c5', titulo: 'Metas do trimestre', date: diasAtras(12), fixada: true, mensagens: curta('Quais são as metas do trimestre?', GENERICA, diasAtras(12), 40) },
+    { id: 'c6', titulo: 'Política de devolução', date: diasAtras(20), mensagens: curta('Resuma a política de devolução.', GENERICA, diasAtras(20), 50) },
+    { id: 'c7', titulo: 'Planejamento de estoque', date: diasAtras(48), mensagens: curta('Como planejar o estoque de dezembro?', GENERICA, diasAtras(48), 60) },
   ];
 }
 
-const SUGESTOES = (t: TradutorDemo['t']): SugestaoConversa[] => ([
-  { titulo: t('paginas.assistente.textos.resumirAsVendasDo'), descricao: t('paginas.assistente.textos.faturamentoPorRegiaoE'), icone: 'chart-line' },
-  { titulo: t('paginas.assistente.textos.listarPedidosAtrasados'), descricao: t('paginas.assistente.textos.comClienteEDias'), icone: 'truck' },
-  { titulo: t('paginas.assistente.textos.gerarAConsultaSql'), descricao: t('paginas.assistente.textos.paraUsarNoRelatorio'), icone: 'code' },
-  { titulo: t('paginas.assistente.textos.escreverUmEMail'), descricao: t('paginas.assistente.textos.educadoEDireto'), icone: 'mail' },
+const SUGESTOES = (t: TradutorDemo['t']): ChatSuggestion[] => ([
+  { title: t('paginas.assistente.textos.resumirAsVendasDo'), description: t('paginas.assistente.textos.faturamentoPorRegiaoE'), icon: 'chart-line' },
+  { title: t('paginas.assistente.textos.listarPedidosAtrasados'), description: t('paginas.assistente.textos.comClienteEDias'), icon: 'truck' },
+  { title: t('paginas.assistente.textos.gerarAConsultaSql'), description: t('paginas.assistente.textos.paraUsarNoRelatorio'), icon: 'code' },
+  { title: t('paginas.assistente.textos.escreverUmEMail'), description: t('paginas.assistente.textos.educadoEDireto'), icon: 'mail' },
 ]);
 
 const MODOS = (t: TradutorDemo['t']) => ([
@@ -296,11 +296,11 @@ export function PaginaAssistente() {
   const { t: tx, idioma, tc } = useT();
   const { t } = useT();
   const toast = useToast();
-  const confirmar = useConfirmacao();
+  const confirmar = useConfirm();
   const [conversas, setConversas] = useState(historicoInicial);
   const [ativa, setAtiva] = useState<string | null>('c1');
   const [texto, setTexto] = useState('');
-  const [anexos, setAnexos] = useState<AnexoMensagem[]>([]);
+  const [anexos, setAnexos] = useState<MessageAttachment[]>([]);
   const [ferramentas, setFerramentas] = useState<string[]>([]);
   const [modo, setModo] = useState('rapido');
   const [gerando, setGerando] = useState(false);
@@ -322,7 +322,7 @@ export function PaginaAssistente() {
       const passo = () => {
         n++;
         const fim = n >= resposta.blocos.length;
-        mudarMsg(idConv, idMsg, { resposta, visiveis: n, estado: fim ? 'concluida' : 'gerando' });
+        mudarMsg(idConv, idMsg, { resposta, visiveis: n, estado: fim ? 'done' : 'generating' });
         if (fim) setGerando(false);
         else depois(260, passo);
       };
@@ -332,22 +332,22 @@ export function PaginaAssistente() {
 
   const enviar = (t: string) => {
     const agora = new Date();
-    const anexosProntos = anexos.filter((a) => !a.erro);
+    const anexosProntos = anexos.filter((a) => !a.error);
     let idConv = ativa;
     const idU = ++seq;
     const idR = ++seq;
     const novas: MsgIA[] = [
-      { id: idU, autor: 'usuario', texto: t, anexos: anexosProntos, ferramentas: ferramentas.map((f) => FERRAMENTAS(tx)[f]), estado: 'concluida', hora: agora },
-      { id: idR, autor: 'assistente', estado: 'gerando', hora: agora, visiveis: 0 },
+      { id: idU, autor: 'user', texto: t, anexos: anexosProntos, ferramentas: ferramentas.map((f) => FERRAMENTAS(tx)[f]), estado: 'done', hora: agora },
+      { id: idR, autor: 'assistant', estado: 'generating', hora: agora, visiveis: 0 },
     ];
     if (!idConv) {
       // conversa nova: o título vem da primeira pergunta (o app pode pedir um título à IA)
       idConv = `c${++seq}`;
-      const titulo = t ? (t.length > 42 ? `${t.slice(0, 40)}…` : t) : (anexosProntos[0]?.nome ?? tc('Nova conversa'));
-      setConversas((l) => [{ id: idConv!, titulo, data: agora, mensagens: novas }, ...l]);
+      const titulo = t ? (t.length > 42 ? `${t.slice(0, 40)}…` : t) : (anexosProntos[0]?.name ?? tc('Nova conversa'));
+      setConversas((l) => [{ id: idConv!, titulo, date: agora, mensagens: novas }, ...l]);
       setAtiva(idConv);
     } else {
-      setConversas((l) => l.map((c) => (c.id === idConv ? { ...c, data: agora, mensagens: [...c.mensagens, ...novas] } : c)));
+      setConversas((l) => l.map((c) => (c.id === idConv ? { ...c, date: agora, mensagens: [...c.mensagens, ...novas] } : c)));
     }
     setTexto('');
     setAnexos([]);
@@ -358,14 +358,14 @@ export function PaginaAssistente() {
     timers.current.forEach((t) => window.clearTimeout(t));
     timers.current = [];
     setGerando(false);
-    setConversas((l) => l.map((c) => ({ ...c, mensagens: c.mensagens.map((m) => (m.estado === 'gerando' ? { ...m, estado: 'concluida' as const } : m)) })));
+    setConversas((l) => l.map((c) => ({ ...c, mensagens: c.mensagens.map((m) => (m.estado === 'generating' ? { ...m, estado: 'done' as const } : m)) })));
   };
 
   const gerarDeNovo = (m: MsgIA) => {
     if (!conversa || gerando) return;
     const i = conversa.mensagens.findIndex((x) => x.id === m.id);
     const pergunta = conversa.mensagens[i - 1];
-    mudarMsg(conversa.id, m.id, { estado: 'gerando', visiveis: 0, avaliacao: undefined });
+    mudarMsg(conversa.id, m.id, { estado: 'generating', visiveis: 0, avaliacao: undefined });
     transmitir(conversa.id, m.id, responderA(pergunta?.texto ?? '', pergunta?.anexos ?? [], tx));
   };
 
@@ -373,16 +373,16 @@ export function PaginaAssistente() {
     if (!conversa) return;
     const nova = m.avaliacao === avaliacao ? undefined : avaliacao;
     mudarMsg(conversa.id, m.id, { avaliacao: nova });
-    if (nova) toast.ok(t('paginas.assistente.textos.obrigadoPeloRetorno'), nova === 'boa' ? t('paginas.assistente.textos.issoAjudaAMelhorar') : t('paginas.assistente.textos.vamosUsarIssoPara'));
+    if (nova) toast.success(t('paginas.assistente.textos.obrigadoPeloRetorno'), nova === 'boa' ? t('paginas.assistente.textos.issoAjudaAMelhorar') : t('paginas.assistente.textos.vamosUsarIssoPara'));
   };
 
   // anexos: o "upload" sobe aos poucos (no app, o progresso viria do envio de verdade)
   const anexar = (arquivos: File[]) => {
     const grande = 20 * 1024 * 1024;
-    const novos = arquivos.map((f) => ({ id: ++seq, nome: f.name, tamanho: f.size, tipo: f.type, progresso: 0, erro: f.size > grande ? t('paginas.assistente.textos.maiorQue20Mb') : undefined }));
+    const novos = arquivos.map((f) => ({ id: ++seq, name: f.name, size: f.size, type: f.type, progress: 0, error: f.size > grande ? t('paginas.assistente.textos.maiorQue20Mb') : undefined }));
     setAnexos((l) => [...l, ...novos]);
-    for (const a of novos.filter((x) => !x.erro)) {
-      [35, 70, 100].forEach((p, i) => depois(300 * (i + 1), () => setAnexos((l) => l.map((x) => (x.id === a.id ? { ...x, progresso: p } : x)))));
+    for (const a of novos.filter((x) => !x.error)) {
+      [35, 70, 100].forEach((p, i) => depois(300 * (i + 1), () => setAnexos((l) => l.map((x) => (x.id === a.id ? { ...x, progress: p } : x)))));
     }
   };
 
@@ -396,71 +396,71 @@ export function PaginaAssistente() {
   };
   const excluir = async (id: string | number) => {
     const c = conversas.find((x) => x.id === id);
-    if (!c || !(await confirmar.remover({ mensagem: t('paginas.assistente.textos.aConversaTituloSera', { titulo: c.titulo }) }))) return;
+    if (!c || !(await confirmar.remove({ message: t('paginas.assistente.textos.aConversaTituloSera', { titulo: c.titulo }) }))) return;
     setConversas((l) => l.filter((x) => x.id !== id));
     if (ativa === id) setAtiva(null);
   };
 
   const historico = (
-    <ListaConversas
-      itens={conversas.map((c) => ({ ...c, titulo: tc(c.titulo) }))}
-      ativa={ativa}
-      aoEscolher={escolher}
-      aoNova={nova}
-      aoRenomear={(id, titulo) => setConversas((l) => l.map((c) => (c.id === id ? { ...c, titulo } : c)))}
-      aoFixar={(id, fixada) => setConversas((l) => l.map((c) => (c.id === id ? { ...c, fixada } : c)))}
-      aoExcluir={excluir}
+    <ChatList
+      items={conversas.map((c) => ({ ...c, title: tc(c.titulo) }))}
+      active={ativa}
+      onSelect={escolher}
+      onNew={nova}
+      onRename={(id, titulo) => setConversas((l) => l.map((c) => (c.id === id ? { ...c, titulo } : c)))}
+      onPin={(id, fixada) => setConversas((l) => l.map((c) => (c.id === id ? { ...c, fixada } : c)))}
+      onDelete={excluir}
     />
   );
 
   const modoAtual = MODOS(t).find((m) => m.id === modo)!;
   const campo = (
-    <CampoMensagem
-      valor={texto}
-      aoMudar={setTexto}
-      aoEnviar={enviar}
-      gerando={gerando}
-      aoParar={parar}
+    <MessageInput
+      value={texto}
+      onChange={setTexto}
+      onSend={enviar}
+      generating={gerando}
+      onStop={parar}
       placeholder={t('paginas.assistente.textos.pergunteAoAssistente')}
-      anexos={anexos}
-      aoRemoverAnexo={(id) => setAnexos((l) => l.filter((a) => a.id !== id))}
-      aoAdicionarArquivos={anexar}
-      acoesExtras={
+      attachments={anexos}
+      onAttachmentRemove={(id) => setAnexos((l) => l.filter((a) => a.id !== id))}
+      onFilesAdd={anexar}
+      extraActions={
         <>
-          <MenuSuspenso
-            icone="plus"
+          <DropdownMenu
+            icon="plus"
             aria-label={t('paginas.assistente.textos.adicionar')}
-            dica={t('paginas.assistente.textos.anexarEFerramentas')}
-            severidade="secundario"
-            aparencia="texto"
-            tamanho="pequeno"
-            semSeta
-            direcao="cima"
-            itens={[
-              { id: 'anexar', rotulo: t('paginas.assistente.textos.anexarArquivo'), icone: 'paperclip' },
-              { tipo: 'divisor' },
-              { tipo: 'titulo', rotulo: t('paginas.assistente.textos.ferramentas') },
-              { id: 'docs', rotulo: t('paginas.assistente.textos.buscarNosDocumentos'), icone: 'file-search', ativo: ferramentas.includes('docs') },
-              { id: 'web', rotulo: t('paginas.assistente.textos.pesquisarNaWeb'), icone: 'globe', ativo: ferramentas.includes('web') },
+            tooltip={t('paginas.assistente.textos.anexarEFerramentas')}
+            severity="secondary"
+            appearance="text"
+            size="small"
+            noArrow
+            direction="top"
+            items={[
+              { id: 'anexar', label: t('paginas.assistente.textos.anexarArquivo'), icon: 'paperclip' },
+              { type: 'divider' },
+              { type: 'title', label: t('paginas.assistente.textos.ferramentas') },
+              { id: 'docs', label: t('paginas.assistente.textos.buscarNosDocumentos'), icon: 'file-search', active: ferramentas.includes('docs') },
+              { id: 'web', label: t('paginas.assistente.textos.pesquisarNaWeb'), icon: 'globe', active: ferramentas.includes('web') },
             ]}
-            aoEscolher={(id) => {
+            onSelect={(id) => {
               if (id === 'anexar') arquivo.current?.click();
               else setFerramentas((l) => (l.includes(id) ? l.filter((f) => f !== id) : [...l, id]));
             }}
           />
           {ferramentas.map((f) => (
-            <Chip key={f} rotulo={FERRAMENTAS(t)[f]} aoRemover={() => setFerramentas((l) => l.filter((x) => x !== f))} />
+            <Chip key={f} label={FERRAMENTAS(t)[f]} onRemove={() => setFerramentas((l) => l.filter((x) => x !== f))} />
           ))}
-          <MenuSuspenso
-            rotulo={tc(modoAtual.rotulo)}
-            icone="sparkles"
+          <DropdownMenu
+            label={tc(modoAtual.rotulo)}
+            icon="sparkles"
             aria-label={t('paginas.assistente.textos.modoRotulo', { rotulo: modoAtual.rotulo })}
-            severidade="secundario"
-            aparencia="texto"
-            tamanho="pequeno"
-            direcao="cima"
-            itens={MODOS(t).map((m) => ({ ...m, ativo: m.id === modo }))}
-            aoEscolher={setModo}
+            severity="secondary"
+            appearance="text"
+            size="small"
+            direction="top"
+            items={MODOS(t).map((m) => ({ ...m, active: m.id === modo }))}
+            onSelect={setModo}
           />
           <input
             ref={arquivo}
@@ -479,98 +479,98 @@ export function PaginaAssistente() {
 
   const avatarIA = (
     <span className="demo-ia-avatar" aria-hidden="true">
-      <Icone icone="sparkles" />
+      <Icon icon="sparkles" />
     </span>
   );
 
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina titulo={t('paginas.assistente.titulo')} icone="sparkles" trilha>{t('paginas.assistente.textos.paginaModeloDeUm')}</CabecalhoPagina>
+      <PageHeader title={t('paginas.assistente.titulo')} icon="sparkles" breadcrumb>{t('paginas.assistente.textos.paginaModeloDeUm')}</PageHeader>
 
       <div className="demo-ia">
         <aside className="demo-ia-lado">{historico}</aside>
         <section className="demo-ia-chat" aria-label={t('paginas.assistente.textos.conversaComOAssistente')}>
           <div className="demo-ia-topo">
-            <Botao
+            <Button
               className="demo-ia-bt-historico"
-              icone="panel-left"
+              icon="panel-left"
               aria-label={t('paginas.assistente.textos.historicoDeConversas')}
-              dica={t('paginas.assistente.textos.historico')}
-              severidade="secundario"
-              aparencia="texto"
-              tamanho="pequeno"
+              tooltip={t('paginas.assistente.textos.historico')}
+              severity="secondary"
+              appearance="text"
+              size="small"
               onClick={() => setHistoricoAberto(true)}
             />
             <h2 className="demo-ia-titulo">{tc(conversa?.titulo) ?? tc('Nova conversa')}</h2>
-            {conversa && <Botao icone="square-pen" aria-label={t('paginas.assistente.textos.novaConversa')} dica={t('paginas.assistente.textos.novaConversa')} severidade="secundario" aparencia="texto" tamanho="pequeno" onClick={nova} />}
+            {conversa && <Button icon="square-pen" aria-label={t('paginas.assistente.textos.novaConversa')} tooltip={t('paginas.assistente.textos.novaConversa')} severity="secondary" appearance="text" size="small" onClick={nova} />}
           </div>
-          <Conversa
-            rotulo={tc(conversa?.titulo) ?? t('paginas.assistente.textos.novaConversa')}
-            larguraMaxima="46rem"
-            campo={campo}
-            vazio={
-              <InicioConversa
-                icone="sparkles"
-                titulo={t('paginas.assistente.textos.valorAnaComoPosso', { valor: saudacaoPorHora(AGORA, idioma) })}
-                descricao={t('paginas.assistente.textos.pergunteSobreVendasPedidos')}
-                sugestoes={SUGESTOES(t)}
-                aoEscolher={(s) => enviar(s.texto ?? s.titulo)}
+          <Chat
+            label={tc(conversa?.titulo) ?? t('paginas.assistente.textos.novaConversa')}
+            maxWidth="46rem"
+            field={campo}
+            empty={
+              <ChatWelcome
+                icon="sparkles"
+                title={t('paginas.assistente.textos.valorAnaComoPosso', { valor: greetingByHour(AGORA, idioma) })}
+                description={t('paginas.assistente.textos.pergunteSobreVendasPedidos')}
+                suggestions={SUGESTOES(t)}
+                onSelect={(s) => enviar(s.text ?? s.title)}
               >
                 <p className="demo-ia-aviso">{t('paginas.assistente.textos.asRespostasPodemConter')}</p>
-              </InicioConversa>
+              </ChatWelcome>
             }
           >
             {conversa?.mensagens.map((m) =>
-              m.autor === 'usuario' ? (
-                <Mensagem
+              m.autor === 'user' ? (
+                <Message
                   key={m.id}
-                  autor="usuario"
-                  nome={tc("Você")}
-                  hora={m.hora}
-                  rodape={
+                  author="user"
+                  name={tc("Você")}
+                  time={m.hora}
+                  footer={
                     !!(m.anexos?.length || m.ferramentas?.length) && (
                       <div className="demo-ia-anexos">
-                        {m.anexos?.map((a) => <Chip key={a.id} rotulo={tc(a.nome)} />)}
-                        {m.ferramentas?.map((f) => <Chip key={f} campo={tc("Com")} rotulo={f} />)}
+                        {m.anexos?.map((a) => <Chip key={a.id} label={tc(a.name)} />)}
+                        {m.ferramentas?.map((f) => <Chip key={f} field={tc("Com")} label={f} />)}
                       </div>
                     )
                   }
                 >
                   {tc(m.texto) || undefined}
-                </Mensagem>
+                </Message>
               ) : (
-                <Mensagem
+                <Message
                   key={m.id}
-                  autor="assistente"
-                  nome={tc("Assistente")}
+                  author="assistant"
+                  name={tc("Assistente")}
                   avatar={avatarIA}
-                  hora={m.hora}
-                  estado={m.estado}
-                  copiavel={m.estado === 'concluida'}
-                  textoCopia={m.resposta && textoDe(m.resposta, tc)}
-                  rodape={m.estado === 'concluida' && m.resposta?.referencias && <Referencias itens={m.resposta.referencias.map((r) => ({ ...r, titulo: tc(r.titulo), detalhe: tc(r.detalhe), trecho: tc(r.trecho) }))} />}
-                  acoes={
-                    m.estado === 'concluida' && (
+                  time={m.hora}
+                  state={m.estado}
+                  copyable={m.estado === 'done'}
+                  copyText={m.resposta && textoDe(m.resposta, tc)}
+                  footer={m.estado === 'done' && m.resposta?.referencias && <Sources items={m.resposta.referencias.map((r) => ({ ...r, title: tc(r.title), detail: tc(r.detail), excerpt: tc(r.excerpt) }))} />}
+                  actions={
+                    m.estado === 'done' && (
                       <>
-                        <Botao icone="refresh-cw" aria-label={t('paginas.assistente.textos.gerarDeNovo')} dica={t('paginas.assistente.textos.gerarDeNovo')} severidade="secundario" aparencia="texto" tamanho="pequeno" disabled={gerando} onClick={() => gerarDeNovo(m)} />
-                        <Botao
-                          icone="thumbs-up"
+                        <Button icon="refresh-cw" aria-label={t('paginas.assistente.textos.gerarDeNovo')} tooltip={t('paginas.assistente.textos.gerarDeNovo')} severity="secondary" appearance="text" size="small" disabled={gerando} onClick={() => gerarDeNovo(m)} />
+                        <Button
+                          icon="thumbs-up"
                           aria-label={t('paginas.assistente.textos.boaResposta')}
-                          dica={t('paginas.assistente.textos.boaResposta')}
-                          severidade="secundario"
-                          aparencia="texto"
-                          tamanho="pequeno"
-                          pressionado={m.avaliacao === 'boa'}
+                          tooltip={t('paginas.assistente.textos.boaResposta')}
+                          severity="secondary"
+                          appearance="text"
+                          size="small"
+                          pressed={m.avaliacao === 'boa'}
                           onClick={() => avaliar(m, 'boa')}
                         />
-                        <Botao
-                          icone="thumbs-down"
+                        <Button
+                          icon="thumbs-down"
                           aria-label={t('paginas.assistente.textos.respostaRuim')}
-                          dica={t('paginas.assistente.textos.respostaRuim')}
-                          severidade="secundario"
-                          aparencia="texto"
-                          tamanho="pequeno"
-                          pressionado={m.avaliacao === 'ruim'}
+                          tooltip={t('paginas.assistente.textos.respostaRuim')}
+                          severity="secondary"
+                          appearance="text"
+                          size="small"
+                          pressed={m.avaliacao === 'ruim'}
                           onClick={() => avaliar(m, 'ruim')}
                         />
                       </>
@@ -578,19 +578,19 @@ export function PaginaAssistente() {
                   }
                 >
                   {m.resposta && m.visiveis ? <ConteudoResposta resposta={m.resposta} visiveis={m.visiveis} /> : undefined}
-                </Mensagem>
+                </Message>
               ),
             )}
-          </Conversa>
+          </Chat>
         </section>
       </div>
 
-      <Dialogo aberto={historicoAberto} aoFechar={() => setHistoricoAberto(false)} titulo={t('paginas.assistente.textos.conversas')} icone="history" aparencia="lateral" tamanho="pequeno">
+      <Dialog open={historicoAberto} onClose={() => setHistoricoAberto(false)} title={t('paginas.assistente.textos.conversas')} icon="history" appearance="side" size="small">
         <div className="demo-ia-gaveta">{historico}</div>
-      </Dialogo>
+      </Dialog>
 
       <div className="demo-colunas">
-        <Card titulo={t('paginas.assistente.secoes.componentesKole')} subtitulo={t('paginas.assistente.textos.oQueEstaPagina')}>
+        <Card title={t('paginas.assistente.secoes.componentesKole')} subtitle={t('paginas.assistente.textos.oQueEstaPagina')}>
           <ul className="demo-ia-lista">
             <li>{rico(t('paginas.assistente.textos.listaconversasHistoricoAgrupadoPor'))}</li>
             <li>{rico(t('paginas.assistente.textos.conversaInicioconversaRolagemQue'))}</li>
@@ -598,7 +598,7 @@ export function PaginaAssistente() {
             <li>{rico(t('paginas.assistente.textos.mensagemConteudoRicoTabela'))}</li>
           </ul>
         </Card>
-        <Card titulo={t('paginas.assistente.secoes.ficaComApp')} subtitulo={t('paginas.assistente.textos.foraDaBiblioteca')}>
+        <Card title={t('paginas.assistente.secoes.ficaComApp')} subtitle={t('paginas.assistente.textos.foraDaBiblioteca')}>
           <ul className="demo-ia-lista">
             <li>{rico(t('paginas.assistente.textos.chamarAApiDo'))}</li>
             <li>{rico(t('paginas.assistente.textos.salvarEBuscarO'))}</li>

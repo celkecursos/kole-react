@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Botao, CampoEmail, CampoTexto, Form, FormSecao, useToast } from '../../../../src';
+import { Button, EmailField, TextField, Form, FormSection, useToast } from '../../../../src';
 
 const VAZIO = { nome: '', email: '' };
 
@@ -16,17 +16,17 @@ export default function Exemplo() {
   const salvar = () => {
     if (!f.nome || !f.email) return;
     setAberto(false);
-    toast.ok('Cliente salvo');
+    toast.success('Cliente salvo');
   };
 
   return (
     <>
-      <Botao rotulo="Novo cliente" icone="user-plus" onClick={abrir} />
-      <Form arranjo="modal" entidade="cliente" tamanho="medio" aberto={aberto} aoCancelar={() => setAberto(false)} aoSalvar={salvar}>
-        <FormSecao legenda="Identificação" icone="id-card">
-          <CampoTexto className="lp-col-full" rotulo="Nome" obrigatorio valor={f.nome} aoMudar={(nome) => setF({ ...f, nome })} />
-          <CampoEmail className="lp-col-full" rotulo="E-mail" obrigatorio valor={f.email} aoMudar={(email) => setF({ ...f, email })} />
-        </FormSecao>
+      <Button label="Novo cliente" icon="user-plus" onClick={abrir} />
+      <Form layout="modal" entity="cliente" size="medium" open={aberto} onCancel={() => setAberto(false)} onSave={salvar}>
+        <FormSection legend="Identificação" icon="id-card">
+          <TextField className="kl-col-full" label="Nome" required value={f.nome} onChange={(nome) => setF({ ...f, nome })} />
+          <EmailField className="kl-col-full" label="E-mail" required value={f.email} onChange={(email) => setF({ ...f, email })} />
+        </FormSection>
       </Form>
     </>
   );

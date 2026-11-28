@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="vazio"
       icone="inbox"
-      componente="Vazio"
+      componente="EmptyState"
       notas={
         <ul className="doc-lista">
           <li>{t('docs.vazio.textos.digaOQueAconteceria')}</li>

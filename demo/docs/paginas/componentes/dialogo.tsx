@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="dialogo"
       icone="app-window"
-      componente="Dialogo"
+      componente="Dialog"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.dialogo.textos.eControladoOApp'))}</li>

@@ -10,7 +10,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="campoTextarea"
       icone="file-text"
-      componente="CampoTextarea"
+      componente="TextareaField"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.campoTextarea.textos.oContadorApareceCom'))}</li>

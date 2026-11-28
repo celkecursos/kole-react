@@ -1,13 +1,13 @@
-import { GrupoAvatares } from '../../../../src';
+import { AvatarGroup } from '../../../../src';
 
-const EQUIPE = [{ nome: 'Ana Souza' }, { nome: 'Bruno Lima' }, { nome: 'Carla Mendes' }, { nome: 'Diego Rocha' }, { nome: 'Elisa Prado' }];
+const EQUIPE = [{ name: 'Ana Souza' }, { name: 'Bruno Lima' }, { name: 'Carla Mendes' }, { name: 'Diego Rocha' }, { name: 'Elisa Prado' }];
 
 export default function Exemplo() {
   return (
     <div className="demo-linha">
-      <GrupoAvatares pessoas={EQUIPE} />
-      <GrupoAvatares pessoas={EQUIPE} max={4} tamanho="2.25rem" rotulo="Membros" />
-      <GrupoAvatares pessoas={EQUIPE.slice(0, 2)} tamanho="1.5rem" />
+      <AvatarGroup people={EQUIPE} />
+      <AvatarGroup people={EQUIPE} max={4} size="2.25rem" label="Membros" />
+      <AvatarGroup people={EQUIPE.slice(0, 2)} size="1.5rem" />
     </div>
   );
 }

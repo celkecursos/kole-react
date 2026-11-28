@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { GraficoRosca, formatarMoeda, type DadoGrafico } from '../../../../src';
+import { DonutChart, formatCurrency, type ChartDatum } from '../../../../src';
 
-const DESPESAS: DadoGrafico[] = [
+const DESPESAS: ChartDatum[] = [
   { categoria: 'Moradia', valor: 2840 },
   { categoria: 'Mercado', valor: 1370 },
   { categoria: 'Transporte', valor: 830 },
@@ -16,18 +16,18 @@ export default function Exemplo() {
   const [escolhida, setEscolhida] = useState('Clique numa fatia (ou Enter no teclado).');
   return (
     <div className="demo-pilha">
-      <GraficoRosca
-        titulo="Despesas por categoria"
-        descricao="Despesas de novembro de 2026"
-        dados={DESPESAS}
-        chaveRotulo="categoria"
-        chaveValor="valor"
-        formatar={(v) => formatarMoeda(v)}
+      <DonutChart
+        title="Despesas por categoria"
+        description="Despesas de novembro de 2026"
+        data={DESPESAS}
+        labelKey="categoria"
+        valueKey="valor"
+        format={(v) => formatCurrency(v)}
         // as menores viram "Outros"
-        maxFatias={6}
-        centro={{ rotulo: 'Total do mês' }}
-        aoEscolher={(d) => setEscolhida(`Abrir os lançamentos de ${d.categoria}`)}
-        animacao
+        maxSlices={6}
+        center={{ label: 'Total do mês' }}
+        onSelect={(d) => setEscolhida(`Abrir os lançamentos de ${d.categoria}`)}
+        animation
       />
       <small aria-live="polite">{escolhida}</small>
     </div>

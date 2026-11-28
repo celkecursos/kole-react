@@ -1,0 +1,470 @@
+.kl-tabs--page {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--topbar-h, 0rem));
+  margin: calc(-1 * var(--content-pad, 0rem));
+  background: var(--bg);
+}
+.kl-tabs-band {
+  position: sticky;
+  top: calc(-1 * var(--content-pad, 0rem));
+  z-index: 3;
+  background: var(--surface);
+}
+.kl-tabs-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem 0.375rem;
+}
+.kl-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: var(--hairline) solid var(--border-2);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--t3);
+  cursor: pointer;
+}
+.kl-back:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.kl-back:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.0625rem;
+}
+.kl-tabs-titles {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.kl-tabs-title {
+  margin: 0;
+  font-size: var(--fs-title);
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.kl-tabs-ident {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--t3);
+  padding-left: 0.5rem;
+  border-left: var(--hairline) solid var(--border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kl-tabs-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.kl-tabs-bar {
+  display: flex;
+  align-items: stretch;
+  border-bottom: var(--hairline) solid var(--border);
+  overflow-x: auto;
+}
+.kl-tabs--page .kl-tabs-bar {
+  padding: 0 1rem;
+  background: var(--surface);
+}
+.kl-tabs-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4375rem;
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: var(--r-field) var(--r-field) 0 0;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: var(--d-fs);
+  font-weight: 600;
+  color: var(--t3);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 -0.1875rem 0 transparent;
+}
+.kl-tabs-tab:hover {
+  color: var(--primary);
+  background: var(--surf-2);
+}
+.kl-tabs-tab.is-on {
+  color: var(--primary);
+  font-weight: 700;
+  background: var(--primary-bg);
+  box-shadow: inset 0 -0.1875rem 0 var(--brand-light);
+}
+.kl-tabs-tab.is-off,
+.kl-tabs-tab.is-off:hover {
+  color: var(--t4);
+  background: transparent;
+  cursor: not-allowed;
+}
+.kl-tabs-tab:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: -0.125rem;
+}
+.kl-tabs-icon :is(.kl-ic, .kl-icon) {
+  font-size: 0.875rem;
+  display: inline-flex;
+}
+.kl-tabs-pending {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 0.3125rem;
+  border-radius: var(--r-pill);
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+  border: var(--hairline) solid var(--warning-bd);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  flex: none;
+}
+.kl-tabs-panel {
+  padding-top: 1rem;
+}
+.kl-tabs--page .kl-tabs-panel {
+  padding: 1rem;
+}
+.kl-tabs-arrow {
+  font-size: 0.875em;
+  opacity: 0.8;
+}
+.kl-tabs-group {
+  display: flex;
+}
+
+/* ---- alinhamento ---- */
+.kl-tabs--align-fill .kl-tabs-tab,
+.kl-tabs--align-fill .kl-tabs-group {
+  flex: 1 1 auto;
+}
+.kl-tabs--align-justified .kl-tabs-tab,
+.kl-tabs--align-justified .kl-tabs-group {
+  flex: 1 1 0;
+}
+.kl-tabs-group .kl-tabs-tab {
+  flex: 1 1 auto;
+}
+.kl-tabs--align-center .kl-tabs-bar {
+  justify-content: center;
+}
+.kl-tabs--align-end .kl-tabs-bar {
+  justify-content: flex-end;
+}
+
+/* ---- cabeçalho na linha das abas ---- */
+.kl-tabs-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.kl-tabs-header {
+  font-size: var(--fs-title-section);
+  font-weight: 800;
+  color: var(--ink);
+}
+.kl-tabs-top .kl-tabs-bar {
+  border-bottom: 0;
+}
+
+/* ---- ícone acima do rótulo ---- */
+.kl-tabs--icon-above .kl-tabs-tab {
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-block: 0.5rem;
+}
+.kl-tabs--icon-above .kl-tabs-icon :is(.kl-ic, .kl-icon) {
+  font-size: 1.125rem;
+}
+
+/* ---- painel em caixa ---- */
+.kl-tabs--panel-box .kl-tabs-panel {
+  margin-top: 0.875rem;
+  padding: 1rem;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+}
+
+/* ---- barra no rodapé ---- */
+.kl-tabs--bar-base {
+  display: flex;
+  flex-direction: column;
+}
+.kl-tabs--bar-base > :is(.kl-tabs-bar, .kl-tabs-top) {
+  order: 2;
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: var(--hairline) solid var(--border);
+  border-bottom: 0;
+}
+.kl-tabs--bar-base:not(.kl-tabs--panel-box) .kl-tabs-panel {
+  padding-top: 0;
+}
+.kl-tabs--bar-base.kl-tabs--panel-box .kl-tabs-panel {
+  margin-top: 0;
+}
+
+/* ---- variantes sem trilho de baixo ---- */
+.kl-tabs:is(.kl-tabs--pills, .kl-tabs--soft, .kl-tabs--outline, .kl-tabs--segmented, .kl-tabs--steps, .kl-tabs--card, .kl-tabs--blocks) .kl-tabs-bar {
+  gap: 0.375rem;
+  border-bottom: 0;
+}
+/* abas soltas quebram linha em vez de rolar de lado */
+.kl-tabs:is(.kl-tabs--pills, .kl-tabs--soft, .kl-tabs--outline, .kl-tabs--segmented, .kl-tabs--steps, .kl-tabs--blocks) .kl-tabs-bar {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.kl-tabs:is(.kl-tabs--pills, .kl-tabs--soft, .kl-tabs--outline, .kl-tabs--segmented, .kl-tabs--steps, .kl-tabs--card, .kl-tabs--blocks) .kl-tabs-tab {
+  min-height: 2.25rem;
+  box-shadow: none;
+  border-radius: var(--r-btn);
+}
+
+/* clássica: aba com borda que se funde ao painel */
+.kl-tabs--classic .kl-tabs-bar {
+  gap: 0.125rem;
+  overflow: visible;
+}
+.kl-tabs--classic .kl-tabs-tab {
+  margin-bottom: calc(-1 * var(--hairline));
+  border: var(--hairline) solid transparent;
+  border-radius: var(--r-btn) var(--r-btn) 0 0;
+  box-shadow: none;
+}
+.kl-tabs--classic .kl-tabs-tab:hover {
+  background: var(--surf-2);
+  border-color: var(--border) var(--border) transparent;
+  color: var(--ink);
+}
+.kl-tabs--classic .kl-tabs-tab.is-on {
+  background: var(--surface);
+  border-color: var(--border) var(--border) var(--surface);
+  color: var(--ink);
+}
+
+/* pílulas: ativa sólida */
+.kl-tabs--pills .kl-tabs-tab.is-on {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* suave: ativa em fundo claro */
+.kl-tabs--soft .kl-tabs-tab.is-on {
+  background: var(--primary-bg);
+  color: var(--primary);
+}
+
+/* contorno: todas com borda, ativa sólida */
+.kl-tabs--outline .kl-tabs-tab {
+  border: var(--hairline) solid color-mix(in srgb, var(--primary) 45%, transparent);
+  color: var(--primary);
+}
+.kl-tabs--outline .kl-tabs-tab:hover {
+  background: var(--primary-bg);
+}
+.kl-tabs--outline .kl-tabs-tab.is-on {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+/* segmentado: trilho com a ativa destacada */
+.kl-tabs--segmented .kl-tabs-bar {
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: var(--r-card);
+  background: var(--surf-3);
+}
+.kl-tabs--segmented .kl-tabs-tab {
+  min-height: 2rem;
+  border-radius: var(--r-field);
+}
+.kl-tabs--segmented .kl-tabs-tab:hover {
+  background: var(--surface);
+}
+.kl-tabs--segmented .kl-tabs-tab.is-on {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 0.0625rem 0.1875rem var(--overlay-shadow);
+}
+
+/* passos: círculo numerado acima do rótulo */
+.kl-tabs--steps .kl-tabs-bar {
+  gap: 1.75rem;
+}
+.kl-tabs--steps .kl-tabs-tab,
+.kl-tabs--steps .kl-tabs-tab:hover {
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  background: transparent;
+}
+.kl-tabs-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0.125rem solid var(--border-2);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--t3);
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.kl-tabs--steps .kl-tabs-tab:hover .kl-tabs-num {
+  border-color: var(--primary);
+}
+.kl-tabs--steps .kl-tabs-tab.is-on .kl-tabs-num {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.kl-tabs--steps .kl-tabs-tab.is-on {
+  background: transparent;
+}
+
+/* cartão: ativa e painel na mesma cor */
+.kl-tabs--card .kl-tabs-bar {
+  gap: 0.125rem;
+}
+.kl-tabs--card .kl-tabs-tab {
+  border-radius: var(--r-btn) var(--r-btn) 0 0;
+}
+.kl-tabs--card .kl-tabs-tab.is-on {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.kl-tabs--card .kl-tabs-panel {
+  padding: 1rem;
+  border-radius: var(--r-btn);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* blocos: caixas com seta apontando para o painel */
+.kl-tabs--blocks .kl-tabs-tab {
+  position: relative;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 6.5rem;
+  padding: 0.625rem 0.875rem;
+  border: var(--hairline) solid var(--border);
+  background: var(--surf-2);
+}
+.kl-tabs--blocks .kl-tabs-icon :is(.kl-ic, .kl-icon) {
+  font-size: 1.125rem;
+}
+.kl-tabs--blocks .kl-tabs-tab.is-on {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.kl-tabs--blocks .kl-tabs-tab.is-on::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  border: 0.4375rem solid transparent;
+  border-top-color: var(--primary);
+}
+.kl-tabs--blocks.kl-tabs--vertical .kl-tabs-tab.is-on::after {
+  top: 50%;
+  left: 100%;
+  translate: 0 -50%;
+  border-color: transparent;
+  border-left-color: var(--primary);
+}
+
+/* desabilitada vence o estilo da variante */
+.kl-tabs .kl-tabs-tab.is-off,
+.kl-tabs .kl-tabs-tab.is-off:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--t4);
+  opacity: 0.7;
+}
+
+/* ---- vertical ---- */
+.kl-tabs--vertical {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.kl-tabs--vertical .kl-tabs-bar {
+  flex: none;
+  flex-direction: column;
+  min-width: 9rem;
+  overflow: visible;
+  border-bottom: 0;
+}
+.kl-tabs--vertical .kl-tabs-tab {
+  justify-content: flex-start;
+}
+.kl-tabs--vertical.kl-tabs--icon-above .kl-tabs-tab,
+.kl-tabs--vertical.kl-tabs--blocks .kl-tabs-tab {
+  justify-content: center;
+}
+.kl-tabs--vertical.kl-tabs--underline .kl-tabs-bar {
+  border-inline-end: var(--hairline) solid var(--border);
+}
+.kl-tabs--vertical.kl-tabs--underline .kl-tabs-tab {
+  border-radius: var(--r-field) 0 0 var(--r-field);
+  box-shadow: inset -0.1875rem 0 0 transparent;
+}
+.kl-tabs--vertical.kl-tabs--underline .kl-tabs-tab.is-on {
+  box-shadow: inset -0.1875rem 0 0 var(--brand-light);
+}
+.kl-tabs--vertical .kl-tabs-panels {
+  flex: 1;
+  min-width: 0;
+}
+.kl-tabs--vertical:not(.kl-tabs--panel-box) .kl-tabs-panel {
+  padding-top: 0;
+}
+.kl-tabs--vertical.kl-tabs--panel-box .kl-tabs-panel {
+  margin-top: 0;
+}
+
+/* responsiva: empilha no celular */
+@media (max-width: 35.99rem) {
+  .kl-tabs--responsive .kl-tabs-bar {
+    flex-direction: column;
+  }
+  .kl-tabs--responsive .kl-tabs-tab {
+    flex: none;
+  }
+}
+@media (max-width: 40rem) {
+  .kl-tabs--vertical {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .kl-tabs--vertical .kl-tabs-bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .kl-tabs--blocks.kl-tabs--vertical .kl-tabs-tab.is-on::after {
+    display: none;
+  }
+}

@@ -1,0 +1,40 @@
+.kl-empty {
+  text-align: center;
+  border: var(--hairline) dashed var(--border-2);
+  border-radius: var(--r-card);
+  padding: 1.25rem 0.875rem;
+  background: var(--surf-2);
+}
+.kl-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: 50%;
+  background: var(--primary-bg);
+  margin-bottom: 0.5625rem;
+}
+.kl-empty-icon :is(.kl-ic, .kl-icon) {
+  font-size: 1.625rem;
+  color: var(--primary);
+  display: inline-flex;
+}
+.kl-empty-title {
+  font-size: var(--fs-body);
+  font-weight: 800;
+  color: var(--ink);
+}
+.kl-empty-desc {
+  font-size: var(--fs-caption);
+  color: var(--t3);
+  line-height: 1.5;
+  max-width: 16rem;
+  margin: 0.1875rem auto 0;
+}
+.kl-empty-actions {
+  display: flex;
+  gap: 0.4375rem;
+  justify-content: center;
+  margin-top: 0.8125rem;
+}

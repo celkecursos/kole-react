@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Escolha } from '../../../../src';
+import { ChoiceGroup } from '../../../../src';
 
 export default function Exemplo() {
   const [periodo, setPeriodo] = useState<string | null>('mes');
@@ -7,26 +7,26 @@ export default function Exemplo() {
 
   return (
     <div className="demo-grade-2">
-      <Escolha
-        rotulo="Período"
-        valor={periodo}
-        aoMudar={setPeriodo}
-        opcoes={[
-          { valor: 'dia', rotulo: 'Dia' },
-          { valor: 'semana', rotulo: 'Semana' },
-          { valor: 'mes', rotulo: 'Mês' },
+      <ChoiceGroup
+        label="Período"
+        value={periodo}
+        onChange={setPeriodo}
+        options={[
+          { value: 'dia', label: 'Dia' },
+          { value: 'semana', label: 'Semana' },
+          { value: 'mes', label: 'Mês' },
         ]}
       />
-      <Escolha
-        rotulo="Entrega"
-        aparencia="radio"
-        obrigatorio
-        valor={entrega}
-        aoMudar={setEntrega}
-        opcoes={[
-          { valor: 'retirar', rotulo: 'Retirar na loja' },
-          { valor: 'motoboy', rotulo: 'Motoboy (mesmo dia)' },
-          { valor: 'correio', rotulo: 'Correio', desabilitada: true },
+      <ChoiceGroup
+        label="Entrega"
+        appearance="radio"
+        required
+        value={entrega}
+        onChange={setEntrega}
+        options={[
+          { value: 'retirar', label: 'Retirar na loja' },
+          { value: 'motoboy', label: 'Motoboy (mesmo dia)' },
+          { value: 'correio', label: 'Correio', disabled: true },
         ]}
       />
     </div>

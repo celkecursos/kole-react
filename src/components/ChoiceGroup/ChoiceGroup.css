@@ -1,0 +1,108 @@
+.kl-choice-field {
+  display: inline-flex;
+}
+.kl-choice {
+  display: inline-flex;
+  align-items: stretch;
+  height: var(--d-h);
+  border: var(--hairline) solid var(--border-2);
+  border-radius: var(--r-btn);
+  background: var(--surface);
+  overflow: hidden;
+}
+.kl-choice-option {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  border: none;
+  background: transparent;
+  color: var(--t2);
+  font-family: var(--font-ui);
+  font-size: var(--d-fs);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+}
+.kl-choice-option + .kl-choice-option {
+  border-left: var(--hairline) solid var(--border-2);
+}
+.kl-choice-option:hover:not(:disabled):not(.is-on) {
+  background: var(--surf-2);
+}
+.kl-choice-option:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: -0.125rem;
+  box-shadow: inset 0 0 0 0.1875rem var(--primary-bg);
+}
+.kl-choice-option.is-on {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.kl-choice-option:disabled {
+  color: var(--tdis);
+  cursor: default;
+}
+.kl-choice-option.is-on:disabled {
+  background: var(--primary);
+  color: var(--on-primary);
+  opacity: 0.6;
+}
+
+/* radio */
+.kl-choice--radio {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  height: auto;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+.kl-choice--radio .kl-choice-option {
+  justify-content: flex-start;
+  gap: 0.4375rem;
+  min-height: max(1.75rem, calc(var(--d-h) - 0.5rem));
+  padding: 0.125rem;
+  font-weight: 500;
+}
+.kl-choice--radio .kl-choice-option + .kl-choice-option {
+  border-left: none;
+}
+.kl-choice--radio .kl-choice-option:hover:not(:disabled):not(.is-on) {
+  background: transparent;
+}
+.kl-choice--radio .kl-choice-option.is-on {
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+}
+.kl-choice--radio .kl-choice-option:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.kl-choice--radio .kl-choice-option:focus-visible .kl-choice-dot {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.0625rem;
+  box-shadow: 0 0 0 0.1875rem var(--primary-bg);
+}
+.kl-choice-dot {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: var(--hairline) solid var(--border-2);
+  background: var(--surface);
+}
+.kl-choice--radio .kl-choice-option.is-on .kl-choice-dot {
+  border: 0.3125rem solid var(--primary);
+}
+.kl-choice--radio .kl-choice-option:disabled .kl-choice-dot {
+  opacity: 0.6;
+}
+.kl-choice--radio .kl-choice-option.is-on:disabled {
+  background: transparent;
+  color: var(--tdis);
+}

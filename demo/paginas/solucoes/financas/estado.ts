@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { dataIso, periodoDe, somarMoeda, situacaoPrazo, type Periodo, type Severidade } from '../../../../src';
+import { isoDate, periodOf, sumCurrency, dueStatus, type Period, type Severity } from '../../../../src';
 import { CATEGORIAS, CONTAS, LANCAMENTOS, METAS, dia, hoje, type Categoria, type Conta, type Espaco, type Lancamento, type Meta } from './dados';
 
 // Estado da solução, compartilhado entre as telas (e com o seletor do topo):
@@ -8,7 +8,7 @@ import { CATEGORIAS, CONTAS, LANCAMENTOS, METAS, dia, hoje, type Categoria, type
 
 interface Estado {
   espaco: Espaco;
-  periodo: Periodo;
+  periodo: Period;
   lancamentos: Lancamento[];
   metas: Meta[];
   /** Orçamento por categoria (sobrescreve o padrão da categoria). */
@@ -24,7 +24,7 @@ export interface FiltroInicial {
 
 let estado: Estado = {
   espaco: 'pessoal',
-  periodo: periodoDe('mes', hoje()),
+  periodo: periodOf('month', hoje()),
   lancamentos: LANCAMENTOS,
   metas: METAS,
   orcamentos: {},
@@ -49,7 +49,7 @@ export function useFinancas() {
 
 export const acoes = {
   trocarEspaco: (espaco: Espaco) => mudar(() => ({ espaco })),
-  mudarPeriodo: (periodo: Periodo) => mudar(() => ({ periodo })),
+  mudarPeriodo: (periodo: Period) => mudar(() => ({ periodo })),
   salvar: (novos: Lancamento[]) =>
     mudar((e) => {
       const ids = new Set(novos.map((l) => l.id));
@@ -70,74 +70,74 @@ const CATEGORIA = new Map(CATEGORIAS.map((c) => [c.id, c]));
 export const conta = (id?: string): Conta | undefined => (id ? CONTA.get(id) : undefined);
 export const categoria = (id?: string): Categoria | undefined => (id ? CATEGORIA.get(id) : undefined);
 export const contasDo = (espaco: Espaco) => CONTAS.filter((c) => c.espaco === espaco);
-export const categoriasDo = (espaco: Espaco, tipo?: 'receita' | 'despesa') => CATEGORIAS.filter((c) => c.espaco === espaco && (!tipo || c.tipo === tipo));
+export const categoriasDo = (espaco: Espaco, tipo?: 'income' | 'expense') => CATEGORIAS.filter((c) => c.espaco === espaco && (!tipo || c.tipo === tipo));
 export const orcamentoDe = (c: Categoria, orcamentos: Record<string, number>) => orcamentos[c.id] ?? c.orcamento ?? 0;
 
 /** Quanto o lançamento mexe no saldo da conta (0 se não a toca). */
 export function efeito(l: Lancamento, idConta: string): number {
-  if (l.tipo === 'transferencia') return l.conta === idConta ? -l.valor : l.contaDestino === idConta ? l.valor : 0;
+  if (l.tipo === 'transferencia') return l.conta === idConta ? -l.value : l.contaDestino === idConta ? l.value : 0;
   if (l.conta !== idConta) return 0;
-  return l.tipo === 'receita' ? l.valor : -l.valor;
+  return l.tipo === 'income' ? l.value : -l.value;
 }
 
 /** Saldo da conta no fim do dia `ate` (padrão: hoje), contando só o que foi pago. */
 export function saldoConta(c: Conta, lancamentos: Lancamento[], ate = dia(0)): number {
-  return somarMoeda([c.saldoInicial, ...lancamentos.filter((l) => l.pago && l.data <= ate).map((l) => efeito(l, c.id))]);
+  return sumCurrency([c.saldoInicial, ...lancamentos.filter((l) => l.pago && l.data <= ate).map((l) => efeito(l, c.id))]);
 }
 
 /** Receita (+) ou despesa (−); transferência não é resultado (fica 0). */
-export const resultado = (l: Lancamento) => (l.tipo === 'receita' ? l.valor : l.tipo === 'despesa' ? -l.valor : 0);
+export const resultado = (l: Lancamento) => (l.tipo === 'income' ? l.value : l.tipo === 'expense' ? -l.value : 0);
 
-export type Situacao = 'pago' | 'recebido' | 'atrasado' | 'hoje' | 'pendente';
+export type Situacao = 'pago' | 'recebido' | 'overdue' | 'today' | 'pendente';
 
 export function situacao(l: Lancamento): Situacao {
-  if (l.pago) return l.tipo === 'receita' ? 'recebido' : 'pago';
-  const s = situacaoPrazo(l.data, hoje()).situacao;
-  return s === 'atrasado' ? 'atrasado' : s === 'hoje' ? 'hoje' : 'pendente';
+  if (l.pago) return l.tipo === 'income' ? 'recebido' : 'pago';
+  const s = dueStatus(l.data, hoje()).status;
+  return s === 'overdue' ? 'overdue' : s === 'today' ? 'today' : 'pendente';
 }
 
-export const SITUACOES: Record<Situacao, { rotulo: string; severidade: Severidade; icone: string }> = {
-  pago: { rotulo: 'Pago', severidade: 'ok', icone: 'circle-check' },
-  recebido: { rotulo: 'Recebido', severidade: 'ok', icone: 'circle-check' },
-  atrasado: { rotulo: 'Atrasado', severidade: 'err', icone: 'circle-alert' },
-  hoje: { rotulo: 'Vence hoje', severidade: 'warn', icone: 'clock' },
+export const SITUACOES: Record<Situacao, { rotulo: string; severidade: Severity; icone: string }> = {
+  pago: { rotulo: 'Pago', severidade: 'success', icone: 'circle-check' },
+  recebido: { rotulo: 'Recebido', severidade: 'success', icone: 'circle-check' },
+  overdue: { rotulo: 'Atrasado', severidade: 'danger', icone: 'circle-alert' },
+  today: { rotulo: 'Vence hoje', severidade: 'warning', icone: 'clock' },
   pendente: { rotulo: 'Pendente', severidade: 'info', icone: 'clock' },
 };
 
 /** Ex.: "a receber" / "a pagar" de um pendente; transferência pendente conta como a pagar. */
-export const aReceber = (l: Lancamento) => l.tipo === 'receita';
+export const aReceber = (l: Lancamento) => l.tipo === 'income';
 
 /** Compra no cartão não se paga sozinha: entra na fatura (que é o que vence). */
-export const vencePorSi = (l: Lancamento) => !(l.tipo === 'despesa' && conta(l.conta)?.tipo === 'cartao');
+export const vencePorSi = (l: Lancamento) => !(l.tipo === 'expense' && conta(l.conta)?.tipo === 'card');
 
 /** "1 lançamento" · "3 lançamentos". */
 /** `3 lançamentos`; o `tc` (do `useT()`) traduz a palavra. */
 export const qtdLancamentos = (n: number, tc: <T>(texto: T) => T = (texto) => texto) => `${n} ${n === 1 ? tc('lançamento') : tc('lançamentos')}`;
 
 export const doEspaco = (lancamentos: Lancamento[], espaco: Espaco) => lancamentos.filter((l) => l.espaco === espaco);
-export const noIntervalo = (lancamentos: Lancamento[], p: { de: string; ate: string }) => lancamentos.filter((l) => l.data >= p.de && l.data <= p.ate);
+export const noIntervalo = (lancamentos: Lancamento[], p: { from: string; until: string }) => lancamentos.filter((l) => l.data >= p.from && l.data <= p.until);
 
 export function totais(lancamentos: Lancamento[]) {
-  const receitas = somarMoeda(lancamentos.filter((l) => l.tipo === 'receita').map((l) => l.valor));
-  const despesas = somarMoeda(lancamentos.filter((l) => l.tipo === 'despesa').map((l) => l.valor));
-  return { receitas, despesas, saldo: somarMoeda([receitas, -despesas]) };
+  const receitas = sumCurrency(lancamentos.filter((l) => l.tipo === 'income').map((l) => l.value));
+  const despesas = sumCurrency(lancamentos.filter((l) => l.tipo === 'expense').map((l) => l.value));
+  return { receitas, despesas, saldo: sumCurrency([receitas, -despesas]) };
 }
 
 /** Mesmo intervalo do período, deslocado `meses` (para comparar com o anterior). */
-export function intervaloDeslocado(p: Periodo, meses: number) {
-  const de = new Date(`${p.de}T00:00`);
-  const ate = new Date(`${p.ate}T00:00`);
+export function intervaloDeslocado(p: Period, meses: number) {
+  const de = new Date(`${p.from}T00:00`);
+  const ate = new Date(`${p.until}T00:00`);
   const novoDe = new Date(de.getFullYear(), de.getMonth() + meses, de.getDate());
   // fim de mês continua fim de mês (31/03 − 1 mês = 28/02)
   const fimDoMes = ate.getDate() === new Date(ate.getFullYear(), ate.getMonth() + 1, 0).getDate();
   const novoAte = fimDoMes ? new Date(ate.getFullYear(), ate.getMonth() + meses + 1, 0) : new Date(ate.getFullYear(), ate.getMonth() + meses, ate.getDate());
-  return { de: dataIso(novoDe), ate: dataIso(novoAte) };
+  return { from: isoDate(novoDe), until: isoDate(novoAte) };
 }
 
 /** Despesas somadas por categoria, da maior para a menor. */
-export function porCategoria(lancamentos: Lancamento[], tipo: 'receita' | 'despesa') {
+export function porCategoria(lancamentos: Lancamento[], tipo: 'income' | 'expense') {
   const mapa = new Map<string, number>();
-  for (const l of lancamentos) if (l.tipo === tipo && l.categoria) mapa.set(l.categoria, (mapa.get(l.categoria) ?? 0) + l.valor);
+  for (const l of lancamentos) if (l.tipo === tipo && l.categoria) mapa.set(l.categoria, (mapa.get(l.categoria) ?? 0) + l.value);
   return [...mapa.entries()]
     .map(([id, valor]) => ({ categoria: categoria(id)!, valor: Math.round(valor * 100) / 100 }))
     .sort((a, b) => b.valor - a.valor);

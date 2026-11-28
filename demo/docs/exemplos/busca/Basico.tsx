@@ -1,10 +1,10 @@
-import { Busca, useToast, type ItemBusca } from '../../../../src';
+import { CommandSearch, useToast, type SearchItem } from '../../../../src';
 
-const PAGINAS: ItemBusca[] = [
-  { rotulo: 'Pedidos', rota: '/pedidos', icone: 'shopping-cart', trilha: 'Vendas' },
-  { rotulo: 'Novo pedido', rota: '/pedidos/novo', icone: 'circle-plus', trilha: 'Vendas' },
-  { rotulo: 'Clientes', rota: '/clientes', icone: 'users', trilha: 'Cadastros' },
-  { rotulo: 'Categorias', rota: '/categorias', icone: 'tags', trilha: 'Cadastros' },
+const PAGINAS: SearchItem[] = [
+  { label: 'Pedidos', route: '/pedidos', icon: 'shopping-cart', breadcrumb: 'Vendas' },
+  { label: 'Novo pedido', route: '/pedidos/novo', icon: 'circle-plus', breadcrumb: 'Vendas' },
+  { label: 'Clientes', route: '/clientes', icon: 'users', breadcrumb: 'Cadastros' },
+  { label: 'Categorias', route: '/categorias', icon: 'tags', breadcrumb: 'Cadastros' },
 ];
 
 export default function Exemplo() {
@@ -12,12 +12,12 @@ export default function Exemplo() {
 
   return (
     // atalho={false}: nesta página o Ctrl K já é da busca do topo
-    <Busca
-      atalho={false}
+    <CommandSearch
+      shortcut={false}
       placeholder="Buscar páginas…"
-      itensMenu={PAGINAS}
-      aoNavegar={(rota) => toast.info('Ir para', rota)}
-      aoBuscar={(termo) => toast.info('Buscar no servidor', termo)}
+      menuItems={PAGINAS}
+      onNavigate={(rota) => toast.info('Ir para', rota)}
+      onSearch={(termo) => toast.info('Buscar no servidor', termo)}
     />
   );
 }

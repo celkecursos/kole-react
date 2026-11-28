@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CampoBusca } from '../../../../src';
+import { SearchField } from '../../../../src';
 
 interface Cliente {
   id: number;
@@ -25,14 +25,14 @@ export default function Exemplo() {
 
   return (
     <div className="demo-grade-2">
-      <CampoBusca<Cliente>
-        rotulo="Cliente"
+      <SearchField<Cliente>
+        label="Cliente"
         placeholder="Digite o nome"
-        buscar={buscarClientes}
-        paraRotulo={(c) => c.nome}
-        paraDetalhe={(c) => c.cidade}
-        valor={cliente}
-        aoMudar={setCliente}
+        search={buscarClientes}
+        toLabel={(c) => c.nome}
+        toDetail={(c) => c.cidade}
+        value={cliente}
+        onChange={setCliente}
       />
       <code className="demo-util-res">valor: {cliente ? JSON.stringify(cliente) : 'null'}</code>
     </div>

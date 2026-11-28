@@ -1,0 +1,137 @@
+/* ocupa a altura do pai: o topo fica parado e só a lista rola */
+.kl-chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--d-row);
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  font-family: var(--font-ui);
+}
+.kl-chat-list-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--d-row);
+  flex: none;
+}
+.kl-chat-list-new {
+  width: 100%;
+  justify-content: flex-start;
+}
+.kl-chat-list-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  margin-inline: -0.25rem;
+  padding-inline: 0.25rem;
+}
+.kl-chat-list-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.kl-chat-list-empty {
+  margin: 0;
+  padding: 1rem 0.5rem;
+  font-size: var(--fs-body-2);
+  color: var(--t4);
+  text-align: center;
+}
+.kl-chat-list-group + .kl-chat-list-group {
+  margin-top: var(--d-row);
+}
+.kl-chat-list-group-title {
+  margin: 0;
+  padding: 0.5rem 0.625rem 0.25rem;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t4);
+}
+.kl-chat-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kl-chat-list-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--r-btn);
+}
+.kl-chat-list-item:hover {
+  background: var(--surf-2);
+}
+.kl-chat-list-item.is-ativo {
+  background: var(--primary-bg);
+}
+.kl-chat-list-open {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.625rem;
+  border: 0;
+  border-radius: var(--r-btn);
+  background: none;
+  color: var(--t2);
+  font: inherit;
+  font-size: var(--fs-body-2);
+  text-align: left;
+  cursor: pointer;
+}
+.kl-chat-list-item.is-ativo .kl-chat-list-open {
+  color: var(--primary-ink);
+  font-weight: 600;
+}
+.kl-chat-list-open:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: -0.125rem;
+}
+.kl-chat-list-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kl-chat-list-pin {
+  flex: none;
+  font-size: 0.8125rem;
+  color: var(--t4);
+}
+/* o "…" aparece ao passar o mouse, no item aberto e ao focar; no toque, sempre */
+.kl-chat-list-menu {
+  flex: none;
+  margin-inline-end: 0.125rem;
+  opacity: 0;
+}
+.kl-chat-list-item:hover .kl-chat-list-menu,
+.kl-chat-list-item.is-ativo .kl-chat-list-menu,
+.kl-chat-list-menu:focus-within,
+.kl-chat-list-menu:has([aria-expanded='true']) {
+  opacity: 1;
+}
+@media (hover: none) {
+  .kl-chat-list-menu {
+    opacity: 1;
+  }
+}
+.kl-chat-list-rename {
+  flex: 1;
+  min-width: 0;
+  margin: 0.1875rem;
+  padding: 0.3125rem 0.4375rem;
+  border: var(--hairline) solid var(--primary);
+  border-radius: var(--r-field);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-body-2);
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem var(--primary-bg);
+}

@@ -1,11 +1,11 @@
-import { MenuSuspenso, useToast, type ItemMenuSuspenso } from '../../../../src';
+import { DropdownMenu, useToast, type DropdownMenuItem } from '../../../../src';
 
-const ITENS: ItemMenuSuspenso[] = [
-  { tipo: 'titulo', rotulo: 'Pedido' },
-  { id: 'duplicar', rotulo: 'Duplicar', icone: 'copy' },
-  { id: 'imprimir', rotulo: 'Imprimir', icone: 'printer', extra: 'Ctrl P' },
-  { tipo: 'divisor' },
-  { id: 'excluir', rotulo: 'Excluir', icone: 'trash-2' },
+const ITENS: DropdownMenuItem[] = [
+  { type: 'title', label: 'Pedido' },
+  { id: 'duplicar', label: 'Duplicar', icon: 'copy' },
+  { id: 'imprimir', label: 'Imprimir', icon: 'printer', extra: 'Ctrl P' },
+  { type: 'divider' },
+  { id: 'excluir', label: 'Excluir', icon: 'trash-2' },
 ];
 
 export default function Exemplo() {
@@ -14,10 +14,10 @@ export default function Exemplo() {
 
   return (
     <div className="demo-linha">
-      <MenuSuspenso rotulo="Ações" itens={ITENS} aoEscolher={escolher} />
-      <MenuSuspenso rotulo="Opções" aparencia="contorno" severidade="secundario" itens={ITENS} aoEscolher={escolher} />
+      <DropdownMenu label="Ações" items={ITENS} onSelect={escolher} />
+      <DropdownMenu label="Opções" appearance="outline" severity="secondary" items={ITENS} onSelect={escolher} />
       {/* só ícone: dê nome com aria-label */}
-      <MenuSuspenso icone="ellipsis-vertical" aria-label="Mais ações" aparencia="texto" semSeta itens={ITENS} aoEscolher={escolher} />
+      <DropdownMenu icon="ellipsis-vertical" aria-label="Mais ações" appearance="text" noArrow items={ITENS} onSelect={escolher} />
     </div>
   );
 }

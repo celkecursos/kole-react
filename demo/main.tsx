@@ -2,11 +2,11 @@ import { StrictMode, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/inter';
 import './demo.css';
-// tokens e base direto, como o app importa o estilos.css: o `sideEffects` do package.json deixa o
+// tokens e base direto, como o app importa o styles.css: o `sideEffects` do package.json deixa o
 // bundler pular o src/index.ts (e os imports de CSS dele) no build da demo
 import '../src/styles/tokens.css';
 import '../src/styles/base.css';
-import { Estrutura, ProvedorUi, useToast } from '../src';
+import { AppShell, UiProvider, useToast } from '../src';
 import { PaginaCadastro } from './paginas/Cadastro';
 import { PaginaListagem } from './paginas/Listagem';
 import { PaginaPainel } from './paginas/Painel';
@@ -144,7 +144,7 @@ function App() {
 
   // a tela de login ocupa a janela inteira, fora da moldura do sistema
   if (rota === '/login' || rota === '/login/simples')
-    return <PaginaLogin key={rota} navegar={navegar} modelo={rota === '/login' ? 'conteudo' : 'formulario'} />;
+    return <PaginaLogin key={rota} navegar={navegar} modelo={rota === '/login' ? 'content' : 'form'} />;
   // o site público tem a própria moldura (EstruturaSite), fora da do sistema
   if (rota === '/site' || rota.startsWith('/site/')) return <PaginaSite rota={rota} navegar={navegar} />;
   // as páginas de erro também ocupam a janela inteira
@@ -152,55 +152,55 @@ function App() {
     return <PaginaErro codigo={rota.slice('/erro/'.length) as '401' | '404' | '500'} navegar={navegar} />;
 
   return (
-    <Estrutura
-      marca={{ nome: 'Gestor', subtitulo: t('paginas.moldura.textos.gestaoComercial') }}
+    <AppShell
+      brand={{ name: 'Gestor', subtitle: t('paginas.moldura.textos.gestaoComercial') }}
       nav={nav}
-      rotaAtual={rota}
+      currentRoute={rota}
       // seletor de idioma na topbar: os textos da biblioteca e o menu da demo (demo/i18n)
-      idiomas={['pt-BR', 'en', 'es']}
+      languages={['pt-BR', 'en', 'es']}
       // nas finanças, o topo troca entre o pessoal e a empresa
-      contexto={ehFinancas(rota) ? <SeletorEspaco /> : undefined}
-      aoNavegar={navegar}
-      modeloTrilha={MODELOS_TRILHA.find((m) => m.id === modeloTrilha)?.modelo}
-      usuario={{ nome: perfil.nome, cargo: tc(perfil.cargo), foto: perfil.foto }}
-      menuUsuario={[
-        { id: 'perfil', rotulo: t('paginas.moldura.textos.meuPerfil'), icone: 'user' },
-        { id: 'senha', rotulo: t('paginas.moldura.textos.alterarSenha'), icone: 'key' },
-        { id: 'sair', rotulo: t('paginas.moldura.textos.sair'), icone: 'log-out', destrutivo: true, divisorAntes: true },
+      context={ehFinancas(rota) ? <SeletorEspaco /> : undefined}
+      onNavigate={navegar}
+      breadcrumbTemplate={MODELOS_TRILHA.find((m) => m.id === modeloTrilha)?.modelo}
+      user={{ name: perfil.nome, role: tc(perfil.cargo), photo: perfil.foto }}
+      userMenu={[
+        { id: 'perfil', label: t('paginas.moldura.textos.meuPerfil'), icon: 'user' },
+        { id: 'senha', label: t('paginas.moldura.textos.alterarSenha'), icon: 'key' },
+        { id: 'sair', label: t('paginas.moldura.textos.sair'), icon: 'log-out', destructive: true, dividerBefore: true },
       ]}
-      aoEscolherMenuUsuario={(id) => {
+      onUserMenuSelect={(id) => {
         if (id === 'perfil') navegar('/perfil');
         else if (id === 'senha') navegar('/perfil/senha');
         else if (id === 'sair') navegar('/login');
       }}
-      notificacoes={[
-        { id: '1', titulo: t('paginas.moldura.textos.pagamentoConfirmado'), descricao: t('paginas.moldura.textos.pedidoPed20260042'), tempo: 'há 5 min', naoLida: true, icone: 'wallet' },
-        { id: '2', titulo: t('paginas.moldura.textos.novoClienteCadastrado'), tempo: 'há 1 h', icone: 'user-plus' },
+      notifications={[
+        { id: '1', title: t('paginas.moldura.textos.pagamentoConfirmado'), description: t('paginas.moldura.textos.pedidoPed20260042'), time: 'há 5 min', unread: true, icon: 'wallet' },
+        { id: '2', title: t('paginas.moldura.textos.novoClienteCadastrado'), time: 'há 1 h', icon: 'user-plus' },
       ]}
-      aoEscolherNotificacao={(id) => toast.info(t('paginas.moldura.textos.notificacaoId', { id }))}
-      menuDesenvolvimento={[{ id: 'cache', rotulo: t('paginas.moldura.textos.limparCache'), icone: 'refresh-cw' }]}
-      aoEscolherMenuDesenvolvimento={() => toast.ok(t('paginas.moldura.textos.cacheLimpo'))}
-      ambiente={{ rotulo: t('paginas.moldura.textos.homologacao'), severidade: 'warn' }}
+      onNotificationSelect={(id) => toast.info(t('paginas.moldura.textos.notificacaoId', { id }))}
+      devMenu={[{ id: 'cache', label: t('paginas.moldura.textos.limparCache'), icon: 'refresh-cw' }]}
+      onDevMenuSelect={() => toast.success(t('paginas.moldura.textos.cacheLimpo'))}
+      environment={{ label: t('paginas.moldura.textos.homologacao'), severity: 'warning' }}
       // a versão do pacote, lida do package.json: acompanha cada release
-      versao={`v${version}`}
-      rodape={
+      version={`v${version}`}
+      footer={
         <>
           <span>{t('paginas.moldura.textos.t2026CelkeLicencaMit')}</span>
           <span>{rico(t('paginas.moldura.textos.criadoPorCesarSzpak'))}</span>
         </>
       }
-      rodapeSidebar={<span className="lp-ocultar-recolhido">{t('paginas.moldura.textos.celkeKole')}</span>}
-      aoBuscar={(t) => toast.info(tx('paginas.moldura.textos.busca'), t || tx('paginas.moldura.textos.vazia'))}
+      sidebarFooter={<span className="kl-hide-collapsed">{t('paginas.moldura.textos.celkeKole')}</span>}
+      onSearch={(t) => toast.info(tx('paginas.moldura.textos.busca'), t || tx('paginas.moldura.textos.vazia'))}
     >
       {pagina}
-    </Estrutura>
+    </AppShell>
   );
 }
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ProvedorUi>
+    <UiProvider>
       <App />
-    </ProvedorUi>
+    </UiProvider>
   </StrictMode>,
 );

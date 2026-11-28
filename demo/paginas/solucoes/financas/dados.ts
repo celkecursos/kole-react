@@ -1,14 +1,14 @@
-import { dataIso, somarMoeda } from '../../../../src';
+import { isoDate, sumCurrency } from '../../../../src';
 
 // Dados de exemplo das finanças. Tudo é gerado a partir de "hoje" com uma
 // semente fixa: a mesma data dá sempre os mesmos números (o teste visual
 // congela o relógio).
 
 export type Espaco = 'pessoal' | 'empresa';
-export type TipoLancamento = 'receita' | 'despesa' | 'transferencia';
-export type TipoConta = 'corrente' | 'poupanca' | 'investimento' | 'carteira' | 'cartao';
+export type TipoLancamento = 'income' | 'expense' | 'transferencia';
+export type TipoConta = 'corrente' | 'poupanca' | 'investimento' | 'carteira' | 'card';
 /** Linha do DRE em que a categoria entra (só na empresa). */
-export type GrupoDre = 'receita' | 'deducao' | 'custo' | 'despesa' | 'financeiro';
+export type GrupoDre = 'income' | 'deducao' | 'custo' | 'expense' | 'financeiro';
 
 export interface Conta {
   id: string;
@@ -30,7 +30,7 @@ export interface Categoria {
   id: string;
   espaco: Espaco;
   nome: string;
-  tipo: 'receita' | 'despesa';
+  tipo: 'income' | 'expense';
   icone: string;
   cor: string;
   /** Orçamento mensal (despesas). */
@@ -55,7 +55,7 @@ export interface Lancamento {
   tipo: TipoLancamento;
   descricao: string;
   /** Sempre positivo: o sentido vem do `tipo`. */
-  valor: number;
+  value: number;
   /** Vencimento (ou data da compra), `AAAA-MM-DD`. É a data de competência do DRE. */
   data: string;
   pago: boolean;
@@ -83,49 +83,49 @@ export interface Meta {
 }
 
 export const ESPACOS = [
-  { id: 'pessoal', nome: 'Minhas finanças', descricao: 'Pessoal', icone: 'wallet', cor: 'pri' },
-  { id: 'empresa', nome: 'Estúdio Aurora', descricao: 'Empresa · CNPJ 12.345.678/0001-90', icone: 'building-2', cor: 'graf-3' },
+  { id: 'pessoal', name: 'Minhas finanças', description: 'Pessoal', icon: 'wallet', color: 'primary' },
+  { id: 'empresa', name: 'Estúdio Aurora', description: 'Empresa · CNPJ 12.345.678/0001-90', icon: 'building-2', color: 'chart-3' },
 ] as const;
 
 export const CONTAS: Conta[] = [
-  { id: 'p-corrente', espaco: 'pessoal', nome: 'Conta corrente', tipo: 'corrente', instituicao: 'Banco Azul', cor: 'var(--graf-1)', saldoInicial: 3200 },
-  { id: 'p-poupanca', espaco: 'pessoal', nome: 'Poupança', tipo: 'poupanca', instituicao: 'Banco Azul', cor: 'var(--graf-2)', saldoInicial: 9600 },
-  { id: 'p-invest', espaco: 'pessoal', nome: 'Investimentos', tipo: 'investimento', instituicao: 'Corretora Norte', cor: 'var(--graf-3)', saldoInicial: 24500 },
-  { id: 'p-carteira', espaco: 'pessoal', nome: 'Carteira', tipo: 'carteira', instituicao: 'Dinheiro', cor: 'var(--graf-4)', saldoInicial: 180 },
-  { id: 'p-cartao', espaco: 'pessoal', nome: 'Cartão Roxo', tipo: 'cartao', instituicao: 'Banco Roxo', cor: '#7c3aed', saldoInicial: 0, limite: 9000, fechamento: 3, vencimento: 10, final: '4821' },
-  { id: 'e-azul', espaco: 'empresa', nome: 'Conta PJ', tipo: 'corrente', instituicao: 'Banco Azul', cor: 'var(--graf-1)', saldoInicial: 38000 },
-  { id: 'e-verde', espaco: 'empresa', nome: 'Recebimentos', tipo: 'corrente', instituicao: 'Banco Verde', cor: 'var(--graf-2)', saldoInicial: 12500 },
-  { id: 'e-reserva', espaco: 'empresa', nome: 'Reserva de caixa', tipo: 'investimento', instituicao: 'Banco Azul', cor: 'var(--graf-3)', saldoInicial: 64000 },
-  { id: 'e-cartao', espaco: 'empresa', nome: 'Cartão empresarial', tipo: 'cartao', instituicao: 'Banco Azul', cor: '#0f766e', saldoInicial: 0, limite: 20000, fechamento: 25, vencimento: 5, final: '0937' },
+  { id: 'p-corrente', espaco: 'pessoal', nome: 'Conta corrente', tipo: 'corrente', instituicao: 'Banco Azul', cor: 'var(--chart-1)', saldoInicial: 3200 },
+  { id: 'p-poupanca', espaco: 'pessoal', nome: 'Poupança', tipo: 'poupanca', instituicao: 'Banco Azul', cor: 'var(--chart-2)', saldoInicial: 9600 },
+  { id: 'p-invest', espaco: 'pessoal', nome: 'Investimentos', tipo: 'investimento', instituicao: 'Corretora Norte', cor: 'var(--chart-3)', saldoInicial: 24500 },
+  { id: 'p-carteira', espaco: 'pessoal', nome: 'Carteira', tipo: 'carteira', instituicao: 'Dinheiro', cor: 'var(--chart-4)', saldoInicial: 180 },
+  { id: 'p-cartao', espaco: 'pessoal', nome: 'Cartão Roxo', tipo: 'card', instituicao: 'Banco Roxo', cor: '#7c3aed', saldoInicial: 0, limite: 9000, fechamento: 3, vencimento: 10, final: '4821' },
+  { id: 'e-azul', espaco: 'empresa', nome: 'Conta PJ', tipo: 'corrente', instituicao: 'Banco Azul', cor: 'var(--chart-1)', saldoInicial: 38000 },
+  { id: 'e-verde', espaco: 'empresa', nome: 'Recebimentos', tipo: 'corrente', instituicao: 'Banco Verde', cor: 'var(--chart-2)', saldoInicial: 12500 },
+  { id: 'e-reserva', espaco: 'empresa', nome: 'Reserva de caixa', tipo: 'investimento', instituicao: 'Banco Azul', cor: 'var(--chart-3)', saldoInicial: 64000 },
+  { id: 'e-cartao', espaco: 'empresa', nome: 'Cartão empresarial', tipo: 'card', instituicao: 'Banco Azul', cor: '#0f766e', saldoInicial: 0, limite: 20000, fechamento: 25, vencimento: 5, final: '0937' },
 ];
 
 const P = 'pessoal';
 const E = 'empresa';
 export const CATEGORIAS: Categoria[] = [
-  { id: 'p-salario', espaco: P, nome: 'Salário', tipo: 'receita', icone: 'briefcase', cor: 'var(--graf-1)' },
-  { id: 'p-freela', espaco: P, nome: 'Freelance', tipo: 'receita', icone: 'banknote', cor: 'var(--graf-2)' },
-  { id: 'p-rendimentos', espaco: P, nome: 'Rendimentos', tipo: 'receita', icone: 'trending-up', cor: 'var(--graf-3)' },
-  { id: 'p-moradia', espaco: P, nome: 'Moradia', tipo: 'despesa', icone: 'house', cor: 'var(--graf-1)', orcamento: 2900 },
-  { id: 'p-mercado', espaco: P, nome: 'Mercado', tipo: 'despesa', icone: 'shopping-basket', cor: 'var(--graf-2)', orcamento: 1400 },
-  { id: 'p-restaurantes', espaco: P, nome: 'Restaurantes', tipo: 'despesa', icone: 'utensils', cor: 'var(--graf-3)', orcamento: 450 },
-  { id: 'p-transporte', espaco: P, nome: 'Transporte', tipo: 'despesa', icone: 'car', cor: 'var(--graf-4)', orcamento: 650 },
-  { id: 'p-saude', espaco: P, nome: 'Saúde', tipo: 'despesa', icone: 'heart-pulse', cor: 'var(--graf-5)', orcamento: 600 },
-  { id: 'p-casa', espaco: P, nome: 'Contas da casa', tipo: 'despesa', icone: 'zap', cor: 'var(--graf-6)', orcamento: 450 },
-  { id: 'p-educacao', espaco: P, nome: 'Educação', tipo: 'despesa', icone: 'graduation-cap', cor: '#0891b2', orcamento: 400 },
-  { id: 'p-lazer', espaco: P, nome: 'Lazer e assinaturas', tipo: 'despesa', icone: 'gamepad-2', cor: '#db2777', orcamento: 400 },
-  { id: 'p-compras', espaco: P, nome: 'Compras', tipo: 'despesa', icone: 'shirt', cor: '#65a30d', orcamento: 700 },
-  { id: 'e-servicos', espaco: E, nome: 'Venda de serviços', tipo: 'receita', icone: 'briefcase', cor: 'var(--graf-1)', dre: 'receita' },
-  { id: 'e-produtos', espaco: E, nome: 'Venda de produtos', tipo: 'receita', icone: 'package', cor: 'var(--graf-2)', dre: 'receita' },
-  { id: 'e-financeiras', espaco: E, nome: 'Receitas financeiras', tipo: 'receita', icone: 'trending-up', cor: 'var(--graf-3)', dre: 'financeiro' },
-  { id: 'e-impostos', espaco: E, nome: 'Impostos sobre vendas', tipo: 'despesa', icone: 'receipt', cor: 'var(--graf-5)', dre: 'deducao', orcamento: 3600 },
-  { id: 'e-fornecedores', espaco: E, nome: 'Fornecedores', tipo: 'despesa', icone: 'truck', cor: 'var(--graf-2)', dre: 'custo', orcamento: 6500 },
-  { id: 'e-folha', espaco: E, nome: 'Folha de pagamento', tipo: 'despesa', icone: 'users', cor: 'var(--graf-1)', dre: 'despesa', orcamento: 18500 },
-  { id: 'e-prolabore', espaco: E, nome: 'Pró-labore', tipo: 'despesa', icone: 'user', cor: 'var(--graf-4)', dre: 'despesa', orcamento: 7000 },
-  { id: 'e-aluguel', espaco: E, nome: 'Aluguel e condomínio', tipo: 'despesa', icone: 'building-2', cor: 'var(--graf-6)', dre: 'despesa', orcamento: 5600 },
-  { id: 'e-marketing', espaco: E, nome: 'Marketing', tipo: 'despesa', icone: 'megaphone', cor: 'var(--graf-3)', dre: 'despesa', orcamento: 2500 },
-  { id: 'e-software', espaco: E, nome: 'Software e ferramentas', tipo: 'despesa', icone: 'code', cor: '#0891b2', dre: 'despesa', orcamento: 600 },
-  { id: 'e-contabilidade', espaco: E, nome: 'Contabilidade', tipo: 'despesa', icone: 'calculator', cor: '#db2777', dre: 'despesa', orcamento: 950 },
-  { id: 'e-tarifas', espaco: E, nome: 'Tarifas bancárias', tipo: 'despesa', icone: 'landmark', cor: '#65a30d', dre: 'financeiro', orcamento: 120 },
+  { id: 'p-salario', espaco: P, nome: 'Salário', tipo: 'income', icone: 'briefcase', cor: 'var(--chart-1)' },
+  { id: 'p-freela', espaco: P, nome: 'Freelance', tipo: 'income', icone: 'banknote', cor: 'var(--chart-2)' },
+  { id: 'p-rendimentos', espaco: P, nome: 'Rendimentos', tipo: 'income', icone: 'trending-up', cor: 'var(--chart-3)' },
+  { id: 'p-moradia', espaco: P, nome: 'Moradia', tipo: 'expense', icone: 'house', cor: 'var(--chart-1)', orcamento: 2900 },
+  { id: 'p-mercado', espaco: P, nome: 'Mercado', tipo: 'expense', icone: 'shopping-basket', cor: 'var(--chart-2)', orcamento: 1400 },
+  { id: 'p-restaurantes', espaco: P, nome: 'Restaurantes', tipo: 'expense', icone: 'utensils', cor: 'var(--chart-3)', orcamento: 450 },
+  { id: 'p-transporte', espaco: P, nome: 'Transporte', tipo: 'expense', icone: 'car', cor: 'var(--chart-4)', orcamento: 650 },
+  { id: 'p-saude', espaco: P, nome: 'Saúde', tipo: 'expense', icone: 'heart-pulse', cor: 'var(--chart-5)', orcamento: 600 },
+  { id: 'p-casa', espaco: P, nome: 'Contas da casa', tipo: 'expense', icone: 'zap', cor: 'var(--chart-6)', orcamento: 450 },
+  { id: 'p-educacao', espaco: P, nome: 'Educação', tipo: 'expense', icone: 'graduation-cap', cor: '#0891b2', orcamento: 400 },
+  { id: 'p-lazer', espaco: P, nome: 'Lazer e assinaturas', tipo: 'expense', icone: 'gamepad-2', cor: '#db2777', orcamento: 400 },
+  { id: 'p-compras', espaco: P, nome: 'Compras', tipo: 'expense', icone: 'shirt', cor: '#65a30d', orcamento: 700 },
+  { id: 'e-servicos', espaco: E, nome: 'Venda de serviços', tipo: 'income', icone: 'briefcase', cor: 'var(--chart-1)', dre: 'income' },
+  { id: 'e-produtos', espaco: E, nome: 'Venda de produtos', tipo: 'income', icone: 'package', cor: 'var(--chart-2)', dre: 'income' },
+  { id: 'e-financeiras', espaco: E, nome: 'Receitas financeiras', tipo: 'income', icone: 'trending-up', cor: 'var(--chart-3)', dre: 'financeiro' },
+  { id: 'e-impostos', espaco: E, nome: 'Impostos sobre vendas', tipo: 'expense', icone: 'receipt', cor: 'var(--chart-5)', dre: 'deducao', orcamento: 3600 },
+  { id: 'e-fornecedores', espaco: E, nome: 'Fornecedores', tipo: 'expense', icone: 'truck', cor: 'var(--chart-2)', dre: 'custo', orcamento: 6500 },
+  { id: 'e-folha', espaco: E, nome: 'Folha de pagamento', tipo: 'expense', icone: 'users', cor: 'var(--chart-1)', dre: 'expense', orcamento: 18500 },
+  { id: 'e-prolabore', espaco: E, nome: 'Pró-labore', tipo: 'expense', icone: 'user', cor: 'var(--chart-4)', dre: 'expense', orcamento: 7000 },
+  { id: 'e-aluguel', espaco: E, nome: 'Aluguel e condomínio', tipo: 'expense', icone: 'building-2', cor: 'var(--chart-6)', dre: 'expense', orcamento: 5600 },
+  { id: 'e-marketing', espaco: E, nome: 'Marketing', tipo: 'expense', icone: 'megaphone', cor: 'var(--chart-3)', dre: 'expense', orcamento: 2500 },
+  { id: 'e-software', espaco: E, nome: 'Software e ferramentas', tipo: 'expense', icone: 'code', cor: '#0891b2', dre: 'expense', orcamento: 600 },
+  { id: 'e-contabilidade', espaco: E, nome: 'Contabilidade', tipo: 'expense', icone: 'calculator', cor: '#db2777', dre: 'expense', orcamento: 950 },
+  { id: 'e-tarifas', espaco: E, nome: 'Tarifas bancárias', tipo: 'expense', icone: 'landmark', cor: '#65a30d', dre: 'financeiro', orcamento: 120 },
 ];
 
 export const CENTROS_CUSTO: CentroCusto[] = [
@@ -152,12 +152,12 @@ HOJE.setHours(0, 0, 0, 0);
 export const hoje = () => new Date(HOJE);
 
 /** Hoje + `n` dias, `AAAA-MM-DD`. */
-export const dia = (n: number) => dataIso(new Date(HOJE.getFullYear(), HOJE.getMonth(), HOJE.getDate() + n));
+export const dia = (n: number) => isoDate(new Date(HOJE.getFullYear(), HOJE.getMonth(), HOJE.getDate() + n));
 
 /** Dia `d` do mês `deslocamento` meses a partir do atual (o dia passa do fim → último dia). */
 function noMes(deslocamento: number, d: number): string {
   const ultimo = new Date(HOJE.getFullYear(), HOJE.getMonth() + deslocamento + 1, 0).getDate();
-  return dataIso(new Date(HOJE.getFullYear(), HOJE.getMonth() + deslocamento, Math.min(d, ultimo)));
+  return isoDate(new Date(HOJE.getFullYear(), HOJE.getMonth() + deslocamento, Math.min(d, ultimo)));
 }
 
 /** Gerador pseudoaleatório com semente (mulberry32): mesmos números a cada carga. */
@@ -200,79 +200,79 @@ function gerar(): Lancamento[] {
 
   for (let m = MES_INICIAL; m <= MES_FINAL; m++) {
     // ---------- pessoal ----------
-    add({ espaco: P, tipo: 'receita', descricao: 'Salário', valor: m >= -5 ? 8900 : 8500, data: noMes(m, 5), conta: 'p-corrente', categoria: 'p-salario', recorrente: true });
-    if (r.chance(0.45)) add({ espaco: P, tipo: 'receita', descricao: r.um(['Freelance: site institucional', 'Freelance: identidade visual', 'Freelance: manutenção de loja']), valor: r.entre(900, 2600), data: noMes(m, r.inteiro(14, 24)), conta: 'p-corrente', categoria: 'p-freela' });
-    add({ espaco: P, tipo: 'receita', descricao: 'Rendimento do CDB', valor: r.entre(160, 230), data: noMes(m, 31), conta: 'p-invest', categoria: 'p-rendimentos', recorrente: true });
-    add({ espaco: P, tipo: 'despesa', descricao: 'Aluguel', valor: 2200, data: noMes(m, 5), conta: 'p-corrente', categoria: 'p-moradia', recorrente: true });
-    add({ espaco: P, tipo: 'despesa', descricao: 'Condomínio', valor: 640, data: noMes(m, 10), conta: 'p-corrente', categoria: 'p-moradia', recorrente: true });
-    add({ espaco: P, tipo: 'despesa', descricao: 'Conta de luz', valor: r.entre(150, 260), data: noMes(m, 12), conta: 'p-corrente', categoria: 'p-casa', recorrente: true });
-    add({ espaco: P, tipo: 'despesa', descricao: 'Conta de água', valor: r.entre(70, 110), data: noMes(m, 15), conta: 'p-corrente', categoria: 'p-casa', recorrente: true });
-    add({ espaco: P, tipo: 'despesa', descricao: 'Internet e celular', valor: 159.9, data: noMes(m, 20), conta: 'p-corrente', categoria: 'p-casa', recorrente: true });
-    add({ espaco: P, tipo: 'despesa', descricao: 'Plano de saúde', valor: 489.5, data: noMes(m, 8), conta: 'p-corrente', categoria: 'p-saude', recorrente: true });
-    if (r.chance(0.35)) add({ espaco: P, tipo: 'despesa', descricao: r.um(['Farmácia', 'Consulta', 'Exames']), valor: r.entre(40, 260), data: noMes(m, r.inteiro(2, 27)), conta: 'p-cartao', categoria: 'p-saude' });
-    add({ espaco: P, tipo: 'despesa', descricao: 'Curso de inglês', valor: 350, data: noMes(m, 10), conta: 'p-corrente', categoria: 'p-educacao', recorrente: true });
-    for (const d of [3, 10, 17, 24]) add({ espaco: P, tipo: 'despesa', descricao: r.um(['Supermercado Bom Preço', 'Atacadão da Esquina', 'Hortifruti']), valor: r.entre(230, 420), data: noMes(m, d + r.inteiro(0, 2)), conta: 'p-cartao', categoria: 'p-mercado' });
-    for (let i = 0, n = r.inteiro(2, 5); i < n; i++) add({ espaco: P, tipo: 'despesa', descricao: r.um(['Pizzaria', 'Almoço', 'Cafeteria', 'Hamburgueria', 'Restaurante japonês']), valor: r.entre(38, 170), data: noMes(m, r.inteiro(1, 28)), conta: 'p-cartao', categoria: 'p-restaurantes' });
-    for (let i = 0; i < 2; i++) add({ espaco: P, tipo: 'despesa', descricao: 'Combustível', valor: r.entre(170, 260), data: noMes(m, 6 + i * 13), conta: 'p-cartao', categoria: 'p-transporte' });
-    for (let i = 0, n = r.inteiro(1, 4); i < n; i++) add({ espaco: P, tipo: 'despesa', descricao: 'Corrida por aplicativo', valor: r.entre(16, 48), data: noMes(m, r.inteiro(1, 28)), conta: 'p-cartao', categoria: 'p-transporte' });
-    add({ espaco: P, tipo: 'despesa', descricao: 'Streaming de vídeo', valor: 55.9, data: noMes(m, 14), conta: 'p-cartao', categoria: 'p-lazer', recorrente: true });
-    add({ espaco: P, tipo: 'despesa', descricao: 'Streaming de música', valor: 21.9, data: noMes(m, 14), conta: 'p-cartao', categoria: 'p-lazer', recorrente: true });
-    if (r.chance(0.6)) add({ espaco: P, tipo: 'despesa', descricao: r.um(['Cinema', 'Show', 'Passeio no parque', 'Livraria']), valor: r.entre(60, 240), data: noMes(m, r.inteiro(1, 28)), conta: 'p-cartao', categoria: 'p-lazer' });
-    if (r.chance(0.7)) add({ espaco: P, tipo: 'despesa', descricao: r.um(['Roupas', 'Tênis', 'Presente de aniversário', 'Utensílios de cozinha']), valor: r.entre(80, 460), data: noMes(m, r.inteiro(1, 28)), conta: 'p-cartao', categoria: 'p-compras' });
-    if (r.chance(0.5)) add({ espaco: P, tipo: 'despesa', descricao: 'Feira', valor: r.entre(40, 90), data: noMes(m, r.inteiro(1, 28)), conta: 'p-carteira', categoria: 'p-mercado' });
-    add({ espaco: P, tipo: 'transferencia', descricao: 'Guardar na poupança', valor: 800, data: noMes(m, 6), conta: 'p-corrente', contaDestino: 'p-poupanca', recorrente: true });
-    if (m % 2 === 0) add({ espaco: P, tipo: 'transferencia', descricao: 'Saque', valor: 200, data: noMes(m, 9), conta: 'p-corrente', contaDestino: 'p-carteira' });
+    add({ espaco: P, tipo: 'income', descricao: 'Salário', value: m >= -5 ? 8900 : 8500, data: noMes(m, 5), conta: 'p-corrente', categoria: 'p-salario', recorrente: true });
+    if (r.chance(0.45)) add({ espaco: P, tipo: 'income', descricao: r.um(['Freelance: site institucional', 'Freelance: identidade visual', 'Freelance: manutenção de loja']), value: r.entre(900, 2600), data: noMes(m, r.inteiro(14, 24)), conta: 'p-corrente', categoria: 'p-freela' });
+    add({ espaco: P, tipo: 'income', descricao: 'Rendimento do CDB', value: r.entre(160, 230), data: noMes(m, 31), conta: 'p-invest', categoria: 'p-rendimentos', recorrente: true });
+    add({ espaco: P, tipo: 'expense', descricao: 'Aluguel', value: 2200, data: noMes(m, 5), conta: 'p-corrente', categoria: 'p-moradia', recorrente: true });
+    add({ espaco: P, tipo: 'expense', descricao: 'Condomínio', value: 640, data: noMes(m, 10), conta: 'p-corrente', categoria: 'p-moradia', recorrente: true });
+    add({ espaco: P, tipo: 'expense', descricao: 'Conta de luz', value: r.entre(150, 260), data: noMes(m, 12), conta: 'p-corrente', categoria: 'p-casa', recorrente: true });
+    add({ espaco: P, tipo: 'expense', descricao: 'Conta de água', value: r.entre(70, 110), data: noMes(m, 15), conta: 'p-corrente', categoria: 'p-casa', recorrente: true });
+    add({ espaco: P, tipo: 'expense', descricao: 'Internet e celular', value: 159.9, data: noMes(m, 20), conta: 'p-corrente', categoria: 'p-casa', recorrente: true });
+    add({ espaco: P, tipo: 'expense', descricao: 'Plano de saúde', value: 489.5, data: noMes(m, 8), conta: 'p-corrente', categoria: 'p-saude', recorrente: true });
+    if (r.chance(0.35)) add({ espaco: P, tipo: 'expense', descricao: r.um(['Farmácia', 'Consulta', 'Exames']), value: r.entre(40, 260), data: noMes(m, r.inteiro(2, 27)), conta: 'p-cartao', categoria: 'p-saude' });
+    add({ espaco: P, tipo: 'expense', descricao: 'Curso de inglês', value: 350, data: noMes(m, 10), conta: 'p-corrente', categoria: 'p-educacao', recorrente: true });
+    for (const d of [3, 10, 17, 24]) add({ espaco: P, tipo: 'expense', descricao: r.um(['Supermercado Bom Preço', 'Atacadão da Esquina', 'Hortifruti']), value: r.entre(230, 420), data: noMes(m, d + r.inteiro(0, 2)), conta: 'p-cartao', categoria: 'p-mercado' });
+    for (let i = 0, n = r.inteiro(2, 5); i < n; i++) add({ espaco: P, tipo: 'expense', descricao: r.um(['Pizzaria', 'Almoço', 'Cafeteria', 'Hamburgueria', 'Restaurante japonês']), value: r.entre(38, 170), data: noMes(m, r.inteiro(1, 28)), conta: 'p-cartao', categoria: 'p-restaurantes' });
+    for (let i = 0; i < 2; i++) add({ espaco: P, tipo: 'expense', descricao: 'Combustível', value: r.entre(170, 260), data: noMes(m, 6 + i * 13), conta: 'p-cartao', categoria: 'p-transporte' });
+    for (let i = 0, n = r.inteiro(1, 4); i < n; i++) add({ espaco: P, tipo: 'expense', descricao: 'Corrida por aplicativo', value: r.entre(16, 48), data: noMes(m, r.inteiro(1, 28)), conta: 'p-cartao', categoria: 'p-transporte' });
+    add({ espaco: P, tipo: 'expense', descricao: 'Streaming de vídeo', value: 55.9, data: noMes(m, 14), conta: 'p-cartao', categoria: 'p-lazer', recorrente: true });
+    add({ espaco: P, tipo: 'expense', descricao: 'Streaming de música', value: 21.9, data: noMes(m, 14), conta: 'p-cartao', categoria: 'p-lazer', recorrente: true });
+    if (r.chance(0.6)) add({ espaco: P, tipo: 'expense', descricao: r.um(['Cinema', 'Show', 'Passeio no parque', 'Livraria']), value: r.entre(60, 240), data: noMes(m, r.inteiro(1, 28)), conta: 'p-cartao', categoria: 'p-lazer' });
+    if (r.chance(0.7)) add({ espaco: P, tipo: 'expense', descricao: r.um(['Roupas', 'Tênis', 'Presente de aniversário', 'Utensílios de cozinha']), value: r.entre(80, 460), data: noMes(m, r.inteiro(1, 28)), conta: 'p-cartao', categoria: 'p-compras' });
+    if (r.chance(0.5)) add({ espaco: P, tipo: 'expense', descricao: 'Feira', value: r.entre(40, 90), data: noMes(m, r.inteiro(1, 28)), conta: 'p-carteira', categoria: 'p-mercado' });
+    add({ espaco: P, tipo: 'transferencia', descricao: 'Guardar na poupança', value: 800, data: noMes(m, 6), conta: 'p-corrente', contaDestino: 'p-poupanca', recorrente: true });
+    if (m % 2 === 0) add({ espaco: P, tipo: 'transferencia', descricao: 'Saque', value: 200, data: noMes(m, 9), conta: 'p-corrente', contaDestino: 'p-carteira' });
 
     // ---------- empresa ----------
     for (let i = 0, n = r.inteiro(5, 8); i < n; i++) {
       const c = r.um(CONTATOS.filter((x) => x.tipo === 'cliente'));
-      add({ espaco: E, tipo: 'receita', descricao: `${r.um(['Projeto de site', 'Identidade visual', 'Gestão de redes', 'Campanha', 'Manutenção mensal'])}: ${c.nome}`, valor: r.entre(1800, 8600), data: noMes(m, r.inteiro(1, 28)), conta: r.chance(0.6) ? 'e-azul' : 'e-verde', categoria: 'e-servicos', contato: c.id, centroCusto: 'projetos' });
+      add({ espaco: E, tipo: 'income', descricao: `${r.um(['Projeto de site', 'Identidade visual', 'Gestão de redes', 'Campanha', 'Manutenção mensal'])}: ${c.nome}`, value: r.entre(1800, 8600), data: noMes(m, r.inteiro(1, 28)), conta: r.chance(0.6) ? 'e-azul' : 'e-verde', categoria: 'e-servicos', contato: c.id, centroCusto: 'projetos' });
     }
-    for (const d of [7, 14, 21, 28]) add({ espaco: E, tipo: 'receita', descricao: 'Vendas da loja on-line', valor: r.entre(1600, 4200), data: noMes(m, d), conta: 'e-verde', categoria: 'e-produtos', centroCusto: 'loja' });
-    add({ espaco: E, tipo: 'receita', descricao: 'Rendimento da reserva', valor: r.entre(480, 620), data: noMes(m, 31), conta: 'e-reserva', categoria: 'e-financeiras', centroCusto: 'adm', recorrente: true });
-    add({ espaco: E, tipo: 'despesa', descricao: 'Folha de pagamento', valor: m >= -3 ? 19800 : 18400, data: noMes(m, 5), conta: 'e-azul', categoria: 'e-folha', centroCusto: 'adm', recorrente: true });
-    add({ espaco: E, tipo: 'despesa', descricao: 'Pró-labore', valor: 7000, data: noMes(m, 5), conta: 'e-azul', categoria: 'e-prolabore', centroCusto: 'adm', recorrente: true });
-    add({ espaco: E, tipo: 'despesa', descricao: 'Aluguel do escritório', valor: 4800, data: noMes(m, 10), conta: 'e-azul', categoria: 'e-aluguel', centroCusto: 'adm', recorrente: true });
-    add({ espaco: E, tipo: 'despesa', descricao: 'Condomínio', valor: 760, data: noMes(m, 10), conta: 'e-azul', categoria: 'e-aluguel', centroCusto: 'adm', recorrente: true });
-    add({ espaco: E, tipo: 'despesa', descricao: 'Honorários contábeis', valor: 950, data: noMes(m, 10), conta: 'e-azul', categoria: 'e-contabilidade', centroCusto: 'adm', recorrente: true });
+    for (const d of [7, 14, 21, 28]) add({ espaco: E, tipo: 'income', descricao: 'Vendas da loja on-line', value: r.entre(1600, 4200), data: noMes(m, d), conta: 'e-verde', categoria: 'e-produtos', centroCusto: 'loja' });
+    add({ espaco: E, tipo: 'income', descricao: 'Rendimento da reserva', value: r.entre(480, 620), data: noMes(m, 31), conta: 'e-reserva', categoria: 'e-financeiras', centroCusto: 'adm', recorrente: true });
+    add({ espaco: E, tipo: 'expense', descricao: 'Folha de pagamento', value: m >= -3 ? 19800 : 18400, data: noMes(m, 5), conta: 'e-azul', categoria: 'e-folha', centroCusto: 'adm', recorrente: true });
+    add({ espaco: E, tipo: 'expense', descricao: 'Pró-labore', value: 7000, data: noMes(m, 5), conta: 'e-azul', categoria: 'e-prolabore', centroCusto: 'adm', recorrente: true });
+    add({ espaco: E, tipo: 'expense', descricao: 'Aluguel do escritório', value: 4800, data: noMes(m, 10), conta: 'e-azul', categoria: 'e-aluguel', centroCusto: 'adm', recorrente: true });
+    add({ espaco: E, tipo: 'expense', descricao: 'Condomínio', value: 760, data: noMes(m, 10), conta: 'e-azul', categoria: 'e-aluguel', centroCusto: 'adm', recorrente: true });
+    add({ espaco: E, tipo: 'expense', descricao: 'Honorários contábeis', value: 950, data: noMes(m, 10), conta: 'e-azul', categoria: 'e-contabilidade', centroCusto: 'adm', recorrente: true });
     for (let i = 0, n = r.inteiro(2, 3); i < n; i++) {
       const f = r.um(CONTATOS.filter((x) => x.tipo === 'fornecedor'));
-      add({ espaco: E, tipo: 'despesa', descricao: `Compra: ${f.nome}`, valor: r.entre(700, 3200), data: noMes(m, r.inteiro(3, 26)), conta: 'e-azul', categoria: 'e-fornecedores', contato: f.id, centroCusto: f.id === 'f-embalagens' ? 'loja' : 'projetos' });
+      add({ espaco: E, tipo: 'expense', descricao: `Compra: ${f.nome}`, value: r.entre(700, 3200), data: noMes(m, r.inteiro(3, 26)), conta: 'e-azul', categoria: 'e-fornecedores', contato: f.id, centroCusto: f.id === 'f-embalagens' ? 'loja' : 'projetos' });
     }
-    add({ espaco: E, tipo: 'despesa', descricao: 'Anúncios on-line', valor: r.entre(1100, 2900), data: noMes(m, 15), conta: 'e-cartao', categoria: 'e-marketing', centroCusto: 'loja' });
-    add({ espaco: E, tipo: 'despesa', descricao: 'Editor de design', valor: 249, data: noMes(m, 2), conta: 'e-cartao', categoria: 'e-software', centroCusto: 'projetos', recorrente: true });
-    add({ espaco: E, tipo: 'despesa', descricao: 'Hospedagem dos sites', valor: 159, data: noMes(m, 8), conta: 'e-cartao', categoria: 'e-software', centroCusto: 'projetos', recorrente: true });
-    add({ espaco: E, tipo: 'despesa', descricao: 'E-mail e documentos', valor: 89, data: noMes(m, 12), conta: 'e-cartao', categoria: 'e-software', centroCusto: 'adm', recorrente: true });
-    add({ espaco: E, tipo: 'despesa', descricao: 'Tarifas do mês', valor: r.entre(45, 95), data: noMes(m, 31), conta: 'e-azul', categoria: 'e-tarifas', centroCusto: 'adm' });
+    add({ espaco: E, tipo: 'expense', descricao: 'Anúncios on-line', value: r.entre(1100, 2900), data: noMes(m, 15), conta: 'e-cartao', categoria: 'e-marketing', centroCusto: 'loja' });
+    add({ espaco: E, tipo: 'expense', descricao: 'Editor de design', value: 249, data: noMes(m, 2), conta: 'e-cartao', categoria: 'e-software', centroCusto: 'projetos', recorrente: true });
+    add({ espaco: E, tipo: 'expense', descricao: 'Hospedagem dos sites', value: 159, data: noMes(m, 8), conta: 'e-cartao', categoria: 'e-software', centroCusto: 'projetos', recorrente: true });
+    add({ espaco: E, tipo: 'expense', descricao: 'E-mail e documentos', value: 89, data: noMes(m, 12), conta: 'e-cartao', categoria: 'e-software', centroCusto: 'adm', recorrente: true });
+    add({ espaco: E, tipo: 'expense', descricao: 'Tarifas do mês', value: r.entre(45, 95), data: noMes(m, 31), conta: 'e-azul', categoria: 'e-tarifas', centroCusto: 'adm' });
   }
 
   // compra parcelada: notebook em 10x, começou há 4 meses
-  for (let i = 0; i < 10; i++) add({ espaco: P, tipo: 'despesa', descricao: 'Notebook', valor: 389.9, data: noMes(-4 + i, 12), conta: 'p-cartao', categoria: 'p-compras', parcela: { numero: i + 1, total: 10 } });
+  for (let i = 0; i < 10; i++) add({ espaco: P, tipo: 'expense', descricao: 'Notebook', value: 389.9, data: noMes(-4 + i, 12), conta: 'p-cartao', categoria: 'p-compras', parcela: { numero: i + 1, total: 10 } });
 
   // impostos: 6% do faturamento do mês anterior, no dia 20
   for (let m = MES_INICIAL + 1; m <= MES_FINAL; m++) {
     const [de, ate] = [noMes(m - 1, 1), noMes(m - 1, 31)];
-    const fat = somarMoeda(lista.filter((l) => l.espaco === E && l.tipo === 'receita' && l.categoria !== 'e-financeiras' && l.data >= de && l.data <= ate).map((l) => l.valor));
-    add({ espaco: E, tipo: 'despesa', descricao: 'Simples Nacional (DAS)', valor: Math.round(fat * 6) / 100, data: noMes(m, 20), conta: 'e-azul', categoria: 'e-impostos', centroCusto: 'adm', recorrente: true });
+    const fat = sumCurrency(lista.filter((l) => l.espaco === E && l.tipo === 'income' && l.categoria !== 'e-financeiras' && l.data >= de && l.data <= ate).map((l) => l.value));
+    add({ espaco: E, tipo: 'expense', descricao: 'Simples Nacional (DAS)', value: Math.round(fat * 6) / 100, data: noMes(m, 20), conta: 'e-azul', categoria: 'e-impostos', centroCusto: 'adm', recorrente: true });
   }
 
   // fatura dos cartões: as compras do mês anterior, paga pela conta corrente
-  for (const cartao of CONTAS.filter((c) => c.tipo === 'cartao')) {
+  for (const cartao of CONTAS.filter((c) => c.tipo === 'card')) {
     const origem = cartao.espaco === P ? 'p-corrente' : 'e-azul';
     for (let m = MES_INICIAL + 1; m <= MES_FINAL; m++) {
       const [de, ate] = [noMes(m - 1, 1), noMes(m - 1, 31)];
-      const total = somarMoeda(lista.filter((l) => l.conta === cartao.id && l.tipo === 'despesa' && l.data >= de && l.data <= ate).map((l) => l.valor));
-      add({ espaco: cartao.espaco, tipo: 'transferencia', descricao: `Fatura ${cartao.nome}`, valor: total, data: noMes(m, cartao.vencimento ?? 10), conta: origem, contaDestino: cartao.id, recorrente: true });
+      const total = sumCurrency(lista.filter((l) => l.conta === cartao.id && l.tipo === 'expense' && l.data >= de && l.data <= ate).map((l) => l.value));
+      add({ espaco: cartao.espaco, tipo: 'transferencia', descricao: `Fatura ${cartao.nome}`, value: total, data: noMes(m, cartao.vencimento ?? 10), conta: origem, contaDestino: cartao.id, recorrente: true });
     }
   }
 
   // o que pede atenção hoje: atrasados, vencendo e a receber
-  add({ espaco: P, tipo: 'despesa', descricao: 'IPVA (3ª parcela)', valor: 412.3, data: dia(-3), pago: false, conta: 'p-corrente', categoria: 'p-transporte', parcela: { numero: 3, total: 3 } });
-  add({ espaco: P, tipo: 'despesa', descricao: 'Seguro do carro', valor: 189, data: dia(0), pago: false, conta: 'p-corrente', categoria: 'p-transporte', recorrente: true });
-  add({ espaco: P, tipo: 'receita', descricao: 'Freelance: loja da padaria', valor: 1800, data: dia(4), pago: false, conta: 'p-corrente', categoria: 'p-freela' });
-  add({ espaco: E, tipo: 'receita', descricao: 'Identidade visual: Mercado Sol Nascente', valor: 4200, data: dia(-6), pago: false, conta: 'e-azul', categoria: 'e-servicos', contato: 'c-mercado', centroCusto: 'projetos', parcela: { numero: 2, total: 2 } });
-  add({ espaco: E, tipo: 'receita', descricao: 'Campanha: Clínica Bem Viver', valor: 3600, data: dia(-1), pago: false, conta: 'e-azul', categoria: 'e-servicos', contato: 'c-clinica', centroCusto: 'projetos' });
-  add({ espaco: E, tipo: 'despesa', descricao: 'Compra: Gráfica Rápida', valor: 1280, data: dia(0), pago: false, conta: 'e-azul', categoria: 'e-fornecedores', contato: 'f-grafica', centroCusto: 'projetos' });
+  add({ espaco: P, tipo: 'expense', descricao: 'IPVA (3ª parcela)', value: 412.3, data: dia(-3), pago: false, conta: 'p-corrente', categoria: 'p-transporte', parcela: { numero: 3, total: 3 } });
+  add({ espaco: P, tipo: 'expense', descricao: 'Seguro do carro', value: 189, data: dia(0), pago: false, conta: 'p-corrente', categoria: 'p-transporte', recorrente: true });
+  add({ espaco: P, tipo: 'income', descricao: 'Freelance: loja da padaria', value: 1800, data: dia(4), pago: false, conta: 'p-corrente', categoria: 'p-freela' });
+  add({ espaco: E, tipo: 'income', descricao: 'Identidade visual: Mercado Sol Nascente', value: 4200, data: dia(-6), pago: false, conta: 'e-azul', categoria: 'e-servicos', contato: 'c-mercado', centroCusto: 'projetos', parcela: { numero: 2, total: 2 } });
+  add({ espaco: E, tipo: 'income', descricao: 'Campanha: Clínica Bem Viver', value: 3600, data: dia(-1), pago: false, conta: 'e-azul', categoria: 'e-servicos', contato: 'c-clinica', centroCusto: 'projetos' });
+  add({ espaco: E, tipo: 'expense', descricao: 'Compra: Gráfica Rápida', value: 1280, data: dia(0), pago: false, conta: 'e-azul', categoria: 'e-fornecedores', contato: 'f-grafica', centroCusto: 'projetos' });
 
   return lista.sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0));
 }

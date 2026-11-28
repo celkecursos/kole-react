@@ -1,0 +1,145 @@
+.kl-kanban-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surf-raised);
+  color: var(--t2);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--overlay-shadow) 35%, transparent);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.kl-kanban-card--color {
+  border-left: 0.1875rem solid var(--kanban-color);
+}
+.kl-kanban-card--clickable:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  box-shadow: 0 0.375rem 1rem -0.25rem var(--overlay-shadow);
+}
+.kl-kanban-card--clickable.kl-kanban-card--color:hover {
+  border-left-color: var(--kanban-color);
+}
+.kl-kanban-card:has(.kl-kanban-card-open:focus-visible) {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.0625rem;
+}
+
+.kl-kanban-card-cover {
+  aspect-ratio: 16 / 7;
+  background: var(--surf-3);
+  overflow: hidden;
+}
+.kl-kanban-card-cover > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kl-kanban-card-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+/* a primeira linha deixa lugar para a alça e o menu no canto */
+.kl-kanban-card-body--tool > :first-child {
+  padding-right: 3.75rem;
+}
+.kl-kanban-card-tool {
+  position: absolute;
+  z-index: 1;
+  top: 0.4375rem;
+  right: 0.4375rem;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  color: var(--t4);
+}
+
+.kl-kanban-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.kl-kanban-card-title {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.kl-kanban-card.is-concluido .kl-kanban-card-title {
+  color: var(--t3);
+}
+.kl-kanban-card-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.kl-kanban-card-open:focus-visible {
+  outline: none;
+}
+/* o cartão inteiro abre o detalhe; alça, menu e links ficam acima (z-index) */
+.kl-kanban-card-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.kl-kanban-card-extra,
+.kl-kanban-card-extra a,
+.kl-kanban-card-extra button {
+  position: relative;
+  z-index: 1;
+}
+
+.kl-kanban-card-desc {
+  margin: 0;
+  font-size: var(--fs-body-2);
+  color: var(--t3);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.kl-kanban-card-extra {
+  font-size: var(--fs-body-2);
+  color: var(--t3);
+}
+
+.kl-kanban-card-sub {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+.kl-kanban-card-sub-num,
+.kl-kanban-card-cont {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--t3);
+}
+
+.kl-kanban-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+}
+.kl-kanban-card-people {
+  margin-left: auto;
+}

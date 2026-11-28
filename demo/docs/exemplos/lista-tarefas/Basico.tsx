@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FiltroPilulas, ListaTarefas, situacaoPrazo, type TarefaLista } from '../../../../src';
+import { PillFilter, TaskList, dueStatus, type TaskItem } from '../../../../src';
 
 const dia = (n: number) => {
   const d = new Date();
@@ -7,12 +7,12 @@ const dia = (n: number) => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 
-const INICIAL: TarefaLista[] = [
-  { id: '1', titulo: 'Revisar o layout da página inicial', situacao: 'andamento', prioridade: 'alta', vencimento: dia(0), etiquetas: [{ rotulo: 'Design', cor: 'graf-4' }], responsaveis: [{ nome: 'Ana Souza' }], subtarefas: { feitas: 2, total: 4 } },
-  { id: '2', titulo: 'Pagar a fatura da hospedagem', prioridade: 'alta', vencimento: dia(-1), etiquetas: [{ rotulo: 'Financeiro', cor: 'graf-5' }] },
-  { id: '3', titulo: 'Configurar o certificado do domínio', situacao: 'bloqueada', prioridade: 'media', vencimento: dia(2), responsaveis: [{ nome: 'Diego Rocha' }] },
-  { id: '4', titulo: 'Agendar a revisão do carro', prioridade: 'baixa', vencimento: dia(9) },
-  { id: '5', titulo: 'Enviar o relatório semanal', concluida: true, vencimento: dia(-2), responsaveis: [{ nome: 'Ana Souza' }] },
+const INICIAL: TaskItem[] = [
+  { id: '1', title: 'Revisar o layout da página inicial', status: 'in-progress', priority: 'high', dueDate: dia(0), tags: [{ label: 'Design', color: 'chart-4' }], assignees: [{ name: 'Ana Souza' }], subtasks: { done: 2, total: 4 } },
+  { id: '2', title: 'Pagar a fatura da hospedagem', priority: 'high', dueDate: dia(-1), tags: [{ label: 'Financeiro', color: 'chart-5' }] },
+  { id: '3', title: 'Configurar o certificado do domínio', status: 'locked', priority: 'medium', dueDate: dia(2), assignees: [{ name: 'Diego Rocha' }] },
+  { id: '4', title: 'Agendar a revisão do carro', priority: 'low', dueDate: dia(9) },
+  { id: '5', title: 'Enviar o relatório semanal', done: true, dueDate: dia(-2), assignees: [{ name: 'Ana Souza' }] },
 ];
 
 export default function Exemplo() {
@@ -22,30 +22,30 @@ export default function Exemplo() {
 
   return (
     <div className="demo-pilha">
-      <FiltroPilulas
-        rotulo="Visão"
-        valor={visao}
-        aoMudar={setVisao}
-        opcoes={[
-          { valor: 'todas', rotulo: 'Todas' },
-          { valor: 'pendentes', rotulo: 'Pendentes' },
-          { valor: 'atrasadas', rotulo: 'Atrasadas' },
+      <PillFilter
+        label="Visão"
+        value={visao}
+        onChange={setVisao}
+        options={[
+          { value: 'todas', label: 'Todas' },
+          { value: 'pendentes', label: 'Pendentes' },
+          { value: 'atrasadas', label: 'Atrasadas' },
         ]}
       />
-      <ListaTarefas
-        tarefas={tarefas}
-        filtro={
+      <TaskList
+        tasks={tarefas}
+        filter={
           visao === 'todas'
             ? undefined
-            : (t) => !t.concluida && (visao === 'pendentes' || (!!t.vencimento && situacaoPrazo(t.vencimento).situacao === 'atrasado'))
+            : (t) => !t.done && (visao === 'pendentes' || (!!t.dueDate && dueStatus(t.dueDate).status === 'overdue'))
         }
-        aoConcluir={(t, concluida) => setTarefas((ts) => ts.map((x) => (x.id === t.id ? { ...x, concluida } : x)))}
+        onComplete={(t, concluida) => setTarefas((ts) => ts.map((x) => (x.id === t.id ? { ...x, done: concluida } : x)))}
         // a lista na ordem nova, ao soltar (grave a ordem no servidor aqui)
-        aoReordenar={setTarefas}
-        aoAbrir={(t) => setAberta(t.id)}
-        selecionada={aberta}
-        vazioTitulo="Nada por aqui"
-        vazioDescricao="Nenhuma tarefa nesta visão."
+        onReorder={setTarefas}
+        onOpen={(t) => setAberta(t.id)}
+        selected={aberta}
+        emptyTitle="Nada por aqui"
+        emptyDescription="Nenhuma tarefa nesta visão."
       />
     </div>
   );

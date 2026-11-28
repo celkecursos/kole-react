@@ -569,7 +569,7 @@ export const conteudoEn: Record<string, string> = {
   'Mais opções': 'More options',
   'Atalho:': 'Shortcut:',
   'Salva sem sair da tela.': 'Saves without leaving the screen.',
-  'O Botao aceita a prop dica (útil nos que têm só ícone).': 'Botao accepts the dica prop (useful for icon-only ones).',
+  'O Button aceita a prop tooltip (útil nos que têm só ícone).': 'Button accepts the tooltip prop (useful for icon-only ones).',
   'Notificações': 'Notifications',
   'Mensagens enviadas': 'Sent messages',
   'Novas solicitações': 'New requests',

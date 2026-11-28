@@ -1,18 +1,18 @@
 import { useMemo, useState } from 'react';
 import {
-  Botao,
-  CabecalhoPagina,
-  Calendario,
+  Button,
+  PageHeader,
+  Calendar,
   Card,
-  Detalhes,
-  Dialogo,
-  MiniCalendario,
-  repetirEvento,
+  Details,
+  Dialog,
+  MiniCalendar,
+  expandRecurrence,
   useToast,
-  type EventoCalendario,
-  type MudancaEvento,
-  type PeriodoCalendario,
-  type RegraRepeticao,
+  type CalendarEvent,
+  type EventChange,
+  type CalendarPeriod,
+  type RecurrenceRule,
 } from '../../../src';
 import { DialogoEvento, useAgenda } from '../../docs/exemplos/calendario/Cadastro';
 import { Bloco } from '../Bloco';
@@ -23,76 +23,76 @@ import { dataNoIdioma } from '../../i18n/formatos';
  * Agenda fictícia de vendas, montada a partir do mês atual (o teste visual fixa
  * o relógio, então o calendário sai sempre igual).
  */
-function agendaDoMes(base: Date, tc: TradutorDemo['tc']): EventoCalendario[] {
+function agendaDoMes(base: Date, tc: TradutorDemo['tc']): CalendarEvent[] {
   const a = base.getFullYear();
   const m = base.getMonth();
   const em = (dia: number, h = 0, min = 0) => new Date(a, m, dia, h, min);
   return [
-    { id: 1, titulo: tc('Inventário do estoque'), inicio: em(2), fim: em(3, 23, 59), diaInteiro: true, cor: 'warn', categoria: tc('Estoque') },
-    { id: 2, titulo: tc('Entrega · Mercado Bom Preço'), inicio: em(4, 9), fim: em(4, 11), cor: 'ok', categoria: tc('Entrega') },
-    { id: 3, titulo: tc('Visita · Padaria Pão Dourado'), inicio: em(6, 14, 30), fim: em(6, 15, 30), cor: 'graf-4', categoria: tc('Visita') },
-    { id: 4, titulo: tc('Reunião de vendas'), inicio: em(9, 8, 30), fim: em(9, 9, 30), cor: 'pri', categoria: tc('Reunião') },
-    { id: 5, titulo: tc('Entrega · Farmácia Vida Plena'), inicio: em(9, 10), fim: em(9, 12), cor: 'ok', categoria: tc('Entrega') },
-    { id: 6, titulo: tc('Visita · Construtora Alicerce'), inicio: em(9, 14), cor: 'graf-4', categoria: tc('Visita') },
-    { id: 7, titulo: tc('Ligação · Loja Casa & Cia'), inicio: em(9, 16), cor: 'info', categoria: tc('Ligação') },
-    { id: 8, titulo: tc('Fechamento do caixa'), inicio: em(9, 18), cor: 'destaque', categoria: tc('Financeiro') },
-    { id: 9, titulo: tc('Promoção de Pix'), inicio: em(12), fim: em(18, 23, 59), diaInteiro: true, cor: 'graf-2', categoria: tc('Marketing') },
-    { id: 10, titulo: tc('Entrega · Restaurante Sabor Caseiro'), inicio: em(15, 9), cor: 'ok', categoria: tc('Entrega') },
-    { id: 11, titulo: tc('Prazo · boletos do mês'), inicio: em(20), diaInteiro: true, cor: 'err', categoria: tc('Financeiro') },
-    { id: 12, titulo: tc('Treinamento da equipe'), inicio: em(22, 13), fim: em(22, 17), cor: 'pri', categoria: tc('Reunião') },
-    { id: 13, titulo: tc('Visita · Clínica Bem-Estar'), inicio: em(25, 10), cor: 'graf-4', categoria: tc('Visita') },
-    { id: 14, titulo: tc('Entrega · Distribuidora Litoral'), inicio: em(27, 8), fim: em(27, 10), cor: 'ok', categoria: tc('Entrega') },
-    { id: 15, titulo: tc('Reunião de resultados'), inicio: em(28, 15), fim: em(28, 16, 30), cor: 'pri', categoria: tc('Reunião') },
+    { id: 1, title: tc('Inventário do estoque'), start: em(2), end: em(3, 23, 59), allDay: true, color: 'warning', category: tc('Estoque') },
+    { id: 2, title: tc('Entrega · Mercado Bom Preço'), start: em(4, 9), end: em(4, 11), color: 'success', category: tc('Entrega') },
+    { id: 3, title: tc('Visita · Padaria Pão Dourado'), start: em(6, 14, 30), end: em(6, 15, 30), color: 'chart-4', category: tc('Visita') },
+    { id: 4, title: tc('Reunião de vendas'), start: em(9, 8, 30), end: em(9, 9, 30), color: 'primary', category: tc('Reunião') },
+    { id: 5, title: tc('Entrega · Farmácia Vida Plena'), start: em(9, 10), end: em(9, 12), color: 'success', category: tc('Entrega') },
+    { id: 6, title: tc('Visita · Construtora Alicerce'), start: em(9, 14), color: 'chart-4', category: tc('Visita') },
+    { id: 7, title: tc('Ligação · Loja Casa & Cia'), start: em(9, 16), color: 'info', category: tc('Ligação') },
+    { id: 8, title: tc('Fechamento do caixa'), start: em(9, 18), color: 'accent', category: tc('Financeiro') },
+    { id: 9, title: tc('Promoção de Pix'), start: em(12), end: em(18, 23, 59), allDay: true, color: 'chart-2', category: tc('Marketing') },
+    { id: 10, title: tc('Entrega · Restaurante Sabor Caseiro'), start: em(15, 9), color: 'success', category: tc('Entrega') },
+    { id: 11, title: tc('Prazo · boletos do mês'), start: em(20), allDay: true, color: 'danger', category: tc('Financeiro') },
+    { id: 12, title: tc('Treinamento da equipe'), start: em(22, 13), end: em(22, 17), color: 'primary', category: tc('Reunião') },
+    { id: 13, title: tc('Visita · Clínica Bem-Estar'), start: em(25, 10), color: 'chart-4', category: tc('Visita') },
+    { id: 14, title: tc('Entrega · Distribuidora Litoral'), start: em(27, 8), end: em(27, 10), color: 'success', category: tc('Entrega') },
+    { id: 15, title: tc('Reunião de resultados'), start: em(28, 15), end: em(28, 16, 30), color: 'primary', category: tc('Reunião') },
   ];
 }
 
 /** Agenda em volta de hoje, com eventos que se sobrepõem, para as visões semana e dia. */
-function agendaDaSemana(hoje: Date, tc: TradutorDemo['tc']): EventoCalendario[] {
+function agendaDaSemana(hoje: Date, tc: TradutorDemo['tc']): CalendarEvent[] {
   const em = (dias: number, h = 0, min = 0) => new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + dias, h, min);
   return [
-    { id: 's1', titulo: tc('Promoção de Pix'), inicio: em(-1), fim: em(2, 23, 59), diaInteiro: true, cor: 'graf-2', categoria: tc('Marketing') },
-    { id: 's2', titulo: tc('Reunião de vendas'), inicio: em(0, 8, 30), fim: em(0, 9, 30), cor: 'pri', categoria: tc('Reunião') },
-    { id: 's3', titulo: tc('Visita · Loja Casa & Cia'), inicio: em(0, 9), fim: em(0, 11), cor: 'graf-4', categoria: tc('Visita') },
-    { id: 's4', titulo: tc('Ligação · Clínica Bem-Estar'), inicio: em(0, 9, 15), fim: em(0, 9, 45), cor: 'info', categoria: tc('Ligação') },
-    { id: 's5', titulo: tc('Entrega · Mercado Bom Preço'), inicio: em(0, 14), fim: em(0, 16), cor: 'ok', categoria: tc('Entrega') },
-    { id: 's6', titulo: tc('Fechamento do caixa'), inicio: em(0, 18), fim: em(0, 18, 30), cor: 'destaque', categoria: tc('Financeiro') },
-    { id: 's7', titulo: tc('Entrega · Farmácia Vida Plena'), inicio: em(-1, 10), fim: em(-1, 12), cor: 'ok', categoria: tc('Entrega') },
-    { id: 's8', titulo: tc('Treinamento da equipe'), inicio: em(1, 13), fim: em(1, 17), cor: 'pri', categoria: tc('Reunião') },
-    { id: 's9', titulo: tc('Visita · Padaria Pão Dourado'), inicio: em(1, 14), fim: em(1, 15), cor: 'graf-4', categoria: tc('Visita') },
-    { id: 's10', titulo: tc('Prazo · boletos'), inicio: em(2), diaInteiro: true, cor: 'err', categoria: tc('Financeiro') },
-    { id: 's11', titulo: tc('Café com fornecedor'), inicio: em(-2, 8), fim: em(-2, 9), cor: 'graf-6', categoria: tc('Reunião') },
-    { id: 's12', titulo: tc('Entrega · Distribuidora Litoral'), inicio: em(3, 7, 30), fim: em(3, 9), cor: 'ok', categoria: tc('Entrega') },
+    { id: 's1', title: tc('Promoção de Pix'), start: em(-1), end: em(2, 23, 59), allDay: true, color: 'chart-2', category: tc('Marketing') },
+    { id: 's2', title: tc('Reunião de vendas'), start: em(0, 8, 30), end: em(0, 9, 30), color: 'primary', category: tc('Reunião') },
+    { id: 's3', title: tc('Visita · Loja Casa & Cia'), start: em(0, 9), end: em(0, 11), color: 'chart-4', category: tc('Visita') },
+    { id: 's4', title: tc('Ligação · Clínica Bem-Estar'), start: em(0, 9, 15), end: em(0, 9, 45), color: 'info', category: tc('Ligação') },
+    { id: 's5', title: tc('Entrega · Mercado Bom Preço'), start: em(0, 14), end: em(0, 16), color: 'success', category: tc('Entrega') },
+    { id: 's6', title: tc('Fechamento do caixa'), start: em(0, 18), end: em(0, 18, 30), color: 'accent', category: tc('Financeiro') },
+    { id: 's7', title: tc('Entrega · Farmácia Vida Plena'), start: em(-1, 10), end: em(-1, 12), color: 'success', category: tc('Entrega') },
+    { id: 's8', title: tc('Treinamento da equipe'), start: em(1, 13), end: em(1, 17), color: 'primary', category: tc('Reunião') },
+    { id: 's9', title: tc('Visita · Padaria Pão Dourado'), start: em(1, 14), end: em(1, 15), color: 'chart-4', category: tc('Visita') },
+    { id: 's10', title: tc('Prazo · boletos'), start: em(2), allDay: true, color: 'danger', category: tc('Financeiro') },
+    { id: 's11', title: tc('Café com fornecedor'), start: em(-2, 8), end: em(-2, 9), color: 'chart-6', category: tc('Reunião') },
+    { id: 's12', title: tc('Entrega · Distribuidora Litoral'), start: em(3, 7, 30), end: em(3, 9), color: 'success', category: tc('Entrega') },
   ];
 }
 
 /** Séries da agenda editável: o app guarda a regra e calcula as ocorrências do período visível. */
-function seriesDaAgenda(hoje: Date, tc: TradutorDemo['tc']): { base: EventoCalendario; regra: RegraRepeticao }[] {
+function seriesDaAgenda(hoje: Date, tc: TradutorDemo['tc']): { base: CalendarEvent; regra: RecurrenceRule }[] {
   const em = (dias: number, h = 0, min = 0) => new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + dias, h, min);
   return [
     {
-      base: { id: 'abertura', titulo: tc('Abertura do caixa'), inicio: em(-30, 7, 30), fim: em(-30, 8), cor: 'destaque', categoria: tc('Financeiro') },
-      regra: { frequencia: 'semanal', diasSemana: [1, 2, 3, 4, 5] },
+      base: { id: 'abertura', title: tc('Abertura do caixa'), start: em(-30, 7, 30), end: em(-30, 8), color: 'accent', category: tc('Financeiro') },
+      regra: { frequency: 'weekly', weekdays: [1, 2, 3, 4, 5] },
     },
     {
-      base: { id: 'vendas', titulo: tc('Reunião de vendas'), inicio: em(-28, 9), fim: em(-28, 10), cor: 'pri', categoria: tc('Reunião') },
-      regra: { frequencia: 'semanal', diasSemana: [hoje.getDay()] },
+      base: { id: 'vendas', title: tc('Reunião de vendas'), start: em(-28, 9), end: em(-28, 10), color: 'primary', category: tc('Reunião') },
+      regra: { frequency: 'weekly', weekdays: [hoje.getDay()] },
     },
     {
-      base: { id: 'aluguel', titulo: tc('Aluguel da loja'), inicio: new Date(hoje.getFullYear(), hoje.getMonth() - 2, 5), diaInteiro: true, cor: 'err', categoria: tc('Financeiro') },
-      regra: { frequencia: 'mensal' },
+      base: { id: 'aluguel', title: tc('Aluguel da loja'), start: new Date(hoje.getFullYear(), hoje.getMonth() - 2, 5), allDay: true, color: 'danger', category: tc('Financeiro') },
+      regra: { frequency: 'monthly' },
     },
   ];
 }
 
 /** Eventos avulsos da agenda editável. */
-function avulsosDaAgenda(hoje: Date, tc: TradutorDemo['tc']): EventoCalendario[] {
+function avulsosDaAgenda(hoje: Date, tc: TradutorDemo['tc']): CalendarEvent[] {
   const em = (dias: number, h = 0, min = 0) => new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + dias, h, min);
   return [
-    { id: 'a1', titulo: tc('Visita · Loja Casa & Cia'), inicio: em(0, 13), fim: em(0, 14, 30), cor: 'graf-4', categoria: tc('Visita') },
-    { id: 'a2', titulo: tc('Entrega · Mercado Bom Preço'), inicio: em(1, 10), fim: em(1, 12), cor: 'ok', categoria: tc('Entrega') },
-    { id: 'a3', titulo: tc('Ligação · Clínica Bem-Estar'), inicio: em(2, 15), fim: em(2, 15, 30), cor: 'info', categoria: tc('Ligação') },
-    { id: 'a4', titulo: tc('Feira do setor'), inicio: em(-1), fim: em(0, 23, 59), diaInteiro: true, cor: 'graf-2', categoria: tc('Marketing') },
-    { id: 'a5', titulo: tc('Inventário'), inicio: em(2, 8), fim: em(2, 11), cor: 'warn', categoria: tc('Estoque'), fixo: true },
+    { id: 'a1', title: tc('Visita · Loja Casa & Cia'), start: em(0, 13), end: em(0, 14, 30), color: 'chart-4', category: tc('Visita') },
+    { id: 'a2', title: tc('Entrega · Mercado Bom Preço'), start: em(1, 10), end: em(1, 12), color: 'success', category: tc('Entrega') },
+    { id: 'a3', title: tc('Ligação · Clínica Bem-Estar'), start: em(2, 15), end: em(2, 15, 30), color: 'info', category: tc('Ligação') },
+    { id: 'a4', title: tc('Feira do setor'), start: em(-1), end: em(0, 23, 59), allDay: true, color: 'chart-2', category: tc('Marketing') },
+    { id: 'a5', title: tc('Inventário'), start: em(2, 8), end: em(2, 11), color: 'warning', category: tc('Estoque'), fixed: true },
   ];
 }
 
@@ -114,25 +114,25 @@ function AgendaEditavel() {
   const marcados = useMemo(() => {
     const ini = new Date(mesMini.getFullYear(), mesMini.getMonth() - 1, 20);
     const fim = new Date(mesMini.getFullYear(), mesMini.getMonth() + 1, 15);
-    const todos = [...series.flatMap((s) => repetirEvento(s.base, { ...s.regra, excecoes: s.excecoes }, { inicio: ini, fim })), ...avulsos];
-    return todos.filter((e) => e.categoria !== 'Financeiro').map((e) => e.inicio);
+    const todos = [...series.flatMap((s) => expandRecurrence(s.base, { ...s.regra, exceptions: s.excecoes }, { start: ini, end: fim })), ...avulsos];
+    return todos.filter((e) => e.category !== 'Financeiro').map((e) => e.start);
   }, [avulsos, series, mesMini]);
 
   // o dia escolhido acompanha o calendário grande (setas, Hoje, troca de visão)
-  const mudarPeriodo = (p: PeriodoCalendario) => {
+  const mudarPeriodo = (p: CalendarPeriod) => {
     agenda.setPeriodo(p);
-    const meio = new Date((p.inicio.getTime() + p.fim.getTime()) / 2);
-    const [ini, fim] = p.visao === 'mes' || p.visao === 'lista' ? [new Date(meio.getFullYear(), meio.getMonth(), 1), new Date(meio.getFullYear(), meio.getMonth() + 1, 1)] : [p.inicio, p.fim];
+    const meio = new Date((p.start.getTime() + p.end.getTime()) / 2);
+    const [ini, fim] = p.view === 'month' || p.view === 'list' ? [new Date(meio.getFullYear(), meio.getMonth(), 1), new Date(meio.getFullYear(), meio.getMonth() + 1, 1)] : [p.start, p.end];
     setDia((d) => (d >= ini && d < fim ? d : ini));
   };
 
-  const alterar = (ev: EventoCalendario, m: MudancaEvento) => {
-    const novo = { inicio: m.inicio, fim: m.fim };
-    if (ev.serie != null) {
+  const alterar = (ev: CalendarEvent, m: EventChange) => {
+    const novo = { start: m.start, end: m.end };
+    if (ev.series != null) {
       // ocorrência de uma série: a série pula esse dia e a ocorrência vira um evento avulso
-      setSeries((l) => l.map((s) => (s.base.id === ev.serie ? { ...s, excecoes: [...s.excecoes, ev.inicio] } : s)));
-      setAvulsos((l) => [...l, { ...ev, ...novo, id: `${ev.id}-avulso`, serie: undefined, repete: false }]);
-      toast.info(t('paginas.calendario.textos.soEstaOcorrencia'), t('paginas.calendario.textos.tituloMudouSoNeste', { titulo: ev.titulo }));
+      setSeries((l) => l.map((s) => (s.base.id === ev.series ? { ...s, excecoes: [...s.excecoes, ev.start] } : s)));
+      setAvulsos((l) => [...l, { ...ev, ...novo, id: `${ev.id}-avulso`, series: undefined, recurrence: false }]);
+      toast.info(t('paginas.calendario.textos.soEstaOcorrencia'), t('paginas.calendario.textos.tituloMudouSoNeste', { titulo: ev.title }));
       return;
     }
     setAvulsos((l) => l.map((e) => (e.id === ev.id ? { ...e, ...novo } : e)));
@@ -141,19 +141,19 @@ function AgendaEditavel() {
   return (
     <div className="demo-agenda">
       <Card className="demo-agenda-lado">
-        <MiniCalendario valor={dia} aoEscolher={setDia} aoMudarMes={setMesMini} marcados={marcados} destaque={periodo?.visao === 'mes' ? null : periodo} />
+        <MiniCalendar value={dia} onSelect={setDia} onMonthChange={setMesMini} checked={marcados} featured={periodo?.view === 'month' ? null : periodo} />
       </Card>
-      <Calendario
-        rotulo={t('paginas.calendario.textos.agendaEditavel')}
-        eventos={agenda.eventos}
-        visaoInicial="semana"
-        data={dia}
-        aoMudarPeriodo={mudarPeriodo}
-        aoAlterarEvento={alterar}
-        aoSelecionarHorario={({ inicio, fim }) => agenda.novo(inicio, fim)}
-        aoClicarDia={(d) => agenda.novo(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 9))}
-        aoClicarEvento={agenda.abrir}
-        rascunho={agenda.rascunho}
+      <Calendar
+        label={t('paginas.calendario.textos.agendaEditavel')}
+        events={agenda.eventos}
+        defaultView="week"
+        date={dia}
+        onPeriodChange={mudarPeriodo}
+        onEventChange={alterar}
+        onTimeSelect={({ start: inicio, end: fim }) => agenda.novo(inicio, fim)}
+        onDayClick={(d) => agenda.novo(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 9))}
+        onEventClick={agenda.abrir}
+        draft={agenda.rascunho}
       />
       <DialogoEvento {...agenda.dialogo} />
     </div>
@@ -167,38 +167,38 @@ export function PaginaCalendario() {
   const { t, tc } = useT();
   const toast = useToast();
   const [segunda, setSegunda] = useState(false);
-  const [periodo, setPeriodo] = useState<PeriodoCalendario | null>(null);
-  const [aberto, setAberto] = useState<EventoCalendario | null>(null);
+  const [periodo, setPeriodo] = useState<CalendarPeriod | null>(null);
+  const [aberto, setAberto] = useState<CalendarEvent | null>(null);
   // o "app" monta a agenda do mês visível (num sistema de verdade, buscaria na API)
   const semana = useMemo(() => agendaDaSemana(new Date(), tc), [tc]);
   const eventos = useMemo(() => {
     if (!periodo) return [];
-    const meio = new Date((periodo.inicio.getTime() + periodo.fim.getTime()) / 2);
+    const meio = new Date((periodo.start.getTime() + periodo.end.getTime()) / 2);
     return agendaDoMes(meio, tc);
   }, [periodo, tc]);
 
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina titulo={t('paginas.calendario.titulo')} icone="calendar" trilha>{t('paginas.calendario.textos.visaoMesSemanaDia')}</CabecalhoPagina>
+      <PageHeader title={t('paginas.calendario.titulo')} icon="calendar" breadcrumb>{t('paginas.calendario.textos.visaoMesSemanaDia')}</PageHeader>
 
       <Bloco titulo={t('paginas.calendario.secoes.agendaDeVendas')} descricao={t('paginas.calendario.textos.cliqueNumDiaPara')}>
         <div className="demo-linha">
-          <Botao
-            rotulo={t('paginas.calendario.textos.semanaComecaNaSegunda')}
-            severidade="secundario"
-            aparencia="contorno"
-            tamanho="pequeno"
-            pressionado={segunda}
+          <Button
+            label={t('paginas.calendario.textos.semanaComecaNaSegunda')}
+            severity="secondary"
+            appearance="outline"
+            size="small"
+            pressed={segunda}
             onClick={() => setSegunda((s) => !s)}
           />
         </div>
-        <Calendario
-          rotulo={t('paginas.calendario.textos.agendaDeVendas')}
-          eventos={eventos}
-          inicioSemana={segunda ? 1 : 0}
-          aoMudarPeriodo={setPeriodo}
-          aoClicarDia={(d) => toast.info(t('paginas.calendario.textos.novoEvento'), t('paginas.calendario.textos.criarEventoEmValor', { valor: DATA.format(d) }))}
-          aoClicarEvento={setAberto}
+        <Calendar
+          label={t('paginas.calendario.textos.agendaDeVendas')}
+          events={eventos}
+          weekStart={segunda ? 1 : 0}
+          onPeriodChange={setPeriodo}
+          onDayClick={(d) => toast.info(t('paginas.calendario.textos.novoEvento'), t('paginas.calendario.textos.criarEventoEmValor', { valor: DATA.format(d) }))}
+          onEventClick={setAberto}
         />
       </Bloco>
 
@@ -206,14 +206,14 @@ export function PaginaCalendario() {
         titulo={t('paginas.calendario.secoes.semanaEDia')}
         descricao={t('paginas.calendario.textos.faixaDeHorariosDas')}
       >
-        <Calendario
-          rotulo={t('paginas.calendario.textos.agendaDaSemana')}
-          eventos={semana}
-          visaoInicial="semana"
-          inicioSemana={segunda ? 1 : 0}
-          aoClicarDia={(d) => toast.info(t('paginas.calendario.textos.dia'), DATA.format(d))}
-          aoClicarHorario={(d) => toast.info(t('paginas.calendario.textos.novoEvento'), t('paginas.calendario.textos.criarEventoEmValor2', { valor: DATA.format(d), valor2: HORA.format(d) }))}
-          aoClicarEvento={setAberto}
+        <Calendar
+          label={t('paginas.calendario.textos.agendaDaSemana')}
+          events={semana}
+          defaultView="week"
+          weekStart={segunda ? 1 : 0}
+          onDayClick={(d) => toast.info(t('paginas.calendario.textos.dia'), DATA.format(d))}
+          onTimeClick={(d) => toast.info(t('paginas.calendario.textos.novoEvento'), t('paginas.calendario.textos.criarEventoEmValor2', { valor: DATA.format(d), valor2: HORA.format(d) }))}
+          onEventClick={setAberto}
         />
       </Bloco>
 
@@ -225,27 +225,27 @@ export function PaginaCalendario() {
       </Bloco>
 
       <Bloco titulo={t('paginas.calendario.secoes.visaoLista')} descricao={t('paginas.calendario.textos.eventosDoMesAgrupados')}>
-        <Calendario rotulo={t('paginas.calendario.textos.agendaEmLista')} eventos={eventos} visaoInicial="lista" aoClicarEvento={setAberto} />
+        <Calendar label={t('paginas.calendario.textos.agendaEmLista')} events={eventos} defaultView="list" onEventClick={setAberto} />
       </Bloco>
 
       <div className="demo-colunas">
         <Bloco titulo={t('paginas.calendario.secoes.carregando')}>
-          <Calendario eventos={[]} carregando visoes={['mes']} />
+          <Calendar events={[]} loading views={['month']} />
         </Bloco>
         <Bloco titulo={t('paginas.calendario.secoes.semEventosLista')}>
-          <Calendario eventos={[]} visaoInicial="lista" textoVazio={t('paginas.calendario.textos.nenhumaEntregaAgendadaNeste')} />
+          <Calendar events={[]} defaultView="list" emptyText={t('paginas.calendario.textos.nenhumaEntregaAgendadaNeste')} />
         </Bloco>
       </div>
 
-      <Dialogo aberto={!!aberto} aoFechar={() => setAberto(null)} titulo={tc(aberto?.titulo) ?? ''} icone="calendar" tamanho="pequeno">
+      <Dialog open={!!aberto} onClose={() => setAberto(null)} title={tc(aberto?.title) ?? ''} icon="calendar" size="small">
         {aberto && (
           <div className="demo-pilha">
-            <Detalhes rotulo={t('paginas.calendario.textos.data')} valor={DATA.format(aberto.inicio)} />
-            <Detalhes rotulo={t('paginas.calendario.textos.horario')} valor={aberto.diaInteiro ? tc('Dia inteiro') : `${HORA.format(aberto.inicio)}${aberto.fim ? ` às ${HORA.format(aberto.fim)}` : ''}`} />
-            <Detalhes rotulo={t('paginas.calendario.textos.categoria')} valor={aberto.categoria} />
+            <Details label={t('paginas.calendario.textos.data')} value={DATA.format(aberto.start)} />
+            <Details label={t('paginas.calendario.textos.horario')} value={aberto.allDay ? tc('Dia inteiro') : `${HORA.format(aberto.start)}${aberto.end ? ` às ${HORA.format(aberto.end)}` : ''}`} />
+            <Details label={t('paginas.calendario.textos.categoria')} value={aberto.category} />
           </div>
         )}
-      </Dialogo>
+      </Dialog>
     </div>
   );
 }

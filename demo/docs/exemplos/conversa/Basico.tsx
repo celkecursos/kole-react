@@ -1,15 +1,15 @@
 import { useRef, useState } from 'react';
-import { CampoMensagem, Conversa, Mensagem } from '../../../../src';
+import { MessageInput, Chat, Message } from '../../../../src';
 
 interface Msg {
   id: number;
-  autor: 'usuario' | 'assistente';
+  autor: 'user' | 'assistant';
   texto: string;
 }
 
 const INICIAIS: Msg[] = [
-  { id: 1, autor: 'usuario', texto: 'Qual o prazo de entrega para Curitiba?' },
-  { id: 2, autor: 'assistente', texto: 'Pedidos pagos até as 14h saem no mesmo dia. Depois disso, no dia útil seguinte.' },
+  { id: 1, autor: 'user', texto: 'Qual o prazo de entrega para Curitiba?' },
+  { id: 2, autor: 'assistant', texto: 'Pedidos pagos até as 14h saem no mesmo dia. Depois disso, no dia útil seguinte.' },
 ];
 
 export default function Exemplo() {
@@ -19,26 +19,26 @@ export default function Exemplo() {
   const proximo = useRef(3);
 
   const enviar = (t: string) => {
-    setMensagens((m) => [...m, { id: proximo.current++, autor: 'usuario', texto: t }]);
+    setMensagens((m) => [...m, { id: proximo.current++, autor: 'user', texto: t }]);
     setTexto('');
     setGerando(true);
     // no app: a resposta do serviço
     setTimeout(() => {
-      setMensagens((m) => [...m, { id: proximo.current++, autor: 'assistente', texto: 'Recebido! Vou verificar e já respondo.' }]);
+      setMensagens((m) => [...m, { id: proximo.current++, autor: 'assistant', texto: 'Recebido! Vou verificar e já respondo.' }]);
       setGerando(false);
     }, 1200);
   };
 
   return (
     <div style={{ height: '26rem', display: 'flex' }}>
-      <Conversa campo={<CampoMensagem valor={texto} aoMudar={setTexto} aoEnviar={enviar} gerando={gerando} aoParar={() => setGerando(false)} />}>
+      <Chat field={<MessageInput value={texto} onChange={setTexto} onSend={enviar} generating={gerando} onStop={() => setGerando(false)} />}>
         {mensagens.map((m) => (
-          <Mensagem key={m.id} autor={m.autor} nome={m.autor === 'usuario' ? 'Você' : 'Assistente'} avatar={m.autor === 'assistente' || undefined} copiavel={m.autor === 'assistente'}>
+          <Message key={m.id} author={m.autor} name={m.autor === 'user' ? 'Você' : 'Assistente'} avatar={m.autor === 'assistant' || undefined} copyable={m.autor === 'assistant'}>
             {m.texto}
-          </Mensagem>
+          </Message>
         ))}
-        {gerando && <Mensagem autor="assistente" nome="Assistente" avatar estado="gerando" />}
-      </Conversa>
+        {gerando && <Message author="assistant" name="Assistente" avatar state="generating" />}
+      </Chat>
     </div>
   );
 }

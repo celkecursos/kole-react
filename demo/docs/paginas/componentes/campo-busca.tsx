@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="campoBusca"
       icone="search"
-      componente="CampoBusca"
+      componente="SearchField"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.campoBusca.textos.buscarDevolveUmaPromise'))}</li>

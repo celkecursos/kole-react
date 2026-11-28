@@ -9,8 +9,8 @@ export default function Pagina() {
     <PaginaComponente
       pagina="valor"
       icone="banknote"
-      componente="Valor"
-      outros={['ProvedorValores', 'BotaoOcultarValores']}
+      componente="Money"
+      outros={['AmountsProvider', 'HideAmountsButton']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.valor.textos.guardeOsValoresSempre'))}</li>

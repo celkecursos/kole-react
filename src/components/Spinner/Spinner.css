@@ -1,0 +1,99 @@
+.kl-spinner {
+  --spinner-color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  vertical-align: middle;
+  color: var(--spinner-color);
+}
+.kl-spinner-shape {
+  display: inline-flex;
+  flex: none;
+  width: var(--gir-tam);
+  height: var(--gir-tam);
+}
+.kl-spinner-label {
+  font-family: var(--font-ui);
+  font-size: var(--fs-body-2);
+  font-weight: 600;
+}
+
+/* anel: borda com um trecho vazado, girando */
+.kl-spinner--ring .kl-spinner-shape {
+  border: max(0.125rem, calc(var(--gir-tam) * 0.12)) solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: kl-spinner-rotate 0.75s linear infinite;
+}
+/* pulso: círculo que cresce e some */
+.kl-spinner--pulse .kl-spinner-shape {
+  border-radius: 50%;
+  background: currentColor;
+  animation: kl-spinner-pulse 0.75s linear infinite;
+}
+/* pontos: três pontos piscando em sequência */
+.kl-spinner--dots .kl-spinner-shape {
+  align-items: center;
+  justify-content: space-between;
+  width: calc(var(--gir-tam) * 1.6);
+}
+.kl-spinner--dots .kl-spinner-shape > span {
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  animation: kl-spinner-dot 1.2s ease-in-out infinite;
+}
+.kl-spinner--dots .kl-spinner-shape > span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.kl-spinner--dots .kl-spinner-shape > span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes kl-spinner-rotate {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes kl-spinner-pulse {
+  0% {
+    scale: 0;
+  }
+  50% {
+    opacity: 1;
+    scale: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kl-spinner-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    scale: 0.75;
+  }
+  40% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+/* menos movimento: continua indicando atividade, só mais devagar */
+@media (prefers-reduced-motion: reduce) {
+  .kl-spinner-shape,
+  .kl-spinner-shape > span {
+    animation-duration: 2.4s !important;
+  }
+}
+
+/* ---- cores ---- */
+.kl-spinner--current { --spinner-color: currentColor; }
+.kl-spinner--secondary { --spinner-color: var(--t3); }
+.kl-spinner--success { --spinner-color: var(--success-solid); }
+.kl-spinner--warning { --spinner-color: var(--warning-solid); }
+.kl-spinner--danger { --spinner-color: var(--danger-solid); }
+.kl-spinner--info { --spinner-color: var(--info-solid); }
+.kl-spinner--accent { --spinner-color: var(--brand); }
+.kl-spinner--dark { --spinner-color: var(--ink); }

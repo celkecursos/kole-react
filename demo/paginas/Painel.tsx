@@ -1,4 +1,4 @@
-import { Alerta, BoasVindas, Botao, Icone, Indicador, Indicadores, Status, Tabela, formatarNumero } from '../../src';
+import { Alert, Welcome, Button, Icon, Stat, StatGroup, Status, Table, formatNumber } from '../../src';
 import { PEDIDOS, SEVERIDADE } from './dados';
 import { useT } from '../i18n/useT';
 import { numeroNoIdioma } from '../i18n/formatos';
@@ -14,34 +14,34 @@ export function PaginaPainel({ navegar }: { navegar: (r: string) => void }) {
 
   return (
     <div className="demo-pilha">
-      <BoasVindas nome="Gabrielly Ribeiro da Silva" cargo={tc("Gerente comercial")} sigla={tc("Comercial")} ultimoAcesso={new Date(Date.now() - 26 * 3600 * 1000)}>
-        <Botao rotulo={t('paginas.painel.textos.novoPedido')} icone="plus" onClick={() => navegar('/pedidos/novo')} />
-      </BoasVindas>
+      <Welcome name="Gabrielly Ribeiro da Silva" role={tc("Gerente comercial")} initials={tc("Comercial")} lastAccess={new Date(Date.now() - 26 * 3600 * 1000)}>
+        <Button label={t('paginas.painel.textos.novoPedido')} icon="plus" onClick={() => navegar('/pedidos/novo')} />
+      </Welcome>
 
-      <Indicadores>
-        <Indicador rotulo={t('paginas.painel.textos.vendasDoMes')} valor={`R$ ${formatarNumero(vendas, { compacto: true , idioma })}`} icone="chart-line" cor="var(--info-solid)" aoClicar={() => navegar('/pedidos')}>
-          <span style={{ color: 'var(--ok-fg)' }}>
-            <Icone icone="arrow-up" />
-          </span>{t('paginas.painel.textos.t12SobreOMes')}</Indicador>
-        <Indicador rotulo={t('paginas.painel.textos.pedidosAbertos')} valor={abertos.length} icone="shopping-cart" cor="var(--ok-solid)" aoClicar={() => navegar('/pedidos')} />
-        <Indicador rotulo={t('paginas.painel.textos.clientesAtivos')} valor={1284} icone="users" cor="var(--acento)" />
-        <Indicador rotulo={t('paginas.painel.textos.ticketMedio')} valor={BRL.format(ticket)} icone="wallet" carregando />
-      </Indicadores>
+      <StatGroup>
+        <Stat label={t('paginas.painel.textos.vendasDoMes')} value={`R$ ${formatNumber(vendas, { compact: true , language: idioma })}`} icon="chart-line" color="var(--info-solid)" onClick={() => navegar('/pedidos')}>
+          <span style={{ color: 'var(--success-fg)' }}>
+            <Icon icon="arrow-up" />
+          </span>{t('paginas.painel.textos.t12SobreOMes')}</Stat>
+        <Stat label={t('paginas.painel.textos.pedidosAbertos')} value={abertos.length} icon="shopping-cart" color="var(--success-solid)" onClick={() => navegar('/pedidos')} />
+        <Stat label={t('paginas.painel.textos.clientesAtivos')} value={1284} icon="users" color="var(--brand)" />
+        <Stat label={t('paginas.painel.textos.ticketMedio')} value={BRL.format(ticket)} icon="wallet" loading />
+      </StatGroup>
 
-      <Alerta
-        severidade="warn"
-        mensagem={t('paginas.painel.textos.aguardandoPedidosAguardamConfirmacao', { aguardando })}
-        acoes={<Botao rotulo={t('paginas.painel.textos.ver')} severidade="warn" aparencia="contorno" onClick={() => navegar('/pedidos')} />}
+      <Alert
+        severity="warning"
+        message={t('paginas.painel.textos.aguardandoPedidosAguardamConfirmacao', { aguardando })}
+        actions={<Button label={t('paginas.painel.textos.ver')} severity="warning" appearance="outline" onClick={() => navegar('/pedidos')} />}
       />
 
-      <Tabela
-        rotulo={t('paginas.painel.textos.pedidosAbertos')}
-        registros={abertos.slice(0, 5)}
-        colunas={[
-          { campo: 'numero', rotulo: t('paginas.painel.textos.pedido'), destaque: true },
-          { campo: 'cliente', rotulo: t('paginas.painel.textos.cliente') },
-          { campo: 'total', rotulo: t('paginas.painel.textos.total'), alinhamento: 'direita', formato: (v) => BRL.format(v as number) },
-          { campo: 'situacao', rotulo: t('paginas.painel.textos.situacao'), render: (p) => <Status rotulo={tc(p.situacao)} severidade={SEVERIDADE[p.situacao]} /> },
+      <Table
+        label={t('paginas.painel.textos.pedidosAbertos')}
+        rows={abertos.slice(0, 5)}
+        columns={[
+          { field: 'numero', label: t('paginas.painel.textos.pedido'), featured: true },
+          { field: 'cliente', label: t('paginas.painel.textos.cliente') },
+          { field: 'total', label: t('paginas.painel.textos.total'), align: 'right', format: (v) => BRL.format(v as number) },
+          { field: 'situacao', label: t('paginas.painel.textos.situacao'), render: (p) => <Status label={tc(p.situacao)} severity={SEVERIDADE[p.situacao]} /> },
         ]}
       />
     </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Avatar, Badge, CabecalhoPagina, Icone, ItemLista, Lista, useToast, type CorBadge, type CorItemLista } from '../../../src';
+import { Avatar, Badge, PageHeader, Icon, ListItem, List, useToast, type BadgeColor, type ListItemColor } from '../../../src';
 import { Bloco, retrato } from '../Bloco';
 import { useT, type TradutorDemo } from '../../i18n/useT';
 
@@ -11,16 +11,16 @@ const PESSOAS = (t: TradutorDemo['t']): Array<[string, string]> => ([
   [t('paginas.listas.textos.faridAmaral'), '#0b72aa'],
 ]);
 
-const CORES = (t: TradutorDemo['t']): Array<{ cor?: CorItemLista; nome: string }> => ([
+const CORES = (t: TradutorDemo['t']): Array<{ cor?: ListItemColor; nome: string }> => ([
   { nome: t('paginas.listas.textos.padrao') },
-  { cor: 'pri', nome: t('paginas.listas.textos.primaria') },
-  { cor: 'secundario', nome: t('paginas.listas.textos.secundaria') },
-  { cor: 'ok', nome: t('paginas.listas.textos.deSucesso') },
-  { cor: 'err', nome: t('paginas.listas.textos.dePerigo') },
-  { cor: 'warn', nome: t('paginas.listas.textos.deAviso') },
+  { cor: 'primary', nome: t('paginas.listas.textos.primaria') },
+  { cor: 'secondary', nome: t('paginas.listas.textos.secundaria') },
+  { cor: 'success', nome: t('paginas.listas.textos.deSucesso') },
+  { cor: 'danger', nome: t('paginas.listas.textos.dePerigo') },
+  { cor: 'warning', nome: t('paginas.listas.textos.deAviso') },
   { cor: 'info', nome: 'informativa' },
-  { cor: 'destaque', nome: t('paginas.listas.textos.deDestaque') },
-  { cor: 'escuro', nome: 'escura' },
+  { cor: 'accent', nome: t('paginas.listas.textos.deDestaque') },
+  { cor: 'dark', nome: 'escura' },
 ]);
 
 const FRASES = (t: TradutorDemo['t']) => ([
@@ -51,20 +51,20 @@ export function PaginaListas() {
 
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina titulo={t('paginas.listas.titulo')} icone="list" trilha />
+      <PageHeader title={t('paginas.listas.titulo')} icon="list" breadcrumb />
 
       <div className="demo-colunas-3">
         <Bloco titulo={t('paginas.listas.secoes.listaBasica')}>
-          <Lista rotulo={t('paginas.listas.textos.equipe')}>
+          <List label={t('paginas.listas.textos.equipe')}>
             {PESSOAS(t).map(([nome, cor]) => (
-              <ItemLista key={nome} inicio={<Avatar nome={nome} foto={retrato(cor, nome[0])} tamanho="1.75rem" />}>
+              <ListItem key={nome} start={<Avatar name={nome} photo={retrato(cor, nome[0])} size="1.75rem" />}>
                 {nome}
-              </ItemLista>
+              </ListItem>
             ))}
-          </Lista>
+          </List>
         </Bloco>
         <Bloco titulo={t('paginas.listas.secoes.itemAtivo')}>
-          <Lista rotulo={t('paginas.listas.textos.secoes')}>
+          <List label={t('paginas.listas.textos.secoes')}>
             {[
               ['house', tc('Início')],
               ['bell', tc('Notificações')],
@@ -72,27 +72,27 @@ export function PaginaListas() {
               ['user-plus', tc('Novas solicitações')],
               ['trash-2', tc('Mensagens excluídas')],
             ].map(([icone, rotulo], i) => (
-              <ItemLista key={rotulo} ativo={i === 0} inicio={
+              <ListItem key={rotulo} active={i === 0} start={
                   <span className="demo-lista-caixa">
-                    <Icone icone={icone} />
+                    <Icon icon={icone} />
                   </span>
                 }>
                 {rotulo}
-              </ItemLista>
+              </ListItem>
             ))}
-          </Lista>
+          </List>
         </Bloco>
         <Bloco titulo={t('paginas.listas.secoes.itemDesabilitado')}>
-          <Lista>
-            <ItemLista desabilitado>{t('paginas.listas.textos.umItemDesabilitadoDe')}</ItemLista>
+          <List>
+            <ListItem disabled>{t('paginas.listas.textos.umItemDesabilitadoDe')}</ListItem>
             {FRASES(t).map((f) => (
-              <ItemLista key={f}>{f}</ItemLista>
+              <ListItem key={f}>{f}</ListItem>
             ))}
-          </Lista>
+          </List>
         </Bloco>
 
         <Bloco titulo={t('paginas.listas.secoes.semBorda')} descricao={t('paginas.listas.textos.encostadaNoContainerPara')}>
-          <Lista variante="sem-borda" rotulo={t('paginas.listas.textos.contatos')}>
+          <List variant="no-border" label={t('paginas.listas.textos.contatos')}>
             {[
               ['mail', 'Ana Trindade', '(11) 91023-8453'],
               ['phone', 'Alexandre Russo', '(21) 97546-1234'],
@@ -100,14 +100,14 @@ export function PaginaListas() {
               ['users', 'Melissa Brito', '(41) 91023-3432'],
               ['camera', 'Camila Rios', '(51) 96342-1100'],
             ].map(([icone, nome, tel]) => (
-              <ItemLista key={nome} icone={icone} fim={tel}>
+              <ListItem key={nome} icon={icone} end={tel}>
                 <strong>{nome}</strong>
-              </ItemLista>
+              </ListItem>
             ))}
-          </Lista>
+          </List>
         </Bloco>
         <Bloco titulo={t('paginas.listas.secoes.links')} descricao={t('paginas.listas.textos.cadaItemEUm')}>
-          <Lista rotulo={t('paginas.listas.textos.cidades')}>
+          <List label={t('paginas.listas.textos.cidades')}>
             {[
               ['sp', 'São Paulo'],
               ['rj', 'Rio de Janeiro'],
@@ -115,144 +115,144 @@ export function PaginaListas() {
               ['ctba', 'Curitiba'],
               ['poa', 'Porto Alegre'],
             ].map(([id, nome]) => (
-              <ItemLista
+              <ListItem
                 key={id}
                 href="#/ui/listas"
-                ativo={cidade === id}
-                desabilitado={id === 'poa'}
-                inicio={<Avatar iniciais={nome[0]} tamanho="1.75rem" />}
+                active={cidade === id}
+                disabled={id === 'poa'}
+                start={<Avatar initials={nome[0]} size="1.75rem" />}
                 onClick={(e) => {
                   e.preventDefault();
                   setCidade(id);
                 }}
               >
                 {nome}
-              </ItemLista>
+              </ListItem>
             ))}
-          </Lista>
+          </List>
         </Bloco>
         <Bloco titulo={t('paginas.listas.secoes.botoes')} descricao={t('paginas.listas.textos.itensClicaveisQueNao')}>
-          <Lista>
+          <List>
             {FRASES(t).map((f, i) => (
-              <ItemLista key={f} ativo={botao === i} desabilitado={i === FRASES(t).length - 1} onClick={() => setBotao(i)}>
+              <ListItem key={f} active={botao === i} disabled={i === FRASES(t).length - 1} onClick={() => setBotao(i)}>
                 {f}
-              </ItemLista>
+              </ListItem>
             ))}
-          </Lista>
+          </List>
         </Bloco>
       </div>
 
       <div className="demo-colunas">
         <Bloco titulo={t('paginas.listas.secoes.cores')}>
-          <Lista>
+          <List>
             {CORES(t).map((c) => (
-              <ItemLista key={c.nome} cor={c.cor}>{t('paginas.listas.textos.umItemSimplesNa', { nome: c.nome })}</ItemLista>
+              <ListItem key={c.nome} color={c.cor}>{t('paginas.listas.textos.umItemSimplesNa', { nome: c.nome })}</ListItem>
             ))}
-          </Lista>
+          </List>
         </Bloco>
         <Bloco titulo={t('paginas.listas.secoes.coresComHover')} descricao={t('paginas.listas.textos.emLinksEBotoes')}>
-          <Lista>
+          <List>
             {CORES(t).map((c) => (
-              <ItemLista key={c.nome} cor={c.cor} onClick={() => toast.info(t('paginas.listas.textos.item'), tc(c.nome))}>{t('paginas.listas.textos.umItemClicavelNa', { nome: c.nome })}</ItemLista>
+              <ListItem key={c.nome} color={c.cor} onClick={() => toast.info(t('paginas.listas.textos.item'), tc(c.nome))}>{t('paginas.listas.textos.umItemClicavelNa', { nome: c.nome })}</ListItem>
             ))}
-          </Lista>
+          </List>
         </Bloco>
         <Bloco titulo={t('paginas.listas.secoes.coresSolidas')}>
-          <Lista>
+          <List>
             {CORES(t).map((c) => (
-              <ItemLista key={c.nome} cor={c.cor} solido>{t('paginas.listas.textos.umItemSolidoNa', { nome: c.nome })}</ItemLista>
+              <ListItem key={c.nome} color={c.cor} solid>{t('paginas.listas.textos.umItemSolidoNa', { nome: c.nome })}</ListItem>
             ))}
-          </Lista>
+          </List>
         </Bloco>
         <Bloco titulo={t('paginas.listas.secoes.conteudoPersonalizado')} descricao={t('paginas.listas.textos.tituloTextoEInformacao')}>
-          <Lista>
+          <List>
             {[
               [tc('Como os editores de página usam texto de exemplo?'), tc('há 3 dias'), tc('Existem muitas variações de passagens disponíveis, mas a maioria sofreu alterações.')],
               [tc('Quem foi o professor que achou a origem?'), tc('há 4 h'), tc('Ao contrário da crença popular, o texto de exemplo não é aleatório.')],
               [tc('Ele usa um dicionário com mais de 200 palavras?'), tc('há 15 h'), tc('O texto de exemplo é o padrão da indústria desde o século XVI.')],
               [tc('Por que usamos texto de exemplo?'), tc('há 2 dias'), tc('Um leitor se distrai com o conteúdo legível ao olhar o layout.')],
             ].map(([titulo, tempo, texto], i) => (
-              <ItemLista key={titulo} titulo={titulo} fim={tempo} ativo={i === 0} href="#/ui/listas" onClick={(e) => e.preventDefault()}>
+              <ListItem key={titulo} title={titulo} end={tempo} active={i === 0} href="#/ui/listas" onClick={(e) => e.preventDefault()}>
                 {texto}
-              </ItemLista>
+              </ListItem>
             ))}
-          </Lista>
+          </List>
         </Bloco>
       </div>
 
       <div className="demo-colunas-3">
         <Bloco titulo={t('paginas.listas.secoes.subtitulos')} descricao={t('paginas.listas.textos.numeradaComTituloDescricao')}>
-          <Lista numerada>
+          <List numbered>
             {(
               [
-                [tc('O que aconteceu?'), tc('Especialistas sugerem que pode existir.'), tc('32 visitas'), 'pri'],
+                [tc('O que aconteceu?'), tc('Especialistas sugerem que pode existir.'), tc('32 visitas'), 'primary'],
                 [tc('Foi incrível!'), tc('A ideia envolvia pegar o vermelho.'), tc('52 visitas'), 'info'],
-                [tc('Notícia é uma grande arma.'), tc('Notícias influenciam de muitas formas.'), tc('1.204 visitas'), 'ok'],
-                [tc('Uma pessoa feliz'), tc('Bem-estar começa com bons hábitos.'), tc('24 visitas'), 'err'],
-              ] as Array<[string, string, string, CorBadge]>
+                [tc('Notícia é uma grande arma.'), tc('Notícias influenciam de muitas formas.'), tc('1.204 visitas'), 'success'],
+                [tc('Uma pessoa feliz'), tc('Bem-estar começa com bons hábitos.'), tc('24 visitas'), 'danger'],
+              ] as Array<[string, string, string, BadgeColor]>
             ).map(([titulo, desc, visitas, cor]) => (
-              <ItemLista key={titulo} titulo={titulo} fim={<Badge cor={cor} aparencia="suave" rotulo={visitas} />}>
+              <ListItem key={titulo} title={titulo} end={<Badge color={cor} appearance="soft" label={visitas} />}>
                 {desc}
-              </ItemLista>
+              </ListItem>
             ))}
-          </Lista>
+          </List>
         </Bloco>
         <Bloco titulo={t('paginas.listas.secoes.listaNumerada')}>
-          <Lista numerada>
+          <List numbered>
             {FRASES(t).concat(tc('Escrito em 45 a.C., um tratado sobre a teoria.')).map((f) => (
-              <ItemLista key={f}>{f}</ItemLista>
+              <ListItem key={f}>{f}</ListItem>
             ))}
-          </Lista>
+          </List>
         </Bloco>
         <Bloco titulo={t('paginas.listas.secoes.comCaixasDeMarcacao')}>
-          <Lista rotulo={t('paginas.listas.textos.tarefas')}>
+          <List label={t('paginas.listas.textos.tarefas')}>
             {TAREFAS(t).map((t, i) => (
-              <ItemLista
+              <ListItem
                 key={t}
-                marcacao="caixa"
-                marcado={marcadas.includes(i)}
-                desabilitado={i === TAREFAS(tx).length - 1}
-                aoMarcar={(m) => setMarcadas((xs) => (m ? [...xs, i] : xs.filter((x) => x !== i)))}
+                checkbox="box"
+                checked={marcadas.includes(i)}
+                disabled={i === TAREFAS(tx).length - 1}
+                onCheck={(m) => setMarcadas((xs) => (m ? [...xs, i] : xs.filter((x) => x !== i)))}
               >
                 {t}
-              </ItemLista>
+              </ListItem>
             ))}
-          </Lista>
+          </List>
           <code className="demo-util-res">marcadas: {JSON.stringify([...marcadas].sort())}</code>
         </Bloco>
 
         <Bloco titulo={t('paginas.listas.secoes.comRadios')}>
-          <Lista rotulo={t('paginas.listas.textos.plano')}>
+          <List label={t('paginas.listas.textos.plano')}>
             {TAREFAS(t).map((t, i) => (
-              <ItemLista key={t} marcacao="radio" nome="demo-lista-radio" marcado={plano === i} desabilitado={i === TAREFAS(tx).length - 1} aoMarcar={() => setPlano(i)}>
+              <ListItem key={t} checkbox="radio" name="demo-lista-radio" checked={plano === i} disabled={i === TAREFAS(tx).length - 1} onCheck={() => setPlano(i)}>
                 {t}
-              </ItemLista>
+              </ListItem>
             ))}
-          </Lista>
+          </List>
         </Bloco>
         <Bloco titulo={t('paginas.listas.secoes.comBadges')}>
-          <Lista>
-            <ItemLista fim={<Badge cor="pri" rotulo={t('paginas.listas.textos.disponivel')} />}>{t('paginas.listas.textos.mercearia')}</ItemLista>
-            <ItemLista fim={<Badge cor="destaque" rotulo={t('paginas.listas.textos.comprar')} />}>{t('paginas.listas.textos.moveis')}</ItemLista>
-            <ItemLista fim={<Badge cor="err" formato="pilula" rotulo="32" />}>{t('paginas.listas.textos.beleza')}</ItemLista>
-            <ItemLista fim={<Badge cor="ok" aparencia="suave" rotulo={t('paginas.listas.textos.novo')} />}>{t('paginas.listas.textos.livros')}</ItemLista>
-            <ItemLista fim={<Badge cor="info" aparencia="contorno" rotulo={t('paginas.listas.textos.emAlta')} />}>{t('paginas.listas.textos.esportes')}</ItemLista>
-            <ItemLista fim={<Badge cor="warn" formato="pilula" rotulo="5" />}>{t('paginas.listas.textos.brinquedos')}</ItemLista>
-          </Lista>
+          <List>
+            <ListItem end={<Badge color="primary" label={t('paginas.listas.textos.disponivel')} />}>{t('paginas.listas.textos.mercearia')}</ListItem>
+            <ListItem end={<Badge color="accent" label={t('paginas.listas.textos.comprar')} />}>{t('paginas.listas.textos.moveis')}</ListItem>
+            <ListItem end={<Badge color="danger" format="pill" label="32" />}>{t('paginas.listas.textos.beleza')}</ListItem>
+            <ListItem end={<Badge color="success" appearance="soft" label={t('paginas.listas.textos.novo')} />}>{t('paginas.listas.textos.livros')}</ListItem>
+            <ListItem end={<Badge color="info" appearance="outline" label={t('paginas.listas.textos.emAlta')} />}>{t('paginas.listas.textos.esportes')}</ListItem>
+            <ListItem end={<Badge color="warning" format="pill" label="5" />}>{t('paginas.listas.textos.brinquedos')}</ListItem>
+          </List>
         </Bloco>
         <Bloco titulo={t('paginas.listas.secoes.horizontal')} descricao={t('paginas.listas.textos.sempreOuSoA')}>
           <div className="demo-pilha-p">
-            <Lista horizontal>
-              <ItemLista>{t('paginas.listas.textos.umItem')}</ItemLista>
-              <ItemLista>{t('paginas.listas.textos.segundo')}</ItemLista>
-              <ItemLista>{t('paginas.listas.textos.terceiro')}</ItemLista>
-            </Lista>
+            <List horizontal>
+              <ListItem>{t('paginas.listas.textos.umItem')}</ListItem>
+              <ListItem>{t('paginas.listas.textos.segundo')}</ListItem>
+              <ListItem>{t('paginas.listas.textos.terceiro')}</ListItem>
+            </List>
             {(['sm', 'md', 'lg', 'xl'] as const).map((bp) => (
-              <Lista key={bp} horizontal={bp}>
-                <ItemLista>{t('paginas.listas.textos.umItem')}</ItemLista>
-                <ItemLista>{t('paginas.listas.textos.segundo')}</ItemLista>
-                <ItemLista>{bp}</ItemLista>
-              </Lista>
+              <List key={bp} horizontal={bp}>
+                <ListItem>{t('paginas.listas.textos.umItem')}</ListItem>
+                <ListItem>{t('paginas.listas.textos.segundo')}</ListItem>
+                <ListItem>{bp}</ListItem>
+              </List>
             ))}
           </div>
         </Bloco>

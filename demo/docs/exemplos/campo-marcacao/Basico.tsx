@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CampoMarcacao } from '../../../../src';
+import { CheckboxField } from '../../../../src';
 
 export default function Exemplo() {
   const [termos, setTermos] = useState(false);
@@ -8,11 +8,11 @@ export default function Exemplo() {
 
   return (
     <div className="demo-pilha-p">
-      <CampoMarcacao rotulo="Li e aceito os termos de uso" obrigatorio valor={termos} aoMudar={setTermos} />
-      <CampoMarcacao rotulo="Receber avisos por e-mail" dica="Pedidos, pagamentos e entregas." valor={avisos} aoMudar={setAvisos} />
+      <CheckboxField label="Li e aceito os termos de uso" required value={termos} onChange={setTermos} />
+      <CheckboxField label="Receber avisos por e-mail" tooltip="Pedidos, pagamentos e entregas." value={avisos} onChange={setAvisos} />
       {/* chave: liga/desliga com efeito imediato */}
-      <CampoMarcacao rotulo="Produto ativo no catálogo" aparencia="chave" valor={ativo} aoMudar={setAtivo} />
-      <CampoMarcacao rotulo="Desabilitado" valor disabled />
+      <CheckboxField label="Produto ativo no catálogo" appearance="switch" value={ativo} onChange={setAtivo} />
+      <CheckboxField label="Desabilitado" value disabled />
     </div>
   );
 }

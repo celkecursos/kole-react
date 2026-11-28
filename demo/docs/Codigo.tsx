@@ -1,4 +1,4 @@
-import { Botao, useToast } from '../../src';
+import { Button, useToast } from '../../src';
 
 /** Bloco de código com botão de copiar. */
 export function Codigo({ codigo, linguagem = 'tsx' }: { codigo: string; linguagem?: string }) {
@@ -6,16 +6,16 @@ export function Codigo({ codigo, linguagem = 'tsx' }: { codigo: string; linguage
   const copiar = async () => {
     try {
       await navigator.clipboard.writeText(codigo);
-      toast.ok('Código copiado');
+      toast.success('Código copiado');
     } catch {
-      toast.err('Não deu para copiar', 'Selecione o código e copie manualmente.');
+      toast.danger('Não deu para copiar', 'Selecione o código e copie manualmente.');
     }
   };
   return (
     <div className="doc-codigo">
       <div className="doc-codigo-barra">
         <span className="doc-codigo-ling">{linguagem}</span>
-        <Botao icone="copy" aparencia="texto" tamanho="pequeno" dica="Copiar código" aria-label="Copiar código" onClick={copiar} />
+        <Button icon="copy" appearance="text" size="small" tooltip="Copiar código" aria-label="Copiar código" onClick={copiar} />
       </div>
       <pre>
         <code>{codigo}</code>

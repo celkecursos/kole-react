@@ -1,5 +1,5 @@
 import { Component, useState, type ComponentType, type ReactNode } from 'react';
-import { Alerta, Botao } from '../../src';
+import { Alert, Button } from '../../src';
 import { Codigo } from './Codigo';
 import { useT } from '../i18n/useT';
 
@@ -14,7 +14,7 @@ class Isolar extends Component<{ children: ReactNode }, { erro: Error | null }> 
     return { erro };
   }
   render() {
-    return this.state.erro ? <Alerta severidade="err" titulo="O exemplo falhou" mensagem={this.state.erro.message} /> : this.props.children;
+    return this.state.erro ? <Alert severity="danger" title="O exemplo falhou" message={this.state.erro.message} /> : this.props.children;
   }
 }
 
@@ -33,7 +33,7 @@ export function Exemplo({ id, titulo, children }: { id: string; titulo: string; 
   const chave = `./exemplos/${id}.tsx`;
   const Componente = MODULOS[chave]?.default;
   const fonte = FONTES[chave];
-  if (!Componente || fonte === undefined) return <Alerta severidade="err" mensagem={t('docs.comum.textos.exemploNaoEncontradoChave', { chave })} />;
+  if (!Componente || fonte === undefined) return <Alert severity="danger" message={t('docs.comum.textos.exemploNaoEncontradoChave', { chave })} />;
 
   return (
     <section className="doc-exemplo" id={id.split('/').pop()?.toLowerCase()}>
@@ -46,11 +46,11 @@ export function Exemplo({ id, titulo, children }: { id: string; titulo: string; 
           </Isolar>
         </div>
         <div className="doc-exemplo-rodape">
-          <Botao
-            rotulo={verCodigo ? t('docs.comum.textos.ocultarCodigo') : t('docs.comum.textos.verCodigo')}
-            icone="code"
-            aparencia="texto"
-            tamanho="pequeno"
+          <Button
+            label={verCodigo ? t('docs.comum.textos.ocultarCodigo') : t('docs.comum.textos.verCodigo')}
+            icon="code"
+            appearance="text"
+            size="small"
             aria-expanded={verCodigo}
             onClick={() => setVerCodigo((v) => !v)}
           />

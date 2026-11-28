@@ -1,4 +1,4 @@
-import { Botao, GrupoBotoes, usePreferencias, type Densidade, type Tema } from '../../../src';
+import { Button, ButtonGroup, usePreferences, type Density, type Theme } from '../../../src';
 import { C, Codigo } from '../Codigo';
 import { PaginaGuia, Secao } from '../PaginaDoc';
 import { useT, type TradutorDemo } from '../../i18n/useT';
@@ -10,17 +10,17 @@ const CORES = (t: TradutorDemo['t']): { grupo: string; tokens: Token[] }[] => ([
     grupo: t('docs.tema.textos.marca'),
     tokens: [
       { nome: '--navy', uso: t('docs.tema.textos.marinhoDaSidebarE') },
-      { nome: '--acento', uso: t('docs.tema.textos.laranjaDeDestaqueItem') },
-      { nome: '--destaque-fg', uso: t('docs.tema.textos.laranjaComoTexto') },
+      { nome: '--brand', uso: t('docs.tema.textos.laranjaDeDestaqueItem') },
+      { nome: '--accent-fg', uso: t('docs.tema.textos.laranjaComoTexto') },
     ],
   },
   {
     grupo: t('docs.tema.textos.acao'),
     tokens: [
-      { nome: '--pri', uso: t('docs.tema.textos.botaoLinkFoco') },
-      { nome: '--pri-ink', uso: t('docs.tema.textos.hoverETextoSobre') },
-      { nome: '--pri-bg', uso: t('docs.tema.textos.fundoClaroDeAcao') },
-      { nome: '--pri-bd', uso: t('docs.tema.textos.bordaSobrePriBg') },
+      { nome: '--primary', uso: t('docs.tema.textos.botaoLinkFoco') },
+      { nome: '--primary-ink', uso: t('docs.tema.textos.hoverETextoSobre') },
+      { nome: '--primary-bg', uso: t('docs.tema.textos.fundoClaroDeAcao') },
+      { nome: '--primary-bd', uso: t('docs.tema.textos.bordaSobrePriBg') },
     ],
   },
   {
@@ -47,9 +47,9 @@ const CORES = (t: TradutorDemo['t']): { grupo: string; tokens: Token[] }[] => ([
   {
     grupo: t('docs.tema.textos.status'),
     tokens: [
-      { nome: '--ok-solid', uso: t('docs.tema.textos.sucesso') },
-      { nome: '--warn-solid', uso: t('docs.tema.textos.atencao') },
-      { nome: '--err-solid', uso: t('docs.tema.textos.erro') },
+      { nome: '--success-solid', uso: t('docs.tema.textos.sucesso') },
+      { nome: '--warning-solid', uso: t('docs.tema.textos.atencao') },
+      { nome: '--danger-solid', uso: t('docs.tema.textos.erro') },
       { nome: '--info-solid', uso: t('docs.tema.textos.informativo') },
     ],
   },
@@ -62,8 +62,8 @@ const MEDIDAS = (t: TradutorDemo['t']): Token[] => ([
   { nome: '--r-dialog', uso: t('docs.tema.textos.raioDeDialogo') },
   { nome: '--d-h', uso: t('docs.tema.textos.alturaDeControleMuda') },
   { nome: '--d-gap', uso: t('docs.tema.textos.espacoEntreCamposMuda') },
-  { nome: '--fs-corpo', uso: t('docs.tema.textos.corpoDeTexto') },
-  { nome: '--fs-titulo', uso: t('docs.tema.textos.tituloDePagina') },
+  { nome: '--fs-body', uso: t('docs.tema.textos.corpoDeTexto') },
+  { nome: '--fs-title', uso: t('docs.tema.textos.tituloDePagina') },
 ]);
 
 const TROCAR_MARCA = `/* no CSS do app: a ordem dos imports não importa (o kole fica em @layer kole) */
@@ -76,28 +76,28 @@ const TROCAR_MARCA = `/* no CSS do app: a ordem dos imports não importa (o kole
   --pri-ink: #5eead4;
 }`;
 
-const PREFERENCIAS = `import { usePreferencias } from '@celke/kole-react';
+const PREFERENCIAS = `import { usePreferences } from '@celke/kole-react';
 
 function BotaoTema() {
-  const { escuro, alternarTema } = usePreferencias();
-  return <Botao icone={escuro ? 'sun' : 'moon'} dica="Alternar tema" onClick={alternarTema} />;
+  const { dark, toggleTheme } = usePreferences();
+  return <Button icon={dark ? 'sun' : 'moon'} tooltip="Alternar theme" onClick={toggleTheme} />;
 }`;
 
-const TEMAS = (t: TradutorDemo['t']): { id: Tema; rotulo: string; icone: string }[] => ([
-  { id: 'claro', rotulo: t('docs.tema.textos.claro'), icone: 'sun' },
-  { id: 'escuro', rotulo: t('docs.tema.textos.escuro'), icone: 'moon' },
-  { id: 'sistema', rotulo: t('docs.tema.textos.sistema'), icone: 'settings' },
+const TEMAS = (t: TradutorDemo['t']): { id: Theme; rotulo: string; icone: string }[] => ([
+  { id: 'light', rotulo: t('docs.tema.textos.claro'), icone: 'sun' },
+  { id: 'dark', rotulo: t('docs.tema.textos.escuro'), icone: 'moon' },
+  { id: 'system', rotulo: t('docs.tema.textos.sistema'), icone: 'settings' },
 ]);
-const DENSIDADES = (t: TradutorDemo['t']): { id: Densidade; rotulo: string }[] => ([
-  { id: 'compacta', rotulo: t('docs.tema.textos.compacta') },
-  { id: 'confortavel', rotulo: t('docs.tema.textos.confortavel') },
-  { id: 'espacosa', rotulo: t('docs.tema.textos.espacosa') },
+const DENSIDADES = (t: TradutorDemo['t']): { id: Density; rotulo: string }[] => ([
+  { id: 'compact', rotulo: t('docs.tema.textos.compacta') },
+  { id: 'comfortable', rotulo: t('docs.tema.textos.confortavel') },
+  { id: 'spacious', rotulo: t('docs.tema.textos.espacosa') },
 ]);
 
 export function DocTema() {
   const { t } = useT();
   const { t: tx } = useT();
-  const { tema, densidade, definirTema, definirDensidade } = usePreferencias();
+  const { theme: tema, density: densidade, setTheme: definirTema, setDensity: definirDensidade } = usePreferences();
 
   return (
     <PaginaGuia
@@ -109,17 +109,17 @@ export function DocTema() {
         <div className="demo-linha">
           {/* o teste visual compara o tema "sistema" com a referência do escuro: o botão marcado é a única diferença */}
           <span data-visual-ignorar>
-            <GrupoBotoes rotulo={t('docs.tema.textos.tema')} aparencia="contorno" tamanho="pequeno">
+            <ButtonGroup label={t('docs.tema.textos.tema')} appearance="outline" size="small">
               {TEMAS(t).map((t) => (
-                <Botao key={t.id} rotulo={t.rotulo} icone={t.icone} pressionado={tema === t.id} onClick={() => definirTema(t.id)} />
+                <Button key={t.id} label={t.rotulo} icon={t.icone} pressed={tema === t.id} onClick={() => definirTema(t.id)} />
               ))}
-            </GrupoBotoes>
+            </ButtonGroup>
           </span>
-          <GrupoBotoes rotulo={t('docs.tema.textos.densidade')} aparencia="contorno" tamanho="pequeno">
+          <ButtonGroup label={t('docs.tema.textos.densidade')} appearance="outline" size="small">
             {DENSIDADES(t).map((d) => (
-              <Botao key={d.id} rotulo={d.rotulo} pressionado={densidade === d.id} onClick={() => definirDensidade(d.id)} />
+              <Button key={d.id} label={d.rotulo} pressed={densidade === d.id} onClick={() => definirDensidade(d.id)} />
             ))}
-          </GrupoBotoes>
+          </ButtonGroup>
         </div>
       </Secao>
 

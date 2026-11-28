@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="botaoFechar"
       icone="x"
-      componente="BotaoFechar"
+      componente="CloseButton"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.botaoFechar.textos.oRotuloPadraoFechar'))}</li>

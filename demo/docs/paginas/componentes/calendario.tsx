@@ -9,10 +9,10 @@ export default function Pagina() {
     <PaginaComponente
       pagina="calendario"
       icone="calendar"
-      componente="Calendario"
-      outros={['MiniCalendario']}
-      tipos={['EventoCalendario', 'PeriodoCalendario', 'MudancaEvento', 'RegraRepeticao', 'RascunhoCalendario', 'IntervaloHorario']}
-      importar={['type EventoCalendario', 'MiniCalendario', 'repetirEvento']}
+      componente="Calendar"
+      outros={['MiniCalendar']}
+      tipos={['CalendarEvent', 'CalendarPeriod', 'EventChange', 'RecurrenceRule', 'CalendarDraft', 'TimeRange']}
+      importar={['type CalendarEvent', 'MiniCalendar', 'expandRecurrence']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.calendario.textos.aomudarperiodoAvisaOPeriodo'))}</li>

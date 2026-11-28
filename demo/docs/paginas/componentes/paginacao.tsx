@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="paginacao"
       icone="chevrons-right"
-      componente="Paginacao"
+      componente="Pagination"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.paginacao.textos.aTabelaEA'))}</li>

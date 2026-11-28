@@ -1,18 +1,18 @@
-import { Botao, DestaqueSite } from '../../../../src';
+import { Button, HeroSection } from '../../../../src';
 
 export default function Exemplo() {
   return (
-    <DestaqueSite
-      sobretitulo="Gestão comercial"
-      titulo="Venda mais com menos planilha"
-      realce="menos planilha"
-      descricao="Pedidos, estoque e clientes num só lugar, do balcão ao celular."
+    <HeroSection
+      eyebrow="Gestão comercial"
+      title="Venda mais com menos planilha"
+      highlight="menos planilha"
+      description="Pedidos, estoque e clientes num só lugar, do balcão ao celular."
     >
       {/* children: as ações, abaixo da descrição */}
       <div className="demo-linha">
-        <Botao rotulo="Começar grátis" severidade="destaque" />
-        <Botao rotulo="Ver planos" aparencia="contorno" />
+        <Button label="Começar grátis" severity="accent" />
+        <Button label="Ver planos" appearance="outline" />
       </div>
-    </DestaqueSite>
+    </HeroSection>
   );
 }

@@ -1,11 +1,11 @@
-import { Placa } from '../../../../src';
+import { LicensePlate } from '../../../../src';
 
 export default function Exemplo() {
   return (
     <div className="demo-linha">
-      <Placa numero="BRA2E19" />
-      <Placa numero="RIO4A21" uf="RJ" />
-      <Placa numero="ABC1D23" uf="SP" />
+      <LicensePlate number="BRA2E19" />
+      <LicensePlate number="RIO4A21" uf="RJ" />
+      <LicensePlate number="ABC1D23" uf="SP" />
     </div>
   );
 }

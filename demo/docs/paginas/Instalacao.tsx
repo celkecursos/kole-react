@@ -1,4 +1,4 @@
-import { Alerta } from '../../../src';
+import { Alert } from '../../../src';
 import { useT } from '../../i18n/useT';
 import { rico } from '../../i18n/rico';
 import { Codigo } from '../Codigo';
@@ -6,35 +6,35 @@ import { PaginaGuia, Secao } from '../PaginaDoc';
 
 const USO = `// main.tsx
 import { createRoot } from 'react-dom/client';
-import '@celke/kole-react/estilos.css';
-import { ProvedorUi } from '@celke/kole-react';
+import '@celke/kole-react/styles.css';
+import { UiProvider } from '@celke/kole-react';
 import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(
-  <ProvedorUi>
+  <UiProvider>
     <App />
-  </ProvedorUi>,
+  </UiProvider>,
 );`;
 
 const PRIMEIRA_TELA = `// App.tsx
-import { Botao, CabecalhoPagina, Card, useToast } from '@celke/kole-react';
+import { Button, PageHeader, Card, useToast } from '@celke/kole-react';
 
 export function App() {
   const toast = useToast();
   return (
     <main style={{ padding: 24 }}>
-      <CabecalhoPagina titulo="Pedidos" icone="shopping-cart" />
-      <Card titulo="Primeiro passo">
-        <Botao rotulo="Funcionou?" onClick={() => toast.ok('Funcionou!')} />
+      <PageHeader title="Pedidos" icon="shopping-cart" />
+      <Card title="Primeiro step">
+        <Button label="Funcionou?" onClick={() => toast.success('Funcionou!')} />
       </Card>
     </main>
   );
 }`;
 
-const TEMA_HEAD = `import { scriptTemaInicial } from '@celke/kole-react';
+const TEMA_HEAD = `import { initialThemeScript } from '@celke/kole-react';
 
-// no <head> (SSR: Next.js, React Router em modo framework)
-<script dangerouslySetInnerHTML={{ __html: scriptTemaInicial({ temaInicial: 'sistema' }) }} />`;
+// no <head> (SSR: Next.js, React Router em mode framework)
+<script dangerouslySetInnerHTML={{ __html: initialThemeScript({ defaultTheme: 'system' }) }} />`;
 
 const TAILWIND = `/* app.css: a ordem das camadas vem antes do Tailwind */
 @layer theme, base, kole, components, utilities;
@@ -67,7 +67,7 @@ export function DocInstalacao() {
 
       <Secao id="tailwind" titulo={t('docs.instalacao.secoes.tailwind')}>
         <Codigo linguagem="css" codigo={TAILWIND} />
-        <Alerta severidade="warn" mensagem={t('docs.instalacao.textos.ordemTailwind')} />
+        <Alert severity="warning" message={t('docs.instalacao.textos.ordemTailwind')} />
       </Secao>
     </PaginaGuia>
   );

@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="avaliacao"
       icone="star"
-      componente="Avaliacao"
+      componente="Rating"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.avaliacao.textos.oRotuloEObrigatorio'))}</li>

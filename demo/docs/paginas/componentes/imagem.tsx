@@ -9,8 +9,8 @@ export default function Pagina() {
     <PaginaComponente
       pagina="imagem"
       icone="image"
-      componente="Imagem"
-      outros={['Figura']}
+      componente="Image"
+      outros={['Figure']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.imagem.textos.altEObrigatorioDescreva'))}</li>

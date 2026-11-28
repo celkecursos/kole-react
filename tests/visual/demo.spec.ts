@@ -1,22 +1,22 @@
 import { expect, test } from '@playwright/test';
-import type { ItemNav } from '../../src';
+import type { NavItem } from '../../src';
 import { NAV } from '../../demo/nav';
 import { divergenciasPtBR } from '../../demo/i18n/menu';
 
 /** Páginas da demo: todas as rotas do menu (demo/nav.ts), inclusive as dos submenus. */
-const rotasDe = (itens: ItemNav[]): string[] => itens.flatMap((i) => [...(i.rota ? [i.rota] : []), ...rotasDe(i.filhos ?? [])]);
-const ROTAS = NAV.flatMap((secao) => rotasDe(secao.itens));
+const rotasDe = (itens: NavItem[]): string[] => itens.flatMap((i) => [...(i.route ? [i.route] : []), ...rotasDe(i.children ?? [])]);
+const ROTAS = NAV.flatMap((secao) => rotasDe(secao.items));
 
 for (const rota of ROTAS) {
   test(`demo ${rota}`, async ({ page }, info) => {
     const tema = info.project.name;
     // a escolha salva vale nas duas versões comparadas (a referência pode ser de antes do tema "sistema")
-    await page.addInitScript((t) => localStorage.setItem('lp-preferencias', JSON.stringify({ tema: t, densidade: 'confortavel' })), tema);
+    await page.addInitScript((t) => localStorage.setItem('kl-preferences', JSON.stringify({ theme: ({ claro: 'light', escuro: 'dark', sistema: 'system' } as Record<string, string>)[t], density: 'comfortable' })), tema);
     // o seletor de idioma da topbar fica fora destas referências (o projeto `pt-BR`, em idioma.spec.ts, cobre o idioma);
     // escondido desde a primeira pintura, para a topbar medir o grupo da direita já sem ele
     await page.addInitScript(() => {
       const css = document.createElement('style');
-      css.textContent = '.lp-topbar .lp-idioma { display: none !important; }';
+      css.textContent = '.kl-topbar .kl-language { display: none !important; }';
       // "interactive" vem antes dos scripts de módulo (antes do React desenhar)
       document.addEventListener('readystatechange', () => document.readyState === 'interactive' && document.head.append(css));
     });

@@ -1,18 +1,18 @@
-import { Balao, Botao } from '../../../../src';
+import { Popover, Button } from '../../../../src';
 
 export default function Exemplo() {
   return (
     <div className="demo-linha">
-      <Balao titulo="Frete grátis" conteudo="Pedidos acima de R$ 300 em Curitiba e região metropolitana.">
-        <Botao rotulo="Sobre o frete" aparencia="contorno" />
-      </Balao>
-      <Balao aparencia="cabecalho" cor="destaque" posicao="baixo" titulo="Novidade" conteudo="Agora dá para exportar os pedidos em planilha.">
-        <Botao rotulo="Cabeçalho colorido" severidade="destaque" aparencia="contorno" />
-      </Balao>
+      <Popover title="Frete grátis" content="Pedidos acima de R$ 300 em Curitiba e região metropolitana.">
+        <Button label="Sobre o frete" appearance="outline" />
+      </Popover>
+      <Popover appearance="header" color="accent" position="bottom" title="Novidade" content="Agora dá para exportar os pedidos em planilha.">
+        <Button label="Cabeçalho colorido" severity="accent" appearance="outline" />
+      </Popover>
       {/* gatilho="passar": abre no hover e no foco, como uma dica rica */}
-      <Balao gatilho="passar" posicao="direita" conteudo="Abre no hover e no foco.">
-        <Botao rotulo="Passe o mouse" aparencia="texto" />
-      </Balao>
+      <Popover trigger="hover" position="right" content="Abre no hover e no foco.">
+        <Button label="Passe o mouse" appearance="text" />
+      </Popover>
     </div>
   );
 }

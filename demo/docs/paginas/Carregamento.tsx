@@ -1,4 +1,4 @@
-import { Tabela } from '../../../src';
+import { Table } from '../../../src';
 import { Exemplo } from '../Exemplo';
 import { PaginaGuia, Secao } from '../PaginaDoc';
 import { useT, type TradutorDemo } from '../../i18n/useT';
@@ -25,13 +25,13 @@ export function DocCarregamento() {
       icone="loader-circle"
     >
       <Secao id="qual-usar" titulo={t('docs.carregamento.secoes.qualUsar')}>
-        <Tabela
-          rotulo={t('docs.carregamento.textos.qualLoadingUsarEm')}
-          registros={QUAL_USAR(t)}
-          colunas={[
-            { campo: 'situacao', rotulo: t('docs.carregamento.textos.situacao'), destaque: true },
-            { campo: 'usar', rotulo: t('docs.carregamento.textos.use') },
-            { campo: 'porque', rotulo: t('docs.carregamento.textos.porQue') },
+        <Table
+          label={t('docs.carregamento.textos.qualLoadingUsarEm')}
+          rows={QUAL_USAR(t)}
+          columns={[
+            { field: 'situacao', label: t('docs.carregamento.textos.situacao'), featured: true },
+            { field: 'usar', label: t('docs.carregamento.textos.use') },
+            { field: 'porque', label: t('docs.carregamento.textos.porQue') },
           ]}
         />
         <p className="doc-p">{t('docs.carregamento.textos.regraGeralPrefiraO')}</p>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CampoTexto } from '../../../../src';
+import { TextField } from '../../../../src';
 
 export default function Exemplo() {
   const [cpf, setCpf] = useState('');
@@ -8,8 +8,8 @@ export default function Exemplo() {
   return (
     <div className="demo-grade-2">
       {/* `0` = dígito · `A` = letra · `S` = letra ou dígito */}
-      <CampoTexto rotulo="CPF" mascara="000.000.000-00" valor={cpf} aoMudar={setCpf} inputMode="numeric" />
-      <CampoTexto rotulo="Placa" mascara="AAA-0S00" maiuscula valor={placa} aoMudar={setPlaca} />
+      <TextField label="CPF" mask="000.000.000-00" value={cpf} onChange={setCpf} inputMode="numeric" />
+      <TextField label="Placa" mask="AAA-0S00" uppercase value={placa} onChange={setPlaca} />
     </div>
   );
 }

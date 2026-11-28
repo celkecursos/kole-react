@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Avaliacao, useToast } from '../../../../src';
+import { Rating, useToast } from '../../../../src';
 
 export default function Exemplo() {
   const toast = useToast();
@@ -10,10 +10,10 @@ export default function Exemplo() {
     new Promise<void>((ok) =>
       setTimeout(() => {
         setNota(v);
-        toast.ok('Nota enviada', `${v} de 5`);
+        toast.success('Nota enviada', `${v} de 5`);
         ok();
       }, 1200),
     );
 
-  return <Avaliacao rotulo="Avalie o atendimento" valor={nota} aoMudar={salvar} textoOcupado="Enviando sua nota..." />;
+  return <Rating label="Avalie o atendimento" value={nota} onChange={salvar} busyText="Enviando sua nota..." />;
 }

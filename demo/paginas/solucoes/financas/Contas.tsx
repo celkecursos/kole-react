@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { Botao, Card, Indicador, Indicadores, Minigrafico, Progresso, Valor, formatarMoeda, formatarPercentual, somarMoeda, useToast } from '../../../../src';
+import { Button, Card, Stat, StatGroup, Sparkline, Progress, Money, formatCurrency, formatPercent, sumCurrency, useToast } from '../../../../src';
 import { dia, hoje, type Conta } from './dados';
 import { CabecalhoFinancas, IconeConta, TIPO_CONTA, dataBr, useEditorLancamento, useMoeda } from './comum';
 import { acoes, contasDo, doEspaco, saldoConta, useFinancas } from './estado';
@@ -43,13 +43,13 @@ export function Contas({ navegar }: { navegar: (r: string) => void }) {
   const abrir = useEditorLancamento();
   const todos = doEspaco(lancamentos, espaco);
   const contas = contasDo(espaco);
-  const bancarias = contas.filter((c) => c.tipo !== 'cartao');
-  const cartoes = contas.filter((c) => c.tipo === 'cartao');
+  const bancarias = contas.filter((c) => c.tipo !== 'card');
+  const cartoes = contas.filter((c) => c.tipo === 'card');
   const saldos = new Map(contas.map((c) => [c.id, saldoConta(c, todos)]));
-  const disponivel = somarMoeda(bancarias.filter((c) => c.tipo !== 'investimento').map((c) => saldos.get(c.id)!));
-  const investido = somarMoeda(bancarias.filter((c) => c.tipo === 'investimento').map((c) => saldos.get(c.id)!));
-  const faturas = somarMoeda(cartoes.map((c) => Math.max(0, -saldos.get(c.id)!)));
-  const limite = somarMoeda(cartoes.map((c) => c.limite ?? 0));
+  const disponivel = sumCurrency(bancarias.filter((c) => c.tipo !== 'investimento').map((c) => saldos.get(c.id)!));
+  const investido = sumCurrency(bancarias.filter((c) => c.tipo === 'investimento').map((c) => saldos.get(c.id)!));
+  const faturas = sumCurrency(cartoes.map((c) => Math.max(0, -saldos.get(c.id)!)));
+  const limite = sumCurrency(cartoes.map((c) => c.limite ?? 0));
   const titular = espaco === 'empresa' ? 'ESTÚDIO AURORA' : 'GABRIELLY R. SILVA';
 
   const extrato = (c: Conta) => {
@@ -63,15 +63,15 @@ export function Contas({ navegar }: { navegar: (r: string) => void }) {
         titulo={t('paginas.finContas.titulo')}
         icone="landmark"
         semPeriodo
-        acoes={<Botao rotulo={t('paginas.finContas.textos.novaConta')} icone="plus" onClick={() => toast.info(t('paginas.finContas.textos.novaConta'), t('paginas.finContas.textos.aquiEntrariaOCadastro'))} />}
+        acoes={<Button label={t('paginas.finContas.textos.novaConta')} icon="plus" onClick={() => toast.info(t('paginas.finContas.textos.novaConta'), t('paginas.finContas.textos.aquiEntrariaOCadastro'))} />}
       />
 
-      <Indicadores>
-        <Indicador rotulo={t('paginas.finContas.textos.disponivel')} icone="wallet" cor="var(--graf-1)" valor={moeda(disponivel)} descricao={t('paginas.finContas.textos.contasPoupancaEDinheiro')} />
-        <Indicador rotulo={t('paginas.finContas.textos.investido')} icone="trending-up" cor="var(--graf-3)" valor={moeda(investido)} descricao={t('paginas.finContas.textos.aplicacoesComLiquidez')} />
-        <Indicador rotulo={t('paginas.finContas.textos.faturasAbertas')} icone="credit-card" cor="var(--warn-solid)" valor={moeda(faturas)} descricao={`${cartoes.length} ${cartoes.length === 1 ? tc('cartão') : tc('cartões')}`} />
-        <Indicador rotulo={t('paginas.finContas.textos.limiteDisponivel')} icone="shield-check" cor="var(--ok-solid)" valor={moeda(Math.max(0, limite - faturas))} descricao={t('paginas.finContas.textos.deValor', { valor: moeda(limite, { centavos: false }) })} />
-      </Indicadores>
+      <StatGroup>
+        <Stat label={t('paginas.finContas.textos.disponivel')} icon="wallet" color="var(--chart-1)" value={moeda(disponivel)} description={t('paginas.finContas.textos.contasPoupancaEDinheiro')} />
+        <Stat label={t('paginas.finContas.textos.investido')} icon="trending-up" color="var(--chart-3)" value={moeda(investido)} description={t('paginas.finContas.textos.aplicacoesComLiquidez')} />
+        <Stat label={t('paginas.finContas.textos.faturasAbertas')} icon="credit-card" color="var(--warning-solid)" value={moeda(faturas)} description={`${cartoes.length} ${cartoes.length === 1 ? tc('cartão') : tc('cartões')}`} />
+        <Stat label={t('paginas.finContas.textos.limiteDisponivel')} icon="shield-check" color="var(--success-solid)" value={moeda(Math.max(0, limite - faturas))} description={t('paginas.finContas.textos.deValor', { valor: moeda(limite, { cents: false }) })} />
+      </StatGroup>
 
       <h2 className="fin-titulo-secao">{t('paginas.finContas.textos.contas')}</h2>
       <div className="fin-grade fin-grade--contas">
@@ -91,17 +91,17 @@ export function Contas({ navegar }: { navegar: (r: string) => void }) {
                   </small>
                 </div>
               </div>
-              <Valor valor={saldo} tamanho="destaque" colorir={saldo < 0} />
-              <small className="fin-conta-var">{formatarPercentual(mes, { sinal: true , idioma })}{t('paginas.finContas.textos.em30Dias')}</small>
-              <Minigrafico valores={serie} className="fin-conta-mini" />
+              <Money value={saldo} size="accent" colorize={saldo < 0} />
+              <small className="fin-conta-var">{formatPercent(mes, { sign: true , language: idioma })}{t('paginas.finContas.textos.em30Dias')}</small>
+              <Sparkline values={serie} className="fin-conta-mini" />
               <div className="fin-conta-acoes">
-                <Botao rotulo={t('paginas.finContas.textos.extrato')} icone="list" tamanho="pequeno" aparencia="contorno" severidade="secundario" onClick={() => extrato(c)} />
-                <Botao
-                  rotulo={t('paginas.finContas.textos.transferir')}
-                  icone="arrow-left-right"
-                  tamanho="pequeno"
-                  aparencia="texto"
-                  severidade="secundario"
+                <Button label={t('paginas.finContas.textos.extrato')} icon="list" size="small" appearance="outline" severity="secondary" onClick={() => extrato(c)} />
+                <Button
+                  label={t('paginas.finContas.textos.transferir')}
+                  icon="arrow-left-right"
+                  size="small"
+                  appearance="text"
+                  severity="secondary"
                   onClick={() => abrir('transferencia', { conta: c.id, pago: true, descricao: t('paginas.finContas.textos.transferencia') })}
                 />
               </div>
@@ -120,18 +120,18 @@ export function Contas({ navegar }: { navegar: (r: string) => void }) {
             <Card key={c.id} className="fin-cartao-card">
               <CartaoCredito conta={c} titular={titular} />
               <div className="fin-cartao-info">
-                <div>{rico(t('paginas.finContas.textos.faturaAtual'))}<Valor valor={fatura} tamanho="destaque" />
+                <div>{rico(t('paginas.finContas.textos.faturaAtual'))}<Money value={fatura} size="accent" />
                 </div>
-                <Progresso
-                  valor={Math.min(100, usado * 100)}
-                  altura="sm"
-                  cor={usado > 0.9 ? 'err' : usado > 0.7 ? 'warn' : 'pri'}
-                  rotulo={t('paginas.finContas.textos.limiteUsadoValor', { valor: formatarPercentual(usado * 100, { casas: 0 , idioma }) })}
+                <Progress
+                  value={Math.min(100, usado * 100)}
+                  height="sm"
+                  color={usado > 0.9 ? 'danger' : usado > 0.7 ? 'warning' : 'primary'}
+                  label={t('paginas.finContas.textos.limiteUsadoValor', { valor: formatPercent(usado * 100, { decimals: 0 , language: idioma }) })}
                 />
                 <div className="fin-cartao-limite">
-                  <span>{t('paginas.finContas.textos.usado')}<Valor valor={fatura} />
+                  <span>{t('paginas.finContas.textos.usado')}<Money value={fatura} />
                   </span>
-                  <span>{t('paginas.finContas.textos.limite')}<Valor valor={c.limite ?? 0} centavos={false} />
+                  <span>{t('paginas.finContas.textos.limite')}<Money value={c.limite ?? 0} cents={false} />
                   </span>
                 </div>
                 <dl className="fin-cartao-datas">
@@ -146,25 +146,25 @@ export function Contas({ navegar }: { navegar: (r: string) => void }) {
                 </dl>
                 <div className="fin-conta-acoes">
                   {pendente ? (
-                    <Botao
-                      rotulo={t('paginas.finContas.textos.pagarFaturaDeValor', { valor: moeda(pendente.valor) })}
-                      icone="check"
-                      tamanho="pequeno"
+                    <Button
+                      label={t('paginas.finContas.textos.pagarFaturaDeValor', { valor: moeda(pendente.value) })}
+                      icon="check"
+                      size="small"
                       onClick={() => {
                         acoes.marcarPago([pendente.id]);
-                        toast.ok(t('paginas.finContas.textos.faturaPaga'), `${tc(c.nome)} · ${formatarMoeda(pendente.valor, { idioma })}`);
+                        toast.success(t('paginas.finContas.textos.faturaPaga'), `${tc(c.nome)} · ${formatCurrency(pendente.value, { language: idioma })}`);
                       }}
                     />
                   ) : (
-                    <Botao
-                      rotulo={t('paginas.finContas.textos.pagarFatura')}
-                      icone="check"
-                      tamanho="pequeno"
+                    <Button
+                      label={t('paginas.finContas.textos.pagarFatura')}
+                      icon="check"
+                      size="small"
                       disabled={fatura === 0}
-                      onClick={() => abrir('transferencia', { conta: bancarias[0].id, contaDestino: c.id, valor: fatura, pago: true, descricao: t('paginas.finContas.textos.faturaNome', { nome: c.nome }) })}
+                      onClick={() => abrir('transferencia', { conta: bancarias[0].id, contaDestino: c.id, value: fatura, pago: true, descricao: t('paginas.finContas.textos.faturaNome', { nome: c.nome }) })}
                     />
                   )}
-                  <Botao rotulo={t('paginas.finContas.textos.compras')} icone="list" tamanho="pequeno" aparencia="contorno" severidade="secundario" onClick={() => extrato(c)} />
+                  <Button label={t('paginas.finContas.textos.compras')} icon="list" size="small" appearance="outline" severity="secondary" onClick={() => extrato(c)} />
                 </div>
               </div>
             </Card>

@@ -1,23 +1,23 @@
-import { BotaoOcultarValores, ProvedorValores, Valor } from '../../../../src';
+import { HideAmountsButton, AmountsProvider, Money } from '../../../../src';
 
 export default function Exemplo() {
   return (
     // tudo dentro do provedor obedece ao olho
-    <ProvedorValores>
+    <AmountsProvider>
       <div className="demo-pilha">
         <div className="demo-linha">
-          <Valor valor={48110.91} tamanho="destaque" />
-          <BotaoOcultarValores />
+          <Money value={48110.91} size="accent" />
+          <HideAmountsButton />
         </div>
         <div className="demo-linha">
-          <Valor valor={8900} tipo="receita" forte />
-          <Valor valor={2200} tipo="despesa" forte />
-          <Valor valor={800} tipo="neutro" />
-          <Valor valor={-312.4} colorir />
-          <Valor valor={1250000} compacto />
-          <Valor valor={189} riscado />
+          <Money value={8900} type="income" strong />
+          <Money value={2200} type="expense" strong />
+          <Money value={800} type="neutral" />
+          <Money value={-312.4} colorize />
+          <Money value={1250000} compact />
+          <Money value={189} strikethrough />
         </div>
       </div>
-    </ProvedorValores>
+    </AmountsProvider>
   );
 }

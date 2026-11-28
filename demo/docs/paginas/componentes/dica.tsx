@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="dica"
       icone="circle-question-mark"
-      componente="Dica"
+      componente="Tooltip"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.dica.textos.envolvaUmUnicoElemento'))}</li>

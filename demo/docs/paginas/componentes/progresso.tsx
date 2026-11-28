@@ -9,8 +9,8 @@ export default function Pagina() {
     <PaginaComponente
       pagina="progresso"
       icone="chart-column"
-      componente="Progresso"
-      importar={['type SegmentoProgresso']}
+      componente="Progress"
+      importar={['type ProgressSegment']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.progresso.textos.passeSempreRotuloE'))}</li>

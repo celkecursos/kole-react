@@ -1,28 +1,28 @@
 import { useState } from 'react';
 import {
-  AcaoLinha,
-  Botao,
-  CampoCep,
-  CampoCpfCnpj,
-  CampoData,
-  CampoEmail,
-  CampoHora,
-  CampoInteiro,
-  CampoMarcacao,
-  CampoMoeda,
-  CampoSelect,
-  CampoTelefone,
-  CampoTextarea,
-  CampoTexto,
-  CampoTipoPessoa,
-  CampoUf,
-  Escolha,
+  RowAction,
+  Button,
+  CepField,
+  CpfCnpjField,
+  DateField,
+  EmailField,
+  TimeField,
+  IntegerField,
+  CheckboxField,
+  CurrencyField,
+  SelectField,
+  PhoneField,
+  TextareaField,
+  TextField,
+  PersonTypeField,
+  StateField,
+  ChoiceGroup,
   Form,
-  FormSecao,
-  Tabela,
+  FormSection,
+  Table,
   isCpfCnpj,
   useToast,
-  type ItemMenuForm,
+  type FormMenuItem,
 } from '../../src';
 import type { ChaveTexto } from '../i18n/tipos';
 import { useT, type TradutorDemo } from '../i18n/useT';
@@ -32,9 +32,9 @@ const BRL = numeroNoIdioma({ style: 'currency', currency: 'BRL' });
 
 // Cada item do menu é um formulário próprio, com rota e botão Salvar independentes.
 const FORMULARIOS = [
-  { id: 'cliente', rota: '/pedidos/novo', rotulo: 'Cliente e entrega', icone: 'user' },
-  { id: 'itens', rota: '/pedidos/novo/itens', rotulo: 'Itens e valores', icone: 'shopping-cart' },
-  { id: 'pagamento', rota: '/pedidos/novo/pagamento', rotulo: 'Pagamento e prazos', icone: 'wallet' },
+  { id: 'cliente', rota: '/pedidos/novo', label: 'Cliente e entrega', icone: 'user' },
+  { id: 'itens', rota: '/pedidos/novo/itens', label: 'Itens e valores', icone: 'shopping-cart' },
+  { id: 'pagamento', rota: '/pedidos/novo/pagamento', label: 'Pagamento e prazos', icone: 'wallet' },
 ] as const;
 
 type IdFormulario = (typeof FORMULARIOS)[number]['id'];
@@ -46,12 +46,12 @@ const ROTULO_FORMULARIO: Record<IdFormulario, ChaveTexto> = {
 };
 
 const PRODUTOS = (t: TradutorDemo['t']) => ([
-  { valor: 'arroz', rotulo: t('paginas.novoPedido.textos.arrozTipo15'), preco: 27.9 },
-  { valor: 'feijao', rotulo: t('paginas.novoPedido.textos.feijaoCarioca1Kg'), preco: 8.49 },
-  { valor: 'cafe', rotulo: t('paginas.novoPedido.textos.cafeTorrado500G'), preco: 18.9 },
-  { valor: 'detergente', rotulo: t('paginas.novoPedido.textos.detergenteNeutro500Ml'), preco: 2.79 },
-  { valor: 'papel', rotulo: t('paginas.novoPedido.textos.papelA4Resma500'), preco: 32.5 },
-  { valor: 'caneta', rotulo: t('paginas.novoPedido.textos.canetaEsferograficaCx50'), preco: 44.0 },
+  { value: 'arroz', label: t('paginas.novoPedido.textos.arrozTipo15'), preco: 27.9 },
+  { value: 'feijao', label: t('paginas.novoPedido.textos.feijaoCarioca1Kg'), preco: 8.49 },
+  { value: 'cafe', label: t('paginas.novoPedido.textos.cafeTorrado500G'), preco: 18.9 },
+  { value: 'detergente', label: t('paginas.novoPedido.textos.detergenteNeutro500Ml'), preco: 2.79 },
+  { value: 'papel', label: t('paginas.novoPedido.textos.papelA4Resma500'), preco: 32.5 },
+  { value: 'caneta', label: t('paginas.novoPedido.textos.canetaEsferograficaCx50'), preco: 44.0 },
 ]);
 
 interface ItemPedido {
@@ -118,34 +118,34 @@ export function PaginaCadastro({ rota, navegar }: { rota: string; navegar: (r: s
   const pendencias = pendenciasPorForm[atual];
   const erro = (k: keyof typeof erros) => (tentou ? erros[k] : undefined);
 
-  const menu: ItemMenuForm[] = FORMULARIOS.map((x) => ({
+  const menu: FormMenuItem[] = FORMULARIOS.map((x) => ({
     id: x.id,
-    rotulo: t(ROTULO_FORMULARIO[x.id]),
-    icone: x.icone,
+    label: t(ROTULO_FORMULARIO[x.id]),
+    icon: x.icone,
     href: `#${x.rota}`,
-    pendencias: tentou ? pendenciasPorForm[x.id] : undefined,
+    pendingCount: tentou ? pendenciasPorForm[x.id] : undefined,
   }));
 
   const adicionarItem = () => {
-    const p = PRODUTOS(t).find((x) => x.valor === f.produto);
+    const p = PRODUTOS(t).find((x) => x.value === f.produto);
     if (!p || !f.quantidade) {
-      toast.warn(t('paginas.novoPedido.textos.escolhaOProdutoE'));
+      toast.warning(t('paginas.novoPedido.textos.escolhaOProdutoE'));
       return;
     }
-    setItens((l) => [...l, { id: Date.now(), produto: p.rotulo, quantidade: f.quantidade!, preco: f.preco ?? p.preco }]);
+    setItens((l) => [...l, { id: Date.now(), produto: p.label, quantidade: f.quantidade!, preco: f.preco ?? p.preco }]);
     setF((x) => ({ ...x, produto: null, quantidade: 1, preco: null }));
   };
 
   const salvar = () => {
     setTentou(true);
     if (pendencias) {
-      toast.warn(t('paginas.novoPedido.textos.haCamposACorrigir'), t('paginas.novoPedido.textos.pendenciasCampoSA', { pendencias }));
+      toast.warning(t('paginas.novoPedido.textos.haCamposACorrigir'), t('paginas.novoPedido.textos.pendenciasCampoSA', { pendencias }));
       return;
     }
     setSalvando(true);
     setTimeout(() => {
       setSalvando(false);
-      toast.ok(t('paginas.novoPedido.textos.rotuloSalvo', { rotulo: t(ROTULO_FORMULARIO[atual]) }), f.cliente || undefined);
+      toast.success(t('paginas.novoPedido.textos.rotuloSalvo', { rotulo: t(ROTULO_FORMULARIO[atual]) }), f.cliente || undefined);
     }, 1000);
   };
 
@@ -153,134 +153,134 @@ export function PaginaCadastro({ rota, navegar }: { rota: string; navegar: (r: s
 
   return (
     <Form
-      titulo={t('paginas.novoPedido.titulo')}
-      icone="shopping-cart"
-      trilha={[{ rotulo: t(ROTULO_FORMULARIO[atual]) }]}
-      aoSalvar={salvar}
-      aoCancelar={() => navegar('/pedidos')}
-      salvando={salvando}
-      pendencias={tentou ? pendencias : undefined}
+      title={t('paginas.novoPedido.titulo')}
+      icon="shopping-cart"
+      breadcrumb={[{ label: t(ROTULO_FORMULARIO[atual]) }]}
+      onSave={salvar}
+      onCancel={() => navegar('/pedidos')}
+      saving={salvando}
+      pendingCount={tentou ? pendencias : undefined}
       menu={menu}
-      menuTitulo={t('paginas.novoPedido.textos.cadastroDoPedido')}
-      menuAtivo={atual}
+      menuTitle={t('paginas.novoPedido.textos.cadastroDoPedido')}
+      activeMenu={atual}
     >
       {atual === 'cliente' && (
         <>
-          <FormSecao legenda={t('paginas.novoPedido.secoes.cliente')} icone="user">
-            <CampoTipoPessoa rotulo={t('paginas.novoPedido.textos.tipoDePessoa')} valor={f.tipoPessoa} aoMudar={mudar('tipoPessoa')} />
-            <CampoCpfCnpj rotulo={juridica ? t('paginas.novoPedido.textos.cnpj') : t('paginas.novoPedido.textos.cpf')} obrigatorio valor={f.documento} aoMudar={mudar('documento')} erro={erro('documento')} />
-            <CampoTexto
-              className="lp-col-2"
-              rotulo={juridica ? t('paginas.novoPedido.textos.razaoSocial') : t('paginas.novoPedido.textos.nomeCompleto')}
-              obrigatorio
-              valor={f.cliente}
-              aoMudar={mudar('cliente')}
-              erro={erro('cliente')}
+          <FormSection legend={t('paginas.novoPedido.secoes.cliente')} icon="user">
+            <PersonTypeField label={t('paginas.novoPedido.textos.tipoDePessoa')} value={f.tipoPessoa} onChange={mudar('tipoPessoa')} />
+            <CpfCnpjField label={juridica ? t('paginas.novoPedido.textos.cnpj') : t('paginas.novoPedido.textos.cpf')} required value={f.documento} onChange={mudar('documento')} error={erro('documento')} />
+            <TextField
+              className="kl-col-2"
+              label={juridica ? t('paginas.novoPedido.textos.razaoSocial') : t('paginas.novoPedido.textos.nomeCompleto')}
+              required
+              value={f.cliente}
+              onChange={mudar('cliente')}
+              error={erro('cliente')}
             />
-            <CampoEmail className="lp-col-2" rotulo={t('paginas.novoPedido.textos.eMail')} valor={f.email} aoMudar={mudar('email')} dica={t('paginas.novoPedido.textos.recebeAConfirmacaoDo')} />
-            <CampoTelefone className="lp-col-2" rotulo={t('paginas.novoPedido.textos.telefone')} valor={f.telefone} aoMudar={mudar('telefone')} />
-          </FormSecao>
+            <EmailField className="kl-col-2" label={t('paginas.novoPedido.textos.eMail')} value={f.email} onChange={mudar('email')} tooltip={t('paginas.novoPedido.textos.recebeAConfirmacaoDo')} />
+            <PhoneField className="kl-col-2" label={t('paginas.novoPedido.textos.telefone')} value={f.telefone} onChange={mudar('telefone')} />
+          </FormSection>
 
-          <FormSecao legenda={t('paginas.novoPedido.secoes.enderecoEntrega')} icone="map-pin">
-            <CampoCep rotulo={t('paginas.novoPedido.textos.cep')} valor={f.cep} aoMudar={mudar('cep')} />
-            <CampoUf rotulo={t('paginas.novoPedido.textos.uf')} valor={f.uf} aoMudar={mudar('uf')} />
-            <CampoTexto className="lp-col-2" rotulo={t('paginas.novoPedido.textos.cidade')} valor={f.cidade} aoMudar={mudar('cidade')} />
-            <CampoTexto className="lp-col-2" rotulo={t('paginas.novoPedido.textos.logradouro')} valor={f.logradouro} aoMudar={mudar('logradouro')} />
-            <CampoTexto rotulo={t('paginas.novoPedido.textos.numero')} valor={f.numero} aoMudar={mudar('numero')} />
-            <CampoTexto rotulo={t('paginas.novoPedido.textos.complemento')} valor={f.complemento} aoMudar={mudar('complemento')} />
-            <CampoTexto className="lp-col-2" rotulo={t('paginas.novoPedido.textos.bairro')} valor={f.bairro} aoMudar={mudar('bairro')} />
-          </FormSecao>
+          <FormSection legend={t('paginas.novoPedido.secoes.enderecoEntrega')} icon="map-pin">
+            <CepField label={t('paginas.novoPedido.textos.cep')} value={f.cep} onChange={mudar('cep')} />
+            <StateField label={t('paginas.novoPedido.textos.uf')} value={f.uf} onChange={mudar('uf')} />
+            <TextField className="kl-col-2" label={t('paginas.novoPedido.textos.cidade')} value={f.cidade} onChange={mudar('cidade')} />
+            <TextField className="kl-col-2" label={t('paginas.novoPedido.textos.logradouro')} value={f.logradouro} onChange={mudar('logradouro')} />
+            <TextField label={t('paginas.novoPedido.textos.numero')} value={f.numero} onChange={mudar('numero')} />
+            <TextField label={t('paginas.novoPedido.textos.complemento')} value={f.complemento} onChange={mudar('complemento')} />
+            <TextField className="kl-col-2" label={t('paginas.novoPedido.textos.bairro')} value={f.bairro} onChange={mudar('bairro')} />
+          </FormSection>
         </>
       )}
 
       {atual === 'itens' && (
         <>
-          <FormSecao
-            legenda={t('paginas.novoPedido.secoes.itens')}
-            icone="list"
-            acoes={<Botao rotulo={t('paginas.novoPedido.textos.adicionarItem')} icone="plus" severidade="secundario" aparencia="contorno" onClick={adicionarItem} />}
+          <FormSection
+            legend={t('paginas.novoPedido.secoes.itens')}
+            icon="list"
+            actions={<Button label={t('paginas.novoPedido.textos.adicionarItem')} icon="plus" severity="secondary" appearance="outline" onClick={adicionarItem} />}
           >
-            <CampoSelect
-              className="lp-col-2"
-              rotulo={t('paginas.novoPedido.textos.produto')}
-              comBusca
-              opcoes={PRODUTOS(t)}
-              valor={f.produto}
-              aoMudar={(produto) => setF((x) => ({ ...x, produto, preco: PRODUTOS(t).find((p) => p.valor === produto)?.preco ?? null }))}
+            <SelectField
+              className="kl-col-2"
+              label={t('paginas.novoPedido.textos.produto')}
+              withSearch
+              options={PRODUTOS(t)}
+              value={f.produto}
+              onChange={(produto) => setF((x) => ({ ...x, produto, preco: PRODUTOS(t).find((p) => p.value === produto)?.preco ?? null }))}
             />
-            <CampoInteiro rotulo={t('paginas.novoPedido.textos.quantidade')} valor={f.quantidade} aoMudar={mudar('quantidade')} />
-            <CampoMoeda rotulo={t('paginas.novoPedido.textos.precoUnitario')} valor={f.preco} aoMudar={mudar('preco')} dica={t('paginas.novoPedido.textos.precoDeTabelaPode')} />
-            <div className="lp-col-full">
-              <Tabela<ItemPedido>
-                rotulo={t('paginas.novoPedido.textos.itensDoPedido')}
-                registros={itens}
-                erro={erro('itens')}
-                vazioTitulo={t('paginas.novoPedido.textos.nenhumItemNoPedido')}
-                vazioDescricao={t('paginas.novoPedido.textos.escolhaUmProdutoAcima')}
-                acoes={(i) => <AcaoLinha icone="trash-2" rotulo={t('paginas.novoPedido.textos.removerItem')} severidade="err" onClick={() => setItens((l) => l.filter((x) => x.id !== i.id))} />}
-                colunas={[
-                  { campo: 'produto', rotulo: t('paginas.novoPedido.textos.produto'), destaque: true },
-                  { campo: 'quantidade', rotulo: t('paginas.novoPedido.textos.qtd'), alinhamento: 'direita', largura: '5rem' },
-                  { campo: 'preco', rotulo: t('paginas.novoPedido.textos.precoUnit'), alinhamento: 'direita', formato: (v) => BRL.format(v as number) },
-                  { campo: 'id', rotulo: t('paginas.novoPedido.textos.subtotal'), alinhamento: 'direita', render: (i) => BRL.format(i.quantidade * i.preco) },
+            <IntegerField label={t('paginas.novoPedido.textos.quantidade')} value={f.quantidade} onChange={mudar('quantidade')} />
+            <CurrencyField label={t('paginas.novoPedido.textos.precoUnitario')} value={f.preco} onChange={mudar('preco')} tooltip={t('paginas.novoPedido.textos.precoDeTabelaPode')} />
+            <div className="kl-col-full">
+              <Table<ItemPedido>
+                label={t('paginas.novoPedido.textos.itensDoPedido')}
+                rows={itens}
+                error={erro('itens')}
+                emptyTitle={t('paginas.novoPedido.textos.nenhumItemNoPedido')}
+                emptyDescription={t('paginas.novoPedido.textos.escolhaUmProdutoAcima')}
+                actions={(i) => <RowAction icon="trash-2" label={t('paginas.novoPedido.textos.removerItem')} severity="danger" onClick={() => setItens((l) => l.filter((x) => x.id !== i.id))} />}
+                columns={[
+                  { field: 'produto', label: t('paginas.novoPedido.textos.produto'), featured: true },
+                  { field: 'quantidade', label: t('paginas.novoPedido.textos.qtd'), align: 'right', width: '5rem' },
+                  { field: 'preco', label: t('paginas.novoPedido.textos.precoUnit'), align: 'right', format: (v) => BRL.format(v as number) },
+                  { field: 'id', label: t('paginas.novoPedido.textos.subtotal'), align: 'right', render: (i) => BRL.format(i.quantidade * i.preco) },
                 ]}
               />
             </div>
-          </FormSecao>
+          </FormSection>
 
-          <FormSecao legenda={t('paginas.novoPedido.secoes.valores')} icone="calculator">
-            <CampoMoeda rotulo={t('paginas.novoPedido.textos.subtotal')} valor={subtotal} disabled dica={t('paginas.novoPedido.textos.nItemNs', { n: itens.length })} />
-            <CampoMoeda rotulo={t('paginas.novoPedido.textos.desconto')} valor={f.desconto} aoMudar={mudar('desconto')} />
-            <CampoMoeda rotulo={t('paginas.novoPedido.textos.frete')} valor={f.frete} aoMudar={mudar('frete')} />
-            <CampoMoeda rotulo={t('paginas.novoPedido.textos.totalDoPedido')} valor={total} disabled dica={t('paginas.novoPedido.textos.subtotalDescontoFrete')} />
-          </FormSecao>
+          <FormSection legend={t('paginas.novoPedido.secoes.valores')} icon="calculator">
+            <CurrencyField label={t('paginas.novoPedido.textos.subtotal')} value={subtotal} disabled tooltip={t('paginas.novoPedido.textos.nItemNs', { n: itens.length })} />
+            <CurrencyField label={t('paginas.novoPedido.textos.desconto')} value={f.desconto} onChange={mudar('desconto')} />
+            <CurrencyField label={t('paginas.novoPedido.textos.frete')} value={f.frete} onChange={mudar('frete')} />
+            <CurrencyField label={t('paginas.novoPedido.textos.totalDoPedido')} value={total} disabled tooltip={t('paginas.novoPedido.textos.subtotalDescontoFrete')} />
+          </FormSection>
         </>
       )}
 
       {atual === 'pagamento' && (
         <>
-          <FormSecao legenda={t('paginas.novoPedido.secoes.pagamento')} icone="wallet">
-            <Escolha
-              className="lp-col-2"
-              rotulo={t('paginas.novoPedido.textos.formaDePagamento')}
-              opcoes={[
-                { valor: 'pix', rotulo: t('paginas.novoPedido.textos.pix') },
-                { valor: 'boleto', rotulo: t('paginas.novoPedido.textos.boleto') },
-                { valor: 'credito', rotulo: t('paginas.novoPedido.textos.cartao') },
-                { valor: 'prazo', rotulo: t('paginas.novoPedido.textos.aPrazo') },
+          <FormSection legend={t('paginas.novoPedido.secoes.pagamento')} icon="wallet">
+            <ChoiceGroup
+              className="kl-col-2"
+              label={t('paginas.novoPedido.textos.formaDePagamento')}
+              options={[
+                { value: 'pix', label: t('paginas.novoPedido.textos.pix') },
+                { value: 'boleto', label: t('paginas.novoPedido.textos.boleto') },
+                { value: 'credito', label: t('paginas.novoPedido.textos.cartao') },
+                { value: 'prazo', label: t('paginas.novoPedido.textos.aPrazo') },
               ]}
-              valor={f.pagamento}
-              aoMudar={mudar('pagamento')}
+              value={f.pagamento}
+              onChange={mudar('pagamento')}
             />
-            <CampoSelect
-              rotulo={t('paginas.novoPedido.textos.parcelas')}
+            <SelectField
+              label={t('paginas.novoPedido.textos.parcelas')}
               disabled={f.pagamento !== 'credito' && f.pagamento !== 'prazo'}
-              opcoes={[1, 2, 3, 4, 6, 10, 12].map((n) => ({ valor: String(n), rotulo: n === 1 ? t('paginas.novoPedido.textos.aVista') : t('paginas.novoPedido.textos.nDeValor', { n, valor: BRL.format(total / n) }) }))}
-              valor={f.parcelas}
-              aoMudar={mudar('parcelas')}
+              options={[1, 2, 3, 4, 6, 10, 12].map((n) => ({ value: String(n), label: n === 1 ? t('paginas.novoPedido.textos.aVista') : t('paginas.novoPedido.textos.nDeValor', { n, valor: BRL.format(total / n) }) }))}
+              value={f.parcelas}
+              onChange={mudar('parcelas')}
             />
-            <CampoData rotulo={t('paginas.novoPedido.textos.vencimento')} valor={f.vencimento} aoMudar={mudar('vencimento')} />
-            <CampoMarcacao className="lp-col-full" aparencia="chave" rotulo={t('paginas.novoPedido.textos.pagamentoJaConfirmado')} valor={f.pago} aoMudar={mudar('pago')} dica={t('paginas.novoPedido.textos.liberaOPedidoPara')} />
-          </FormSecao>
+            <DateField label={t('paginas.novoPedido.textos.vencimento')} value={f.vencimento} onChange={mudar('vencimento')} />
+            <CheckboxField className="kl-col-full" appearance="switch" label={t('paginas.novoPedido.textos.pagamentoJaConfirmado')} value={f.pago} onChange={mudar('pago')} tooltip={t('paginas.novoPedido.textos.liberaOPedidoPara')} />
+          </FormSection>
 
-          <FormSecao legenda={t('paginas.novoPedido.secoes.prazos')} icone="truck">
-            <CampoData rotulo={t('paginas.novoPedido.textos.dataDoPedido')} valor={f.dataPedido} aoMudar={mudar('dataPedido')} />
-            <CampoData rotulo={t('paginas.novoPedido.textos.previsaoDeEntrega')} obrigatorio valor={f.entrega} aoMudar={mudar('entrega')} erro={erro('entrega')} />
-            <CampoHora rotulo={t('paginas.novoPedido.textos.horarioDeEntrega')} valor={f.horario} aoMudar={mudar('horario')} />
-            <CampoSelect
-              rotulo={t('paginas.novoPedido.textos.transportadora')}
+          <FormSection legend={t('paginas.novoPedido.secoes.prazos')} icon="truck">
+            <DateField label={t('paginas.novoPedido.textos.dataDoPedido')} value={f.dataPedido} onChange={mudar('dataPedido')} />
+            <DateField label={t('paginas.novoPedido.textos.previsaoDeEntrega')} required value={f.entrega} onChange={mudar('entrega')} error={erro('entrega')} />
+            <TimeField label={t('paginas.novoPedido.textos.horarioDeEntrega')} value={f.horario} onChange={mudar('horario')} />
+            <SelectField
+              label={t('paginas.novoPedido.textos.transportadora')}
               placeholder={t('paginas.novoPedido.textos.selecione')}
-              opcoes={[
-                { valor: 'propria', rotulo: t('paginas.novoPedido.textos.entregaPropria') },
-                { valor: 'correios', rotulo: t('paginas.novoPedido.textos.correios') },
-                { valor: 'rapida', rotulo: t('paginas.novoPedido.textos.rapidaLog') },
-                { valor: 'retirada', rotulo: t('paginas.novoPedido.textos.retiradaNaLoja') },
+              options={[
+                { value: 'propria', label: t('paginas.novoPedido.textos.entregaPropria') },
+                { value: 'correios', label: t('paginas.novoPedido.textos.correios') },
+                { value: 'rapida', label: t('paginas.novoPedido.textos.rapidaLog') },
+                { value: 'retirada', label: t('paginas.novoPedido.textos.retiradaNaLoja') },
               ]}
-              valor={f.transportadora}
-              aoMudar={mudar('transportadora')}
+              value={f.transportadora}
+              onChange={mudar('transportadora')}
             />
-            <CampoTextarea className="lp-col-full" rotulo={t('paginas.novoPedido.textos.observacoes')} maxLength={300} valor={f.observacoes} aoMudar={mudar('observacoes')} />
-          </FormSecao>
+            <TextareaField className="kl-col-full" label={t('paginas.novoPedido.textos.observacoes')} maxLength={300} value={f.observacoes} onChange={mudar('observacoes')} />
+          </FormSection>
         </>
       )}
     </Form>

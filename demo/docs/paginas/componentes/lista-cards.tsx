@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="listaCards"
       icone="layout-grid"
-      componente="ListaCards"
+      componente="CardList"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.listaCards.textos.cardDesenhaCadaItem'))}</li>

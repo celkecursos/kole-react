@@ -74,17 +74,20 @@ function comporCampo(nome) {
 }
 
 const CAMPO_MAO = new Map(lerTsv(join(PASTA, 'campos.tsv')).map(([pt, en, nota = '']) => [pt, { en, nota }]));
-const campos = Object.keys(inv.campos).map((pt) => {
+// Fields the inventory misses (keys of exported `as const` objects, e.g. MASKS) come only from campos.tsv.
+const campos = [...new Set([...Object.keys(inv.campos), ...CAMPO_MAO.keys()])].map((pt) => {
   const m = CAMPO_MAO.get(pt);
   const c = m ? { en: m.en, regra: 'à mão', duvida: m.nota.startsWith('?'), nota: m.nota } : comporCampo(pt);
-  return { pt, ...c, onde: inv.campos[pt].slice(0, 4) };
+  return { pt, ...c, onde: (inv.campos[pt] ?? []).slice(0, 4) };
 });
 
 // ---------------------------------------------------------------- literais (valores de prop)
 const LIT_MAO = new Map(lerTsv(join(PASTA, 'literais.tsv')).map(([pt, en, nota = '']) => [pt, { en, nota }]));
-const literais = Object.keys(inv.literais).map((pt) => {
+// Values the inventory misses (unions mixed with ReactNode, e.g. BreadcrumbSeparator) come only from literais.tsv.
+const chavesLiterais = [...new Set([...Object.keys(inv.literais), ...LIT_MAO.keys()])];
+const literais = chavesLiterais.map((pt) => {
   const m = LIT_MAO.get(pt);
-  if (m) return { pt, en: m.en, regra: 'à mão', duvida: m.nota.startsWith('?'), nota: m.nota, onde: inv.literais[pt].slice(0, 4) };
+  if (m) return { pt, en: m.en, regra: 'à mão', duvida: m.nota.startsWith('?'), nota: m.nota, onde: (inv.literais[pt] ?? []).slice(0, 4) };
   // camelCase (chave de opções, tipo de campo): mesmas regras dos campos
   if (/[a-z][A-Z]/.test(pt) && !pt.includes('-')) {
     const c = comporCampo(pt);
@@ -116,7 +119,11 @@ function comporClasse(cls, prefixoNovo) {
   const modsEn = mods.map((m) => LITERAL_NOVO.get(m) ?? m.split('-').map((w) => (/^\d+$/.test(w) ? w : LITERAL_NOVO.get(w) ?? partes(tr(w)).join('-'))).join('-'));
   return `${prefixoNovo}${saida.filter(Boolean).join('-')}${modsEn.map((m) => `--${m}`).join('')}`;
 }
-const classes = Object.keys(inv.classes).map((pt) => ({ pt, en: comporClasse(pt, 'kl-'), arquivos: inv.classes[pt] }));
+// classes e animações com lp- que o inventário do CSS não pega (keyframes, classes só no TSX)
+const EXTRAS = existsSync(join(PASTA, 'classes-extra.txt'))
+  ? readFileSync(join(PASTA, 'classes-extra.txt'), 'utf8').split(/\r?\n/).filter((l) => /^lp-/.test(l.trim())).map((l) => l.trim())
+  : [];
+const classes = [...new Set([...Object.keys(inv.classes), ...EXTRAS])].map((pt) => ({ pt, en: comporClasse(pt, 'kl-'), arquivos: inv.classes[pt] ?? [] }));
 const tokens = Object.keys(inv.tokens).map((pt) => {
   if (TOKEN_MAO.has(pt)) return { pt, en: TOKEN_MAO.get(pt), arquivos: inv.tokens[pt] };
   const sem = pt.replace(/^--/, '');

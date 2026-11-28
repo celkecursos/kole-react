@@ -1,52 +1,52 @@
 import { useState } from 'react';
-import { CartaoKanban, Kanban, useConfirmacao, useToast, type ColunaKanban, type Prioridade } from '../../../../src';
+import { KanbanCard, Kanban, useConfirm, useToast, type KanbanColumn, type Priority } from '../../../../src';
 
 interface Cartao {
   id: string;
   titulo: string;
-  prioridade?: Prioridade;
+  prioridade?: Priority;
   vencimento?: string;
 }
 
-const INICIAL: ColunaKanban<Cartao>[] = [
+const INICIAL: KanbanColumn<Cartao>[] = [
   {
     id: 'fazer',
-    titulo: 'A fazer',
-    cor: 'neutro',
-    itens: [
-      { id: '1', titulo: 'Conferir o estoque', prioridade: 'media' },
-      { id: '2', titulo: 'Emitir as notas do dia', prioridade: 'alta' },
+    title: 'A fazer',
+    color: 'neutral',
+    items: [
+      { id: '1', titulo: 'Conferir o estoque', prioridade: 'medium' },
+      { id: '2', titulo: 'Emitir as notas do dia', prioridade: 'high' },
     ],
   },
-  { id: 'andamento', titulo: 'Em andamento', cor: 'info', limite: 2, itens: [{ id: '3', titulo: 'Responder os clientes' }] },
-  { id: 'feito', titulo: 'Concluído', cor: 'ok', itens: [] },
+  { id: 'andamento', title: 'Em andamento', color: 'info', limit: 2, items: [{ id: '3', titulo: 'Responder os clientes' }] },
+  { id: 'feito', title: 'Concluído', color: 'success', items: [] },
 ];
 
 let seq = 10;
 
 export default function Exemplo() {
   const [colunas, setColunas] = useState(INICIAL);
-  const confirmar = useConfirmacao();
+  const confirmar = useConfirm();
   const toast = useToast();
-  const mudar = (id: string, f: (c: ColunaKanban<Cartao>) => ColunaKanban<Cartao>) => setColunas((cs) => cs.map((c) => (c.id === id ? f(c) : c)));
+  const mudar = (id: string, f: (c: KanbanColumn<Cartao>) => KanbanColumn<Cartao>) => setColunas((cs) => cs.map((c) => (c.id === id ? f(c) : c)));
 
   return (
     <Kanban
-      colunas={colunas}
+      columns={colunas}
       // durante o arraste o quadro mostra a prévia; aoMudar chega uma vez, ao soltar
-      aoMudar={setColunas}
+      onChange={setColunas}
       // grave no servidor aqui: o cartão, de onde saiu e para onde foi
-      aoSoltar={({ item, para }) => toast.info(`${item.titulo} → ${para.coluna}, posição ${para.indice + 1}`)}
-      aoSoltarColuna={({ coluna, para }) => toast.info(`Coluna ${coluna.titulo} na posição ${para + 1}`)}
-      nomeItem={(c) => c.titulo}
-      renderCartao={(c, alca) => <CartaoKanban titulo={c.titulo} prioridade={c.prioridade} vencimento={c.vencimento} alca={alca} />}
-      aoAdicionarCartao={(colunaId, titulo) => mudar(colunaId, (c) => ({ ...c, itens: [...c.itens, { id: String(++seq), titulo }] }))}
-      aoAdicionarColuna={(titulo) => setColunas((cs) => [...cs, { id: `col-${++seq}`, titulo, itens: [] }])}
-      aoRenomearColuna={(id, titulo) => mudar(id, (c) => ({ ...c, titulo }))}
-      aoRecolherColuna={(id, recolhida) => mudar(id, (c) => ({ ...c, recolhida }))}
-      aoExcluirColuna={async (id) => {
+      onDrop={({ item, to: para }) => toast.info(`${item.titulo} → ${para.column}, posição ${para.index + 1}`)}
+      onColumnDrop={({ column: coluna, to: para }) => toast.info(`Coluna ${coluna.title} na posição ${para + 1}`)}
+      itemName={(c) => c.titulo}
+      renderCard={(c, alca) => <KanbanCard title={c.titulo} priority={c.prioridade} dueDate={c.vencimento} handle={alca} />}
+      onCardAdd={(colunaId, titulo) => mudar(colunaId, (c) => ({ ...c, items: [...c.items, { id: String(++seq), titulo }] }))}
+      onColumnAdd={(titulo) => setColunas((cs) => [...cs, { id: `col-${++seq}`, title: titulo, items: [] }])}
+      onColumnRename={(id, titulo) => mudar(id, (c) => ({ ...c, title: titulo }))}
+      onColumnCollapse={(id, recolhida) => mudar(id, (c) => ({ ...c, collapsed: recolhida }))}
+      onColumnDelete={async (id) => {
         const col = colunas.find((c) => c.id === id)!;
-        if (await confirmar.remover({ titulo: `Excluir a coluna "${col.titulo}"?`, rotuloAceitar: 'Excluir' }))
+        if (await confirmar.remove({ title: `Excluir a coluna "${col.title}"?`, acceptLabel: 'Excluir' }))
           setColunas((cs) => cs.filter((c) => c.id !== id));
       }}
     />

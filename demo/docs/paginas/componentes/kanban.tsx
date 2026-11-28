@@ -10,9 +10,9 @@ export default function Pagina() {
       pagina="kanban"
       icone="square-kanban"
       componente="Kanban"
-      outros={['CartaoKanban', 'SeloPrioridade', 'SeloPrazo', 'Etiqueta']}
-      tipos={['ColunaKanban', 'EtiquetaKanban', 'ContagemSubtarefas', 'SoltarItem']}
-      importar={['CartaoKanban', 'type ColunaKanban']}
+      outros={['KanbanCard', 'PriorityBadge', 'DueBadge', 'Tag']}
+      tipos={['KanbanColumn', 'KanbanTag', 'SubtaskCount', 'ItemDrop']}
+      importar={['KanbanCard', 'type KanbanColumn']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.kanban.textos.montadoSobreOQuadroarrastavel'))}</li>

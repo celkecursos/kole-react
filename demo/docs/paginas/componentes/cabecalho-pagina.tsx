@@ -10,7 +10,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="cabecalhoPagina"
       icone="panel-right"
-      componente="CabecalhoPagina"
+      componente="PageHeader"
       notas={
         <ul className="doc-lista">
           <li>{t('docs.cabecalhoPagina.textos.oTituloEO')}<C>{'<h1>'}</C>{t('docs.cabecalhoPagina.textos.daPaginaUseUm')}</li>

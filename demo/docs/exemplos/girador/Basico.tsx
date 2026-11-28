@@ -1,14 +1,14 @@
-import { Girador } from '../../../../src';
+import { Spinner } from '../../../../src';
 
 export default function Exemplo() {
   return (
     <div className="demo-linha">
-      <Girador />
-      <Girador tipo="pulso" cor="destaque" />
-      <Girador tipo="pontos" cor="ok" />
-      <Girador tamanho="pequeno" cor="secundario" />
-      <Girador tamanho="grande" />
-      <Girador rotulo="Sincronizando" mostrarRotulo cor="info" />
+      <Spinner />
+      <Spinner type="pulse" color="accent" />
+      <Spinner type="dots" color="success" />
+      <Spinner size="small" color="secondary" />
+      <Spinner size="large" />
+      <Spinner label="Sincronizando" showLabel color="info" />
     </div>
   );
 }

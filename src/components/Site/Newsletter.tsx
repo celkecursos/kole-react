@@ -1,36 +1,36 @@
 import { useId, useState, type FormEvent } from 'react';
 import { cx } from '../../utils/cx';
-import { isEmail } from '../../utils/validadores';
+import { isEmail } from '../../utils/validators';
 import './Newsletter.css';
-import { useTextos } from '../../i18n/contexto';
+import { useMessages } from '../../i18n/context';
 
 export interface NewsletterProps {
   /** Recebe o e-mail já conferido. Pode devolver uma Promise (o botão espera). */
-  aoInscrever: (email: string) => void | Promise<void>;
-  /** Com `aparencia="cartao"`: título do cartão. */
-  titulo?: string;
-  descricao?: string;
+  onSubscribe: (email: string) => void | Promise<void>;
+  /** Com `appearance="card"`: título do cartão. */
+  title?: string;
+  description?: string;
   placeholder?: string;
-  rotuloBotao?: string;
+  buttonLabel?: string;
   /** Mensagem depois de inscrever. */
-  mensagemSucesso?: string;
-  /** `cartao` = bloco marinho com título (coluna lateral) · `linha` = campo e botão numa pílula (rodapé). */
-  aparencia?: 'cartao' | 'linha';
+  successMessage?: string;
+  /** `card` = bloco marinho com título (coluna lateral) · `row` = campo e botão numa pílula (rodapé). */
+  appearance?: 'card' | 'row';
   className?: string;
 }
 
 /** Inscrição por e-mail (newsletter), para fundo marinho: rodapé ou coluna lateral. */
 export function Newsletter({
-  aoInscrever,
-  titulo: tituloProp,
-  descricao,
+  onSubscribe: aoInscrever,
+  title: tituloProp,
+  description: descricao,
   placeholder: placeholderProp,
-  rotuloBotao: rotuloBotaoProp,
-  mensagemSucesso: mensagemSucessoProp,
-  aparencia = 'cartao',
+  buttonLabel: rotuloBotaoProp,
+  successMessage: mensagemSucessoProp,
+  appearance: aparencia = 'card',
   className,
 }: NewsletterProps) {
-  const t = useTextos();
+  const t = useMessages();
   const titulo = tituloProp ?? t.site.newsletterTitulo;
   const placeholder = placeholderProp ?? t.site.newsletterCampo;
   const rotuloBotao = rotuloBotaoProp ?? t.site.newsletterBotao;
@@ -62,16 +62,16 @@ export function Newsletter({
   };
 
   return (
-    <form className={cx('lp-news', `lp-news--${aparencia}`, className)} onSubmit={enviar} noValidate aria-label={titulo}>
-      {aparencia === 'cartao' && <h3 className="lp-news-titulo">{titulo}</h3>}
-      {descricao && <p className="lp-news-desc">{descricao}</p>}
-      <div className="lp-news-campo">
-        <label className="lp-sr" htmlFor={id}>
+    <form className={cx('kl-newsletter', `kl-newsletter--${aparencia}`, className)} onSubmit={enviar} noValidate aria-label={titulo}>
+      {aparencia === 'card' && <h3 className="kl-newsletter-title">{titulo}</h3>}
+      {descricao && <p className="kl-newsletter-desc">{descricao}</p>}
+      <div className="kl-newsletter-field">
+        <label className="kl-sr" htmlFor={id}>
           E-mail
         </label>
         <input
           id={id}
-          className="lp-news-input"
+          className="kl-newsletter-input"
           type="email"
           autoComplete="email"
           maxLength={254}
@@ -84,12 +84,12 @@ export function Newsletter({
             if (feito) setFeito(false);
           }}
         />
-        <button type="submit" className="lp-news-botao" disabled={enviando}>
+        <button type="submit" className="kl-newsletter-button" disabled={enviando}>
           {rotuloBotao}
         </button>
       </div>
       {(erro || feito) && (
-        <p id={`${id}-msg`} className={cx('lp-news-msg', erro && 'is-erro')} role={erro ? 'alert' : 'status'}>
+        <p id={`${id}-msg`} className={cx('kl-newsletter-msg', erro && 'is-erro')} role={erro ? 'alert' : 'status'}>
           {erro || mensagemSucesso}
         </p>
       )}

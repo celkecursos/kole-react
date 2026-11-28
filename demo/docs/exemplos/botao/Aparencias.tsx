@@ -1,14 +1,14 @@
-import { Botao } from '../../../../src';
+import { Button } from '../../../../src';
 
 export default function Exemplo() {
   return (
     <div className="demo-linha">
-      <Botao rotulo="Sólido" />
-      <Botao rotulo="Suave" aparencia="suave" />
-      <Botao rotulo="Contorno" aparencia="contorno" />
-      <Botao rotulo="Fantasma" aparencia="fantasma" />
-      <Botao rotulo="Gradiente" aparencia="gradiente" />
-      <Botao rotulo="Texto" aparencia="texto" />
+      <Button label="Sólido" />
+      <Button label="Suave" appearance="soft" />
+      <Button label="Contorno" appearance="outline" />
+      <Button label="Fantasma" appearance="ghost" />
+      <Button label="Gradiente" appearance="gradient" />
+      <Button label="Texto" appearance="text" />
     </div>
   );
 }

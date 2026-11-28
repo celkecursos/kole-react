@@ -9,9 +9,9 @@ export default function Pagina() {
     <PaginaComponente
       pagina="menuSuspenso"
       icone="chevron-down"
-      componente="MenuSuspenso"
-      tipos={['ItemMenuSuspenso']}
-      importar={['type ItemMenuSuspenso']}
+      componente="DropdownMenu"
+      tipos={['DropdownMenuItem']}
+      importar={['type DropdownMenuItem']}
       notas={
         <ul className="doc-lista">
           <li>{t('docs.menuSuspenso.textos.abreComCliqueEnter')}</li>

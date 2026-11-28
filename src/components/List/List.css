@@ -1,0 +1,239 @@
+.kl-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  font-size: var(--fs-body);
+  color: var(--t2);
+}
+.kl-list-item {
+  --li-background: var(--primary);
+  --li-tint: var(--on-primary);
+  --li-halo: var(--primary-bg);
+  --li-color: var(--primary);
+  position: relative;
+  display: flex;
+}
+.kl-list-item + .kl-list-item {
+  border-top: var(--hairline) solid var(--border);
+}
+
+/* ---- corpo do item (div, link, botão ou label) ---- */
+.kl-list-body {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.6875rem 1rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+.kl-list-body--action {
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.kl-list-body--action:hover {
+  background: var(--surf-2);
+  color: var(--ink);
+}
+.kl-list-body--action:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: -0.125rem;
+}
+.kl-list-start {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.kl-list-icon {
+  font-size: 1.0625rem;
+  color: var(--t4);
+}
+.kl-list-middle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  flex: 1;
+  min-width: 0;
+}
+.kl-list-title {
+  font-weight: 700;
+  color: var(--ink);
+}
+.kl-list-desc {
+  font-size: var(--fs-body-2);
+  color: var(--t3);
+}
+.kl-list-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  font-size: var(--fs-caption);
+  color: var(--t4);
+}
+.kl-list-middle:has(.kl-list-title) ~ .kl-list-end {
+  align-self: flex-start;
+}
+.kl-list-brand {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: inherit;
+}
+
+/* ---- estados ---- */
+.kl-list-item.is-ativo {
+  z-index: 1;
+  background: var(--li-background);
+  color: var(--li-tint);
+}
+.kl-list-item.is-ativo :is(.kl-list-title, .kl-list-desc, .kl-list-end, .kl-list-icon) {
+  color: inherit;
+}
+.kl-list-item.is-ativo .kl-list-body--action:hover {
+  background: transparent;
+  color: inherit;
+}
+.kl-list-item.is-ativo .kl-list-body--action:focus-visible {
+  outline-color: var(--li-tint);
+}
+.kl-list-item.is-desabilitado .kl-list-body {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---- cores: fundo claro da cor; `solid` = fundo cheio ---- */
+.kl-list-item[class*='kl-list-item--']:not(.is-ativo) {
+  background: var(--li-halo);
+  color: var(--li-color);
+}
+.kl-list-item[class*='kl-list-item--']:not(.is-ativo) :is(.kl-list-title, .kl-list-icon) {
+  color: inherit;
+}
+.kl-list-item[class*='kl-list-item--']:not(.is-ativo) .kl-list-body--action:hover {
+  background: color-mix(in srgb, var(--li-background) 14%, var(--surface));
+  color: var(--li-color);
+}
+.kl-list-item.kl-list-item--solid:not(.is-ativo) {
+  background: var(--li-background);
+  color: var(--li-tint);
+}
+.kl-list-item--solid:not(.is-ativo) :is(.kl-list-desc, .kl-list-end) {
+  color: inherit;
+  opacity: 0.85;
+}
+.kl-list-item.kl-list-item--solid:not(.is-ativo) .kl-list-body--action:hover {
+  background: color-mix(in srgb, var(--li-tint) 10%, transparent);
+  color: var(--li-tint);
+}
+.kl-list-item--secondary {
+  --li-background: var(--t3);
+  --li-tint: var(--surface);
+  --li-halo: var(--surf-3);
+  --li-color: var(--t2);
+}
+.kl-list-item--success {
+  --li-background: var(--success-solid);
+  --li-tint: var(--ink-on-success);
+  --li-halo: var(--success-bg);
+  --li-color: var(--success-fg);
+}
+.kl-list-item--warning {
+  --li-background: var(--warning-solid);
+  --li-tint: var(--ink-on-warning);
+  --li-halo: var(--warning-bg);
+  --li-color: var(--warning-fg);
+}
+.kl-list-item--danger {
+  --li-background: var(--danger-solid);
+  --li-tint: var(--ink-on-danger);
+  --li-halo: var(--danger-bg);
+  --li-color: var(--danger-fg);
+}
+.kl-list-item--info {
+  --li-background: var(--info-solid);
+  --li-tint: var(--ink-on-info);
+  --li-halo: var(--info-bg);
+  --li-color: var(--info-fg);
+}
+/* laranja da marca: texto marinho no sólido (branco daria 2,3:1) */
+.kl-list-item--accent {
+  --li-background: var(--brand);
+  --li-tint: var(--navy);
+  --li-halo: color-mix(in srgb, var(--brand) 12%, var(--surface));
+  --li-color: var(--accent-fg);
+}
+.kl-list-item--dark {
+  --li-background: var(--ink);
+  --li-tint: var(--surface);
+  --li-halo: var(--surf-3);
+  --li-color: var(--ink);
+}
+
+/* ---- sem borda (dentro de card) ---- */
+.kl-list--no-border {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.kl-list--no-border > .kl-list-item:last-child {
+  border-bottom: var(--hairline) solid var(--border);
+}
+
+/* ---- numerada ---- */
+.kl-list--numbered {
+  counter-reset: kl-list;
+}
+.kl-list--numbered > .kl-list-item {
+  counter-increment: kl-list;
+}
+.kl-list--numbered > .kl-list-item > .kl-list-body::before {
+  content: counter(kl-list) '.';
+  align-self: flex-start;
+  min-width: 1.125rem;
+  font-weight: 700;
+  color: var(--t4);
+}
+.kl-list--numbered > .kl-list-item.is-ativo > .kl-list-body::before {
+  color: inherit;
+}
+
+/* ---- horizontal ---- */
+.kl-list--horizontal {
+  flex-direction: row;
+}
+.kl-list--horizontal > .kl-list-item + .kl-list-item {
+  border-top: 0;
+  border-inline-start: var(--hairline) solid var(--border);
+}
+@media (min-width: 36rem) {
+  .kl-list--horizontal-sm { flex-direction: row; }
+  .kl-list--horizontal-sm > .kl-list-item + .kl-list-item { border-top: 0; border-inline-start: var(--hairline) solid var(--border); }
+}
+@media (min-width: 48rem) {
+  .kl-list--horizontal-md { flex-direction: row; }
+  .kl-list--horizontal-md > .kl-list-item + .kl-list-item { border-top: 0; border-inline-start: var(--hairline) solid var(--border); }
+}
+@media (min-width: 64rem) {
+  .kl-list--horizontal-lg { flex-direction: row; }
+  .kl-list--horizontal-lg > .kl-list-item + .kl-list-item { border-top: 0; border-inline-start: var(--hairline) solid var(--border); }
+}
+@media (min-width: 75rem) {
+  .kl-list--horizontal-xl { flex-direction: row; }
+  .kl-list--horizontal-xl > .kl-list-item + .kl-list-item { border-top: 0; border-inline-start: var(--hairline) solid var(--border); }
+}

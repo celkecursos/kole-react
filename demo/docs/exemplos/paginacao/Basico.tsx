@@ -1,17 +1,17 @@
 import { useState } from 'react';
-import { Paginacao } from '../../../../src';
+import { Pagination } from '../../../../src';
 
 export default function Exemplo() {
   const [pagina, setPagina] = useState(3);
   const [tamanho, setTamanho] = useState(20);
 
   return (
-    <Paginacao
+    <Pagination
       total={487}
-      pagina={pagina}
-      tamanho={tamanho}
-      aoMudarPagina={setPagina}
-      aoMudarTamanho={(t) => {
+      page={pagina}
+      size={tamanho}
+      onPageChange={setPagina}
+      onSizeChange={(t) => {
         setTamanho(t);
         setPagina(1);
       }}

@@ -1,43 +1,43 @@
-import { normalizar } from './texto';
+import { normalize } from './text';
 
-/** Valor do picklist: o par disponíveis (`fonte`) × escolhidos (`alvo`). */
-export interface PicklistValor<T> {
-  fonte: T[];
-  alvo: T[];
+/** Valor do picklist: o par disponíveis (`source`) × escolhidos (`target`). */
+export interface PicklistValue<T> {
+  source: T[];
+  target: T[];
 }
 
-export const PICKLIST_VAZIO: PicklistValor<never> = { fonte: [], alvo: [] };
+export const EMPTY_PICKLIST: PicklistValue<never> = { source: [], target: [] };
 
-export function normalizarPicklistValor<T>(v: PicklistValor<T> | null | undefined): PicklistValor<T> {
-  return { fonte: [...(v?.fonte ?? [])], alvo: [...(v?.alvo ?? [])] };
+export function normalizePicklistValue<T>(v: PicklistValue<T> | null | undefined): PicklistValue<T> {
+  return { source: [...(v?.source ?? [])], target: [...(v?.target ?? [])] };
 }
 
-/** Move `itens` para o fim do destino, na ordem de ORIGEM. */
+/** Move `items` para o fim do destino, na ordem de ORIGEM. */
 function mover<T>(de: readonly T[], para: readonly T[], itens: readonly T[]) {
   const s = new Set(itens);
   return { de: de.filter((i) => !s.has(i)), para: [...para, ...de.filter((i) => s.has(i))] };
 }
 
-export function moverParaAlvo<T>(v: PicklistValor<T>, itens: readonly T[]): PicklistValor<T> {
-  const r = mover(v.fonte, v.alvo, itens);
-  return { fonte: r.de, alvo: r.para };
+export function moveToTarget<T>(v: PicklistValue<T>, itens: readonly T[]): PicklistValue<T> {
+  const r = mover(v.source, v.target, itens);
+  return { source: r.de, target: r.para };
 }
 
-export function moverParaFonte<T>(v: PicklistValor<T>, itens: readonly T[]): PicklistValor<T> {
-  const r = mover(v.alvo, v.fonte, itens);
-  return { fonte: r.para, alvo: r.de };
+export function moveToSource<T>(v: PicklistValue<T>, itens: readonly T[]): PicklistValue<T> {
+  const r = mover(v.target, v.source, itens);
+  return { source: r.para, target: r.de };
 }
 
-export function moverTudoParaAlvo<T>(v: PicklistValor<T>, apenas?: readonly T[]): PicklistValor<T> {
-  return moverParaAlvo(v, apenas ?? v.fonte);
+export function moveAllToTarget<T>(v: PicklistValue<T>, apenas?: readonly T[]): PicklistValue<T> {
+  return moveToTarget(v, apenas ?? v.source);
 }
 
-export function moverTudoParaFonte<T>(v: PicklistValor<T>, apenas?: readonly T[]): PicklistValor<T> {
-  return moverParaFonte(v, apenas ?? v.alvo);
+export function moveAllToSource<T>(v: PicklistValue<T>, apenas?: readonly T[]): PicklistValue<T> {
+  return moveToSource(v, apenas ?? v.target);
 }
 
-/** Move o item de `de` para `para` (índices limitados; nunca lança). */
-export function reordenarLista<T>(lista: readonly T[], de: number, para: number): T[] {
+/** Move o item de `from` para `to` (índices limitados; nunca lança). */
+export function reorderList<T>(lista: readonly T[], de: number, para: number): T[] {
   const l = [...lista];
   if (!l.length) return l;
   const a = Math.max(0, Math.min(de, l.length - 1));
@@ -48,7 +48,7 @@ export function reordenarLista<T>(lista: readonly T[], de: number, para: number)
 }
 
 /** Filtro sem acento/caixa; termo vazio devolve tudo (cópia). */
-export function filtrarItens<T>(itens: readonly T[], termo: string, texto: (item: T) => string): T[] {
-  const t = normalizar(termo.trim());
-  return t ? itens.filter((i) => normalizar(texto(i)).includes(t)) : [...itens];
+export function filterItems<T>(itens: readonly T[], termo: string, texto: (item: T) => string): T[] {
+  const t = normalize(termo.trim());
+  return t ? itens.filter((i) => normalize(texto(i)).includes(t)) : [...itens];
 }

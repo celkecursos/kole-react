@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CabecalhoPagina, type IconeProp } from '../../src';
+import { PageHeader, type IconProp } from '../../src';
 import type { ChaveTexto, TextosDemo } from '../i18n/tipos';
 import { useT } from '../i18n/useT';
 import { Codigo } from './Codigo';
@@ -41,13 +41,13 @@ function useCabecalhoDoc(pagina: PaginaDocChave, resumo?: ReactNode) {
 }
 
 /** Página-guia (Instalação, Tema): cabeçalho + texto. */
-export function PaginaGuia({ pagina, icone, resumo, children }: { pagina: PaginaDocChave; icone: IconeProp; resumo?: ReactNode; children: ReactNode }) {
+export function PaginaGuia({ pagina, icone, resumo, children }: { pagina: PaginaDocChave; icone: IconProp; resumo?: ReactNode; children: ReactNode }) {
   const cab = useCabecalhoDoc(pagina, resumo);
   return (
     <article className="doc">
-      <CabecalhoPagina titulo={cab.titulo} icone={icone} categoria={cab.t('menu.secoes.documentacao')} trilha>
+      <PageHeader title={cab.titulo} icon={icone} category={cab.t('menu.secoes.documentacao')} breadcrumb>
         {cab.resumo}
-      </CabecalhoPagina>
+      </PageHeader>
       {children}
     </article>
   );
@@ -56,7 +56,7 @@ export function PaginaGuia({ pagina, icone, resumo, children }: { pagina: Pagina
 interface PaginaComponenteProps {
   /** Chave da página no dicionário (`docs.<pagina>`): dá o título e o resumo. */
   pagina: PaginaDocChave;
-  icone: IconeProp;
+  icone: IconProp;
   /** Nome exportado pelo pacote (também a chave em props.gerado.json). */
   componente: string;
   /** Outros componentes da página que também ganham tabela de props (ex.: `Aba` em Abas). */
@@ -96,9 +96,9 @@ export function PaginaComponente({
   const tabelas = [...(semPropsProprias ? [] : [componente]), ...outros, ...tipos];
   return (
     <article className="doc">
-      <CabecalhoPagina titulo={cab.titulo} icone={icone} categoria={cab.t('menu.docs.componentes')} trilha>
+      <PageHeader title={cab.titulo} icon={icone} category={cab.t('menu.docs.componentes')} breadcrumb>
         {cab.resumo}
-      </CabecalhoPagina>
+      </PageHeader>
       <Secao id="importar" titulo={t('docs.comum.secoes.importar')}>
         <Codigo codigo={linhaImport([componente, ...outros, ...importar])} />
       </Secao>

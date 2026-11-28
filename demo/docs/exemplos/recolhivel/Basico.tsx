@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Botao, Recolhivel } from '../../../../src';
+import { Button, Collapsible } from '../../../../src';
 
 export default function Exemplo() {
   const [aberto, setAberto] = useState(false);
@@ -7,18 +7,18 @@ export default function Exemplo() {
   return (
     <div className="demo-pilha-p">
       <div className="demo-linha">
-        <Botao
-          rotulo={aberto ? 'Menos filtros' : 'Mais filtros'}
-          icone="sliders-horizontal"
-          aparencia="contorno"
+        <Button
+          label={aberto ? 'Menos filtros' : 'Mais filtros'}
+          icon="sliders-horizontal"
+          appearance="outline"
           aria-expanded={aberto}
           aria-controls="mais-filtros"
           onClick={() => setAberto((a) => !a)}
         />
       </div>
-      <Recolhivel id="mais-filtros" aberto={aberto}>
+      <Collapsible id="mais-filtros" open={aberto}>
         <p style={{ margin: 0 }}>Os filtros avançados aparecem aqui, com uma animação suave. Fechado, o conteúdo sai do Tab.</p>
-      </Recolhivel>
+      </Collapsible>
     </div>
   );
 }

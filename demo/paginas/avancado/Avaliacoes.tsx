@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Avaliacao, CabecalhoPagina, Icone, useToast } from '../../../src';
+import { Rating, PageHeader, Icon, useToast } from '../../../src';
 import { Bloco } from '../Bloco';
 import { useT, type TradutorDemo } from '../../i18n/useT';
 
@@ -18,19 +18,19 @@ export function PaginaAvaliacoes() {
 
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina titulo={t('paginas.avaliacoes.titulo')} icone="star" trilha />
+      <PageHeader title={t('paginas.avaliacoes.titulo')} icon="star" breadcrumb />
 
       <div className="demo-colunas">
         <Bloco titulo={t('paginas.avaliacoes.secoes.basica')}>
           <div className="demo-aval">
-            <p>{t('paginas.avaliacoes.textos.mostreUmPoucoDe')}<Icone icone="heart" className="demo-aval-coracao" />{t('paginas.avaliacoes.textos.avaliando')}</p>
-            <Avaliacao rotulo={t('paginas.avaliacoes.textos.avaliacaoBasica')} valor={basica} aoMudar={setBasica} />
+            <p>{t('paginas.avaliacoes.textos.mostreUmPoucoDe')}<Icon icon="heart" className="demo-aval-coracao" />{t('paginas.avaliacoes.textos.avaliando')}</p>
+            <Rating label={t('paginas.avaliacoes.textos.avaliacaoBasica')} value={basica} onChange={setBasica} />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.avaliacoes.secoes.meiasEstrelas')} descricao={t('paginas.avaliacoes.textos.comPasso05')}>
           <div className="demo-aval">
             <p>{t('paginas.avaliacoes.textos.naoSeEsquecaDe')}</p>
-            <Avaliacao rotulo={t('paginas.avaliacoes.textos.avaliacaoDoProduto')} valor={meia} aoMudar={setMeia} passo={0.5} />
+            <Rating label={t('paginas.avaliacoes.textos.avaliacaoDoProduto')} value={meia} onChange={setMeia} step={0.5} />
             <code className="demo-util-res">valor: {meia}</code>
           </div>
         </Bloco>
@@ -38,22 +38,22 @@ export function PaginaAvaliacoes() {
         <Bloco titulo={t('paginas.avaliacoes.secoes.mensagensPorNota')}>
           <div className="demo-aval">
             <p>{t('paginas.avaliacoes.textos.suaAvaliacaoEMuito')}</p>
-            <Avaliacao rotulo={t('paginas.avaliacoes.textos.avaliacaoComMensagem')} valor={mensagem} aoMudar={setMensagem} mensagens={MENSAGENS(t)} />
+            <Rating label={t('paginas.avaliacoes.textos.avaliacaoComMensagem')} value={mensagem} onChange={setMensagem} messages={MENSAGENS(t)} />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.avaliacoes.secoes.salvandoNoServidor')} descricao={t('paginas.avaliacoes.textos.aomudarDevolveUmaPromise')}>
           <div className="demo-aval">
             <p>{t('paginas.avaliacoes.textos.obrigadoPorAvaliar')}</p>
-            <Avaliacao
-              rotulo={t('paginas.avaliacoes.textos.avaliacaoSalvaNoServidor')}
-              valor={servidor}
-              textoOcupado={t('paginas.avaliacoes.textos.enviandoSuaNota')}
-              aoMudar={(v) =>
+            <Rating
+              label={t('paginas.avaliacoes.textos.avaliacaoSalvaNoServidor')}
+              value={servidor}
+              busyText={t('paginas.avaliacoes.textos.enviandoSuaNota')}
+              onChange={(v) =>
                 // servidor de mentira: responde em 1,5 s
                 new Promise<void>((ok) =>
                   window.setTimeout(() => {
                     setServidor(v);
-                    toast.ok(t('paginas.avaliacoes.textos.notaRegistrada'), t('paginas.avaliacoes.textos.vDe5', { v }));
+                    toast.success(t('paginas.avaliacoes.textos.notaRegistrada'), t('paginas.avaliacoes.textos.vDe5', { v }));
                     ok();
                   }, 1500),
                 )
@@ -66,22 +66,22 @@ export function PaginaAvaliacoes() {
           <div className="demo-aval">
             <p>{t('paginas.avaliacoes.textos.deASuaNota')}<strong className="demo-aval-num">{passando ?? notaPassar}</strong>
             </p>
-            <Avaliacao rotulo={t('paginas.avaliacoes.textos.avaliacaoComEventoDe')} valor={notaPassar} aoMudar={setNotaPassar} aoPassar={setPassando} icone="heart" />
+            <Rating label={t('paginas.avaliacoes.textos.avaliacaoComEventoDe')} value={notaPassar} onChange={setNotaPassar} onHover={setPassando} icon="heart" />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.avaliacoes.secoes.limpar')} descricao={t('paginas.avaliacoes.textos.limpavelMostraOBotao')}>
           <div className="demo-aval">
             <p>{t('paginas.avaliacoes.textos.muitoObrigadoPeloSeu')}</p>
-            <Avaliacao rotulo={t('paginas.avaliacoes.textos.avaliacaoQuePodeSer')} valor={limpar} aoMudar={setLimpar} limpavel />
+            <Rating label={t('paginas.avaliacoes.textos.avaliacaoQuePodeSer')} value={limpar} onChange={setLimpar} clearable />
           </div>
         </Bloco>
       </div>
 
       <Bloco titulo={t('paginas.avaliacoes.secoes.soLeituraComQuantas')} descricao={t('paginas.avaliacoes.textos.aceitaFracoesEx7')}>
         <div className="demo-aval demo-aval--leitura">
-          <Avaliacao rotulo={t('paginas.avaliacoes.textos.notaDoFornecedor')} valor={7.5} max={10} somenteLeitura />
-          <Avaliacao rotulo={t('paginas.avaliacoes.textos.notaMedia')} valor={3.7} somenteLeitura tamanho="grande" />
-          <Avaliacao rotulo={t('paginas.avaliacoes.textos.notaDaEntrega')} valor={4.2} somenteLeitura tamanho="pequeno" />
+          <Rating label={t('paginas.avaliacoes.textos.notaDoFornecedor')} value={7.5} max={10} readOnly />
+          <Rating label={t('paginas.avaliacoes.textos.notaMedia')} value={3.7} readOnly size="large" />
+          <Rating label={t('paginas.avaliacoes.textos.notaDaEntrega')} value={4.2} readOnly size="small" />
         </div>
       </Bloco>
     </div>

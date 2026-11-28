@@ -1,23 +1,23 @@
 /* ============================================================
    Celke Kole — Design Tokens
    Fonte única de verdade. NÃO usar hex/px solto em componente.
-   Já é importado por `@celke/kole-react/estilos.css`.
+   Já é importado por `@celke/kole-react/styles.css`.
    ============================================================ */
 
 :root {
   /* ---- Marca (paleta Celke: marinho + azul elétrico + laranja) ----
-     `--acento*` = o LARANJA de destaque (item ativo, barra de aba, spinner). */
-  --acento:        #f7931e;
-  --acento-claro:  #ff9a2e;
-  --acento-borda:   #e07b0c;                  /* borda do tile do ativo (sidebar) */
-  --acento-tint:   rgba(255, 154, 46, .16);  /* laranja translúcido (grupo aberto, recolhido) */
-  --acento-suave:     #ffb057;                  /* sub-item ativo (texto) — 9,5:1 sobre o marinho */
+     `--brand*` = o LARANJA de destaque (item ativo, barra de aba, spinner). */
+  --brand:        #f7931e;
+  --brand-light:  #ff9a2e;
+  --brand-border:   #e07b0c;                  /* borda do tile do ativo (sidebar) */
+  --brand-tint:   rgba(255, 154, 46, .16);  /* laranja translúcido (grupo aberto, recolhido) */
+  --brand-soft:     #ffb057;                  /* sub-item ativo (texto) — 9,5:1 sobre o marinho */
   /* laranja como TINTA sobre superfície (ícone de ação "Editar"): o laranja
      da marca dá 2,3:1 no branco — este tom escurecido passa dos 3:1 de ícone */
-  --destaque-ink:  #d97706;
+  --accent-ink:  #d97706;
   /* laranja como TEXTO (alerta de destaque): 4,7:1 no fundo laranja-claro e
-     5,2:1 no branco — o --destaque-ink (3:1) só serve para ícone */
-  --destaque-fg:   #c2410c;
+     5,2:1 no branco — o --accent-ink (3:1) só serve para ícone */
+  --accent-fg:   #c2410c;
 
   /* ---- Superfícies / texto (TEMA CLARO = padrão) ---- */
   --bg:        #f2f5fa;
@@ -50,14 +50,14 @@
      A cor de AÇÃO é o azul da capa, separado do marinho da sidebar: botão,
      link, ícone e anel de foco têm cor própria e se distinguem do texto.
      Trocar o azul de ação = trocar ESTAS linhas.
-     Contraste (medido): branco sobre --pri 5,57:1; --pri sobre --pri-bg 4,91:1. */
-  --pri:     #1f5fe0;
-  --pri-bg:  #eaf1ff;  /* azul a ~6% — halo de foco, tile, faixa, item ativo */
-  --pri-bd:  #c3d6fb;  /* borda sobre --pri-bg                               */
-  /* `--pri-ink` = tinta sobre `--pri-bg` E o passo de HOVER do botão sólido:
+     Contraste (medido): branco sobre --primary 5,57:1; --primary sobre --primary-bg 4,91:1. */
+  --primary:     #1f5fe0;
+  --primary-bg:  #eaf1ff;  /* azul a ~6% — halo de foco, tile, faixa, item ativo */
+  --primary-bd:  #c3d6fb;  /* borda sobre --primary-bg                               */
+  /* `--primary-ink` = tinta sobre `--primary-bg` E o passo de HOVER do botão sólido:
      com tinta branca, o hover ESCURECE (7,68:1). */
-  --pri-ink: #174bb8;
-  --on-pri:  #ffffff;  /* texto/ícone sobre o azul sólido */
+  --primary-ink: #174bb8;
+  --on-primary:  #ffffff;  /* texto/ícone sobre o azul sólido */
 
   /* ---- Cor institucional da marca (marinho) ----
      `--navy` é o token semântico da marca; sidebar/thead/backdrop/avatar/form
@@ -78,11 +78,11 @@
   --sidebar-item-active: rgba(255, 255, 255, .04); /* fundo do item ativo */
   --sidebar-item-open:   rgba(255, 255, 255, .03); /* fundo do grupo aberto (expandido) */
   --sidebar-item-open-c: rgba(255, 255, 255, .05); /* fundo do grupo aberto (recolhido) */
-  --sidebar-active-tile: var(--acento-claro);      /* tile do ativo (laranja) */
+  --sidebar-active-tile: var(--brand-light);      /* tile do ativo (laranja) */
   --sidebar-active-icon: var(--navy);              /* ícone sobre o tile laranja (8,2:1) */
-  --sidebar-active-bar:  var(--acento-claro);      /* barra inset 3px do ativo */
+  --sidebar-active-bar:  var(--brand-light);      /* barra inset 3px do ativo */
   --sidebar-guide:       rgba(255, 255, 255, .10); /* guia à esquerda do submenu */
-  --sidebar-grp-line:    rgba(255, 255, 255, .07); /* linha do rótulo de grupo */
+  --sidebar-group-line:    rgba(255, 255, 255, .07); /* linha do rótulo de grupo */
   --sidebar-divider:     rgba(255, 255, 255, .08); /* divisórias do sidebar */
   --sidebar-edge:        rgba(255, 255, 255, .08); /* aresta externa (costura com o
                          conteúdo) — no escuro navy ≈ surface e a separação
@@ -94,13 +94,13 @@
 
   /* ---- Status ----
      -fg calibrado ≥ 4.5:1 sobre o -bg par (DoD; medido: ok 5.53, warn 5.06) */
-  --ok-fg: #136f36; --ok-bg: #e7f4ec; --ok-bd: #bfe3cd; --ok-solid: #15803d;
-  --warn-fg:#a54c08; --warn-bg:#fbeede; --warn-bd:#f3d5a8; --warn-solid:#b45309;
-  --err-fg: #b42318; --err-bg: #fbeae8; --err-bd: #f1c3bd; --err-solid: #b42318;
-  /* info = azul próprio (≠ --pri, puxado para o ciano): severidade
+  --success-fg: #136f36; --success-bg: #e7f4ec; --success-bd: #bfe3cd; --success-solid: #15803d;
+  --warning-fg:#a54c08; --warning-bg:#fbeede; --warning-bd:#f3d5a8; --warning-solid:#b45309;
+  --danger-fg: #b42318; --danger-bg: #fbeae8; --danger-bd: #f1c3bd; --danger-solid: #b42318;
+  /* info = azul próprio (≠ --primary, puxado para o ciano): severidade
      token-backed de "informativo/em análise". */
   --info-fg:#0b6b9e; --info-bg:#e8f6fd; --info-bd:#b3e0f5; --info-solid:#0b72aa;
-  /* Tinta sobre cor SÓLIDA saturada (--navy, --err-solid dos campos inválidos):
+  /* Tinta sobre cor SÓLIDA saturada (--navy, --danger-solid dos campos inválidos):
      branca. Vale onde o fundo é escuro nos DOIS temas. */
   --ink-on-solid: #ffffff;
 
@@ -112,28 +112,28 @@
      tokens.css e o contraste fica auditável estado a estado.
      Direção do hover: ele se afasta da TINTA. Tinta branca → escurece; tinta
      escura → clareia (a mesma doutrina de "no escuro, elevação é luz"). */
-  --ink-on-ok:   #ffffff;
-  --ink-on-warn: #ffffff;
-  --ink-on-err:  #ffffff;
+  --ink-on-success:   #ffffff;
+  --ink-on-warning: #ffffff;
+  --ink-on-danger:  #ffffff;
   --ink-on-info: #ffffff;
-  --ok-solid-hover:   #146d3a;
-  --warn-solid-hover: #96480f;
-  --err-solid-hover:  #96211b;
+  --success-solid-hover:   #146d3a;
+  --warning-solid-hover: #96480f;
+  --danger-solid-hover:  #96211b;
   --info-solid-hover: #095f8e;
 
   /* ---- Cabeçalho de listagem — aliases SEMÂNTICOS. Traje "marca diluída":
      tinta da marca a 18% sobre a superfície — um degrau ACIMA do hover das
-     linhas (--pri-bg) e visivelmente mais fundo que o fundo do sistema
+     linhas (--primary-bg) e visivelmente mais fundo que o fundo do sistema
      (--bg #f2f4f6; a 12% os dois quase empatavam), escala monotônica
      cabeçalho > hover > zebra. ---- */
-  --thead-bg:        color-mix(in srgb, var(--pri) 9%, var(--surface));
-  --thead-ink:       var(--pri);
-  --thead-ink-2:     var(--pri);
-  --thead-ink-muted: color-mix(in srgb, var(--pri) 55%, transparent);
-  /* divisória que FECHA a faixa: tinta da marca a 35%, 1px. Em --pri puro
+  --thead-bg:        color-mix(in srgb, var(--primary) 9%, var(--surface));
+  --thead-ink:       var(--primary);
+  --thead-ink-2:     var(--primary);
+  --thead-ink-muted: color-mix(in srgb, var(--primary) 55%, transparent);
+  /* divisória que FECHA a faixa: tinta da marca a 35%, 1px. Em --primary puro
      (2px) era o traço mais forte da tela (12:1 contra a faixa); a 35% fica na
      família das verticais do cabeçalho (22%), um degrau acima delas. */
-  --thead-divisor:   color-mix(in srgb, var(--pri) 35%, transparent);
+  --thead-divider:   color-mix(in srgb, var(--primary) 35%, transparent);
 
   /* ---- Traço ---- */
   --hairline: 0.0625rem;  /* filete de 1px em rem (divisórias, bordas finas) */
@@ -164,9 +164,9 @@
      DISTINTO dos painéis flutuantes claros (select/calendário). No claro a
      tinta é escura (texto claro). No escuro clareia um degrau (elevação = luz)
      p/ não sumir no fundo. Contraste ≥ 4.5:1 nos dois temas (DoD). */
-  --dica-bg:   #12264a;
-  --dica-ink:  #f4f6f8;
-  --dica-edge: transparent;
+  --tooltip-bg:   #12264a;
+  --tooltip-ink:  #f4f6f8;
+  --tooltip-edge: transparent;
 
   /* ---- Camadas ----
      Sidebar E topbar criam stacking context: os menus internos (--z-flyout)
@@ -208,7 +208,7 @@
      fonte: o papel "código/identificador" (CPF, placa, n/total) fica com a mono
      do SISTEMA — 1 fonte no bundle, e 0/O · 1/l seguem distinguíveis. */
   --font-ui:   'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
-  --lp-font-mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', 'Roboto Mono', monospace;
+  --kl-font-mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', 'Roboto Mono', monospace;
 
   /* ---- Escala tipográfica (padronização 2026-07-06) ----
      TEXTO SÓ NASCE DESTES TOKENS (ou de --d-fs, o corpo denso por
@@ -221,11 +221,11 @@
   --fs-micro:        0.6875rem; /* 11px — caps estruturais, contadores  */
   --fs-caption:      0.75rem;   /* 12px — label de campo, hint/erro, th,
                                    metadados, paginação                 */
-  --fs-corpo-2:      0.8125rem; /* 13px — secundário denso (item de nav,
+  --fs-body-2:      0.8125rem; /* 13px — secundário denso (item de nav,
                                    menus, subtítulo de card)            */
-  --fs-corpo:        0.875rem;  /* 14px — corpo de leitura do app       */
-  --fs-titulo-secao: 1rem;      /* 16px — seção de form, título de diálogo */
-  --fs-titulo:       1.25rem;   /* 20px — título de página (ÚNICO)      */
+  --fs-body:        0.875rem;  /* 14px — corpo de leitura do app       */
+  --fs-title-section: 1rem;      /* 16px — seção de form, título de diálogo */
+  --fs-title:       1.25rem;   /* 20px — título de página (ÚNICO)      */
   --fs-display:      1.5rem;    /* 24px — números/heros de dashboards   */
   --fs-display-2:    2.125rem;  /* 34px — hero (saudação do login)      */
 
@@ -233,45 +233,45 @@
      Mais respiro que o sistema: conteúdo até 1240px, cantos mais redondos e
      títulos maiores. Sobre o marinho (faixas, rodapé) o texto usa os mesmos
      tons claros da barra lateral, que é escura nos dois temas. */
-  --site-largura: 77.5rem;
+  --site-width: 77.5rem;
   --r-site:   1.25rem;  /* 20px — cartões grandes, faixas */
   --r-site-2: 1rem;     /* 16px — cartões de lista */
-  --sombra-site: 0 1px 2px rgba(14, 23, 38, .04), 0 8px 24px -12px rgba(14, 23, 38, .12);
-  --site-escuro-ink: var(--sidebar-ink-strong);
-  --site-escuro-t2:  var(--sidebar-ink);
-  --site-escuro-t3:  var(--sidebar-ink-2);
-  --site-escuro-t4:  var(--sidebar-ink-muted);
-  --site-escuro-superficie: rgba(255, 255, 255, .06);
-  --site-escuro-borda: rgba(255, 255, 255, .12);
-  --site-brilho: rgba(31, 95, 224, .45);
+  --site-shadow: 0 1px 2px rgba(14, 23, 38, .04), 0 8px 24px -12px rgba(14, 23, 38, .12);
+  --site-dark-ink: var(--sidebar-ink-strong);
+  --site-dark-t2:  var(--sidebar-ink);
+  --site-dark-t3:  var(--sidebar-ink-2);
+  --site-dark-t4:  var(--sidebar-ink-muted);
+  --site-dark-surface: rgba(255, 255, 255, .06);
+  --site-dark-border: rgba(255, 255, 255, .12);
+  --site-glow: rgba(31, 95, 224, .45);
   /* títulos do site: fluidos entre o celular e a tela larga */
   --fs-site-hero:   clamp(2.125rem, 4.8vw, 3.625rem);
-  --fs-site-titulo: clamp(1.875rem, 3.6vw, 2.625rem);
-  --fs-site-secao:  1.75rem;
+  --fs-site-title: clamp(1.875rem, 3.6vw, 2.625rem);
+  --fs-site-section:  1.75rem;
 
   /* ---- Gráficos ----
-     Séries: --graf-1 a --graf-6, nesta ordem (a primeira série usa a 1).
+     Séries: --chart-1 a --chart-6, nesta ordem (a primeira série usa a 1).
      Todas com 3:1 ou mais sobre --surface (claro: 4,3 a 5,9; escuro: 5,6 a 8,4).
-     --graf-pos/--graf-neg: barras divergentes (acima/abaixo de zero).
-     --graf-seq-1 a 5: mapa de calor, do valor mais baixo ao mais alto.
+     --chart-pos/--chart-neg: barras divergentes (acima/abaixo de zero).
+     --chart-seq-1 a 5: mapa de calor, do valor mais baixo ao mais alto.
      Grade, eixo e texto são apoio: ficam abaixo dos dados de propósito. */
-  --graf-1: #1f5fe0;
-  --graf-2: #d9480f;
-  --graf-3: #13795b;
-  --graf-4: #7c3aed;
-  --graf-5: #c2185b;
-  --graf-6: #0e7490;
-  --graf-pos: #1f5fe0;
-  --graf-neg: #c2410c;
-  --graf-seq-1: #e3edfd;
-  --graf-seq-2: #b3cdf7;
-  --graf-seq-3: #77a5ee;
-  --graf-seq-4: #3b78dc;
-  --graf-seq-5: #1a4aa6;
-  --graf-grade: #edf1f7;
-  --graf-eixo:  #9ca7b8;
-  --graf-texto: #55627a;
-  --graf-faixa: rgba(31, 95, 224, .07);
+  --chart-1: #1f5fe0;
+  --chart-2: #d9480f;
+  --chart-3: #13795b;
+  --chart-4: #7c3aed;
+  --chart-5: #c2185b;
+  --chart-6: #0e7490;
+  --chart-pos: #1f5fe0;
+  --chart-neg: #c2410c;
+  --chart-seq-1: #e3edfd;
+  --chart-seq-2: #b3cdf7;
+  --chart-seq-3: #77a5ee;
+  --chart-seq-4: #3b78dc;
+  --chart-seq-5: #1a4aa6;
+  --chart-grid: #edf1f7;
+  --chart-axis:  #9ca7b8;
+  --chart-text: #55627a;
+  --chart-band: rgba(31, 95, 224, .07);
 
   color-scheme: light;
 }
@@ -310,26 +310,26 @@
     /* No escuro o azul de ação CLAREIA para manter contraste com o fundo
        marinho (5,59:1 sobre --surface); a tinta sobre ele fica escura (5,96:1)
        e o hover segue clareando, coerente com "elevação = luz". */
-    --pri:     #4d8dff;
-    --pri-bg:  #13254a;
-    --pri-bd:  #24427a;
-    --pri-ink: #77a8ff;
-    --on-pri:  #06101f;  /* texto/ícone sobre o azul claro do tema escuro */
+    --primary:     #4d8dff;
+    --primary-bg:  #13254a;
+    --primary-bd:  #24427a;
+    --primary-ink: #77a8ff;
+    --on-primary:  #06101f;  /* texto/ícone sobre o azul claro do tema escuro */
 
     --navy:      #0a1428;
-    --destaque-ink: #ff9a2e;  /* 8,4:1 sobre --surface */
-    --destaque-fg:  #ffb057;  /* 8,1:1 sobre o fundo do alerta de destaque */
+    --accent-ink: #ff9a2e;  /* 8,4:1 sobre --surface */
+    --accent-fg:  #ffb057;  /* 8,1:1 sobre o fundo do alerta de destaque */
     --brand-ink: #e8eef8;
 
     /* thead "marinho diluído": no escuro a mix da marca empataria com a própria
        superfície (navy escuro sobre fundo escuro) — elevação aqui é LUZ, um
        degrau acima (mesma régua dos overlays). Tintas seguem dos aliases
-       (--pri já vira claro neste tema). */
+       (--primary já vira claro neste tema). */
     --thead-bg: var(--surf-raised-2);
 
-    --ok-fg:#59d98c; --ok-bg:#14301f; --ok-bd:#235639; --ok-solid:#2f9e54;
-    --warn-fg:#f0b057; --warn-bg:#2e2208; --warn-bd:#564214; --warn-solid:#c2710c;
-    --err-fg:#f47369; --err-bg:#331513; --err-bd:#5a2620; --err-solid:#cf4034;
+    --success-fg:#59d98c; --success-bg:#14301f; --success-bd:#235639; --success-solid:#2f9e54;
+    --warning-fg:#f0b057; --warning-bg:#2e2208; --warning-bd:#564214; --warning-solid:#c2710c;
+    --danger-fg:#f47369; --danger-bg:#331513; --danger-bd:#5a2620; --danger-solid:#cf4034;
     --info-fg:#6fd0ff; --info-bg:#0b2233; --info-bd:#1d4a66; --info-solid:#2aa8e6;
 
     /* Verde e âmbar CLAREIAM no escuro: branco por cima reprovava (3,42:1 e
@@ -337,13 +337,13 @@
        O vermelho continua escuro o bastante p/ tinta branca (4,73:1), então
        segue branco e escurecendo — é a exceção, e é por isso que a tinta é
        declarada POR severidade em vez de uma regra só. */
-    --ink-on-ok:   #0d1117;
-    --ink-on-warn: #0d1117;
-    --ink-on-err:  #ffffff;
+    --ink-on-success:   #0d1117;
+    --ink-on-warning: #0d1117;
+    --ink-on-danger:  #ffffff;
     --ink-on-info: #0d1117;
-    --ok-solid-hover:   #54af73;
-    --warn-solid-hover: #cd8b38;
-    --err-solid-hover:  #ac3a33;
+    --success-solid-hover:   #54af73;
+    --warning-solid-hover: #cd8b38;
+    --danger-solid-hover:  #ac3a33;
     --info-solid-hover: #5cbdee;
 
     /* overlays: navy 45% não dima nada aqui (navy ≈ fundo) e sombra não
@@ -353,33 +353,33 @@
 
     /* dica: no escuro a tinta CLAREIA (elevação = luz) p/ destacar do fundo,
        com aresta sutil como os demais flutuantes */
-    --dica-bg:   #24314d;
-    --dica-ink:  #eef2f8;
-    --dica-edge: var(--border-2);
+    --tooltip-bg:   #24314d;
+    --tooltip-ink:  #eef2f8;
+    --tooltip-edge: var(--border-2);
 
     /* site: sombra vira contorno de luz (sombra some sobre o escuro) */
-    --sombra-site: 0 0 0 1px rgba(255, 255, 255, .03);
-    --site-brilho: rgba(77, 141, 255, .3);
+    --site-shadow: 0 0 0 1px rgba(255, 255, 255, .03);
+    --site-glow: rgba(77, 141, 255, .3);
 
     /* gráficos: as séries clareiam para manter 3:1 ou mais sobre o fundo escuro;
        o mapa de calor vai do escuro (baixo) ao claro (alto) */
-    --graf-1: #4d8dff;
-    --graf-2: #ff8a4c;
-    --graf-3: #34c78a;
-    --graf-4: #b48cff;
-    --graf-5: #f06ba8;
-    --graf-6: #2cc3d9;
-    --graf-pos: #4d8dff;
-    --graf-neg: #ff8a4c;
-    --graf-seq-1: #15284a;
-    --graf-seq-2: #1f477f;
-    --graf-seq-3: #2f6bc0;
-    --graf-seq-4: #4f92f0;
-    --graf-seq-5: #9cc4ff;
-    --graf-grade: #1a2640;
-    --graf-eixo:  #4a5b7e;
-    --graf-texto: #8a98b0;
-    --graf-faixa: rgba(77, 141, 255, .1);
+    --chart-1: #4d8dff;
+    --chart-2: #ff8a4c;
+    --chart-3: #34c78a;
+    --chart-4: #b48cff;
+    --chart-5: #f06ba8;
+    --chart-6: #2cc3d9;
+    --chart-pos: #4d8dff;
+    --chart-neg: #ff8a4c;
+    --chart-seq-1: #15284a;
+    --chart-seq-2: #1f477f;
+    --chart-seq-3: #2f6bc0;
+    --chart-seq-4: #4f92f0;
+    --chart-seq-5: #9cc4ff;
+    --chart-grid: #1a2640;
+    --chart-axis:  #4a5b7e;
+    --chart-text: #8a98b0;
+    --chart-band: rgba(77, 141, 255, .1);
 
     color-scheme: dark;
   }

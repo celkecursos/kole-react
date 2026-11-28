@@ -1,41 +1,41 @@
-import { Icone } from '../../utils/Icone';
+import { Icon } from '../../utils/Icon';
 import { useContext, useRef, useState, type DragEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import {
-  filtrarItens,
-  moverParaAlvo,
-  moverParaFonte,
-  normalizarPicklistValor,
-  reordenarLista,
-  type PicklistValor,
+  filterItems,
+  moveToTarget,
+  moveToSource,
+  normalizePicklistValue,
+  reorderList,
+  type PicklistValue,
 } from '../../utils/picklist';
-import { Botao } from '../Botao/Botao';
-import { Campo, RevelarCamposCtx, useCampoIds, type CampoBaseProps } from '../Campo/Campo';
+import { Button } from '../Button/Button';
+import { Field, RevealFieldsCtx, useFieldIds, type FieldBaseProps } from '../Field/Field';
 import './Picklist.css';
-import { useTextos } from '../../i18n/contexto';
-import { interpolar } from '../../i18n/idiomas';
+import { useMessages } from '../../i18n/context';
+import { interpolate } from '../../i18n/languages';
 
-export interface PicklistProps<T> extends Omit<CampoBaseProps, 'variante'> {
-  valor?: PicklistValor<T>;
-  aoMudar?: (valor: PicklistValor<T>) => void;
-  rotuloFonte?: string;
-  rotuloAlvo?: string;
+export interface PicklistProps<T> extends Omit<FieldBaseProps, 'variant'> {
+  value?: PicklistValue<T>;
+  onChange?: (valor: PicklistValue<T>) => void;
+  sourceLabel?: string;
+  targetLabel?: string;
   /** Texto do item (linha, filtro e anúncios). Obrigatório para objetos. */
-  paraRotulo?: (item: T) => string;
-  /** Linha customizada; padrão = `paraRotulo(item)`. */
+  toLabel?: (item: T) => string;
+  /** Linha customizada; padrão = `toLabel(item)`. */
   renderItem?: (item: T) => ReactNode;
   /** Campo de busca no topo de cada lista. */
-  filtro?: boolean;
+  filter?: boolean;
   /** Arrastar e soltar como caminho ADICIONAL (o teclado sempre funciona). */
   dragdrop?: boolean;
   /** Reordenar dentro da lista (Alt + setas, ou arrastando). */
-  reordenar?: boolean;
-  alturaLista?: string;
+  reorder?: boolean;
+  listHeight?: string;
   disabled?: boolean;
   id?: string;
 }
 
-type Lado = 'fonte' | 'alvo';
+type Lado = 'source' | 'target';
 
 /**
  * Transferência entre duas listas (disponíveis × selecionados). Teclado:
@@ -43,44 +43,44 @@ type Lado = 'fonte' | 'alvo';
  * duplo clique também transfere.
  */
 export function Picklist<T>({
-  rotulo,
-  dica,
-  erro,
-  aviso,
-  obrigatorio,
+  label: rotulo,
+  tooltip: dica,
+  error: erro,
+  warning: aviso,
+  required: obrigatorio,
   className,
   id: idExterno,
-  valor: valorBruto,
-  aoMudar,
-  rotuloFonte: rotuloFonteProp,
-  rotuloAlvo: rotuloAlvoProp,
-  paraRotulo = (i) => (typeof i === 'string' ? i : String(i)),
+  value: valorBruto,
+  onChange: aoMudar,
+  sourceLabel: rotuloFonteProp,
+  targetLabel: rotuloAlvoProp,
+  toLabel: paraRotulo = (i) => (typeof i === 'string' ? i : String(i)),
   renderItem,
-  filtro = false,
+  filter: filtro = false,
   dragdrop = true,
-  reordenar = true,
-  alturaLista = '15rem',
+  reorder: reordenar = true,
+  listHeight: alturaLista = '15rem',
   disabled = false,
 }: PicklistProps<T>) {
-  const t = useTextos();
+  const t = useMessages();
   const rotuloFonte = rotuloFonteProp ?? t.picklist.disponiveis;
   const rotuloAlvo = rotuloAlvoProp ?? t.picklist.selecionados;
-  const { id, msgId } = useCampoIds(idExterno);
-  const valor = normalizarPicklistValor(valorBruto);
-  const [sel, setSel] = useState<{ fonte: Set<T>; alvo: Set<T> }>({ fonte: new Set(), alvo: new Set() });
-  const [termo, setTermo] = useState({ fonte: '', alvo: '' });
-  const [foco, setFoco] = useState({ fonte: 0, alvo: 0 });
+  const { id, msgId } = useFieldIds(idExterno);
+  const valor = normalizePicklistValue(valorBruto);
+  const [sel, setSel] = useState<{ source: Set<T>; target: Set<T> }>({ source: new Set(), target: new Set() });
+  const [termo, setTermo] = useState({ source: '', target: '' });
+  const [foco, setFoco] = useState({ source: 0, target: 0 });
   const [anuncio, setAnuncio] = useState('');
   const [mexido, setMexido] = useState(false);
-  const tentativas = useContext(RevelarCamposCtx);
-  const arrastado = useRef<{ lado: Lado; item: T } | null>(null);
+  const tentativas = useContext(RevealFieldsCtx);
+  const arrastado = useRef<{ side: Lado; item: T } | null>(null);
 
   const visiveis = {
-    fonte: filtrarItens(valor.fonte, termo.fonte, paraRotulo),
-    alvo: filtrarItens(valor.alvo, termo.alvo, paraRotulo),
+    source: filterItems(valor.source, termo.source, paraRotulo),
+    target: filterItems(valor.target, termo.target, paraRotulo),
   };
 
-  const mudar = (v: PicklistValor<T>, msg: string) => {
+  const mudar = (v: PicklistValue<T>, msg: string) => {
     setMexido(true);
     setAnuncio(msg);
     aoMudar?.(v);
@@ -88,10 +88,10 @@ export function Picklist<T>({
 
   const transferir = (de: Lado, itens: readonly T[]) => {
     if (!itens.length || disabled) return;
-    const v = de === 'fonte' ? moverParaAlvo(valor, itens) : moverParaFonte(valor, itens);
-    setSel({ fonte: new Set(), alvo: new Set() });
-    const destino = de === 'fonte' ? rotuloAlvo : rotuloFonte;
-    mudar(v, itens.length === 1 ? interpolar(t.picklist.movido, { nome: paraRotulo(itens[0]), destino }) : interpolar(t.picklist.movidos, { n: itens.length, destino }));
+    const v = de === 'source' ? moveToTarget(valor, itens) : moveToSource(valor, itens);
+    setSel({ source: new Set(), target: new Set() });
+    const destino = de === 'source' ? rotuloAlvo : rotuloFonte;
+    mudar(v, itens.length === 1 ? interpolate(t.picklist.movido, { nome: paraRotulo(itens[0]), destino }) : interpolate(t.picklist.movidos, { n: itens.length, destino }));
   };
 
   const marcar = (lado: Lado, item: T, aditivo: boolean) => {
@@ -108,7 +108,7 @@ export function Picklist<T>({
     const i = lista.indexOf(item);
     const j = i + passo;
     if (i < 0 || j < 0 || j >= lista.length) return;
-    mudar({ ...valor, [lado]: reordenarLista(lista, i, j) }, interpolar(t.picklist.posicao, { nome: paraRotulo(item), n: j + 1 }));
+    mudar({ ...valor, [lado]: reorderList(lista, i, j) }, interpolate(t.picklist.posicao, { nome: paraRotulo(item), n: j + 1 }));
   };
 
   const aoTeclar = (lado: Lado) => (e: KeyboardEvent<HTMLUListElement>) => {
@@ -160,34 +160,34 @@ export function Picklist<T>({
     const a = arrastado.current;
     arrastado.current = null;
     if (!a || disabled) return;
-    if (a.lado !== lado) {
-      transferir(a.lado, [a.item]);
+    if (a.side !== lado) {
+      transferir(a.side, [a.item]);
       return;
     }
     if (!reordenar || antesDe === undefined || antesDe === a.item) return;
     const lista = valor[lado];
-    mudar({ ...valor, [lado]: reordenarLista(lista, lista.indexOf(a.item), lista.indexOf(antesDe)) }, interpolar(t.picklist.reordenado, { nome: paraRotulo(a.item) }));
+    mudar({ ...valor, [lado]: reorderList(lista, lista.indexOf(a.item), lista.indexOf(antesDe)) }, interpolate(t.picklist.reordenado, { nome: paraRotulo(a.item) }));
   };
 
-  const erroFinal = erro || (obrigatorio && !valor.alvo.length && (mexido || tentativas > 0) ? t.comum.campoObrigatorio : undefined);
+  const erroFinal = erro || (obrigatorio && !valor.target.length && (mexido || tentativas > 0) ? t.comum.campoObrigatorio : undefined);
 
   const coluna = (lado: Lado, titulo: string) => {
     const lista = visiveis[lado];
     const listaId = `${id}-${lado}`;
     const ativo = Math.min(foco[lado], lista.length - 1);
     return (
-      <div className="lp-pick-col">
-        <div className="lp-pick-cab">
+      <div className="kl-picklist-col">
+        <div className="kl-picklist-head">
           <span id={`${listaId}-t`}>{titulo}</span>
-          <span className="lp-contador">{valor[lado].length}</span>
+          <span className="kl-counter">{valor[lado].length}</span>
         </div>
         {filtro && (
-          <div className="lp-pick-filtro">
-            <Icone icone="search" />
+          <div className="kl-picklist-filter">
+            <Icon icon="search" />
             <input
-              className="lp-input lp-input--bare"
+              className="kl-input kl-input--bare"
               placeholder={t.comum.buscar}
-              aria-label={interpolar(t.picklist.buscarEm, { nome: titulo })}
+              aria-label={interpolate(t.picklist.buscarEm, { nome: titulo })}
               disabled={disabled}
               value={termo[lado]}
               onChange={(e) => {
@@ -205,7 +205,7 @@ export function Picklist<T>({
           aria-activedescendant={lista.length ? `${listaId}-${ativo}` : undefined}
           aria-disabled={disabled || undefined}
           tabIndex={disabled ? -1 : 0}
-          className="lp-pick-lista"
+          className="kl-picklist-list"
           style={{ height: alturaLista }}
           onKeyDown={aoTeclar(lado)}
           onDragOver={(e) => dragdrop && e.preventDefault()}
@@ -217,10 +217,10 @@ export function Picklist<T>({
               id={`${listaId}-${i}`}
               role="option"
               aria-selected={sel[lado].has(item)}
-              data-ativo={i === ativo || undefined}
-              className="lp-pick-item"
+              data-active={i === ativo || undefined}
+              className="kl-picklist-item"
               draggable={dragdrop && !disabled}
-              onDragStart={() => (arrastado.current = { lado, item })}
+              onDragStart={() => (arrastado.current = { side: lado, item })}
               onDragOver={(e) => dragdrop && e.preventDefault()}
               onDrop={soltar(lado, item)}
               onClick={(e) => {
@@ -230,34 +230,34 @@ export function Picklist<T>({
               }}
               onDoubleClick={() => transferir(lado, [item])}
             >
-              {dragdrop && !disabled && <Icone icone="menu" className="lp-pick-alca" />}
-              <span className="lp-pick-rot">{renderItem ? renderItem(item) : paraRotulo(item)}</span>
+              {dragdrop && !disabled && <Icon icon="menu" className="kl-picklist-handle" />}
+              <span className="kl-picklist-label">{renderItem ? renderItem(item) : paraRotulo(item)}</span>
             </li>
           ))}
-          {!lista.length && <li className="lp-pick-vazio">{termo[lado] ? t.picklist.nadaEncontrado : t.picklist.nenhumItem}</li>}
+          {!lista.length && <li className="kl-picklist-empty">{termo[lado] ? t.picklist.nadaEncontrado : t.picklist.nenhumItem}</li>}
         </ul>
       </div>
     );
   };
 
-  const marcadosFonte = visiveis.fonte.filter((x) => sel.fonte.has(x));
-  const marcadosAlvo = visiveis.alvo.filter((x) => sel.alvo.has(x));
+  const marcadosFonte = visiveis.source.filter((x) => sel.source.has(x));
+  const marcadosAlvo = visiveis.target.filter((x) => sel.target.has(x));
 
   return (
-    <Campo rotulo={rotulo} dica={dica} erro={erroFinal} aviso={aviso} obrigatorio={obrigatorio} className={className} msgId={msgId}>
-      <div className={cx('lp-pick', disabled && 'is-disabled', erroFinal && 'is-invalid')} aria-describedby={erroFinal || aviso || dica ? msgId : undefined}>
-        {coluna('fonte', rotuloFonte)}
-        <div className="lp-pick-acoes">
-          <Botao icone="chevron-right" severidade="secundario" aparencia="contorno" dica={t.picklist.moverSelecionados} aria-label={t.picklist.moverSelecionados} disabled={disabled || !marcadosFonte.length} onClick={() => transferir('fonte', marcadosFonte)} />
-          <Botao icone="chevrons-right" severidade="secundario" aparencia="contorno" dica={t.picklist.moverTodos} aria-label={t.picklist.moverTodos} disabled={disabled || !visiveis.fonte.length} onClick={() => transferir('fonte', visiveis.fonte)} />
-          <Botao icone="chevron-left" severidade="secundario" aparencia="contorno" dica={t.picklist.devolverSelecionados} aria-label={t.picklist.devolverSelecionados} disabled={disabled || !marcadosAlvo.length} onClick={() => transferir('alvo', marcadosAlvo)} />
-          <Botao icone="chevrons-left" severidade="secundario" aparencia="contorno" dica={t.picklist.devolverTodos} aria-label={t.picklist.devolverTodos} disabled={disabled || !visiveis.alvo.length} onClick={() => transferir('alvo', visiveis.alvo)} />
+    <Field label={rotulo} tooltip={dica} error={erroFinal} warning={aviso} required={obrigatorio} className={className} msgId={msgId}>
+      <div className={cx('kl-picklist', disabled && 'is-disabled', erroFinal && 'is-invalid')} aria-describedby={erroFinal || aviso || dica ? msgId : undefined}>
+        {coluna('source', rotuloFonte)}
+        <div className="kl-picklist-actions">
+          <Button icon="chevron-right" severity="secondary" appearance="outline" tooltip={t.picklist.moverSelecionados} aria-label={t.picklist.moverSelecionados} disabled={disabled || !marcadosFonte.length} onClick={() => transferir('source', marcadosFonte)} />
+          <Button icon="chevrons-right" severity="secondary" appearance="outline" tooltip={t.picklist.moverTodos} aria-label={t.picklist.moverTodos} disabled={disabled || !visiveis.source.length} onClick={() => transferir('source', visiveis.source)} />
+          <Button icon="chevron-left" severity="secondary" appearance="outline" tooltip={t.picklist.devolverSelecionados} aria-label={t.picklist.devolverSelecionados} disabled={disabled || !marcadosAlvo.length} onClick={() => transferir('target', marcadosAlvo)} />
+          <Button icon="chevrons-left" severity="secondary" appearance="outline" tooltip={t.picklist.devolverTodos} aria-label={t.picklist.devolverTodos} disabled={disabled || !visiveis.target.length} onClick={() => transferir('target', visiveis.target)} />
         </div>
-        {coluna('alvo', rotuloAlvo)}
-        <span className="lp-sr" aria-live="polite">
+        {coluna('target', rotuloAlvo)}
+        <span className="kl-sr" aria-live="polite">
           {anuncio}
         </span>
       </div>
-    </Campo>
+    </Field>
   );
 }

@@ -22,7 +22,7 @@ const GUIAS: Record<string, ComponentType> = {
 // Página de componente = paginas/componentes/<slug>.tsx (export default); o slug vem do catálogo em nav.ts.
 const MODULOS = import.meta.glob<{ default: ComponentType }>('./paginas/componentes/*.tsx', { eager: true });
 const COMPONENTES: Record<string, ComponentType> = {};
-for (const { itens } of CATEGORIAS) {
+for (const { items: itens } of CATEGORIAS) {
   for (const { slug } of itens) {
     const modulo = MODULOS[`./paginas/componentes/${slug}.tsx`];
     if (!modulo) throw new Error(`Documentação: falta paginas/componentes/${slug}.tsx`);

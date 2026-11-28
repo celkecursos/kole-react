@@ -1,38 +1,38 @@
 import { useState } from 'react';
 import {
-  Balao,
-  Botao,
-  BotaoFechar,
-  CabecalhoPagina,
-  CampoTextarea,
-  CampoTexto,
-  Dialogo,
-  Dica,
+  Popover,
+  Button,
+  CloseButton,
+  PageHeader,
+  TextareaField,
+  TextField,
+  Dialog,
+  Tooltip,
   useToast,
-  type AnimacaoDialogo,
-  type DialogoProps,
+  type DialogAnimation,
+  type DialogProps,
 } from '../../../src';
 import { Bloco } from '../Bloco';
 import { useT, type TradutorDemo } from '../../i18n/useT';
 
 const PARAGRAFO = (t: TradutorDemo['t']) => (t('paginas.modais.textos.esteEUmTexto'));
 
-const ANIMACOES = (t: TradutorDemo['t']): Array<[AnimacaoDialogo, string]> => ([
-  ['escala', t('paginas.modais.textos.escala')],
-  ['deslizar-direita', t('paginas.modais.textos.deslizarDaDireita')],
-  ['deslizar-baixo', t('paginas.modais.textos.deslizarDeBaixo')],
-  ['jornal', t('paginas.modais.textos.jornal')],
-  ['queda', t('paginas.modais.textos.queda')],
-  ['girar-horizontal', t('paginas.modais.textos.girarNaHorizontal')],
-  ['girar-vertical', t('paginas.modais.textos.girarNaVertical')],
-  ['super-escala', t('paginas.modais.textos.superEscala')],
-  ['placa', t('paginas.modais.textos.placa')],
-  ['girar-baixo', t('paginas.modais.textos.girarDeBaixo')],
-  ['girar-esquerda', t('paginas.modais.textos.girarDaEsquerda')],
+const ANIMACOES = (t: TradutorDemo['t']): Array<[DialogAnimation, string]> => ([
+  ['scale', t('paginas.modais.textos.escala')],
+  ['slide-right', t('paginas.modais.textos.deslizarDaDireita')],
+  ['slide-up', t('paginas.modais.textos.deslizarDeBaixo')],
+  ['newspaper', t('paginas.modais.textos.jornal')],
+  ['fall', t('paginas.modais.textos.queda')],
+  ['rotate-horizontal', t('paginas.modais.textos.girarNaHorizontal')],
+  ['rotate-vertical', t('paginas.modais.textos.girarNaVertical')],
+  ['super-scale', t('paginas.modais.textos.superEscala')],
+  ['licensePlate', t('paginas.modais.textos.placa')],
+  ['flip-up', t('paginas.modais.textos.girarDeBaixo')],
+  ['rotate-left', t('paginas.modais.textos.girarDaEsquerda')],
 ]);
 
-const TELA_CHEIA = (t: TradutorDemo['t']): Array<[DialogoProps['telaCheiaAbaixo'] | 'sempre', string]> => ([
-  ['sempre', t('paginas.modais.textos.telaCheia')],
+const TELA_CHEIA = (t: TradutorDemo['t']): Array<[DialogProps['fullScreenBelow'] | 'always', string]> => ([
+  ['always', t('paginas.modais.textos.telaCheia')],
   ['sm', t('paginas.modais.textos.telaCheiaAbaixoDe')],
   ['md', t('paginas.modais.textos.telaCheiaAbaixoDe2')],
   ['lg', t('paginas.modais.textos.telaCheiaAbaixoDe3')],
@@ -50,73 +50,73 @@ export function PaginaModais() {
   const fechar = () => setAberto(null);
   const rodapePadrao = (
     <>
-      <Botao rotulo={t('paginas.modais.textos.fechar')} severidade="secundario" formato="retangulo" onClick={fechar} />
-      <Botao
-        rotulo={t('paginas.modais.textos.salvarAlteracoes')}
-        formato="retangulo"
+      <Button label={t('paginas.modais.textos.fechar')} severity="secondary" format="rectangle" onClick={fechar} />
+      <Button
+        label={t('paginas.modais.textos.salvarAlteracoes')}
+        format="rectangle"
         onClick={() => {
           fechar();
-          toast.ok(t('paginas.modais.textos.alteracoesSalvas'));
+          toast.success(t('paginas.modais.textos.alteracoesSalvas'));
         }}
       />
     </>
   );
   const texto = (n: number) => Array.from({ length: n }, (_, i) => <p key={i}>{PARAGRAFO(t)}</p>);
-  const props = (chave: string): Pick<DialogoProps, 'aberto' | 'aoFechar'> => ({ aberto: aberto === chave, aoFechar: fechar });
+  const props = (chave: string): Pick<DialogProps, 'open' | 'onClose'> => ({ open: aberto === chave, onClose: fechar });
 
   return (
     <div className="demo-pilha">
-      <CabecalhoPagina titulo={t('paginas.modais.titulo')} icone="app-window" trilha />
+      <PageHeader title={t('paginas.modais.titulo')} icon="app-window" breadcrumb />
 
       <div className="demo-colunas-3">
         <Bloco titulo={t('paginas.modais.secoes.basico')}>
           <div>
-            <Botao rotulo={t('paginas.modais.textos.abrirDialogo')} formato="retangulo" onClick={abrir('basico')} />
+            <Button label={t('paginas.modais.textos.abrirDialogo')} format="rectangle" onClick={abrir('basico')} />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.modais.secoes.fundoEstatico')} descricao={t('paginas.modais.textos.naoFechaComClique')}>
           <div>
-            <Botao rotulo={t('paginas.modais.textos.abrirComFundoEstatico')} formato="retangulo" onClick={abrir('estatico')} />
+            <Button label={t('paginas.modais.textos.abrirComFundoEstatico')} format="rectangle" onClick={abrir('estatico')} />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.modais.secoes.conteudoLongo')} descricao={t('paginas.modais.textos.oDialogoCresceE')}>
           <div>
-            <Botao rotulo={t('paginas.modais.textos.abrirConteudoLongo')} formato="retangulo" onClick={abrir('longo')} />
+            <Button label={t('paginas.modais.textos.abrirConteudoLongo')} format="rectangle" onClick={abrir('longo')} />
           </div>
         </Bloco>
 
         <Bloco titulo={t('paginas.modais.secoes.noTopo')} descricao={t('paginas.modais.textos.porPadraoODialogo')}>
           <div className="demo-linha">
-            <Botao rotulo={t('paginas.modais.textos.centralizado')} formato="retangulo" onClick={abrir('centro')} />
-            <Botao rotulo={t('paginas.modais.textos.noTopo')} aparencia="contorno" formato="retangulo" onClick={abrir('topo')} />
+            <Button label={t('paginas.modais.textos.centralizado')} format="rectangle" onClick={abrir('centro')} />
+            <Button label={t('paginas.modais.textos.noTopo')} appearance="outline" format="rectangle" onClick={abrir('topo')} />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.modais.secoes.rolagemNoCorpo')} descricao={t('paginas.modais.textos.cabecalhoERodapeFixos')}>
           <div>
-            <Botao rotulo={t('paginas.modais.textos.abrirComRolagemNo')} formato="retangulo" onClick={abrir('corpo')} />
+            <Button label={t('paginas.modais.textos.abrirComRolagemNo')} format="rectangle" onClick={abrir('corpo')} />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.modais.secoes.dicasEBaloes')} descricao={t('paginas.modais.textos.funcionamDentroDoDialogo')}>
           <div>
-            <Botao rotulo={t('paginas.modais.textos.abrirDialogo')} formato="retangulo" onClick={abrir('dicas')} />
+            <Button label={t('paginas.modais.textos.abrirDialogo')} format="rectangle" onClick={abrir('dicas')} />
           </div>
         </Bloco>
 
         <Bloco titulo={t('paginas.modais.secoes.usandoAGrade')}>
           <div>
-            <Botao rotulo={t('paginas.modais.textos.abrirDialogo')} formato="retangulo" onClick={abrir('grade')} />
+            <Button label={t('paginas.modais.textos.abrirDialogo')} format="rectangle" onClick={abrir('grade')} />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.modais.secoes.alternarEntreDialogos')} descricao={t('paginas.modais.textos.umDialogoAbreO')}>
           <div>
-            <Botao rotulo={t('paginas.modais.textos.abrirOPrimeiro')} formato="retangulo" onClick={abrir('primeiro')} />
+            <Button label={t('paginas.modais.textos.abrirOPrimeiro')} format="rectangle" onClick={abrir('primeiro')} />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.modais.secoes.tamanhos')}>
           <div className="demo-linha">
-            <Botao rotulo={t('paginas.modais.textos.extragrande')} formato="retangulo" onClick={abrir('xg')} />
-            <Botao rotulo={t('paginas.modais.textos.grande')} formato="retangulo" onClick={abrir('g')} />
-            <Botao rotulo={t('paginas.modais.textos.pequeno')} formato="retangulo" onClick={abrir('p')} />
+            <Button label={t('paginas.modais.textos.extragrande')} format="rectangle" onClick={abrir('xg')} />
+            <Button label={t('paginas.modais.textos.grande')} format="rectangle" onClick={abrir('g')} />
+            <Button label={t('paginas.modais.textos.pequeno')} format="rectangle" onClick={abrir('p')} />
           </div>
         </Bloco>
       </div>
@@ -124,7 +124,7 @@ export function PaginaModais() {
       <Bloco titulo={t('paginas.modais.secoes.telaCheia')} descricao={t('paginas.modais.textos.sempreOuSoAbaixo')}>
         <div className="demo-linha">
           {TELA_CHEIA(t).map(([chave, rotulo]) => (
-            <Botao key={chave} rotulo={rotulo} formato="retangulo" onClick={abrir(`cheia-${chave}`)} />
+            <Button key={chave} label={rotulo} format="rectangle" onClick={abrir(`cheia-${chave}`)} />
           ))}
         </div>
       </Bloco>
@@ -132,12 +132,12 @@ export function PaginaModais() {
       <Bloco titulo={t('paginas.modais.secoes.conteudoVariavel')} descricao={t('paginas.modais.textos.oMesmoDialogoPreenchido')}>
         <div className="demo-linha">
           {['@ana', '@bruno', '@celke'].map((d, i) => (
-            <Botao
+            <Button
               key={d}
-              rotulo={t('paginas.modais.textos.mensagemParaD', { d })}
-              severidade={(['pri', 'destaque', 'secundario'] as const)[i]}
-              aparencia="contorno"
-              formato="retangulo"
+              label={t('paginas.modais.textos.mensagemParaD', { d })}
+              severity={(['primary', 'accent', 'secondary'] as const)[i]}
+              appearance="outline"
+              format="rectangle"
               onClick={() => {
                 setDestinatario(d);
                 setAberto('mensagem');
@@ -150,7 +150,7 @@ export function PaginaModais() {
       <Bloco titulo={t('paginas.modais.secoes.efeitosDeEntrada')} descricao={<>animacao no Dialogo; desligados para quem prefere menos movimento.</>}>
         <div className="demo-modais-efeitos">
           {ANIMACOES(t).map(([chave, rotulo]) => (
-            <Botao key={chave} rotulo={rotulo} aparencia="contorno" formato="retangulo" bloco onClick={abrir(`anim-${chave}`)} />
+            <Button key={chave} label={rotulo} appearance="outline" format="rectangle" block onClick={abrir(`anim-${chave}`)} />
           ))}
         </div>
       </Bloco>
@@ -158,57 +158,57 @@ export function PaginaModais() {
       <div className="demo-colunas-3">
         <Bloco titulo={t('paginas.modais.secoes.botaoDeFechar')}>
           <div>
-            <BotaoFechar />
+            <CloseButton />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.modais.secoes.desabilitado')}>
           <div>
-            <BotaoFechar disabled />
+            <CloseButton disabled />
           </div>
         </Bloco>
         <Bloco titulo={t('paginas.modais.secoes.varianteClara')} descricao={t('paginas.modais.textos.paraFundosEscuros')}>
           <div className="demo-modais-escuro">
-            <BotaoFechar variante="claro" />
-            <BotaoFechar variante="claro" disabled />
+            <CloseButton variant="light" />
+            <CloseButton variant="light" disabled />
           </div>
         </Bloco>
       </div>
 
       {/* ---- os diálogos ---- */}
-      <Dialogo {...props('basico')} titulo={t('paginas.modais.textos.tituloDoDialogo')} rodape={rodapePadrao}>
+      <Dialog {...props('basico')} title={t('paginas.modais.textos.tituloDoDialogo')} footer={rodapePadrao}>
         <p className="demo-modais-texto">{PARAGRAFO(t)}</p>
-      </Dialogo>
-      <Dialogo {...props('estatico')} titulo={t('paginas.modais.textos.fundoEstatico')} dispensavel={false} rodape={rodapePadrao}>
+      </Dialog>
+      <Dialog {...props('estatico')} title={t('paginas.modais.textos.fundoEstatico')} dismissible={false} footer={rodapePadrao}>
         <p className="demo-modais-texto">{t('paginas.modais.textos.cliqueForaOuAperte')}</p>
-      </Dialogo>
-      <Dialogo {...props('longo')} titulo={t('paginas.modais.textos.conteudoLongo')} rolagem="pagina" rodape={rodapePadrao}>
+      </Dialog>
+      <Dialog {...props('longo')} title={t('paginas.modais.textos.conteudoLongo')} scroll="page" footer={rodapePadrao}>
         <div className="demo-modais-texto">{texto(14)}</div>
-      </Dialogo>
-      <Dialogo {...props('centro')} titulo={t('paginas.modais.textos.centralizado')} rodape={rodapePadrao}>
+      </Dialog>
+      <Dialog {...props('centro')} title={t('paginas.modais.textos.centralizado')} footer={rodapePadrao}>
         <p className="demo-modais-texto">{t('paginas.modais.textos.esteDialogoFicaNo')}</p>
-      </Dialogo>
-      <Dialogo {...props('topo')} titulo={t('paginas.modais.textos.noTopo')} posicao="topo" rodape={rodapePadrao}>
+      </Dialog>
+      <Dialog {...props('topo')} title={t('paginas.modais.textos.noTopo')} position="top" footer={rodapePadrao}>
         <p className="demo-modais-texto">{t('paginas.modais.textos.esteDialogoFicaPerto')}</p>
-      </Dialogo>
-      <Dialogo {...props('corpo')} titulo={t('paginas.modais.textos.rolagemNoCorpo')} rodape={rodapePadrao}>
+      </Dialog>
+      <Dialog {...props('corpo')} title={t('paginas.modais.textos.rolagemNoCorpo')} footer={rodapePadrao}>
         <div className="demo-modais-texto">{texto(14)}</div>
-      </Dialogo>
-      <Dialogo {...props('dicas')} titulo={t('paginas.modais.textos.dicasEBaloes')} rodape={rodapePadrao}>
+      </Dialog>
+      <Dialog {...props('dicas')} title={t('paginas.modais.textos.dicasEBaloes')} footer={rodapePadrao}>
         <div className="demo-modais-texto">
-          <p>{t('paginas.modais.textos.este')}<Balao titulo={t('paginas.modais.textos.tituloDoBalao')} conteudo={t('paginas.modais.textos.oConteudoDoBalao')} posicao="direita">
-              <Botao rotulo={t('paginas.modais.textos.botao')} tamanho="pequeno" aparencia="suave" formato="retangulo" />
-            </Balao>{t('paginas.modais.textos.abreUmBalaoAo')}</p>
+          <p>{t('paginas.modais.textos.este')}<Popover title={t('paginas.modais.textos.tituloDoBalao')} content={t('paginas.modais.textos.oConteudoDoBalao')} position="right">
+              <Button label={t('paginas.modais.textos.botao')} size="small" appearance="soft" format="rectangle" />
+            </Popover>{t('paginas.modais.textos.abreUmBalaoAo')}</p>
           <p>
-            <Dica texto={t('paginas.modais.textos.dica')}>
+            <Tooltip text={t('paginas.modais.textos.dica')}>
               <a href="#/avancado/modais" onClick={(e) => e.preventDefault()}>{t('paginas.modais.textos.esteLink')}</a>
-            </Dica>{' '}
+            </Tooltip>{' '}
             e{' '}
-            <Dica texto={t('paginas.modais.textos.outraDica')}>
+            <Tooltip text={t('paginas.modais.textos.outraDica')}>
               <a href="#/avancado/modais" onClick={(e) => e.preventDefault()}>{t('paginas.modais.textos.esteOutro')}</a>
-            </Dica>{t('paginas.modais.textos.mostramDicasAoPassar')}</p>
+            </Tooltip>{t('paginas.modais.textos.mostramDicasAoPassar')}</p>
         </div>
-      </Dialogo>
-      <Dialogo {...props('grade')} titulo={t('paginas.modais.textos.usandoAGrade')} tamanho="grande" rodape={rodapePadrao}>
+      </Dialog>
+      <Dialog {...props('grade')} title={t('paginas.modais.textos.usandoAGrade')} size="large" footer={rodapePadrao}>
         <div className="demo-modais-grade">
           <div className="demo-modais-cel demo-modais-cel--6">{t('paginas.modais.textos.col6')}</div>
           <div className="demo-modais-cel demo-modais-cel--6">{t('paginas.modais.textos.col6')}</div>
@@ -218,70 +218,70 @@ export function PaginaModais() {
           <div className="demo-modais-cel demo-modais-cel--3">{t('paginas.modais.textos.col3')}</div>
           <div className="demo-modais-cel demo-modais-cel--9">{t('paginas.modais.textos.col9')}</div>
         </div>
-      </Dialogo>
-      <Dialogo
+      </Dialog>
+      <Dialog
         {...props('primeiro')}
-        titulo={t('paginas.modais.textos.primeiroDialogo')}
-        rodape={<Botao rotulo={t('paginas.modais.textos.abrirOSegundo')} formato="retangulo" onClick={abrir('segundo')} />}
+        title={t('paginas.modais.textos.primeiroDialogo')}
+        footer={<Button label={t('paginas.modais.textos.abrirOSegundo')} format="rectangle" onClick={abrir('segundo')} />}
       >
         <p className="demo-modais-texto">{t('paginas.modais.textos.mostreUmSegundoDialogo')}</p>
-      </Dialogo>
-      <Dialogo
+      </Dialog>
+      <Dialog
         {...props('segundo')}
-        titulo={t('paginas.modais.textos.segundoDialogo')}
-        rodape={<Botao rotulo={t('paginas.modais.textos.voltarAoPrimeiro')} formato="retangulo" onClick={abrir('primeiro')} />}
+        title={t('paginas.modais.textos.segundoDialogo')}
+        footer={<Button label={t('paginas.modais.textos.voltarAoPrimeiro')} format="rectangle" onClick={abrir('primeiro')} />}
       >
         <p className="demo-modais-texto">{t('paginas.modais.textos.escondaEsteDialogoE')}</p>
-      </Dialogo>
-      <Dialogo {...props('xg')} titulo={t('paginas.modais.textos.dialogoExtragrande')} tamanho="extragrande">
+      </Dialog>
+      <Dialog {...props('xg')} title={t('paginas.modais.textos.dialogoExtragrande')} size="xlarge">
         <p className="demo-modais-texto">{PARAGRAFO(t)}</p>
-      </Dialogo>
-      <Dialogo {...props('g')} titulo={t('paginas.modais.textos.dialogoGrande')} tamanho="grande">
+      </Dialog>
+      <Dialog {...props('g')} title={t('paginas.modais.textos.dialogoGrande')} size="large">
         <p className="demo-modais-texto">{PARAGRAFO(t)}</p>
-      </Dialogo>
-      <Dialogo {...props('p')} titulo={t('paginas.modais.textos.dialogoPequeno')} tamanho="pequeno">
+      </Dialog>
+      <Dialog {...props('p')} title={t('paginas.modais.textos.dialogoPequeno')} size="small">
         <p className="demo-modais-texto">{PARAGRAFO(t)}</p>
-      </Dialogo>
+      </Dialog>
       {TELA_CHEIA(t).map(([chave, rotulo]) => (
-        <Dialogo
+        <Dialog
           key={chave}
           {...props(`cheia-${chave}`)}
-          titulo={rotulo}
-          tamanho={chave === 'sempre' ? 'full' : 'grande'}
-          telaCheiaAbaixo={chave === 'sempre' ? undefined : chave}
-          rodape={rodapePadrao}
+          title={rotulo}
+          size={chave === 'always' ? 'full' : 'large'}
+          fullScreenBelow={chave === 'always' ? undefined : chave}
+          footer={rodapePadrao}
         >
           {/* no tamanho full o corpo vem sem espaçamento (é feito para conteúdo de ponta a ponta) */}
-          <div className={chave === 'sempre' ? 'demo-modais-texto demo-modais-texto--pad' : 'demo-modais-texto'}>{texto(3)}</div>
-        </Dialogo>
+          <div className={chave === 'always' ? 'demo-modais-texto demo-modais-texto--pad' : 'demo-modais-texto'}>{texto(3)}</div>
+        </Dialog>
       ))}
-      <Dialogo
+      <Dialog
         {...props('mensagem')}
-        titulo={t('paginas.modais.textos.novaMensagemParaDestinatario', { destinatario })}
-        rodape={
+        title={t('paginas.modais.textos.novaMensagemParaDestinatario', { destinatario })}
+        footer={
           <>
-            <Botao rotulo={t('paginas.modais.textos.fechar')} severidade="secundario" formato="retangulo" onClick={fechar} />
-            <Botao
-              rotulo={t('paginas.modais.textos.enviarMensagem')}
-              icone="send"
-              formato="retangulo"
+            <Button label={t('paginas.modais.textos.fechar')} severity="secondary" format="rectangle" onClick={fechar} />
+            <Button
+              label={t('paginas.modais.textos.enviarMensagem')}
+              icon="send"
+              format="rectangle"
               onClick={() => {
                 fechar();
-                toast.ok(t('paginas.modais.textos.mensagemEnviada'), t('paginas.modais.textos.paraDestinatario', { destinatario }));
+                toast.success(t('paginas.modais.textos.mensagemEnviada'), t('paginas.modais.textos.paraDestinatario', { destinatario }));
               }}
             />
           </>
         }
       >
         <div className="demo-pilha-p">
-          <CampoTexto rotulo={t('paginas.modais.textos.destinatario')} valor={destinatario} aoMudar={setDestinatario} />
-          <CampoTextarea rotulo={t('paginas.modais.textos.mensagem')} />
+          <TextField label={t('paginas.modais.textos.destinatario')} value={destinatario} onChange={setDestinatario} />
+          <TextareaField label={t('paginas.modais.textos.mensagem')} />
         </div>
-      </Dialogo>
+      </Dialog>
       {ANIMACOES(t).map(([chave, rotulo]) => (
-        <Dialogo key={chave} {...props(`anim-${chave}`)} titulo={rotulo} animacao={chave} rodape={rodapePadrao}>
+        <Dialog key={chave} {...props(`anim-${chave}`)} title={rotulo} animation={chave} footer={rodapePadrao}>
           <p className="demo-modais-texto">{PARAGRAFO(t)}</p>
-        </Dialogo>
+        </Dialog>
       ))}
     </div>
   );

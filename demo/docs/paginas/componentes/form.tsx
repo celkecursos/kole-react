@@ -10,7 +10,7 @@ export default function Pagina() {
       pagina="form"
       icone="file-pen"
       componente="Form"
-      outros={['FormSecao']}
+      outros={['FormSection']}
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.form.textos.aoSalvarOForm'))}</li>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ItemLista, Lista } from '../../../../src';
+import { ListItem, List } from '../../../../src';
 
 const TAREFAS = ['Conferir estoque', 'Emitir notas do dia', 'Responder clientes'];
 
@@ -9,29 +9,29 @@ export default function Exemplo() {
 
   return (
     <div className="demo-grade-2">
-      <Lista rotulo="Tarefas">
+      <List label="Tarefas">
         {TAREFAS.map((t) => (
-          <ItemLista
+          <ListItem
             key={t}
-            marcacao="caixa"
-            marcado={feitas.includes(t)}
-            aoMarcar={(m) => setFeitas(m ? [...feitas, t] : feitas.filter((f) => f !== t))}
+            checkbox="box"
+            checked={feitas.includes(t)}
+            onCheck={(m) => setFeitas(m ? [...feitas, t] : feitas.filter((f) => f !== t))}
           >
             {t}
-          </ItemLista>
+          </ListItem>
         ))}
-      </Lista>
-      <Lista rotulo="Envio">
+      </List>
+      <List label="Envio">
         {[
           ['retirar', 'Retirar na loja'],
           ['motoboy', 'Motoboy'],
           ['correio', 'Correio'],
         ].map(([id, rotulo]) => (
-          <ItemLista key={id} marcacao="radio" nome="envio" marcado={envio === id} aoMarcar={() => setEnvio(id)}>
+          <ListItem key={id} checkbox="radio" name="envio" checked={envio === id} onCheck={() => setEnvio(id)}>
             {rotulo}
-          </ItemLista>
+          </ListItem>
         ))}
-      </Lista>
+      </List>
     </div>
   );
 }

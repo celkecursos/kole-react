@@ -1,0 +1,660 @@
+.kl-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  min-width: 0;
+}
+.kl-calendar-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+}
+.kl-calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.kl-calendar-title {
+  margin: 0 0 0 0.5rem;
+  font-size: var(--fs-title-section);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* ---- visão mês ---- */
+.kl-calendar-month {
+  overflow: hidden;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.kl-calendar-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.kl-calendar-row + .kl-calendar-row {
+  border-top: var(--hairline) solid var(--border);
+}
+.kl-calendar-head {
+  background: var(--thead-bg);
+}
+.kl-calendar-head-day {
+  padding: 0.5rem;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--thead-ink);
+}
+.kl-calendar-day {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  min-height: 7rem;
+  padding: 0.375rem;
+  outline: none;
+}
+.kl-calendar-day + .kl-calendar-day,
+.kl-calendar-head-day + .kl-calendar-head-day {
+  border-left: var(--hairline) solid var(--border);
+}
+.density-compact .kl-calendar-day {
+  min-height: 5.5rem;
+}
+.kl-calendar-day.is-clicavel {
+  cursor: pointer;
+}
+.kl-calendar-day.is-clicavel:hover {
+  background: var(--surf-2);
+}
+.kl-calendar-day:focus-visible {
+  box-shadow: inset 0 0 0 0.125rem var(--primary);
+}
+.kl-calendar-day.is-fora {
+  background: var(--surf-2);
+}
+.kl-calendar-day.is-fora .kl-calendar-num {
+  color: var(--t5);
+}
+.kl-calendar-num {
+  display: grid;
+  place-items: center;
+  align-self: flex-end;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-body-2);
+  font-weight: 600;
+  color: var(--t2);
+  font-variant-numeric: tabular-nums;
+}
+.kl-calendar-day.is-hoje .kl-calendar-num {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 800;
+}
+.kl-calendar-events {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+  min-width: 0;
+}
+
+/* ---- evento: cor por token ---- */
+.kl-calendar-event--primary { --ev-color: var(--primary); }
+.kl-calendar-event--success { --ev-color: var(--success-solid); }
+.kl-calendar-event--warning { --ev-color: var(--warning-solid); }
+.kl-calendar-event--danger { --ev-color: var(--danger-solid); }
+.kl-calendar-event--info { --ev-color: var(--info-solid); }
+.kl-calendar-event--accent { --ev-color: var(--accent-ink); }
+.kl-calendar-event--chart-1 { --ev-color: var(--chart-1); }
+.kl-calendar-event--chart-2 { --ev-color: var(--chart-2); }
+.kl-calendar-event--chart-3 { --ev-color: var(--chart-3); }
+.kl-calendar-event--chart-4 { --ev-color: var(--chart-4); }
+.kl-calendar-event--chart-5 { --ev-color: var(--chart-5); }
+.kl-calendar-event--chart-6 { --ev-color: var(--chart-6); }
+
+.kl-calendar-event {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.125rem 0.375rem;
+  border: 0;
+  border-left: 0.1875rem solid var(--ev-color);
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--ev-color) 12%, var(--surface));
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-caption);
+  text-align: left;
+  cursor: pointer;
+}
+.kl-calendar-event:hover {
+  background: color-mix(in srgb, var(--ev-color) 22%, var(--surface));
+}
+.kl-calendar-event:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.0625rem;
+}
+.kl-calendar-event.is-dia-inteiro {
+  border-left: 0;
+  background: var(--ev-color);
+  color: var(--surface);
+  font-weight: 600;
+}
+.kl-calendar-event-time {
+  flex: none;
+  font-weight: 700;
+  color: var(--t3);
+  font-variant-numeric: tabular-nums;
+}
+.kl-calendar-event-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kl-calendar-event.is-completo {
+  padding: 0.5rem 0.625rem;
+  font-size: var(--fs-body);
+}
+.kl-calendar-more {
+  align-self: flex-start;
+  padding: 0.125rem 0.375rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  cursor: pointer;
+}
+.kl-calendar-more:hover {
+  background: var(--primary-bg);
+}
+.kl-calendar-more:focus-visible {
+  outline: 0.125rem solid var(--primary);
+}
+.kl-calendar-day-all {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+/* celular: a grade vira bolinhas e o texto some (a visão lista é a boa no celular) */
+@media (max-width: 40rem) {
+  .kl-calendar-day {
+    min-height: 3.5rem;
+    padding: 0.25rem 0.125rem;
+    align-items: center;
+  }
+  .kl-calendar-num {
+    align-self: center;
+  }
+  .kl-calendar-events {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .kl-calendar-day .kl-calendar-event {
+    width: 0.375rem;
+    height: 0.375rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ev-color);
+  }
+  .kl-calendar-day .kl-calendar-event > * {
+    display: none;
+  }
+  .kl-calendar-more {
+    padding: 0;
+    font-size: var(--fs-micro);
+  }
+  .kl-calendar-title {
+    font-size: var(--fs-body);
+  }
+}
+
+/* ---- visão lista ---- */
+.kl-calendar-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.kl-calendar-list-day + .kl-calendar-list-day {
+  border-top: var(--hairline) solid var(--border);
+}
+.kl-calendar-list-date {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  background: var(--thead-bg);
+  font-size: var(--fs-body-2);
+  font-weight: 700;
+  color: var(--thead-ink);
+}
+.kl-calendar-list-today {
+  padding: 0.0625rem 0.5rem;
+  border-radius: var(--r-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: var(--fs-micro);
+  text-transform: uppercase;
+}
+.kl-calendar-list-events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kl-calendar-list-item {
+  display: grid;
+  grid-template-columns: 0.625rem 7.5rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 0;
+  border-top: var(--hairline) solid var(--border);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--d-fs);
+  text-align: left;
+  cursor: pointer;
+}
+.kl-calendar-list-events li:first-child .kl-calendar-list-item {
+  border-top: 0;
+}
+.kl-calendar-list-item:hover {
+  background: var(--surf-2);
+}
+.kl-calendar-list-item:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: -0.125rem;
+}
+.kl-calendar-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--ev-color);
+}
+.kl-calendar-list-time {
+  color: var(--t3);
+  font-variant-numeric: tabular-nums;
+}
+.kl-calendar-list-title {
+  font-weight: 600;
+}
+.kl-calendar-list-cat {
+  font-size: var(--fs-caption);
+  color: var(--t4);
+}
+@media (max-width: 40rem) {
+  .kl-calendar-list-item {
+    grid-template-columns: 0.625rem minmax(0, 1fr);
+    row-gap: 0.125rem;
+  }
+  .kl-calendar-list-title,
+  .kl-calendar-list-cat {
+    grid-column: 2;
+  }
+}
+
+/* ---- semana e dia: faixa de horários ---- */
+.kl-calendar-hours {
+  --cal-time: 3rem;
+  --cal-scale: 3.75rem;
+  overflow: hidden;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.density-compact .kl-calendar-hours {
+  --cal-time: 2.5rem;
+}
+.density-cozy .kl-calendar-hours {
+  --cal-time: 3.5rem;
+}
+.kl-calendar-hours-row {
+  display: grid;
+  grid-template-columns: var(--cal-scale) repeat(var(--cal-dias), minmax(0, 1fr));
+}
+.kl-calendar-hours-row > * + * {
+  border-left: var(--hairline) solid var(--border);
+}
+.kl-calendar-hours-head {
+  background: var(--thead-bg);
+  border-bottom: var(--hairline) solid var(--border);
+}
+.kl-calendar-hours-day {
+  display: flex;
+  justify-content: center;
+  padding: 0.375rem 0.25rem;
+}
+.kl-calendar-hours-day-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.125rem 0.5rem;
+  border: 0;
+  border-radius: var(--r-btn);
+  background: transparent;
+  color: var(--thead-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.kl-calendar-hours-day-btn:hover {
+  background: var(--primary-bg);
+}
+.kl-calendar-hours-day-btn:focus-visible {
+  outline: 0.125rem solid var(--primary);
+}
+.kl-calendar-hours-day-name {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.kl-calendar-hours-day-num {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-title-section);
+  font-weight: 800;
+  color: var(--ink);
+}
+.kl-calendar-hours-day.is-hoje .kl-calendar-hours-day-num {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.kl-calendar-hours-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 0.5rem;
+  font-size: var(--fs-micro);
+  color: var(--t4);
+  text-align: right;
+}
+.kl-calendar-hours-whole {
+  border-bottom: var(--hairline) solid var(--border);
+}
+.kl-calendar-hours-whole-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+  min-width: 0;
+  padding: 0.25rem;
+}
+.kl-calendar-hours-body {
+  position: relative;
+}
+.kl-calendar-hours-scale {
+  display: flex;
+  flex-direction: column;
+}
+.kl-calendar-hours-brand {
+  height: var(--cal-time);
+  padding: 0.125rem 0.5rem 0 0;
+  font-size: var(--fs-caption);
+  color: var(--t4);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* uma linha por hora e a meia hora tracejada, desenhadas no fundo da coluna */
+.kl-calendar-hours-col {
+  position: relative;
+  min-width: 0;
+  background:
+    repeating-linear-gradient(to bottom, var(--border) 0 var(--hairline), transparent var(--hairline) var(--cal-time)),
+    repeating-linear-gradient(to bottom, transparent 0 calc(var(--cal-time) / 2), var(--surf-3) calc(var(--cal-time) / 2) calc(var(--cal-time) / 2 + var(--hairline)), transparent calc(var(--cal-time) / 2 + var(--hairline)) var(--cal-time));
+}
+.kl-calendar-hours-col.is-hoje {
+  background-color: color-mix(in srgb, var(--primary) 4%, transparent);
+}
+.kl-calendar-hours-col.is-clicavel {
+  cursor: copy;
+}
+.kl-calendar-block {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+  min-height: 1.25rem;
+  overflow: hidden;
+  padding: 0.1875rem 0.375rem;
+  border: 0;
+  border-left: 0.1875rem solid var(--ev-color);
+  border-radius: 0.3125rem;
+  background: color-mix(in srgb, var(--ev-color) 16%, var(--surface));
+  box-shadow: 0 0 0 var(--hairline) var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-caption);
+  text-align: left;
+  cursor: pointer;
+}
+.kl-calendar-block:hover {
+  background: color-mix(in srgb, var(--ev-color) 26%, var(--surface));
+  z-index: 1;
+}
+.kl-calendar-block:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  z-index: 2;
+}
+.kl-calendar-block-title {
+  font-weight: 700;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kl-calendar-block-time {
+  color: var(--t3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* evento curto: título e hora na mesma linha */
+.kl-calendar-block.is-curto {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+}
+.kl-calendar-block.is-curto .kl-calendar-block-title {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+/* sem espaço, o horário cede antes do título */
+.kl-calendar-block.is-curto .kl-calendar-block-time {
+  flex: 0 1000 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* bloco estreito (três ou mais lado a lado na semana): uma linha só, com reticências */
+.kl-calendar-block.is-estreito .kl-calendar-block-title,
+.kl-calendar-block.is-estreito .kl-calendar-block-time {
+  white-space: nowrap;
+}
+/* linha do "agora" */
+.kl-calendar-now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 0.125rem;
+  margin-top: -0.0625rem;
+  background: var(--danger-solid);
+  pointer-events: none;
+}
+.kl-calendar-now::before {
+  content: '';
+  position: absolute;
+  left: -0.3125rem;
+  top: -0.25rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--danger-solid);
+}
+@media (max-width: 40rem) {
+  .kl-calendar-hours {
+    --cal-scale: 2.75rem;
+  }
+  .kl-calendar-hours-brand {
+    padding-right: 0.25rem;
+    font-size: var(--fs-micro);
+  }
+  .kl-calendar-hours:not(.kl-calendar-hours--day) .kl-calendar-hours-day-btn {
+    padding: 0.125rem 0;
+  }
+  .kl-calendar-hours:not(.kl-calendar-hours--day) .kl-calendar-hours-day-num {
+    min-width: 1.625rem;
+    height: 1.625rem;
+    font-size: var(--fs-body-2);
+  }
+  /* semana no celular: as colunas são estreitas demais para texto; o bloco vira faixa de cor
+     (o título continua no title e na visão dia) */
+  .kl-calendar-hours:not(.kl-calendar-hours--day) .kl-calendar-block {
+    padding: 0;
+    border-left: 0;
+    background: var(--ev-color);
+  }
+  .kl-calendar-hours:not(.kl-calendar-hours--day) .kl-calendar-block > * {
+    display: none;
+  }
+  .kl-calendar-hours:not(.kl-calendar-hours--day) .kl-calendar-hours-whole-cell .kl-calendar-event {
+    height: 0.375rem;
+    padding: 0;
+    border: 0;
+    background: var(--ev-color);
+  }
+  .kl-calendar-hours:not(.kl-calendar-hours--day) .kl-calendar-hours-whole-cell .kl-calendar-event > * {
+    display: none;
+  }
+}
+/* cursor do teclado na faixa de horários: só aparece com o foco */
+.kl-calendar-cursor {
+  position: absolute;
+  left: 0.125rem;
+  right: 0.125rem;
+  z-index: 2;
+  border-radius: 0.25rem;
+  outline: none;
+  pointer-events: none;
+}
+.kl-calendar-cursor:focus-visible {
+  box-shadow: inset 0 0 0 0.125rem var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+/* ---- evento que se repete ---- */
+.kl-calendar-repeat {
+  display: inline-flex;
+  flex: none;
+  margin-left: 0.25rem;
+  font-size: 0.75em;
+  vertical-align: -0.0625rem;
+  opacity: 0.8;
+}
+
+/* ---- arrastar e esticar ---- */
+.kl-calendar-event.is-movel,
+.kl-calendar-block.is-movel {
+  cursor: grab;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.kl-calendar.is-arrastando,
+.kl-calendar.is-arrastando * {
+  cursor: grabbing;
+  user-select: none;
+}
+.kl-calendar-event.is-origem,
+.kl-calendar-block.is-origem {
+  opacity: 0.4;
+}
+.kl-calendar-day.is-alvo,
+.kl-calendar-hours-whole-cell.is-alvo {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  box-shadow: inset 0 0 0 0.125rem var(--primary-bd);
+}
+/* onde o evento fica se soltar agora */
+.kl-calendar-block.is-fantasma {
+  left: 0.125rem;
+  width: calc(100% - 0.25rem);
+  z-index: 4;
+  border: 0.0625rem dashed var(--ev-color);
+  border-left: 0.1875rem solid var(--ev-color);
+  background: color-mix(in srgb, var(--ev-color) 24%, var(--surface));
+  box-shadow: var(--overlay-shadow);
+  pointer-events: none;
+}
+/* alça de esticar: a borda de baixo do bloco */
+.kl-calendar-block-handle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.5rem;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.kl-calendar-block-handle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0.125rem;
+  width: 1.25rem;
+  height: 0.1875rem;
+  margin-left: -0.625rem;
+  border-radius: var(--r-pill);
+  background: var(--ev-color);
+  opacity: 0;
+}
+.kl-calendar-block:hover .kl-calendar-block-handle::after,
+.kl-calendar-block:focus-visible .kl-calendar-block-handle::after {
+  opacity: 0.7;
+}
+.kl-calendar.is-arrastando .kl-calendar-block-handle {
+  cursor: ns-resize;
+}
+
+/* ---- seleção de intervalo e rascunho ---- */
+.kl-calendar-hours.is-selecionando,
+.kl-calendar-hours.is-selecionando * {
+  cursor: ns-resize;
+  user-select: none;
+}
+.kl-calendar-block.is-selecao {
+  --ev-color: var(--primary);
+  font-weight: 700;
+}
+.kl-calendar-block.is-rascunho {
+  z-index: 3;
+  box-shadow: none;
+}
+.kl-calendar-event.is-rascunho {
+  border: 0.0625rem dashed var(--ev-color);
+  border-left: 0.1875rem solid var(--ev-color);
+  background: color-mix(in srgb, var(--ev-color) 18%, var(--surface));
+  color: var(--ink);
+  cursor: default;
+}

@@ -1,33 +1,33 @@
 import { useState } from 'react';
-import { Badge, ItemLista, Lista } from '../../../../src';
+import { Badge, ListItem, List } from '../../../../src';
 
 export default function Exemplo() {
   const [ativo, setAtivo] = useState('geral');
 
   return (
     <div className="demo-grade-2">
-      <Lista rotulo="Configurações">
+      <List label="Configurações">
         {[
           ['geral', 'settings', 'Geral'],
           ['notificacoes', 'bell', 'Notificações'],
           ['seguranca', 'shield', 'Segurança'],
         ].map(([id, icone, titulo]) => (
-          <ItemLista key={id} icone={icone} ativo={ativo === id} onClick={() => setAtivo(id)} fim={id === 'notificacoes' && <Badge rotulo="3" cor="err" />}>
+          <ListItem key={id} icon={icone} active={ativo === id} onClick={() => setAtivo(id)} end={id === 'notificacoes' && <Badge label="3" color="danger" />}>
             {titulo}
-          </ItemLista>
+          </ListItem>
         ))}
-        <ItemLista icone="lock" desabilitado>
+        <ListItem icon="lock" disabled>
           Integrações (em breve)
-        </ItemLista>
-      </Lista>
-      <Lista rotulo="Contatos" variante="sem-borda">
-        <ItemLista icone="mail" titulo="Ana Trindade">
+        </ListItem>
+      </List>
+      <List label="Contatos" variant="no-border">
+        <ListItem icon="mail" title="Ana Trindade">
           ana@exemplo.com
-        </ItemLista>
-        <ItemLista icone="phone" titulo="Alexandre Russo">
+        </ListItem>
+        <ListItem icon="phone" title="Alexandre Russo">
           (21) 97546-1234
-        </ItemLista>
-      </Lista>
+        </ListItem>
+      </List>
     </div>
   );
 }

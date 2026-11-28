@@ -1,16 +1,16 @@
 import { useState } from 'react';
-import { CampoSelect, CampoSelectMultiplo, type Opcao } from '../../../../src';
+import { SelectField, MultiSelectField, type Option } from '../../../../src';
 
-const PAGAMENTOS: Opcao[] = [
-  { valor: 'pix', rotulo: 'Pix' },
-  { valor: 'boleto', rotulo: 'Boleto' },
-  { valor: 'cartao', rotulo: 'Cartão de crédito' },
-  { valor: 'dinheiro', rotulo: 'Dinheiro', desabilitada: true },
+const PAGAMENTOS: Option[] = [
+  { value: 'pix', label: 'Pix' },
+  { value: 'boleto', label: 'Boleto' },
+  { value: 'cartao', label: 'Cartão de crédito' },
+  { value: 'dinheiro', label: 'Dinheiro', disabled: true },
 ];
 
-const CATEGORIAS: Opcao[] = ['Bebidas', 'Limpeza', 'Hortifrúti', 'Padaria', 'Açougue', 'Frios'].map((c) => ({
-  valor: c.toLowerCase(),
-  rotulo: c,
+const CATEGORIAS: Option[] = ['Bebidas', 'Limpeza', 'Hortifrúti', 'Padaria', 'Açougue', 'Frios'].map((c) => ({
+  value: c.toLowerCase(),
+  label: c,
 }));
 
 export default function Exemplo() {
@@ -19,13 +19,13 @@ export default function Exemplo() {
 
   return (
     <div className="demo-grade-2">
-      <CampoSelect rotulo="Forma de pagamento" opcoes={PAGAMENTOS} valor={pagamento} aoMudar={setPagamento} botaoLimpar />
-      <CampoSelectMultiplo
-        rotulo="Categorias"
-        opcoes={CATEGORIAS}
-        valor={categorias}
-        aoMudar={setCategorias}
-        comBusca
+      <SelectField label="Forma de pagamento" options={PAGAMENTOS} value={pagamento} onChange={setPagamento} clearButton />
+      <MultiSelectField
+        label="Categorias"
+        options={CATEGORIAS}
+        value={categorias}
+        onChange={setCategorias}
+        withSearch
         placeholder="Todas"
       />
     </div>

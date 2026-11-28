@@ -10,7 +10,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="campoMarcacao"
       icone="check"
-      componente="CampoMarcacao"
+      componente="CheckboxField"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.campoMarcacao.textos.caixaParaEscolhasQue'))}</li>

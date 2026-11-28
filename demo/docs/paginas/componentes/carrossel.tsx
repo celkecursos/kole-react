@@ -9,8 +9,8 @@ export default function Pagina() {
     <PaginaComponente
       pagina="carrossel"
       icone="image"
-      componente="Carrossel"
-      importar={['type SlideCarrossel']}
+      componente="Carousel"
+      importar={['type CarouselSlide']}
       notas={
         <ul className="doc-lista">
           <li>{t('docs.carrossel.textos.aTrocaAutomaticaPausa')}</li>

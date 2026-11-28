@@ -43,7 +43,7 @@
 
 .fin-titulo-secao {
   margin: 0.25rem 0 0;
-  font-size: var(--fs-titulo-secao);
+  font-size: var(--fs-title-section);
   font-weight: 700;
   color: var(--ink);
 }
@@ -55,15 +55,15 @@
   border-radius: 0.25rem;
 }
 .fin-link:hover {
-  color: var(--pri);
+  color: var(--primary);
   text-decoration: underline;
 }
 .fin-link:focus-visible {
-  outline: 0.125rem solid var(--pri);
+  outline: 0.125rem solid var(--primary);
   outline-offset: 0.125rem;
 }
 .fin-ok {
-  color: var(--ok-fg);
+  color: var(--success-fg);
 }
 
 /* ---- linhas de lista (vencimentos, contas, últimos) ---- */
@@ -94,7 +94,7 @@
   border-radius: 0.25rem;
 }
 .fin-linha-texto:focus-visible {
-  outline: 0.125rem solid var(--pri);
+  outline: 0.125rem solid var(--primary);
   outline-offset: 0.125rem;
 }
 .fin-linha-texto strong {
@@ -106,7 +106,7 @@
   white-space: nowrap;
 }
 .fin-linha-texto:hover strong {
-  color: var(--pri);
+  color: var(--primary);
 }
 .fin-linha-texto small,
 .fin-linha-valor small {
@@ -181,7 +181,7 @@
   color: var(--t3);
 }
 .fin-orc-resta.is-passou {
-  color: var(--err-fg);
+  color: var(--danger-fg);
   font-weight: 600;
 }
 .fin-orc-editar {
@@ -190,7 +190,7 @@
   padding: 0.5rem;
   width: min(16rem, calc(100vw - 2rem));
 }
-.fin-orc-editar > .lp-btn {
+.fin-orc-editar > .kl-btn {
   justify-self: end;
 }
 
@@ -240,7 +240,7 @@
   min-width: 0;
   max-width: 17rem;
 }
-.fin-filtros-campos > .lp-btn {
+.fin-filtros-campos > .kl-btn {
   flex: none;
 }
 @media (max-width: 40rem) {
@@ -255,8 +255,8 @@
   gap: 0.5rem 0.75rem;
   padding: 0.5rem 0.75rem;
   border-radius: var(--r-card);
-  background: var(--pri-bg);
-  border: var(--hairline, 1px) solid var(--pri-bd);
+  background: var(--primary-bg);
+  border: var(--hairline, 1px) solid var(--primary-bd);
 }
 .fin-selecao > span {
   margin-right: auto;
@@ -314,7 +314,7 @@
 }
 
 /* ---- contas e cartões ---- */
-.fin-conta .lp-card-corpo,
+.fin-conta .kl-card-body,
 .fin-conta {
   display: flex;
   flex-direction: column;
@@ -349,7 +349,7 @@
   gap: 0.5rem;
   margin-top: 0.25rem;
 }
-.fin-cartao-card .lp-card-corpo,
+.fin-cartao-card .kl-card-body,
 .fin-cartao-card {
   display: flex;
   flex-wrap: wrap;
@@ -467,15 +467,15 @@
 }
 .fin-grupo-cab h3 {
   margin: 0;
-  font-size: var(--fs-corpo-2);
+  font-size: var(--fs-body-2);
   font-weight: 700;
   color: var(--ink);
 }
 .fin-grupo-cab.is-atrasado {
-  background: var(--err-bg);
+  background: var(--danger-bg);
 }
 .fin-grupo-cab.is-atrasado h3 {
-  color: var(--err-fg);
+  color: var(--danger-fg);
 }
 @media (max-width: 40rem) {
   .fin-linha {
@@ -487,7 +487,7 @@
   .fin-linha-status {
     margin-left: 3rem;
   }
-  .fin-linha > .lp-valor {
+  .fin-linha > .kl-money {
     margin-left: auto;
   }
 }
@@ -497,7 +497,7 @@
   margin: 0;
   color: var(--t2);
 }
-.fin-meta .lp-card-corpo {
+.fin-meta .kl-card-body {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -513,24 +513,24 @@
   width: 2rem;
   height: 2rem;
   border-radius: var(--r-field);
-  background: var(--pri-bg);
-  color: var(--pri);
+  background: var(--primary-bg);
+  color: var(--primary);
 }
 .fin-meta-ic--ok {
-  background: var(--ok-bg);
-  color: var(--ok-fg);
+  background: var(--success-bg);
+  color: var(--success-fg);
 }
 .fin-meta-ic--info {
   background: var(--info-bg);
   color: var(--info-fg);
 }
 .fin-meta-ic--warn {
-  background: var(--warn-bg);
-  color: var(--warn-fg);
+  background: var(--warning-bg);
+  color: var(--warning-fg);
 }
 .fin-meta-ic--destaque {
-  background: color-mix(in srgb, var(--destaque-fg) 14%, transparent);
-  color: var(--destaque-fg);
+  background: color-mix(in srgb, var(--accent-fg) 14%, transparent);
+  color: var(--accent-fg);
 }
 .fin-meta-valores {
   display: flex;
@@ -539,7 +539,7 @@
   gap: 0.375rem;
   color: var(--t3);
 }
-.fin-meta .lp-menu-sus {
+.fin-meta .kl-dropdown {
   align-self: flex-start;
 }
 
@@ -557,12 +557,12 @@
   outline: none;
 }
 .fin-dre-rolagem:focus-visible {
-  box-shadow: inset 0 0 0 0.125rem var(--pri);
+  box-shadow: inset 0 0 0 0.125rem var(--primary);
 }
 .fin-dre {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--fs-corpo-2);
+  font-size: var(--fs-body-2);
   font-variant-numeric: tabular-nums;
 }
 .fin-dre th,
@@ -605,7 +605,7 @@
   border-radius: 0.25rem;
 }
 .fin-dre-abrir:focus-visible {
-  outline: 0.125rem solid var(--pri);
+  outline: 0.125rem solid var(--primary);
   outline-offset: 0.125rem;
 }
 .fin-dre-nome {
@@ -632,7 +632,7 @@
 .fin-dre .fin-dre-total th,
 .fin-dre .fin-dre-total td {
   font-weight: 800;
-  background: var(--pri-bg);
+  background: var(--primary-bg);
   color: var(--ink);
 }
 .fin-dre .fin-dre-percentual th,
@@ -643,10 +643,10 @@
 .fin-dre .fin-dre-total td.is-neg,
 .fin-dre .fin-dre-subtotal td.is-neg,
 .fin-dre .fin-dre-grupo td.is-neg {
-  color: var(--err-fg);
+  color: var(--danger-fg);
 }
 .fin-dre .fin-dre-total td:not(.is-neg):not(.fin-dre-av) {
-  color: var(--ok-fg);
+  color: var(--success-fg);
 }
 .fin-dre-av {
   color: var(--t3);

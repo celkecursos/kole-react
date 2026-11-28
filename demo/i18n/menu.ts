@@ -3,37 +3,37 @@
  * guardam o rótulo pt-BR (o teste visual lê esses arquivos no Node) e a chave
  * `menu.*`; `traduzirNav` troca o rótulo pelo do idioma ativo.
  */
-import type { ItemNav, SecaoNav } from '../../src';
-import type { Idioma } from '../../src/i18n/idiomas';
+import type { NavItem, NavSection } from '../../src';
+import type { Language } from '../../src/i18n/languages';
 import { traduzir } from './traduzir';
 import type { ChaveTexto } from './tipos';
 
 /** Só as chaves do grupo `menu.*`. */
 export type ChaveMenu = Extract<ChaveTexto, `menu.${string}`>;
 
-export interface ItemNavDemo extends Omit<ItemNav, 'filhos'> {
+export interface ItemNavDemo extends Omit<NavItem, 'children'> {
   /** Chave do rótulo no dicionário (o `rotulo` fica como o texto em pt-BR). */
   chave: ChaveMenu;
   filhos?: ItemNavDemo[];
 }
 
-export interface SecaoNavDemo extends Omit<SecaoNav, 'itens'> {
+export interface SecaoNavDemo extends Omit<NavSection, 'items'> {
   /** Chave do rótulo da seção (só quando ela tem `rotulo`). */
   chave?: ChaveMenu;
-  itens: ItemNavDemo[];
+  items: ItemNavDemo[];
 }
 
-function traduzirItem(item: ItemNavDemo, idioma: Idioma): ItemNav {
+function traduzirItem(item: ItemNavDemo, idioma: Language): NavItem {
   const { chave, filhos, ...resto } = item;
-  return { ...resto, rotulo: traduzir(idioma, chave), ...(filhos && { filhos: filhos.map((f) => traduzirItem(f, idioma)) }) };
+  return { ...resto, label: traduzir(idioma, chave), ...(filhos && { children: filhos.map((f) => traduzirItem(f, idioma)) }) };
 }
 
 /** O menu no idioma (a `Estrutura` deriva dele a trilha e a busca Ctrl K). */
-export function traduzirNav(nav: SecaoNavDemo[], idioma: Idioma): SecaoNav[] {
-  return nav.map(({ chave, itens, ...resto }) => ({
+export function traduzirNav(nav: SecaoNavDemo[], idioma: Language): NavSection[] {
+  return nav.map(({ chave, items: itens, ...resto }) => ({
     ...resto,
-    ...(chave && { rotulo: traduzir(idioma, chave) }),
-    itens: itens.map((i) => traduzirItem(i, idioma)),
+    ...(chave && { label: traduzir(idioma, chave) }),
+    items: itens.map((i) => traduzirItem(i, idioma)),
   }));
 }
 
@@ -48,12 +48,12 @@ export function divergenciasPtBR(nav: SecaoNavDemo[]): string[] {
   };
   const percorrer = (itens: ItemNavDemo[]) =>
     itens.forEach((i) => {
-      conferir(i.rotulo, i.chave);
+      conferir(i.label, i.chave);
       percorrer(i.filhos ?? []);
     });
   nav.forEach((s) => {
-    conferir(s.rotulo, s.chave);
-    percorrer(s.itens);
+    conferir(s.label, s.chave);
+    percorrer(s.items);
   });
   return erros;
 }

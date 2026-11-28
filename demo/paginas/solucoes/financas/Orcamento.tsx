@@ -1,22 +1,22 @@
 import { useState } from 'react';
 import {
-  Botao,
-  CampoMoeda,
+  Button,
+  CurrencyField,
   Card,
-  GraficoBarras,
-  Indicador,
-  Indicadores,
-  MenuSuspenso,
-  Progresso,
-  Valor,
-  diasEntre,
-  formatarMoeda,
-  formatarPercentual,
-  mesesDoPeriodo,
-  noPeriodo,
-  paraData,
-  rotuloPeriodo,
-  somarMoeda,
+  BarChart,
+  Stat,
+  StatGroup,
+  DropdownMenu,
+  Progress,
+  Money,
+  daysBetween,
+  formatCurrency,
+  formatPercent,
+  monthsInPeriod,
+  inPeriod,
+  toDate,
+  periodLabel,
+  sumCurrency,
   useToast,
 } from '../../../../src';
 import { dia, hoje, type Categoria } from './dados';
@@ -30,7 +30,7 @@ function EditarOrcamento({ categoria, valor }: { categoria: Categoria; valor: nu
   const toast = useToast();
   const [novo, setNovo] = useState<number | null>(valor);
   return (
-    <MenuSuspenso icone="pencil" aria-label={t('paginas.finOrcamento.textos.mudarOOrcamentoDe', { nome: categoria.nome })} dica={t('paginas.finOrcamento.textos.mudarOOrcamento')} semSeta aparencia="texto" severidade="secundario" tamanho="pequeno" alinhamento="fim" fechamento="fora">
+    <DropdownMenu icon="pencil" aria-label={t('paginas.finOrcamento.textos.mudarOOrcamentoDe', { nome: categoria.nome })} tooltip={t('paginas.finOrcamento.textos.mudarOOrcamento')} noArrow appearance="text" severity="secondary" size="small" align="end" closeOn="outside">
       {(fechar) => (
         <form
           className="fin-orc-editar"
@@ -38,15 +38,15 @@ function EditarOrcamento({ categoria, valor }: { categoria: Categoria; valor: nu
             e.preventDefault();
             if (novo === null || novo < 0) return;
             acoes.definirOrcamento(categoria.id, novo);
-            toast.ok(t('paginas.finOrcamento.textos.orcamentoAtualizado'), t('paginas.finOrcamento.textos.nomeValorPorMes', { nome: categoria.nome, valor: formatarMoeda(novo, { idioma }) }));
+            toast.success(t('paginas.finOrcamento.textos.orcamentoAtualizado'), t('paginas.finOrcamento.textos.nomeValorPorMes', { nome: categoria.nome, valor: formatCurrency(novo, { language: idioma }) }));
             fechar();
           }}
         >
-          <CampoMoeda rotulo={t('paginas.finOrcamento.textos.nomePorMes', { nome: categoria.nome })} valor={novo} aoMudar={setNovo} autoFocus />
-          <Botao type="submit" rotulo={t('paginas.finOrcamento.textos.salvar')} tamanho="pequeno" />
+          <CurrencyField label={t('paginas.finOrcamento.textos.nomePorMes', { nome: categoria.nome })} value={novo} onChange={setNovo} autoFocus />
+          <Button type="submit" label={t('paginas.finOrcamento.textos.salvar')} size="small" />
         </form>
       )}
-    </MenuSuspenso>
+    </DropdownMenu>
   );
 }
 
@@ -54,48 +54,48 @@ export function Orcamento({ navegar }: { navegar: (r: string) => void }) {
   const { t, idioma, tc } = useT();
   const { espaco, periodo, lancamentos, orcamentos } = useFinancas();
   const moeda = useMoeda();
-  const meses = mesesDoPeriodo(periodo).length;
+  const meses = monthsInPeriod(periodo).length;
   const doPeriodo = noIntervalo(doEspaco(lancamentos, espaco), periodo);
 
-  const linhas = categoriasDo(espaco, 'despesa').map((c) => {
-    const gasto = somarMoeda(doPeriodo.filter((l) => l.tipo === 'despesa' && l.categoria === c.id).map((l) => l.valor));
+  const linhas = categoriasDo(espaco, 'expense').map((c) => {
+    const gasto = sumCurrency(doPeriodo.filter((l) => l.tipo === 'expense' && l.categoria === c.id).map((l) => l.value));
     const mensal = orcamentoDe(c, orcamentos);
     const limite = mensal * meses;
     return { c, gasto, mensal, limite, parte: limite ? gasto / limite : 0 };
   });
-  const orcado = somarMoeda(linhas.map((l) => l.limite));
-  const gasto = somarMoeda(linhas.map((l) => l.gasto));
+  const orcado = sumCurrency(linhas.map((l) => l.limite));
+  const gasto = sumCurrency(linhas.map((l) => l.gasto));
   const passaram = linhas.filter((l) => l.limite && l.gasto > l.limite);
 
   // o ritmo esperado: quanto do período já passou
-  const emAndamento = noPeriodo(hoje(), periodo);
-  const total = diasEntre(periodo.de, periodo.ate) + 1;
-  const passados = emAndamento ? diasEntre(periodo.de, dia(0)) + 1 : paraData(periodo.ate) < hoje() ? total : 0;
+  const emAndamento = inPeriod(hoje(), periodo);
+  const total = daysBetween(periodo.from, periodo.until) + 1;
+  const passados = emAndamento ? daysBetween(periodo.from, dia(0)) + 1 : toDate(periodo.until) < hoje() ? total : 0;
   const ritmo = (passados / total) * 100;
 
   return (
     <div className="demo-pilha">
       <CabecalhoFinancas titulo={t('paginas.finOrcamento.titulo')} icone="target" />
 
-      <Indicadores>
-        <Indicador rotulo={t('paginas.finOrcamento.textos.orcado')} icone="target" cor="var(--graf-1)" valor={moeda(orcado, { centavos: false })} descricao={meses === 1 ? t('paginas.finOrcamento.textos.paraOMes') : t('paginas.finOrcamento.textos.paraMesesMeses', { meses })} />
-        <Indicador rotulo={t('paginas.finOrcamento.textos.gasto')} icone="trending-down" cor="var(--err-solid)" valor={moeda(gasto)} descricao={t('paginas.finOrcamento.textos.valorDoOrcadoCom', { valor: formatarPercentual(orcado ? (gasto / orcado) * 100 : 0, { casas: 0 , idioma }) })} />
-        <Indicador rotulo={t('paginas.finOrcamento.textos.disponivel')} icone="wallet" cor="var(--ok-solid)" valor={moeda(Math.max(0, orcado - gasto))} descricao={emAndamento ? t('paginas.finOrcamento.textos.vDiasAteO', { v: total - passados }) : rotuloPeriodo(periodo, { idioma })} />
-        <Indicador
-          rotulo={t('paginas.finOrcamento.textos.acimaDoLimite')}
-          icone="circle-alert"
-          cor={passaram.length ? 'var(--err-solid)' : 'var(--ok-solid)'}
-          valor={String(passaram.length)}
-          descricao={passaram.length ? passaram.map((l) => tc(l.c.nome)).join(', ') : t('paginas.finOrcamento.textos.nenhumaCategoriaEstourou')}
+      <StatGroup>
+        <Stat label={t('paginas.finOrcamento.textos.orcado')} icon="target" color="var(--chart-1)" value={moeda(orcado, { cents: false })} description={meses === 1 ? t('paginas.finOrcamento.textos.paraOMes') : t('paginas.finOrcamento.textos.paraMesesMeses', { meses })} />
+        <Stat label={t('paginas.finOrcamento.textos.gasto')} icon="trending-down" color="var(--danger-solid)" value={moeda(gasto)} description={t('paginas.finOrcamento.textos.valorDoOrcadoCom', { valor: formatPercent(orcado ? (gasto / orcado) * 100 : 0, { decimals: 0 , language: idioma }) })} />
+        <Stat label={t('paginas.finOrcamento.textos.disponivel')} icon="wallet" color="var(--success-solid)" value={moeda(Math.max(0, orcado - gasto))} description={emAndamento ? t('paginas.finOrcamento.textos.vDiasAteO', { v: total - passados }) : periodLabel(periodo, { language: idioma })} />
+        <Stat
+          label={t('paginas.finOrcamento.textos.acimaDoLimite')}
+          icon="circle-alert"
+          color={passaram.length ? 'var(--danger-solid)' : 'var(--success-solid)'}
+          value={String(passaram.length)}
+          description={passaram.length ? passaram.map((l) => tc(l.c.nome)).join(', ') : t('paginas.finOrcamento.textos.nenhumaCategoriaEstourou')}
         />
-      </Indicadores>
+      </StatGroup>
 
-      <Card titulo={t('paginas.finOrcamento.secoes.porCategoria')} subtitulo={emAndamento ? t('paginas.finOrcamento.textos.aMarcaNaBarra', { valor: formatarPercentual(ritmo, { casas: 0 , idioma }) }) : undefined}>
+      <Card title={t('paginas.finOrcamento.secoes.porCategoria')} subtitle={emAndamento ? t('paginas.finOrcamento.textos.aMarcaNaBarra', { valor: formatPercent(ritmo, { decimals: 0 , language: idioma }) }) : undefined}>
         <ul className="fin-orc-tabela">
           {linhas.map(({ c, gasto: g, mensal, limite, parte }) => {
-            const resta = somarMoeda([limite, -g]);
+            const resta = sumCurrency([limite, -g]);
             // contas fixas saem no começo do mês: o ritmo é só referência, a cor segue o limite
-            const cor = parte > 1 ? 'err' : parte >= 0.9 ? 'warn' : 'ok';
+            const cor = parte > 1 ? 'danger' : parte >= 0.9 ? 'warning' : 'success';
             return (
               <li key={c.id} className="fin-orc-linha">
                 <IconeCategoria categoria={c} />
@@ -108,12 +108,12 @@ export function Orcamento({ navegar }: { navegar: (r: string) => void }) {
                       {tc(c.nome)}
                     </button>
                     <small>
-                      <Valor valor={g} forte />{t('paginas.finOrcamento.textos.de')}<Valor valor={limite} centavos={false} />
+                      <Money value={g} strong />{t('paginas.finOrcamento.textos.de')}<Money value={limite} cents={false} />
                     </small>
                   </div>
-                  <Progresso valor={Math.min(100, parte * 100)} altura="sm" cor={cor} marcos={emAndamento ? [ritmo] : undefined} rotulo={t('paginas.finOrcamento.textos.nomeValorDoOrcamento', { nome: c.nome, valor: formatarPercentual(parte * 100, { casas: 0 , idioma }) })} />
+                  <Progress value={Math.min(100, parte * 100)} height="sm" color={cor} milestones={emAndamento ? [ritmo] : undefined} label={t('paginas.finOrcamento.textos.nomeValorDoOrcamento', { nome: c.nome, valor: formatPercent(parte * 100, { decimals: 0 , language: idioma }) })} />
                   <small className={`fin-orc-resta${resta < 0 ? ' is-passou' : ''}`}>
-                    {limite === 0 ? tc('Sem orçamento') : resta >= 0 ? <>{t('paginas.finOrcamento.textos.restam')}<Valor valor={resta} /></> : <>{t('paginas.finOrcamento.textos.passou')}<Valor valor={-resta} /></>}
+                    {limite === 0 ? tc('Sem orçamento') : resta >= 0 ? <>{t('paginas.finOrcamento.textos.restam')}<Money value={resta} /></> : <>{t('paginas.finOrcamento.textos.passou')}<Money value={-resta} /></>}
                   </small>
                 </div>
                 <EditarOrcamento categoria={c} valor={mensal} />
@@ -124,17 +124,17 @@ export function Orcamento({ navegar }: { navegar: (r: string) => void }) {
       </Card>
 
       <Card>
-        <GraficoBarras
-          titulo={t('paginas.finOrcamento.textos.gastoEOrcamentoPor')}
-          orientacao="horizontal"
-          dados={linhas.map((l) => ({ categoria: l.c.nome, orcado: l.limite, gasto: l.gasto }))}
-          eixoX={{ chave: 'categoria', tipo: 'categoria', rotulo: t('paginas.finOrcamento.textos.categoria') }}
-          eixoY={{ formatar: (v) => moeda(v, { compacto: true }) }}
+        <BarChart
+          title={t('paginas.finOrcamento.textos.gastoEOrcamentoPor')}
+          orientation="horizontal"
+          data={linhas.map((l) => ({ categoria: l.c.nome, orcado: l.limite, gasto: l.gasto }))}
+          xAxis={{ key: 'categoria', type: 'category', label: t('paginas.finOrcamento.textos.categoria') }}
+          yAxis={{ format: (v) => moeda(v, { compact: true }) }}
           series={[
-            { chave: 'orcado', rotulo: t('paginas.finOrcamento.textos.orcado'), cor: 'var(--t5)' },
-            { chave: 'gasto', rotulo: t('paginas.finOrcamento.textos.gasto'), cor: 'var(--graf-1)' },
+            { key: 'orcado', label: t('paginas.finOrcamento.textos.orcado'), color: 'var(--t5)' },
+            { key: 'gasto', label: t('paginas.finOrcamento.textos.gasto'), color: 'var(--chart-1)' },
           ]}
-          altura={Math.max(260, linhas.length * 44)}
+          height={Math.max(260, linhas.length * 44)}
         />
       </Card>
     </div>

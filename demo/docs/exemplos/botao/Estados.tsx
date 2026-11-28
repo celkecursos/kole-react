@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Botao } from '../../../../src';
+import { Button } from '../../../../src';
 
 export default function Exemplo() {
   const [salvando, setSalvando] = useState(false);
@@ -12,13 +12,13 @@ export default function Exemplo() {
 
   return (
     <div className="demo-linha">
-      <Botao rotulo={salvando ? 'Salvando…' : 'Salvar'} carregando={salvando} onClick={salvar} />
-      <Botao rotulo="Desabilitado" disabled />
-      <Botao
-        rotulo="Favorito"
-        icone="star"
-        aparencia="contorno"
-        pressionado={favorito}
+      <Button label={salvando ? 'Salvando…' : 'Salvar'} loading={salvando} onClick={salvar} />
+      <Button label="Desabilitado" disabled />
+      <Button
+        label="Favorito"
+        icon="star"
+        appearance="outline"
+        pressed={favorito}
         onClick={() => setFavorito((f) => !f)}
       />
     </div>

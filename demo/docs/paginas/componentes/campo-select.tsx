@@ -10,12 +10,12 @@ export default function Pagina() {
     <PaginaComponente
       pagina="campoSelect"
       icone="chevron-down"
-      componente="CampoSelect"
-      outros={['CampoSelectMultiplo']}
-      importar={['type Opcao']}
+      componente="SelectField"
+      outros={['MultiSelectField']}
+      importar={['type Option']}
       notas={
         <ul className="doc-lista">
-          <li>{rico(t('docs.campoSelect.textos.oValorEO'))}<C>{'CampoSelect<number>'}</C>{rico(t('docs.campoSelect.textos.eNullQuandoNada'))}</li>
+          <li>{rico(t('docs.campoSelect.textos.oValorEO'))}<C>{'SelectField<number>'}</C>{rico(t('docs.campoSelect.textos.eNullQuandoNada'))}</li>
           <li>{rico(t('docs.campoSelect.textos.combuscaValeAPena'))}</li>
           <li>{t('docs.campoSelect.textos.tecladoSetasHomeE')}</li>
           <li>{rico(t('docs.campoSelect.textos.ateUmasCincoOpcoes'))}</li>

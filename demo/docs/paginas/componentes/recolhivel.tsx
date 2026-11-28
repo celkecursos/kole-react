@@ -9,7 +9,7 @@ export default function Pagina() {
     <PaginaComponente
       pagina="recolhivel"
       icone="chevron-down"
-      componente="Recolhivel"
+      componente="Collapsible"
       notas={
         <ul className="doc-lista">
           <li>{rico(t('docs.recolhivel.textos.ligueOBotaoAo'))}</li>

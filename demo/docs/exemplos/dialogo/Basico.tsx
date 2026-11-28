@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Botao, CampoTexto, Dialogo } from '../../../../src';
+import { Button, TextField, Dialog } from '../../../../src';
 
 export default function Exemplo() {
   const [aberto, setAberto] = useState(false);
@@ -8,23 +8,23 @@ export default function Exemplo() {
 
   return (
     <>
-      <Botao rotulo="Nova categoria" icone="plus" onClick={() => setAberto(true)} />
-      <Dialogo
-        aberto={aberto}
-        aoFechar={fechar}
-        titulo="Nova categoria"
-        subtitulo="Agrupa os produtos no catálogo."
-        icone="tags"
-        tamanho="pequeno"
-        rodape={
+      <Button label="Nova categoria" icon="plus" onClick={() => setAberto(true)} />
+      <Dialog
+        open={aberto}
+        onClose={fechar}
+        title="Nova categoria"
+        subtitle="Agrupa os produtos no catálogo."
+        icon="tags"
+        size="small"
+        footer={
           <>
-            <Botao rotulo="Cancelar" severidade="secundario" aparencia="contorno" onClick={fechar} />
-            <Botao rotulo="Salvar" onClick={fechar} />
+            <Button label="Cancelar" severity="secondary" appearance="outline" onClick={fechar} />
+            <Button label="Salvar" onClick={fechar} />
           </>
         }
       >
-        <CampoTexto rotulo="Nome" valor={nome} aoMudar={setNome} obrigatorio autoFocus />
-      </Dialogo>
+        <TextField label="Nome" value={nome} onChange={setNome} required autoFocus />
+      </Dialog>
     </>
   );
 }

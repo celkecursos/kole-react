@@ -1,12 +1,12 @@
-import { Botao, Vazio } from '../../../../src';
+import { Button, EmptyState } from '../../../../src';
 
 export default function Exemplo() {
   return (
     <div className="demo-grade-2">
-      <Vazio titulo="Nenhum pedido ainda" descricao="Os pedidos cadastrados aparecem aqui.">
-        <Botao rotulo="Novo pedido" icone="plus" tamanho="pequeno" />
-      </Vazio>
-      <Vazio icone="search" titulo="Nada encontrado" descricao="Tente outro termo ou limpe os filtros." />
+      <EmptyState title="Nenhum pedido ainda" description="Os pedidos cadastrados aparecem aqui.">
+        <Button label="Novo pedido" icon="plus" size="small" />
+      </EmptyState>
+      <EmptyState icon="search" title="Nada encontrado" description="Tente outro termo ou limpe os filtros." />
     </div>
   );
 }

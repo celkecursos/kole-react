@@ -116,7 +116,15 @@ function trocarTokens(texto, arq, base) {
   });
 }
 function trocarDataAttr(texto, arq, base) {
-  return texto.replace(/(?<![\w-])data-[a-z][a-z-]*/g, (attr, pos) => {
+  // seletor com valor: [data-cor='ok'] → [data-color='success'] (o componente grava o valor novo)
+  const comValor = texto.replace(/\[(data-[a-z][a-z-]*)=(['"]?)([A-Za-z0-9-]+)\2\]/g, (inteiro, attr, q, v, pos) => {
+    const novoAttr = TAB.dataAttr.get(attr) ?? attr;
+    const novoValor = attr === 'data-theme' ? v : TAB.literais.get(v) ?? v;
+    if (novoAttr === attr && novoValor === v) return inteiro;
+    anotar(arq, linhaDe(base.texto, base.pos + pos), inteiro, `[${novoAttr}=${q}${novoValor}${q}]`, 'data-attribute');
+    return `[${novoAttr}=${q}${novoValor}${q}]`;
+  });
+  return comValor.replace(/(?<![\w-])data-[a-z][a-z-]*/g, (attr, pos) => {
     const novo = TAB.dataAttr.get(attr);
     if (!novo) return attr;
     anotar(arq, linhaDe(base.texto, base.pos + pos), attr, novo, 'data-attribute');
@@ -330,7 +338,7 @@ function migrarTs(arquivosTs, raizProjeto) {
         }
       }
       // JSX com nome em kebab (`data-cor`) e propriedades entre aspas
-      if (ts.isJsxAttribute(n) && ts.isIdentifier(n.name) === false) {
+      if (ts.isJsxAttribute(n) && n.name.getText(sf).startsWith('data-')) {
         const nome = n.name.getText(sf);
         const novo = TAB.dataAttr.get(nome);
         if (novo) trocar(n.name, novo, nome, 'data-attribute');

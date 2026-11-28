@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Botao, Progresso } from '../../../../src';
+import { Button, Progress } from '../../../../src';
 
 export default function Exemplo() {
   const [valor, setValor] = useState<number | null>(null);
@@ -13,9 +13,9 @@ export default function Exemplo() {
 
   return (
     <div className="demo-pilha-p">
-      <Progresso rotulo="Importação da planilha" valor={valor ?? 0} mostrarValor="fim" cor={valor === 100 ? 'ok' : 'pri'} aparencia="listrado" animado={valor !== null && valor < 100} />
+      <Progress label="Importação da planilha" value={valor ?? 0} showValue="end" color={valor === 100 ? 'success' : 'primary'} appearance="striped" animated={valor !== null && valor < 100} />
       <div className="demo-linha">
-        <Botao rotulo="Importar" icone="upload" aparencia="contorno" onClick={() => setValor(0)} disabled={valor !== null && valor < 100} />
+        <Button label="Importar" icon="upload" appearance="outline" onClick={() => setValor(0)} disabled={valor !== null && valor < 100} />
       </div>
     </div>
   );

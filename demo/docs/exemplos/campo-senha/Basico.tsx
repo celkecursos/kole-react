@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CampoSenha } from '../../../../src';
+import { PasswordField } from '../../../../src';
 
 export default function Exemplo() {
   const [atual, setAtual] = useState('');
@@ -9,22 +9,22 @@ export default function Exemplo() {
   return (
     <div className="demo-grade-2">
       {/* login: só o botão de revelar */}
-      <CampoSenha rotulo="Senha atual" valor={atual} aoMudar={setAtual} />
+      <PasswordField label="Senha atual" value={atual} onChange={setAtual} />
       {/* troca de senha: medidor de força e política */}
-      <CampoSenha
-        rotulo="Nova senha"
-        forca
-        politica={{ minimo: 10, exigirMaiuscula: true, exigirDigito: true, exigirSimbolo: true }}
+      <PasswordField
+        label="Nova senha"
+        strength
+        policy={{ min: 10, requireUppercase: true, requireDigit: true, requireSymbol: true }}
         autoComplete="new-password"
-        valor={nova}
-        aoMudar={setNova}
+        value={nova}
+        onChange={setNova}
       />
-      <CampoSenha
-        rotulo="Confirmar nova senha"
+      <PasswordField
+        label="Confirmar nova senha"
         autoComplete="new-password"
-        valor={confirmar}
-        aoMudar={setConfirmar}
-        validar={(v) => (v === nova ? '' : 'As senhas não conferem')}
+        value={confirmar}
+        onChange={setConfirmar}
+        validate={(v) => (v === nova ? '' : 'As senhas não conferem')}
       />
     </div>
   );

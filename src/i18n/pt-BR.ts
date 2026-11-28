@@ -1,11 +1,11 @@
-import type { Plural } from './idiomas';
+import type { Plural } from './languages';
 
 /**
  * Textos da biblioteca em português do Brasil: a fonte da verdade. `en.ts` e
- * `es.ts` têm o mesmo formato (faltar chave é erro de tipo). `{nome}` é
+ * `es.ts` têm o mesmo formato (faltar chave é erro de tipo). `{name}` é
  * trocado pelo valor; os objetos com `one`/`other` são plurais.
  */
-export const textosPtBR = {
+export const messagesPtBR = {
   idioma: {
     /** O nome do idioma no próprio idioma (aparece no seletor). */
     nome: 'Português',
@@ -99,9 +99,9 @@ export const textosPtBR = {
     maiuscula: 'Inclua uma letra maiúscula',
     digito: 'Inclua um número',
     simbolo: 'Inclua um símbolo',
-    fraca: 'Fraca',
-    media: 'Média',
-    forte: 'Forte',
+    weak: 'Fraca',
+    medium: 'Média',
+    strong: 'Forte',
     capsLock: 'Caps Lock está ativado',
     mostrar: 'Mostrar senha',
     ocultar: 'Ocultar senha',
@@ -131,9 +131,9 @@ export const textosPtBR = {
     boaNoite: 'Boa noite',
   },
   entidade: {
-    novo: 'Cadastrar',
-    editar: 'Editar',
-    leitura: 'Visualizar',
+    create: 'Cadastrar',
+    edit: 'Editar',
+    view: 'Visualizar',
   },
   abas: {
     pendencias: { one: 'pendência nesta aba', other: 'pendências nesta aba' } as Plural,
@@ -259,9 +259,9 @@ export const textosPtBR = {
     abrirMenu: 'Abrir menu',
     densidade: 'Densidade',
     densidadeAtual: 'Densidade: {nome}',
-    compacta: 'Compacta',
-    confortavel: 'Confortável',
-    espacosa: 'Espaçosa',
+    compact: 'Compacta',
+    comfortable: 'Confortável',
+    spacious: 'Espaçosa',
     desenvolvimento: 'Desenvolvimento',
     notificacoes: 'Notificações',
     naoLidas: { one: 'Notificações: {n} não lida', other: 'Notificações: {n} não lidas' } as Plural,
@@ -328,10 +328,10 @@ export const textosPtBR = {
     prioridadeAlta: 'Alta',
     prioridadeCritica: 'Crítica',
     prioridade: 'Prioridade {nome}',
-    aberta: 'Aberta',
-    andamento: 'Em andamento',
-    bloqueada: 'Bloqueada',
-    concluida: 'Concluída',
+    open: 'Aberta',
+    'in-progress': 'Em andamento',
+    locked: 'Bloqueada',
+    done: 'Concluída',
     subtarefas: 'Subtarefas',
     subtarefasFeitas: '{feitas} de {total} subtarefas feitas',
     comentarios: { one: '{n} comentário', other: '{n} comentários' } as Plural,
@@ -369,8 +369,8 @@ export const textosPtBR = {
   },
   periodo: {
     rotulo: 'Período',
-    anterior: { mes: 'Mês anterior', trimestre: 'Trimestre anterior', ano: 'Ano anterior', personalizado: 'Período anterior' },
-    proximo: { mes: 'Próximo mês', trimestre: 'Próximo trimestre', ano: 'Próximo ano', personalizado: 'Próximo período' },
+    anterior: { month: 'Mês anterior', quarter: 'Trimestre anterior', year: 'Ano anterior', custom: 'Período anterior' },
+    proximo: { month: 'Próximo mês', quarter: 'Próximo trimestre', year: 'Próximo ano', custom: 'Próximo período' },
     escolher: '{rotulo}: {periodo}. Escolher outro período',
     esteMes: 'Este mês',
     mesPassado: 'Mês passado',
@@ -381,7 +381,7 @@ export const textosPtBR = {
     de: 'De',
     ate: 'Até',
     antesDoInicio: 'Antes do início',
-    /** `rotuloPeriodo`: "novembro de 2026", "3º trimestre de 2026", "5 de nov. a 14 de nov. de 2026". */
+    /** `periodLabel`: "novembro de 2026", "3º trimestre de 2026", "5 de nov. a 14 de nov. de 2026". */
     mesAno: '{mes} de {ano}',
     trimestreN: '{n}º trimestre',
     trimestreAno: '{n}º trimestre de {ano}',
@@ -491,16 +491,16 @@ export const textosPtBR = {
   },
   calendario: {
     rotulo: 'Calendário',
-    mes: 'Mês',
-    semana: 'Semana',
-    dia: 'Dia',
-    lista: 'Lista',
+    month: 'Mês',
+    week: 'Semana',
+    day: 'Dia',
+    list: 'Lista',
     visao: 'Visão do calendário',
     vazioMes: 'Nenhum evento neste mês.',
     semTitulo: '(sem título)',
     agoraTermina: '{titulo}: agora termina às {hora}.',
-    anterior: { mes: 'Mês anterior', semana: 'Semana anterior', dia: 'Dia anterior' },
-    proximo: { mes: 'Próximo mês', semana: 'Próxima semana', dia: 'Próximo dia' },
+    anterior: { month: 'Mês anterior', week: 'Semana anterior', day: 'Dia anterior' },
+    proximo: { month: 'Próximo mês', week: 'Próxima semana', day: 'Próximo dia' },
     repete: 'Repete',
     repeteSr: ', repete',
     repeteTitulo: ' · repete',
@@ -526,4 +526,4 @@ export const textosPtBR = {
 };
 
 /** Formato de todos os dicionários (o pt-BR é a fonte da verdade). */
-export type Textos = typeof textosPtBR;
+export type Messages = typeof messagesPtBR;

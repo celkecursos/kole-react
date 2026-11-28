@@ -1,22 +1,22 @@
 import { useState } from 'react';
-import { Alerta, Botao } from '../../../../src';
+import { Alert, Button } from '../../../../src';
 
 export default function Exemplo() {
   const [visivel, setVisivel] = useState(true);
 
   return (
     <div className="demo-pilha-p">
-      <Alerta
-        severidade="warn"
-        titulo="Assinatura vencendo"
-        mensagem="Renove até sexta para não perder o acesso."
-        acoes={<Botao rotulo="Renovar" severidade="warn" tamanho="pequeno" />}
-        dispensavel
+      <Alert
+        severity="warning"
+        title="Assinatura vencendo"
+        message="Renove até sexta para não perder o acesso."
+        actions={<Button label="Renovar" severity="warning" size="small" />}
+        dismissible
       />
       {visivel ? (
-        <Alerta severidade="info" mensagem="Controlado pelo app: o × chama aoFechar." aoFechar={() => setVisivel(false)} />
+        <Alert severity="info" message="Controlado pelo app: o × chama onClose." onClose={() => setVisivel(false)} />
       ) : (
-        <Botao rotulo="Mostrar o alerta de novo" aparencia="texto" onClick={() => setVisivel(true)} />
+        <Button label="Mostrar o alerta de novo" appearance="text" onClick={() => setVisivel(true)} />
       )}
     </div>
   );

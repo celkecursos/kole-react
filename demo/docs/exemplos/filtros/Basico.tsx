@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { CampoSelect, CampoTexto, Filtros, type FiltroAplicado } from '../../../../src';
+import { SelectField, TextField, FilterBar, type AppliedFilter } from '../../../../src';
 
 type Filtro = { cliente: string; situacao: string | null };
 const VAZIO: Filtro = { cliente: '', situacao: null };
 const SITUACOES = [
-  { valor: 'aberto', rotulo: 'Em aberto' },
-  { valor: 'pago', rotulo: 'Pago' },
-  { valor: 'cancelado', rotulo: 'Cancelado' },
+  { value: 'aberto', label: 'Em aberto' },
+  { value: 'pago', label: 'Pago' },
+  { value: 'cancelado', label: 'Cancelado' },
 ];
 
 export default function Exemplo() {
@@ -19,39 +19,39 @@ export default function Exemplo() {
     setAplicado(f);
   };
 
-  const chips: FiltroAplicado[] = [];
+  const chips: AppliedFilter[] = [];
   if (aplicado.cliente)
-    chips.push({ campo: 'Cliente', rotulo: aplicado.cliente, aoRemover: () => consultar({ ...aplicado, cliente: '' }) });
+    chips.push({ field: 'Cliente', label: aplicado.cliente, onRemove: () => consultar({ ...aplicado, cliente: '' }) });
   if (aplicado.situacao)
     chips.push({
-      campo: 'Situação',
-      rotulo: SITUACOES.find((s) => s.valor === aplicado.situacao)!.rotulo,
-      aoRemover: () => consultar({ ...aplicado, situacao: null }),
+      field: 'Situação',
+      label: SITUACOES.find((s) => s.value === aplicado.situacao)!.label,
+      onRemove: () => consultar({ ...aplicado, situacao: null }),
     });
 
   return (
-    <Filtros
-      aoConsultar={() => consultar()}
-      aoLimpar={() => consultar(VAZIO)}
-      alterado={JSON.stringify(rascunho) !== JSON.stringify(aplicado)}
-      aplicados={chips}
+    <FilterBar
+      onSearch={() => consultar()}
+      onClear={() => consultar(VAZIO)}
+      changed={JSON.stringify(rascunho) !== JSON.stringify(aplicado)}
+      applied={chips}
     >
-      <CampoTexto
-        variante="inline"
-        rotulo="Cliente"
+      <TextField
+        variant="inline"
+        label="Cliente"
         placeholder="Nome ou nº do pedido"
-        valor={rascunho.cliente}
-        aoMudar={(cliente) => setRascunho({ ...rascunho, cliente })}
+        value={rascunho.cliente}
+        onChange={(cliente) => setRascunho({ ...rascunho, cliente })}
       />
-      <CampoSelect
-        variante="inline"
-        rotulo="Situação"
+      <SelectField
+        variant="inline"
+        label="Situação"
         placeholder="Todas"
-        opcoes={SITUACOES}
-        botaoLimpar
-        valor={rascunho.situacao}
-        aoMudar={(situacao) => setRascunho({ ...rascunho, situacao })}
+        options={SITUACOES}
+        clearButton
+        value={rascunho.situacao}
+        onChange={(situacao) => setRascunho({ ...rascunho, situacao })}
       />
-    </Filtros>
+    </FilterBar>
   );
 }

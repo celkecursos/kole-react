@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CampoTexto } from '../../../../src';
+import { TextField } from '../../../../src';
 
 export default function Exemplo() {
   const [email, setEmail] = useState('');
@@ -8,16 +8,16 @@ export default function Exemplo() {
   return (
     <div className="demo-grade-2">
       {/* o erro aparece ao sair do campo depois de digitar */}
-      <CampoTexto
-        rotulo="E-mail"
+      <TextField
+        label="E-mail"
         type="email"
-        valor={email}
-        aoMudar={setEmail}
-        validar={(v) => (v && !/^\S+@\S+\.\S+$/.test(v) ? 'Informe um e-mail válido.' : '')}
+        value={email}
+        onChange={setEmail}
+        validate={(v) => (v && !/^\S+@\S+\.\S+$/.test(v) ? 'Informe um e-mail válido.' : '')}
       />
-      <CampoTexto rotulo="Código do produto" valor={codigo} aoMudar={setCodigo} aviso="Código já usado em outro produto." />
-      <CampoTexto rotulo="Erro vindo do servidor" valor="ABC" erro="Este código não existe." />
-      <CampoTexto rotulo="Desabilitado" valor="Não editável" disabled />
+      <TextField label="Código do produto" value={codigo} onChange={setCodigo} warning="Código já usado em outro produto." />
+      <TextField label="Erro vindo do servidor" value="ABC" error="Este código não existe." />
+      <TextField label="Desabilitado" value="Não editável" disabled />
     </div>
   );
 }

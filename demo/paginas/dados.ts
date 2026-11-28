@@ -1,4 +1,4 @@
-import type { Severidade } from '../../src';
+import type { Severity } from '../../src';
 
 /* ---------------- pedidos ---------------- */
 
@@ -46,18 +46,18 @@ export const PEDIDOS: Pedido[] = Array.from({ length: 57 }, (_, i) => ({
   situacao: SITUACOES[(i * 3) % SITUACOES.length],
 }));
 
-export const SEVERIDADE: Record<SituacaoPedido, Severidade> = {
-  'Aguardando pagamento': 'warn',
+export const SEVERIDADE: Record<SituacaoPedido, Severity> = {
+  'Aguardando pagamento': 'warning',
   Pago: 'info',
   Enviado: 'neutral',
-  Entregue: 'ok',
-  Cancelado: 'err',
+  Entregue: 'success',
+  Cancelado: 'danger',
 };
 
-export const OPCOES_PAGAMENTO = PAGAMENTOS.map((p) => ({ valor: p, rotulo: p }));
-export const OPCOES_UF = UFS.map((u) => ({ valor: u, rotulo: u }));
-export const OPCOES_SITUACAO = SITUACOES.map((s) => ({ valor: s, rotulo: s }));
-export const OPCOES_CLIENTE = CLIENTES.map((c) => ({ valor: c, rotulo: c }));
+export const OPCOES_PAGAMENTO = PAGAMENTOS.map((p) => ({ value: p, label: p }));
+export const OPCOES_UF = UFS.map((u) => ({ value: u, label: u }));
+export const OPCOES_SITUACAO = SITUACOES.map((s) => ({ value: s, label: s }));
+export const OPCOES_CLIENTE = CLIENTES.map((c) => ({ value: c, label: c }));
 
 /* ---------------- tabelas auxiliares ---------------- */
 
