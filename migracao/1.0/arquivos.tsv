@@ -1,0 +1,35 @@
+# pastas e arquivos que não são nome de export (o resto sai da tabela de exports)
+Arquivo	File	pasta
+Grafico	Chart	pasta
+Preferencias	Preferences	pasta
+Confirmacao	Confirm	pasta e arquivo
+CampoDominio	DomainFields	? pasta/arquivo dos campos prontos (CPF, CEP, placa…)
+Cartesiano	Cartesian
+MolduraGrafico	ChartFrame
+Pecas	Parts	Kanban: peças (selos, etiquetas)
+Sobreposicao	Overlay
+anexos	attachments
+constantes	constants
+contexto	context
+datas	dates
+datasCalendario	calendarDates
+dinheiro	money
+entidade	entity
+escalas	scales
+idiomas	languages
+mascara	mask
+periodo	period
+repetirEvento	recurrence
+senha	password
+severidade	severity
+tempo	time
+texto	text
+textos	messages
+tipos	types
+tiposCampo	fieldTypes
+useBuscaAssincrona	useAsyncSearch
+useCliqueFora	useClickOutside
+usePosicaoFlutuante	useFloatingPosition
+validadores	validators
+linkSite	siteLink
+estilos.css	styles.css	arquivo publicado do pacote

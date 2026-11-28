@@ -1,0 +1,350 @@
+pad	=
+padrao	default
+padroes	defaults
+pag	pagination
+page	=
+pagina	page
+paginacao	pagination
+paginas	pages
+pai	parent
+paineis	panels
+painel	panel
+palco	stage
+para	to	dataBrParaIso → brDateToIso
+parar	stop
+parcelas	installments
+parciais	partial
+parent	=
+parse	=
+parte	part
+passar	hover	? Balao gatilho `passar` → `hover`
+passo	step
+passos	steps
+pausa	pause
+pb	command-palette
+pdf	=
+pe	foot	
+pend	pending
+pendchip	pending-chip
+pendencias	pending
+pendentes	pending
+pequena	small
+pequeno	small
+percentual	percent
+periodo	period
+personalizado	custom
+pesquisa	search	? CampoPesquisa (site) → SearchInput; Busca (menu) → CommandPalette
+pesquisar	search
+pessoa	person
+pessoas	people
+pg	pg	abreviação interna (progress)
+ph	placeholder
+pick	=
+picklist	=
+pilha	stack
+pill	=
+pilula	pill
+pilulas	pills
+pino	pin
+placa	plate	? Placa (placa de veículo) → LicensePlate
+placeholder	=
+plano	plan
+plot	=
+plural	=
+pluralizar	pluralize
+pode	can	podeSoltar → canDrop
+politica	policy
+ponto	dot
+pontos	points	? Grafico `pontos` → points; Carrossel `pontos` → dots
+por	per	? maxPorDia → maxPerDay; listaPorExtenso → joinList
+pos	=
+posicao	position
+prazo	due	? SeloPrazo → DueBadge; Prazo → DueStatus
+pre	=
+preco	price
+preencher	fill
+preferencias	preferences
+prefixo	prefix
+pressionado	pressed
+pri	primary	? severidade `pri` → `primary`
+principal	main
+prioridade	priority
+prioridades	priorities
+profile	=
+prog	progress
+progresso	progress
+prop	=
+proporcao	ratio
+proprio	proper	nomeProprio → properName
+props	=
+provedor	provider	ProvedorUi → UiProvider
+prox	next
+pt	=
+pular	skip
+pulso	pulse
+px	=
+quadrado	square
+quadro	board	? QuadroArrastavel → DragBoard
+quebrar	wrap
+queda	drop
+r	=
+r2	=
+radio	=
+radius	=
+raio	radius
+raised	=
+rascunho	draft
+realce	highlight
+recarregar	reload
+receita	income	? receita (dinheiro) → income
+recolher	collapse
+recolhida	collapsed
+recolhido	collapsed
+recolhivel	collapsible
+recorte	crop
+recurso	feature	CardRecurso → FeatureCard
+recusa	reject
+recusar	reject
+redes	social	? redes sociais → social
+ref	=
+referencia	reference
+referencias	references	? Referencias (fontes da IA) → Sources
+refresh	=
+registrar	register
+registros	records
+regra	rule
+regressao	regression
+relativo	relative
+remocao	removal
+remover	remove
+renavam	renavam	sigla brasileira: fica
+render	=
+renomear	rename
+reordenar	reorder
+repete	repeat
+repeticao	recurrence
+repetir	repeat
+req	required
+responsaveis	assignees
+responsiva	responsive
+resultado	result
+resumo	summary
+retangulo	rectangle
+reto	square	? cantos `reto` → square
+revela	reveal
+revelar	reveal
+revelavel	revealable
+reverse	=
+right	=
+riscado	strikethrough
+rodape	footer
+role	=
+rolagem	scroll
+rolar	scroll
+rosca	donut	GraficoRosca → DonutChart
+rot	label
+rota	route
+rotulo	label
+rotulos	labels
+row	=
+saida	expense	? valor de saída (dinheiro) → expense
+salvando	saving
+salvar	save
+sans	=
+saudacao	greeting
+score	=
+script	=
+scroll	=
+search	=
+secao	section
+secoes	sections
+secundario	secondary
+segmentado	segmented
+segmento	segment
+segmentos	segments
+sel	select
+selecao	selection
+selecionada	selected
+selecionados	selected
+selecionar	select
+select	=
+seletor	picker	? SeletorIdioma → LanguagePicker; SeletorContexto → ContextSwitcher
+selo	badge	? SeloPrazo → DueBadge (Badge já existe: confere)
+sem	no	semFoto → noPhoto
+semana	week
+semanal	weekly
+sempre	always
+senha	password
+senhas	passwords
+sep	=
+separado	separated
+separador	separator
+seq	=
+serie	series
+series	=
+seta	arrow
+sev	sev	abreviação de severity
+severidade	severity	? `severidade` → `severity` (ou `color`/`intent`)
+severidades	severities
+shadow	=
+sidebar	=
+sigla	abbr	? sigla do ambiente/estado → code
+siglas	codes	UF_SIGLAS → BR_STATE_CODES
+simbolo	symbol
+simples	simple
+sinal	sign
+sistema	system
+site	=
+situacao	status
+situacoes	statuses
+skel	=
+skeleton	=
+skip	=
+slide	=
+slides	=
+sm	=
+sob	under
+sobre	over	? DestaqueSite `sobre` = overlay; “Sobre” página → About
+sobreposto	overlapping
+sobretitulo	eyebrow
+solid	=
+solida	solid
+solido	solid
+soltar	drop
+somar	sum
+sombra	shadow
+somente	only	somenteLeitura → readOnly
+sr	=
+src	=
+star	=
+status	=
+strong	=
+style	=
+suave	soft
+sub	=
+sublinhado	underline
+submenu	=
+subtarefas	subtasks
+subtitulo	subtitle
+sucesso	success
+suffix	=
+sufixo	suffix
+sugestao	suggestion
+sugestoes	suggestions
+sumario	toc	SumarioPagina → TableOfContents
+super	=
+superficie	surface
+superior	top
+surf	=
+surface	=
+sus	dropdown
+suspenso	dropdown	MenuSuspenso → DropdownMenu
+svg	=
+system	=
+t2	=
+t3	=
+t4	=
+t5	=
+ta	textarea
+tab	=
+tabela	table
+tam	size
+tamanho	size
+tarefa	task
+tarefas	tasks
+tb	=
+tbl	table
+tdis	=
+tela	screen	? TelaLogin → LoginScreen; telaCheia → fullScreen
+telefone	phone
+tema	theme
+tempo	time
+tendencia	trend
+tentar	try
+termo	term
+text	=
+textarea	=
+texto	text
+textos	texts	? Textos (dicionário) → Messages; textosDe → getMessages
+thead	=
+theme	=
+thumb	=
+tile	=
+time	=
+tint	=
+tinta	tint
+tipo	type
+tipos	types
+tit	title
+titulo	title
+titulos	titles
+toast	=
+toasts	=
+tom	tone
+top	=
+topbar	=
+topo	top
+total	=
+tracejada	dashed
+traco	dash
+transicao	transition
+translucido	translucent
+trecho	excerpt
+trilha	breadcrumb
+trilho	track
+trimestre	quarter
+ts	ts	abreviação interna (toast)
+ttl	title
+tudo	all
+two	=
+tx	text
+txt	text
+uf	uf	? sigla brasileira de estado: CampoUf → StateField (ou BrStateField)
+ui	=
+ultimo	last
+unica	single
+unico	single
+unidade	unit
+unread	=
+up	=
+url	=
+use	=
+user	=
+usuario	user
+validacao	validation
+validar	validate
+valor	value	? `valor` = value; Valor (dinheiro) → Money (ou Amount)
+valores	values	? ProvedorValores → MoneyVisibilityProvider
+var	var	abreviação de variation
+variacao	change	? variacaoPercentual → percentChange
+variante	variant
+vazia	empty
+vazio	empty	? Vazio (estado vazio) → EmptyState
+vencimento	due
+ver	view
+versao	version
+vertical	=
+vezes	times	? repetirEvento `vezes` → count
+video	=
+vindas	welcome
+visao	view
+visivel	visible
+visoes	views
+visu	viewer
+visual	=
+visualizador	viewer
+voltar	back
+vp	=
+w	=
+warn	warning	? severidade de atenção
+wrap	=
+x	=
+xl	=
+xs	=
+xxl	=
+y	=
+z	=
+zero	=
+zona	zone
+zoom	=
+todos	all	
