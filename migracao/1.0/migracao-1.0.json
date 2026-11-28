@@ -907,8 +907,6 @@
     "regressao": "regression",
     "remover": "remove",
     "renderCartao": "renderCard",
-    "renderItem": "itemRender",
-    "renderLink": "linkRender",
     "reordenar": "reorder",
     "repete": "recurrence",
     "responsaveis": "assignees",

@@ -35,7 +35,7 @@ corrija nos `.tsv` desta pasta e gere de novo. A tabela final, que o script de m
 | Tipo | Nomes que mudam |
 |---|---|
 | exports | 494 |
-| campos | 511 |
+| campos | 509 |
 | literais | 203 |
 | classes | 1326 |
 | tokens | 175 |
@@ -1096,8 +1096,6 @@ Conflitos (dois nomes antigos virando o mesmo novo): exports 0, campos no mesmo 
 | `regressao` | `regression` | GraficoDispersaoProps |
 | `remover` | `remove` | Confirmar |
 | `renderCartao` | `renderCard` | KanbanProps |
-| `renderItem` | `itemRender` | PicklistProps, QuadroArrastavelProps |
-| `renderLink` | `linkRender` | EstruturaProps, EstruturaSiteProps |
 | `reordenar` | `reorder` | PicklistProps |
 | `repete` | `recurrence` | EventoCalendario |
 | `responsaveis` | `assignees` | CartaoKanbanProps, TarefaLista |

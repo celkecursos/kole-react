@@ -8,3 +8,5 @@ playwright-report
 # referência visual: só a de Linux (a do CI) vai para o git
 tests/visual/__referencia__/*
 !tests/visual/__referencia__/linux/
+# pastas temporárias do teste do kole-migrate
+scripts/migrar/.tmp-*

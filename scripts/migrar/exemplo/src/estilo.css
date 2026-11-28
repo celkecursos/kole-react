@@ -1,0 +1,16 @@
+@import '@celke/kole-react/estilos.css';
+
+.minha-caixa {
+  color: var(--acento);
+  border-color: var(--graf-3);
+  --minha-cor: red;
+}
+
+.lp-card .lp-btn--secundario,
+.lp-cartao[data-cor='azul'] {
+  margin: 0;
+}
+
+.lp-classe-que-nao-existe {
+  color: red;
+}

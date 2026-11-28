@@ -61,16 +61,20 @@
     },
     "./package.json": "./package.json"
   },
+  "bin": {
+    "kole-migrate": "dist/migrate/kole-migrate.mjs"
+  },
   "scripts": {
     "dev": "node scripts/gerar-props.mjs && vite",
-    "build": "vite build && tsc -p tsconfig.build.json && node scripts/ajustar-tipos.mjs && node scripts/embutir-fonte.mjs",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/ajustar-tipos.mjs && node scripts/embutir-fonte.mjs && node scripts/migrar/empacotar.mjs",
     "build:demo": "node scripts/gerar-props.mjs && vite build --mode demo",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "visual": "playwright test",
     "visual:referencia": "playwright test --update-snapshots --project=claro --project=escuro --project=en",
     "prepare": "npm run build",
     "docs:props": "node scripts/gerar-props.mjs",
-    "docs:conferir": "node scripts/gerar-props.mjs --conferir"
+    "docs:conferir": "node scripts/gerar-props.mjs --conferir",
+    "test:migrar": "node --test scripts/migrar/*.test.mjs"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0",
