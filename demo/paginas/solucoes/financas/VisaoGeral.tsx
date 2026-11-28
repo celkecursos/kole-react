@@ -43,7 +43,7 @@ import { dataNoIdioma } from '../../../i18n/formatos';
 
 const MES_CURTO = dataNoIdioma({ month: 'short' });
 
-/** Fim de cada um dos `n` meses até o mês de `ate` (o mês corrente para em hoje). */
+/** End of each of the `n` months up to `ate`'s month (the current month stops at today). */
 function fimDosMeses(ate: string, n: number): string[] {
   const d = toDate(ate);
   const hojeIso = dia(0);
@@ -73,7 +73,7 @@ export function VisaoGeral({ navegar }: { navegar: (r: string) => void }) {
   const saldoTotal = saldoEm(dia(0));
   const fins = fimDosMeses(dia(0), 6);
 
-  // os 6 meses que terminam no fim do período
+  // the 6 months ending at the end of the period
   const ultimos = Array.from({ length: 6 }, (_, i) => {
     const fim = toDate(periodo.until);
     const ini = new Date(fim.getFullYear(), fim.getMonth() - 5 + i, 1);

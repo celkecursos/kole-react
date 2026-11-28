@@ -1,24 +1,24 @@
 /**
- * Menu da demo com chave de tradução. `demo/nav.ts` e `demo/docs/nav.ts`
- * guardam o rótulo pt-BR (o teste visual lê esses arquivos no Node) e a chave
- * `menu.*`; `traduzirNav` troca o rótulo pelo do idioma ativo.
+ * Demo menu with a translation key. `demo/nav.ts` and `demo/docs/nav.ts`
+ * keep the pt-BR label (the visual test reads these files in Node) and the
+ * `menu.*` key; `traduzirNav` swaps the label for the active language's.
  */
 import type { NavItem, NavSection } from '../../src';
 import type { Language } from '../../src/i18n/languages';
 import { traduzir } from './traduzir';
 import type { ChaveTexto } from './tipos';
 
-/** Só as chaves do grupo `menu.*`. */
+/** Only the keys of the `menu.*` group. */
 export type ChaveMenu = Extract<ChaveTexto, `menu.${string}`>;
 
 export interface ItemNavDemo extends Omit<NavItem, 'children'> {
-  /** Chave do rótulo no dicionário (o `rotulo` fica como o texto em pt-BR). */
+  /** Label key in the dictionary (`label` stays as the pt-BR text). */
   chave: ChaveMenu;
   filhos?: ItemNavDemo[];
 }
 
 export interface SecaoNavDemo extends Omit<NavSection, 'items'> {
-  /** Chave do rótulo da seção (só quando ela tem `rotulo`). */
+  /** Section label key (only when it has a `label`). */
   chave?: ChaveMenu;
   items: ItemNavDemo[];
 }
@@ -28,7 +28,7 @@ function traduzirItem(item: ItemNavDemo, idioma: Language): NavItem {
   return { ...resto, label: traduzir(idioma, chave), ...(filhos && { children: filhos.map((f) => traduzirItem(f, idioma)) }) };
 }
 
-/** O menu no idioma (a `Estrutura` deriva dele a trilha e a busca Ctrl K). */
+/** The menu in the language (`AppShell` derives the breadcrumb and the Ctrl K search from it). */
 export function traduzirNav(nav: SecaoNavDemo[], idioma: Language): NavSection[] {
   return nav.map(({ chave, items: itens, ...resto }) => ({
     ...resto,
@@ -38,8 +38,8 @@ export function traduzirNav(nav: SecaoNavDemo[], idioma: Language): NavSection[]
 }
 
 /**
- * Pares rótulo pt-BR do arquivo × texto pt-BR do dicionário que não batem:
- * os dois têm que ser iguais para o português da demo não mudar.
+ * Pairs of the file's pt-BR label × the dictionary's pt-BR text that don't match:
+ * the two must be equal so the demo's Portuguese doesn't change.
  */
 export function divergenciasPtBR(nav: SecaoNavDemo[]): string[] {
   const erros: string[] = [];

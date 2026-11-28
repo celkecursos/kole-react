@@ -5,17 +5,17 @@ import './Field.css';
 import { useMessages } from '../../i18n/context';
 import { interpolate } from '../../i18n/languages';
 
-/** Props comuns a todo campo de formulário. */
+/** Props shared by every form field. */
 export interface FieldBaseProps {
   label?: string;
-  /** Texto de ajuda abaixo do campo. */
+  /** Help text below the field. */
   tooltip?: string;
-  /** Mensagem de erro (pinta o campo de vermelho). */
+  /** Error message (paints the field red). */
   error?: string;
-  /** Aviso não-bloqueante (âmbar). */
+  /** Non-blocking warning (amber). */
   warning?: string;
   required?: boolean;
-  /** `field` = rótulo em cima · `inline` = pílula com rótulo dentro (barras de filtro). */
+  /** `field` = label on top · `inline` = pill with the label inside (filter bars). */
   variant?: 'field' | 'inline';
   className?: string;
 }
@@ -27,31 +27,31 @@ export interface FieldProps extends FieldBaseProps {
 }
 
 /**
- * Contador de "tentativas de salvar" do formulário em volta. O `Form` o
- * incrementa a cada envio; acima de zero, todo campo revela sua pendência
- * mesmo sem ter sido tocado.
+ * Counter of "save attempts" of the surrounding form. `Form`
+ * increments it on every submit; above zero, every field reveals its issue
+ * even without having been touched.
  */
 export const RevealFieldsCtx = createContext(0);
 
-/** O texto padrão em pt-BR (os campos usam o do idioma ativo). */
+/** The default text in pt-BR (fields use the active language's). */
 export const REQUIRED_MESSAGE = 'Campo obrigatório';
 
 interface OpcoesValidacao {
   value: string;
-  /** Regra de formato do campo: mensagem, ou `''` se válido. */
+  /** Field format rule: message, or `''` if valid. */
   validate?: (valor: string) => string;
   required?: boolean;
-  /** Erro vindo do app — sempre vence. */
+  /** Error coming from the app — always wins. */
   error?: string;
   warning?: string;
 }
 
 /**
- * Regra de exibição de pendência:
- * - o erro só aparece ao SAIR do campo depois de o usuário mexer nele, ou
- *   quando o formulário tenta salvar;
- * - um valor recebido de fora (carga de registro) que não atende ao formato
- *   NÃO é reformatado nem recusado: vira aviso âmbar não bloqueante.
+ * Issue display rule:
+ * - the error only shows when LEAVING the field after the user changed it, or
+ *   when the form tries to save;
+ * - a value received from outside (record load) that doesn't match the format
+ *   is NOT reformatted nor rejected: it becomes a non-blocking amber warning.
  */
 export function useFieldValidation({ value: valor, validate: validar, required: obrigatorio, error: erro, warning: aviso }: OpcoesValidacao) {
   const t = useMessages();
@@ -74,14 +74,14 @@ export function useFieldValidation({ value: valor, validate: validar, required: 
   return {
     erro: erroFinal || undefined,
     aviso: avisoFinal || undefined,
-    /** Chame no evento de digitação/gesto real do usuário. */
+    /** Call it on the user's real typing/gesture event. */
     aoInteragir: () => setMexido(true),
-    /** Chame no blur do controle. */
+    /** Call it on the control's blur. */
     aoSair: () => mexido && setRevelado(true),
   };
 }
 
-/** Ids estáveis do campo e da mensagem associada (aria-describedby). */
+/** Stable ids of the field and its associated message (aria-describedby). */
 export function useFieldIds(idExterno?: string) {
   const gerado = useId();
   const id = idExterno ?? `kl-${gerado.replace(/:/g, '')}`;
@@ -93,8 +93,8 @@ export function descricaoDe(p: Pick<FieldBaseProps, 'error' | 'warning' | 'toolt
 }
 
 /**
- * Moldura de campo: rótulo, asterisco de obrigatório, erro/aviso/dica.
- * Envolve qualquer controle — os campos da biblioteca já a usam por dentro.
+ * Field frame: label, required asterisk, error/warning/hint.
+ * Wraps any control — the library's fields already use it inside.
  */
 export function Field({
   label: rotulo,
@@ -112,7 +112,7 @@ export function Field({
   const rotuloRef = useRef<HTMLLabelElement>(null);
   const [rotuloW, setRotuloW] = useState(0);
 
-  // no inline o rótulo é sobreposto: o valor recua a largura medida dele
+  // inline, the label overlaps: the value is indented by its measured width
   useLayoutEffect(() => {
     if (!inline || !rotuloRef.current) return;
     const el = rotuloRef.current;

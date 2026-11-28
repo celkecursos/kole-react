@@ -8,7 +8,7 @@
   min-width: 0;
 }
 .kl-period-menu > .kl-btn {
-  /* o rótulo não pula de largura entre "maio" e "novembro" */
+  /* the label doesn't jump in width between "maio" and "novembro" */
   min-width: 11.5rem;
   max-width: 100%;
   justify-content: center;

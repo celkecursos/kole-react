@@ -4,29 +4,28 @@ import { Icon, type IconProp } from '../../utils/Icon';
 import type { Severity } from '../../utils/types';
 import './Badge.css';
 
-/** Mesmas cores do `Alert`: severidades + `primary` (azul) e `featured` (laranja). */
+/** Same colors as `Alert`: severities + `primary` (blue) and `featured` (orange). */
 export type BadgeColor = Severity | 'primary' | 'accent';
 
 export interface BadgeProps {
   color?: BadgeColor;
   /**
-   * `solid` (padrão) · `soft` = fundo claro · `outline` = só a borda ·
-   * `gradient` · `inverse` = fundo da superfície com texto colorido (para
-   * usar dentro de um botão sólido da mesma cor).
+   * `solid` (default) · `soft` = light background · `outline` = border only · `gradient` · `inverse` =
+   * surface background with colored text (to use inside a solid button of the same color).
    */
   appearance?: 'solid' | 'soft' | 'outline' | 'gradient' | 'inverse';
-  /** `pill` = cantos totalmente arredondados. */
+  /** `pill` = fully rounded corners. */
   format?: 'default' | 'pill';
-  /** `inherit` = acompanha o tamanho do texto em volta (títulos). */
+  /** `inherit` = follows the size of the surrounding text (headings). */
   size?: 'small' | 'medium' | 'inherit';
   icon?: IconProp;
-  /** Texto do badge (ou use `children`). */
+  /** Badge text (or use `children`). */
   label?: ReactNode;
   children?: ReactNode;
   className?: string;
 }
 
-/** Etiqueta curta: contagem, rótulo de novidade, categoria. */
+/** Short label: count, "new" tag, category. */
 export function Badge({ color: cor = 'primary', appearance: aparencia = 'solid', format: formato = 'default', size: tamanho = 'small', icon: icone, label: rotulo, children, className }: BadgeProps) {
   return (
     <span
@@ -41,23 +40,23 @@ export function Badge({ color: cor = 'primary', appearance: aparencia = 'solid',
 }
 
 export interface WithBadgeProps {
-  /** Elemento que recebe o badge (avatar, botão, ícone). */
+  /** Element that receives the badge (avatar, button, icon). */
   children: ReactNode;
-  /** Contagem ou texto no canto; com `dot`, é ignorado. */
+  /** Count or text in the corner; with `dot`, it's ignored. */
   content?: ReactNode;
-  /** Acima disto vira "N+" (só para números; padrão: 99). */
+  /** Above this it becomes "N+" (numbers only; default: 99). */
   max?: number;
-  /** Só um ponto (ex.: "online", "não lido"). */
+  /** Just a dot (e.g. "online", "unread"). */
   dot?: boolean;
   color?: BadgeColor;
-  /** Canto do badge (padrão: superior direito). */
+  /** Badge corner (default: top right). */
   position?: 'top-right' | 'bottom-right' | 'top-left' | 'bottom-left';
-  /** Texto para leitor de tela (ex.: "99 mensagens não lidas"). */
+  /** Text for screen readers (e.g. "99 unread messages"). */
   description?: string;
   className?: string;
 }
 
-/** Posiciona um badge (ou ponto) no canto de outro elemento. */
+/** Positions a badge (or dot) in the corner of another element. */
 export function WithBadge({ children, content: conteudo, max = 99, dot: ponto = false, color: cor = 'danger', position: posicao = 'top-right', description: descricao, className }: WithBadgeProps) {
   const vazio = conteudo === undefined || conteudo === null || conteudo === false || conteudo === '';
   const texto = typeof conteudo === 'number' && conteudo > max ? `${max}+` : conteudo;

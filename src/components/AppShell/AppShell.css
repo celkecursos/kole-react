@@ -190,7 +190,7 @@
   align-self: stretch;
   padding-inline: .125rem;
 }
-/* trilho estreito: sigla no lugar do nome do ambiente (o nome fica no title e no leitor de tela) */
+/* narrow rail: abbreviation instead of the environment name (the name stays in the title and for screen readers) */
 .kl-env-abbr {
   display: none;
 }
@@ -604,7 +604,7 @@
   padding: .75rem 0 .5rem;
 }
 
-/* trilho estreito: o botão de expandir fica embaixo do logo, não por cima */
+/* narrow rail: the expand button sits below the logo, not over it */
 .kl-layout:not(.kl-sidebar-expanded) .kl-ham {
   width: 1.75rem;
   height: 1.75rem;
@@ -635,7 +635,7 @@
   background: var(--sidebar-guide);
 }
 
-/* recolhida: rola com roda/toque/teclado, sem barra roubando a largura do trilho */
+/* collapsed: scrolls with wheel/touch/keyboard, with no scrollbar eating the rail's width */
 .kl-layout:not(.kl-sidebar-expanded) .kl-sidebar-nav {
   align-items: center;
   padding-top: .5rem;
@@ -679,7 +679,7 @@
   font-size: 1.25rem;
 }
 
-/* trilho de ícones: o nome some da tela (fica na dica e no leitor de tela) */
+/* icon rail: the name leaves the screen (it stays in the tooltip and for screen readers) */
 .kl-layout:not(.kl-sidebar-expanded) .kl-nav-text {
   position: absolute;
   width: 1px;
@@ -1176,7 +1176,7 @@
   color: var(--ink);
 }
 
-/* ---- adições da versão React ---- */
+/* ---- React version additions ---- */
 .kl-sidebar-footer {
   display: flex;
   flex-direction: column;
@@ -1205,7 +1205,7 @@
   --avatar-obj: top;
 }
 
-/* ---- submenu aberto para baixo (sanfona, sidebar expandida) ---- */
+/* ---- submenu opening downward (accordion, expanded sidebar) ---- */
 .kl-nav-children {
   display: flex;
   flex-direction: column;
@@ -1220,7 +1220,7 @@
   padding: 0 .5rem;
   gap: .5rem;
 }
-/* netos dentro da sanfona: recuo menor que no painel lateral */
+/* grandchildren inside the accordion: smaller indent than in the side panel */
 .kl-nav-children .kl-nav-sub-grandchildren {
   margin-left: .875rem;
   padding-left: .375rem;
@@ -1241,7 +1241,7 @@
   }
 }
 
-/* ---- grupo com a sidebar recolhida: cartão flutuante ao lado do item ---- */
+/* ---- group with the sidebar collapsed: floating card next to the item ---- */
 .kl-sidebar-aside.kl-aside--floating {
   position: fixed;
   top: var(--aside-topo, 4rem);

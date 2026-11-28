@@ -10,7 +10,7 @@ export interface StatusProps {
   className?: string;
 }
 
-/** Selo de situação (Ativo, Pendente, Cancelado…). */
+/** Status badge (Active, Pending, Cancelled…). */
 export function Status({ label: rotulo, severity: severidade = 'neutral', icon: icone, className }: StatusProps) {
   return (
     <span className={cx('kl-status', className)} data-sev={severidade}>

@@ -59,7 +59,7 @@
   height: auto;
   border-radius: var(--r-site-2);
 }
-/* título alvo de link de sumário: não fica escondido atrás do cabeçalho fixo */
+/* heading targeted by a table-of-contents link: not hidden behind the fixed header */
 .kl-article :is(h2, h3)[id] {
   scroll-margin-top: 6rem;
 }

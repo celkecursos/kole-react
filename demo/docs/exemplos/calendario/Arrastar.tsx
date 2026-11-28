@@ -9,7 +9,7 @@ export default function Exemplo() {
       label="Agenda editável"
       events={eventos}
       defaultView="week"
-      // arrastar para outro dia ou horário, ou esticar pela borda de baixo
+      // drag to another day or time, or resize by the bottom edge
       onEventChange={(evento: CalendarEvent, { start: inicio, end: fim }) =>
         setEventos((lista) => lista.map((e) => (e.id === evento.id ? { ...e, start: inicio, end: fim } : e)))
       }

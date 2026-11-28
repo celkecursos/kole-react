@@ -5,8 +5,8 @@ dist-demo
 *.tgz
 test-results
 playwright-report
-# referência visual: só a de Linux (a do CI) vai para o git
+# visual reference: only the Linux one (CI's) goes into git
 tests/visual/__referencia__/*
 !tests/visual/__referencia__/linux/
-# pastas temporárias do teste do kole-migrate
+# temp folders of the kole-migrate test
 scripts/migrar/.tmp-*

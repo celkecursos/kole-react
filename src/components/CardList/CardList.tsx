@@ -9,18 +9,18 @@ import { useMessages } from '../../i18n/context';
 
 export interface CardListProps<T> {
   items: T[];
-  /** Monta o card de cada item (normalmente um `<Card>` composto pelo módulo). */
+  /** Builds each item's card (usually a `<Card>` composed by the module). */
   card: (item: T, indice: number) => ReactNode;
   getKey?: (item: T, indice: number) => Key;
-  /** Largura mínima de cada célula (padrão: 16rem) — define quantas colunas cabem. */
+  /** Minimum width of each cell (default: 16rem) — defines how many columns fit. */
   minWidth?: string;
-  /** Altura das silhuetas: calibre pela altura do SEU card (padrão: 8.5rem). */
+  /** Height of the skeletons: calibrate it by YOUR card's height (default: 8.5rem). */
   cardHeight?: string;
-  /** Nome acessível da grade. */
+  /** Accessible name of the grid. */
   label?: string;
-  /** Primeira carga: silhuetas no lugar dos cards. */
+  /** First load: skeletons in place of the cards. */
   loading?: boolean;
-  /** Recarga: mantém a grade esmaecida. */
+  /** Reload: keeps the grid dimmed. */
   refreshing?: boolean;
   error?: string | boolean;
   onReload?: () => void;
@@ -32,7 +32,7 @@ export interface CardListProps<T> {
   className?: string;
 }
 
-/** Listagem em grade de cards, irmã da `Table` (a ordenação fica na barra de filtros). */
+/** Listing as a card grid, sibling of `Table` (sorting lives in the filter bar). */
 export function CardList<T>({
   items: itens,
   card,

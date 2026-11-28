@@ -52,7 +52,7 @@ function Linha({ codigo, children }: { codigo: string; children: ReactNode }) {
   );
 }
 
-// token de exemplo (assinatura falsa): só o payload é lido
+// sample token (fake signature): only the payload is read
 const JWT_EXEMPLO = (t: TradutorDemo['t']) => ([
   'eyJhbGciOiJIUzI1NiJ9',
   btoa(JSON.stringify({ sub: '52998224725', name: t('paginas.utilitarios.textos.gabriellyRibeiroDaSilva'), iat: 1790000000, exp: 1790003600 }))

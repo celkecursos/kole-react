@@ -9,33 +9,33 @@ import { useLanguage, useMessages } from '../../i18n/context';
 import { pluralize } from '../../i18n/languages';
 
 export interface ChatWidgetProps {
-  /** Normalmente uma `Chat` (com o `MessageInput` no `field`). Ocupa a altura do painel. */
+  /** Usually a `Chat` (with `MessageInput` in `field`). Takes the panel's height. */
   children: ReactNode;
-  /** Título do painel. Padrão: "Fale com a gente". */
+  /** Panel title. Default: "Fale com a gente". */
   title?: string;
-  /** Abaixo do título (ex.: "Respondemos em poucos minutos"). */
+  /** Below the title (e.g. "Respondemos em poucos minutos"). */
   subtitle?: ReactNode;
-  /** Foto (URL) ou nó (ícone, `Avatar`) ao lado do título. Padrão: o ícone do botão. */
+  /** Photo (URL) or node (icon, `Avatar`) next to the title. Default: the button's icon. */
   avatar?: ReactNode;
-  /** Texto do botão. No celular, só o ícone aparece. Padrão: o `title`. */
+  /** Button text. On phones, only the icon shows. Default: the `title`. */
   buttonLabel?: string;
   icon?: IconProp;
-  /** Bolinha com a contagem sobre o botão (mensagens não lidas). */
+  /** Dot with the count over the button (unread messages). */
   unread?: number;
-  /** Controlado: o app abre e fecha. */
+  /** Controlled: the app opens and closes it. */
   open?: boolean;
   onOpenChange?: (aberto: boolean) => void;
   defaultOpen?: boolean;
-  /** Canto da tela. Padrão: `right`. */
+  /** Screen corner. Default: `right`. */
   side?: 'right' | 'left';
-  /** Ações no topo do painel, antes do fechar (ex.: "Nova conversa"). */
+  /** Actions at the top of the panel, before close (e.g. "Nova conversa"). */
   actions?: ReactNode;
   className?: string;
 }
 
 /**
- * Chat de atendimento para site: botão fixo no canto que abre um painel com a conversa.
- * Esc fecha e o foco volta ao botão; no celular o painel ocupa a tela.
+ * Support chat for websites: a fixed corner button that opens a panel with the conversation.
+ * Esc closes it and focus returns to the button; on mobile the panel takes the screen.
  */
 export function ChatWidget({
   children,
@@ -66,7 +66,7 @@ export function ChatWidget({
   const primeiraVez = useRef(true);
   const idTitulo = useId();
 
-  // ao abrir, o foco vai para o campo de texto; ao fechar, volta ao botão
+  // on open, focus goes to the text field; on close, back to the button
   useEffect(() => {
     if (primeiraVez.current) {
       primeiraVez.current = false;

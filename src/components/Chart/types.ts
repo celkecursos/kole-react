@@ -1,23 +1,23 @@
-/** `null` = sem dado: a linha fica com uma falha, a barra some, a célula fica sem cor. Nunca vira zero. */
+/** `null` = no data: the line gets a gap, the bar disappears, the cell stays uncolored. Never becomes zero. */
 export type ChartValue = number | null;
 
 export interface ChartSeries {
-  /** Campo de cada item de `data`. */
+  /** Field of each item in `data`. */
   key: string;
-  /** Legenda e caixa de detalhes. */
+  /** Legend and details box. */
   label: string;
-  /** Padrão: `--chart-1`, `--chart-2`… na ordem das séries. */
+  /** Default: `--chart-1`, `--chart-2`… in series order. */
   color?: string;
-  /** Ex.: linha de tendência. */
+  /** E.g. a trend line. */
   dashed?: boolean;
-  /** Só no `ComboChart`. Padrão: barras no esquerdo, linhas no direito. */
+  /** Only in `ComboChart`. Default: bars on the left, lines on the right. */
   axis?: 'left' | 'right';
 }
 
 export interface ChartAxis {
-  /** Ex.: "Vendas". */
+  /** E.g. "Vendas". */
   label?: string;
-  /** Ex.: "mil R$"; aparece no eixo e na caixa de detalhes. */
+  /** E.g. "mil R$"; shows on the axis and in the details box. */
   unit?: string;
   format?: (valor: number) => string;
   min?: number;
@@ -26,50 +26,49 @@ export interface ChartAxis {
 
 export interface ChartXAxis {
   key: string;
-  /** `date` aceita `Date`, timestamp ou texto `aaaa-mm-dd` / `aaaa-mm`. */
+  /** `date` accepts `Date`, a timestamp or `aaaa-mm-dd` / `aaaa-mm` text. */
   type: 'category' | 'date' | 'number';
-  /** Cabeçalho da coluna na tabela do "Ver dados" (padrão: Categoria, Data ou Valor). */
+  /** Column header in the "Ver dados" table (default: Categoria, Data or Valor). */
   label?: string;
   format?: (valor: string | number | Date) => string;
 }
 
-/** Linha horizontal de referência (ex.: média mensal). */
+/** Horizontal reference line (e.g. monthly average). */
 export interface ChartReference {
   value: number;
   label: string;
   axis?: 'left' | 'right';
 }
 
-/** Intervalo sombreado no eixo X (ex.: novembro e dezembro). `from` e `until` são valores do eixo X. */
+/** Shaded range on the X axis (e.g. November and December). `from` and `until` are X-axis values. */
 export interface ChartBand {
   from: string | number;
   until: string | number;
   label?: string;
 }
 
-/** Item de `data`: um objeto por ponto do eixo X. */
+/** Item of `data`: one object per X-axis point. */
 export type ChartDatum = Record<string, unknown>;
 
-/** Props comuns a todos os gráficos. */
+/** Props shared by all charts. */
 export interface ChartBaseProps {
-  /** Nome acessível do gráfico (aparece acima dele). */
+  /** Accessible name of the chart (shown above it). */
   title: string;
-  /** Resumo em texto para leitor de tela (ex.: "Faturamento mensal de 2025, máximo em dezembro"). */
+  /** Text summary for screen readers (e.g. "Faturamento mensal de 2025, máximo em dezembro"). */
   description?: string;
-  /** Altura da área do gráfico em px. Padrão `280`; a largura acompanha o container. */
+  /** Height of the chart area in px. Default `280`; the width follows the container. */
   height?: number;
-  /** Padrão `true`. Clicar num item esconde ou mostra a série. */
+  /** Default `true`. Clicking an item hides or shows the series. */
   legend?: boolean;
   loading?: boolean;
-  /** Sem dados, mostra o `EmptyState` com este texto. */
+  /** With no data, shows `EmptyState` with this text. */
   emptyText?: string;
   /**
-   * Anima a entrada do gráfico (linhas se desenham, barras crescem a partir do zero).
-   * Só na primeira vez que aparece, não a cada atualização dos dados, e nunca com
-   * "reduzir movimento" ligado no sistema. Padrão `false`.
+   * Animates the chart's entrance (lines draw, bars grow from zero). Only the first time it appears, not on
+   * every data update, and never with "reduce motion" on in the system. Default `false`.
    */
   animation?: boolean;
-  /** Padrão `true`. Botão que alterna entre o gráfico e uma `Table` com os mesmos valores. */
+  /** Default `true`. Button that switches between the chart and a `Table` with the same values. */
   viewData?: boolean;
   className?: string;
 }

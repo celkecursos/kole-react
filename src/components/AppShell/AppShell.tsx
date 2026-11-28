@@ -26,19 +26,19 @@ import { type Language, interpolate, pluralize } from '../../i18n/languages';
 export interface NavItem {
   label: string;
   icon?: IconProp;
-  /** Folha: destino. Grupo: omita e use `children`. */
+  /** Leaf: destination. Group: omit it and use `children`. */
   route?: string;
   children?: NavItem[];
   disabled?: boolean;
   /**
-   * Página fora da navegação SPA (ex.: tela Blade num app Inertia): o link vira
-   * um `<a>` comum, sem `renderLink` nem `onNavigate`, e abre com recarga completa.
+   * Page outside SPA navigation (e.g. a Blade screen in an Inertia app): the link becomes a plain `<a>`,
+   * without `renderLink` or `onNavigate`, and opens with a full reload.
    */
   reload?: boolean;
 }
 
 export interface NavSection {
-  /** Rótulo do grupo (linha em caixa alta). */
+  /** Group label (uppercase line). */
   label?: string;
   items: NavItem[];
 }
@@ -46,10 +46,10 @@ export interface NavSection {
 export interface Brand {
   name: string;
   subtitle?: string;
-  /** URL da imagem do logo (sem ela, mostra um escudo). */
+  /** Logo image URL (without it, shows a shield). */
   logo?: string;
   href?: string;
-  /** O `href` da marca abre com recarga completa (ver `NavItem.reload`). */
+  /** The brand's `href` opens with a full reload (see `NavItem.reload`). */
   reload?: boolean;
 }
 
@@ -77,7 +77,7 @@ export interface Notification {
   unread?: boolean;
 }
 
-/** Props entregues a `renderLink` (para usar o <Link> do seu roteador). */
+/** Props passed to `renderLink` (to use your router's <Link>). */
 export interface LinkProps {
   href: string;
   className: string;
@@ -90,55 +90,54 @@ export interface LinkProps {
 export interface AppShellProps {
   brand: Brand;
   nav: NavSection[];
-  /** Rota atual — marca o item ativo (ex.: `location.pathname`). */
+  /** Current route — marks the active item (e.g. `location.pathname`). */
   currentRoute?: string;
-  /** Navegação SPA: recebe a rota e evita o reload. */
+  /** SPA navigation: receives the route and avoids the reload. */
   onNavigate?: (rota: string) => void;
-  /** Renderiza os links com o componente do seu roteador. */
+  /** Renders the links with your router's component. */
   renderLink?: (props: LinkProps, item: NavItem) => ReactNode;
   user?: ShellUser;
   userMenu?: MenuItem[];
   onUserMenuSelect?: (id: string) => void;
-  /** Lista de notificações. Sem a prop, o sino não aparece. */
+  /** List of notifications. Without the prop, the bell doesn't show. */
   notifications?: Notification[];
   onNotificationSelect?: (id: string) => void;
-  /** Menu de ferramentas de desenvolvimento (não passe em produção). */
+  /** Developer tools menu (don't pass it in production). */
   devMenu?: MenuItem[];
   onDevMenuSelect?: (id: string) => void;
-  /** Tarja de ambiente no topo da sidebar (Homologação, Treinamento…). */
+  /** Environment strip at the top of the sidebar (Staging, Training…). */
   environment?: {
     label: string;
     severity?: 'warning' | 'danger' | 'info' | 'neutral';
-    /** Texto curto para a sidebar recolhida (padrão: 3 primeiras letras, ex.: "HOM"). */
+    /** Short text for the collapsed sidebar (default: first 3 letters, e.g. "HOM"). */
     initials?: string;
   };
   version?: string;
   /**
-   * Como os grupos do menu abrem com a sidebar expandida: `below` (padrão,
-   * sanfona dentro da própria sidebar) ou `aside` (painel ao lado). Com a
-   * sidebar recolhida, sempre abre o painel lateral.
+   * How the menu groups open with the sidebar expanded: `below` (default, accordion inside the sidebar) or
+   * `aside` (side panel). With the sidebar collapsed, it always opens the side panel.
    */
   submenu?: 'below' | 'side';
-  /** Modelo padrão das trilhas de navegação do sistema (separador, ícones, aparência). */
+  /** Default style of the system's breadcrumbs (separator, icons, appearance). */
   breadcrumbTemplate?: BreadcrumbStyle;
-  /** Conteúdo do rodapé da sidebar (marca do ecossistema, links…). */
+  /** Content of the sidebar footer (ecosystem brand, links…). */
   sidebarFooter?: ReactNode;
-  /** Rodapé da área de conteúdo, sempre visível no pé da tela (autoria, direitos, links…). */
+  /** Footer of the content area, always visible at the bottom of the screen (authorship, rights, links…). */
   footer?: ReactNode;
-  /** Substitui a busca padrão (filtro do menu). `false` remove. */
+  /** Replaces the default search (menu filter). `false` removes it. */
   search?: ReactNode | false;
   searchPlaceholder?: string;
   onSearch?: (termo: string) => void;
-  /** Controles extras à direita da topbar (somem no celular). */
+  /** Extra controls on the right of the top bar (disappear on phones). */
   topbarExtras?: ReactNode;
   /**
-   * Seletor do contexto do sistema (ex.: `ContextSwitcher` com Pessoal ×
-   * Empresa, ou a filial), à esquerda da topbar. Fica visível também no celular.
+   * System context selector (e.g. `ContextSwitcher` with Personal × Company, or the branch), on the left of
+   * the top bar. Stays visible on phones too.
    */
   context?: ReactNode;
   /**
-   * Idiomas do seletor na topbar, ao lado do tema (ex.: `['pt-BR', 'en', 'es']`).
-   * Sem a prop, o seletor não aparece. A troca vai para o `PreferencesProvider`.
+   * Languages of the top bar selector, next to the theme (e.g. `['pt-BR', 'en', 'es']`). Without the prop,
+   * the selector doesn't show. The change goes to `PreferencesProvider`.
    */
   languages?: Language[];
   children?: ReactNode;
@@ -153,7 +152,7 @@ const DENSIDADES: Array<{ value: Density; icon: string }> = [
 type Menu = 'densidade' | 'dev' | 'sino' | 'user' | 'compact' | null;
 
 const CHAVE_SIDEBAR = 'kl-sidebar-expanded';
-/** Chave da 0.x, lida enquanto a da 1.0 não existe. */
+/** 0.x key, read while the 1.0 one doesn't exist. */
 const CHAVE_SIDEBAR_ANTIGA = 'lp-sidebar-expandida';
 
 function useMedia(consulta: string) {
@@ -213,10 +212,10 @@ function ItensMenu({ items: itens, onSelect: aoEscolher }: { items: MenuItem[]; 
 }
 
 /**
- * Moldura do app autenticado: sidebar recolhível (com submenu em painel
- * lateral), topbar com busca, densidade, tema, notificações e perfil.
- * Responsiva: abaixo de 64rem a sidebar vira sobreposição; abaixo de 48rem,
- * gaveta com hambúrguer.
+ * Frame of the authenticated app: collapsible sidebar (with submenus in a side
+ * panel), topbar with search, density, theme, notifications and profile.
+ * Responsive: below 64rem the sidebar becomes an overlay; below 48rem, a
+ * drawer with a hamburger.
  */
 export function AppShell({
   brand: marca,
@@ -255,7 +254,7 @@ export function AppShell({
 
   const [expandida, setExpandida] = useState(() => !estreito && lerExpandida());
   const [aside, setAside] = useState<string | null>(null);
-  // altura (px) do item que abriu o cartão flutuante, com a sidebar recolhida
+  // height (px) of the item that opened the floating card, with the sidebar collapsed
   const [asideTopo, setAsideTopo] = useState(0);
   const [subAbertos, setSubAbertos] = useState<Set<string>>(new Set());
   const [menu, setMenu] = useState<Menu>(null);
@@ -266,13 +265,13 @@ export function AppShell({
   const direitaRef = useRef<HTMLDivElement>(null);
   const conteudoRef = useRef<HTMLElement>(null);
 
-  // telas estreitas nascem (e voltam) recolhidas
+  // narrow screens start (and return) collapsed
   useEffect(() => {
     if (estreito) setExpandida(false);
     else setExpandida(lerExpandida());
   }, [estreito]);
 
-  // página nova começa do topo (o scroll é do <main>, não da janela)
+  // a new page starts at the top (the scroll belongs to <main>, not the window)
   useEffect(() => {
     conteudoRef.current?.scrollTo({ top: 0 });
   }, [rotaAtual]);
@@ -307,9 +306,9 @@ export function AppShell({
     return () => window.removeEventListener('keydown', esc);
   }, [menu, aside]);
 
-  // Só UM item fica ativo: o de rota mais específica que casa com a atual.
-  // Em /pedidos/novo, "Novo pedido" ganha de "Pedidos"; em /perfil/editar (fora
-  // do menu), o prefixo ainda acende "Meu perfil".
+  // Only ONE item is active: the one with the most specific route matching the current one.
+  // On /pedidos/novo, "Novo pedido" wins over "Pedidos"; on /perfil/editar (outside
+  // the menu), the prefix still lights up "Meu perfil".
   const rotaAtiva = useMemo(() => {
     if (!rotaAtual) return undefined;
     const casa = (rota: string) =>
@@ -325,8 +324,8 @@ export function AppShell({
     return melhor;
   }, [nav, rotaAtual]);
   const ativo = useCallback((rota?: string) => !!rota && rota === rotaAtiva, [rotaAtiva]);
-  // rotas com recarga completa: a trilha e a marca montam links só com a rota,
-  // então a marcação do item vale para qualquer link que aponte para ela
+  // routes with a full reload: the breadcrumb and the brand build links with the route only,
+  // so the item's marking applies to any link pointing to it
   const rotasRecarregar = useMemo(() => {
     const rotas = new Set<string>();
     if (marca.reload) rotas.add(marca.href ?? '/');
@@ -341,7 +340,7 @@ export function AppShell({
   }, [nav, marca.reload, marca.href]);
   const grupoAtivo = (item: NavItem): boolean => !!item.children?.some((f) => ativo(f.route) || grupoAtivo(f));
 
-  // sanfona: com a sidebar expandida os grupos abrem para baixo
+  // accordion: with the sidebar expanded, groups open downward
   const emLinha = submenu === 'below' && expandida;
   const alternarGrupo = (chave: string) =>
     setSubAbertos((s) => {
@@ -350,7 +349,7 @@ export function AppShell({
       else n.add(chave);
       return n;
     });
-  // ao chegar numa página, o(s) grupo(s) dela abrem (e o usuário ainda pode fechar)
+  // on reaching a page, its group(s) open (and the user can still close them)
   useEffect(() => {
     const chaves: string[] = [];
     const visitar = (itens: NavItem[], pai: string): boolean => {
@@ -367,7 +366,7 @@ export function AppShell({
     nav.forEach((s) => visitar(s.items, ''));
     if (chaves.length) setSubAbertos((s) => new Set([...s, ...chaves]));
   }, [nav, ativo]);
-  // passou a abrir para baixo: o painel lateral sai
+  // switched to opening downward: the side panel goes away
   useEffect(() => {
     if (emLinha) setAside(null);
   }, [emLinha]);
@@ -401,7 +400,7 @@ export function AppShell({
     return renderLink && !recarregar ? renderLink(props, item) : <a {...props} />;
   };
 
-  // trilha da página atual: Início › seção › grupo(s) › item do menu
+  // current page breadcrumb: Home › section › group(s) › menu item
   const trilha = useMemo(() => {
     const inicio: BreadcrumbItem = { label: t.estrutura.inicio, route: marca.href ?? '/', icon: 'house' };
     const caminho = menuPath(nav, ativo);
@@ -415,7 +414,7 @@ export function AppShell({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nav, ativo, marca.href, aoNavegar, renderLink, modeloTrilha, rotasRecarregar, t]);
 
-  /** Filhos de um grupo aberto para baixo (qualquer profundidade). */
+  /** Children of a group opened downward (any depth). */
   const renderFilhos = (itens: NavItem[], chavePai: string): ReactNode =>
     itens.map((filho) => {
       if (!filho.children?.length) {
@@ -671,7 +670,7 @@ export function AppShell({
           )}
         </aside>
 
-        {/* ===== PAINEL DE SUBMENU ===== */}
+        {/* ===== SUBMENU PANEL ===== */}
         {itemAside && (
           <div
             className={cx('kl-sidebar-aside', !expandida && 'kl-aside--floating')}
@@ -837,7 +836,7 @@ export function AppShell({
                 </>
               )}
 
-              {/* idioma: só com a prop `languages`; aparece também no celular */}
+              {/* language: only with the `languages` prop; also shows on mobile */}
               {idiomas && idiomas.length > 1 && <LanguagePicker languages={idiomas} appearance="icon" />}
 
               {notificacoes && (

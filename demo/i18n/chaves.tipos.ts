@@ -1,10 +1,10 @@
 /**
- * Teste de tipos dos textos da demo: roda no `npm run typecheck` (tsc), não no
- * navegador; nada importa este arquivo.
+ * Type test of the demo texts: runs in `npm run typecheck` (tsc), not in the
+ * browser; nothing imports this file.
  *
- * Cada `@ts-expect-error` afirma que a linha de baixo NÃO compila. Se um dia
- * ela passar a compilar (o tipo ficou frouxo), o próprio tsc acusa a diretiva
- * sem uso e o typecheck falha.
+ * Each `@ts-expect-error` asserts that the line below does NOT compile. If it ever
+ * starts compiling (the type got loose), tsc itself flags the unused
+ * directive and the typecheck fails.
  */
 import type { Language } from '../../src/i18n/languages';
 import { traduzir, traduzirPlural } from './traduzir';
@@ -13,7 +13,7 @@ import type { TradutorDemo } from './useT';
 
 export function testeChaves(idioma: Language, { t, tp }: TradutorDemo): string[] {
   return [
-    // chaves que existem no pt-BR, em cada grupo da convenção
+    // keys that exist in pt-BR, in each group of the convention
     t('menu.itens.painel'),
     t('menu.secoes.paginas'),
     t('paginas.painel.titulo'),
@@ -23,29 +23,29 @@ export function testeChaves(idioma: Language, { t, tp }: TradutorDemo): string[]
     traduzir(idioma, 'docs.indice.titulo'),
     traduzirPlural(idioma, 'docs.indice.textos.resumo', 1),
 
-    // @ts-expect-error chave usada no código e ausente no pt-BR
+    // @ts-expect-error key used in code and missing from pt-BR
     t('menu.itens.naoExiste'),
-    // @ts-expect-error tela que não está no dicionário
+    // @ts-expect-error screen not in the dictionary
     t('paginas.telaInexistente.titulo'),
-    // @ts-expect-error caminho incompleto: aponta para um grupo, não para um texto
+    // @ts-expect-error incomplete path: points to a group, not to a text
     t('docs.instalacao.secoes'),
-    // @ts-expect-error plural não serve como texto simples
+    // @ts-expect-error a plural doesn't work as plain text
     t('docs.indice.textos.resumo'),
-    // @ts-expect-error texto simples não serve como plural
+    // @ts-expect-error plain text doesn't work as a plural
     tp('docs.instalacao.titulo', 2),
-    // @ts-expect-error a função sem React também confere a chave
+    // @ts-expect-error the React-free function also checks the key
     traduzir(idioma, 'docs.naoExiste.titulo'),
   ];
 }
 
-// os parciais (en, es) só aceitam chaves do pt-BR e folhas do tipo certo
+// the partials (en, es) only accept pt-BR keys and leaves of the right type
 export const parcialValido: TextosDemoParciais = { docs: { instalacao: { titulo: 'Installation' } } };
 
 export const parcialComChaveNova: TextosDemoParciais = {
   menu: {
     itens: {
       painel: 'Dashboard',
-      // @ts-expect-error chave que não existe no pt-BR
+      // @ts-expect-error key that doesn't exist in pt-BR
       extra: 'Extra',
     },
   },
@@ -54,13 +54,13 @@ export const parcialComChaveNova: TextosDemoParciais = {
 export const parcialComFolhaErrada: TextosDemoParciais = {
   docs: {
     indice: {
-      // @ts-expect-error texto onde o pt-BR tem um grupo
+      // @ts-expect-error text where pt-BR has a group
       textos: 'texto',
     },
   },
 };
 
-// as uniões de chaves não podem virar `string` (o que aceitaria qualquer chave)
+// key unions can't turn into `string` (which would accept any key)
 type EhString<T> = string extends T ? true : false;
 export const chaveTextoFechada: EhString<ChaveTexto> = false;
 export const chavePluralFechada: EhString<ChavePlural> = false;

@@ -17,26 +17,26 @@ export interface SiteNavItem {
 
 export interface SiteShellProps {
   brand: Brand;
-  /** Itens do menu horizontal (no celular, vão para o painel do botão Menu). */
+  /** Items of the horizontal menu (on phones, they go to the Menu button's panel). */
   nav: SiteNavItem[];
   /**
-   * Rota atual: marca o item ativo (`/blog` também vale para `/blog/post`; vence a rota mais
-   * longa). A página inicial (o `href` da marca) só é marcada nela mesma.
+   * Current route: marks the active item (`/blog` also matches `/blog/post`; the longest route wins). The
+   * home page (the brand's `href`) is only marked on itself.
    */
   currentRoute?: string;
-  /** Navegação do roteador do app. Ctrl+clique e o botão do meio continuam abrindo em nova aba. */
+  /** The app router's navigation. Ctrl+click and the middle button still open in a new tab. */
   onNavigate?: (rota: string) => void;
-  /** Link do roteador (ex.: o `Link` do React Router); recebe `href`, `className`, `onClick` e `children`. */
+  /** Router link (e.g. React Router's `Link`); receives `href`, `className`, `onClick` and `children`. */
   renderLink?: (props: LinkProps) => ReactNode;
-  /** À direita do menu (ex.: "Entrar" e "Criar conta"). No celular, também vão para o painel. */
+  /** To the right of the menu (e.g. "Entrar" and "Criar conta"). On phones, they also go to the panel. */
   actions?: ReactNode;
-  /** Botão de tema claro/escuro (precisa do `UiProvider`). Padrão: `true`. */
+  /** Light/dark theme button (needs `UiProvider`). Default: `true`. */
   toggleTheme?: boolean;
-  /** Barra marinha fina acima do cabeçalho (novidade, telefone, e-mail). Some no celular a parte da direita. */
+  /** Thin navy bar above the header (news, phone, email). On phones the right part disappears. */
   warning?: ReactNode;
-  /** À direita da barra de aviso (ex.: telefone e e-mail). */
+  /** To the right of the notice bar (e.g. phone and email). */
   sidebarNotice?: ReactNode;
-  /** Normalmente um `SiteFooter`. */
+  /** Usually a `SiteFooter`. */
   footer?: ReactNode;
   children: ReactNode;
   className?: string;
@@ -44,12 +44,12 @@ export interface SiteShellProps {
 
 const ID_CONTEUDO = 'kl-site-content';
 
-/** A página inicial (`/` ou o `href` da marca) só vale para ela mesma: `/termos` não marca "Home". */
+/** The home page (`/` or the brand's `href`) only matches itself: `/termos` doesn't mark "Home". */
 function combina(rota: string, atual: string, inicio: string) {
   return atual === rota || (rota !== '/' && rota !== inicio && atual.startsWith(`${rota}/`));
 }
 
-/** Item ativo: o de rota mais longa que combina (com `/site` e `/site/produtos`, a página de produtos marca só o segundo). */
+/** Active item: the one with the longest matching route (with `/site` and `/site/produtos`, the products page marks only the second). */
 function rotaAtiva(nav: SiteNavItem[], atual: string | undefined, inicio: string) {
   if (!atual) return undefined;
   return nav
@@ -59,8 +59,8 @@ function rotaAtiva(nav: SiteNavItem[], atual: string | undefined, inicio: string
 }
 
 /**
- * Moldura de site público: cabeçalho fixo com marca, menu horizontal e ações,
- * conteúdo e rodapé. Para sistemas internos, use a `AppShell`.
+ * Public website frame: fixed header with brand, horizontal menu and actions,
+ * content and footer. For internal systems, use `AppShell`.
  */
 export function SiteShell({ brand: marca, nav, currentRoute: rotaAtual, onNavigate: aoNavegar, renderLink, actions: acoes, toggleTheme: alternarTema = true, warning: aviso, sidebarNotice: avisoLateral, footer: rodape, children, className }: SiteShellProps) {
   const [menuAberto, setMenuAberto] = useState(false);
@@ -190,20 +190,20 @@ export interface FooterColumn {
 }
 
 export interface SiteFooterProps {
-  /** Nome em destaque na primeira coluna. */
+  /** Highlighted name in the first column. */
   name: string;
   description?: ReactNode;
   columns?: FooterColumn[];
-  /** Abaixo da descrição (ex.: um `Newsletter appearance="row"`). A coluna da marca fica mais larga. */
+  /** Below the description (e.g. a `Newsletter appearance="row"`). The brand column gets wider. */
   extra?: ReactNode;
-  /** Linha de baixo (ex.: "© 2026 Empresa"). */
+  /** Bottom line (e.g. "© 2026 Empresa"). */
   copyright?: ReactNode;
-  /** À direita da linha de baixo (ex.: links das redes sociais). */
+  /** To the right of the bottom line (e.g. social media links). */
   social?: FooterLink[];
   className?: string;
 }
 
-/** Rodapé marinho do site: marca, colunas de links e a linha de direitos. */
+/** Navy site footer: brand, link columns and the rights line. */
 export function SiteFooter({ name: nome, description: descricao, columns: colunas = [], extra, copyright, social: redes = [], className }: SiteFooterProps) {
   const t = useMessages();
   const link = useLinkSite();

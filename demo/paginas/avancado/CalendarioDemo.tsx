@@ -20,8 +20,8 @@ import { useT, type TradutorDemo } from '../../i18n/useT';
 import { dataNoIdioma } from '../../i18n/formatos';
 
 /*
- * Agenda fictícia de vendas, montada a partir do mês atual (o teste visual fixa
- * o relógio, então o calendário sai sempre igual).
+ * Fictitious sales schedule, built from the current month (the visual test freezes
+ * the clock, so the calendar always comes out the same).
  */
 function agendaDoMes(base: Date, tc: TradutorDemo['tc']): CalendarEvent[] {
   const a = base.getFullYear();
@@ -46,7 +46,7 @@ function agendaDoMes(base: Date, tc: TradutorDemo['tc']): CalendarEvent[] {
   ];
 }
 
-/** Agenda em volta de hoje, com eventos que se sobrepõem, para as visões semana e dia. */
+/** Schedule around today, with overlapping events, for the week and day views. */
 function agendaDaSemana(hoje: Date, tc: TradutorDemo['tc']): CalendarEvent[] {
   const em = (dias: number, h = 0, min = 0) => new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + dias, h, min);
   return [
@@ -65,7 +65,7 @@ function agendaDaSemana(hoje: Date, tc: TradutorDemo['tc']): CalendarEvent[] {
   ];
 }
 
-/** Séries da agenda editável: o app guarda a regra e calcula as ocorrências do período visível. */
+/** Series of the editable schedule: the app stores the rule and computes the occurrences of the visible period. */
 function seriesDaAgenda(hoje: Date, tc: TradutorDemo['tc']): { base: CalendarEvent; regra: RecurrenceRule }[] {
   const em = (dias: number, h = 0, min = 0) => new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + dias, h, min);
   return [
@@ -84,7 +84,7 @@ function seriesDaAgenda(hoje: Date, tc: TradutorDemo['tc']): { base: CalendarEve
   ];
 }
 
-/** Eventos avulsos da agenda editável. */
+/** Standalone events of the editable schedule. */
 function avulsosDaAgenda(hoje: Date, tc: TradutorDemo['tc']): CalendarEvent[] {
   const em = (dias: number, h = 0, min = 0) => new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + dias, h, min);
   return [
@@ -97,9 +97,9 @@ function avulsosDaAgenda(hoje: Date, tc: TradutorDemo['tc']): CalendarEvent[] {
 }
 
 /**
- * Agenda editável: arrastar e esticar mudam os eventos (numa série, só a ocorrência arrastada);
- * clicar ou arrastar num horário vazio abre o cadastro, e clicar num evento abre a edição.
- * O estado e o diálogo são os do exemplo "Cadastro" da documentação.
+ * Editable schedule: dragging and resizing change the events (in a series, only the dragged occurrence);
+ * clicking or dragging on an empty slot opens the form, and clicking an event opens editing.
+ * The state and the dialog are those of the documentation's "Cadastro" example.
  */
 function AgendaEditavel() {
   const { t, tc } = useT();
@@ -110,7 +110,7 @@ function AgendaEditavel() {
   const [dia, setDia] = useState(hoje);
   const [mesMini, setMesMini] = useState(hoje);
 
-  // bolinhas do minicalendário: dias com visita, entrega, ligação ou reunião no mês mostrado nele
+  // mini calendar dots: days with a visit, delivery, call or meeting in the month it shows
   const marcados = useMemo(() => {
     const ini = new Date(mesMini.getFullYear(), mesMini.getMonth() - 1, 20);
     const fim = new Date(mesMini.getFullYear(), mesMini.getMonth() + 1, 15);
@@ -118,7 +118,7 @@ function AgendaEditavel() {
     return todos.filter((e) => e.category !== 'Financeiro').map((e) => e.start);
   }, [avulsos, series, mesMini]);
 
-  // o dia escolhido acompanha o calendário grande (setas, Hoje, troca de visão)
+  // the chosen day follows the large calendar (arrows, Today, view change)
   const mudarPeriodo = (p: CalendarPeriod) => {
     agenda.setPeriodo(p);
     const meio = new Date((p.start.getTime() + p.end.getTime()) / 2);
@@ -129,7 +129,7 @@ function AgendaEditavel() {
   const alterar = (ev: CalendarEvent, m: EventChange) => {
     const novo = { start: m.start, end: m.end };
     if (ev.series != null) {
-      // ocorrência de uma série: a série pula esse dia e a ocorrência vira um evento avulso
+      // occurrence of a series: the series skips that day and the occurrence becomes a standalone event
       setSeries((l) => l.map((s) => (s.base.id === ev.series ? { ...s, excecoes: [...s.excecoes, ev.start] } : s)));
       setAvulsos((l) => [...l, { ...ev, ...novo, id: `${ev.id}-avulso`, series: undefined, recurrence: false }]);
       toast.info(t('paginas.calendario.textos.soEstaOcorrencia'), t('paginas.calendario.textos.tituloMudouSoNeste', { titulo: ev.title }));
@@ -169,7 +169,7 @@ export function PaginaCalendario() {
   const [segunda, setSegunda] = useState(false);
   const [periodo, setPeriodo] = useState<CalendarPeriod | null>(null);
   const [aberto, setAberto] = useState<CalendarEvent | null>(null);
-  // o "app" monta a agenda do mês visível (num sistema de verdade, buscaria na API)
+  // the "app" builds the schedule of the visible month (a real system would fetch it from the API)
   const semana = useMemo(() => agendaDaSemana(new Date(), tc), [tc]);
   const eventos = useMemo(() => {
     if (!periodo) return [];

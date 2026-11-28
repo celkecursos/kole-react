@@ -49,7 +49,7 @@ export function PaginaAvaliacoes() {
               value={servidor}
               busyText={t('paginas.avaliacoes.textos.enviandoSuaNota')}
               onChange={(v) =>
-                // servidor de mentira: responde em 1,5 s
+                // fake server: answers in 1.5 s
                 new Promise<void>((ok) =>
                   window.setTimeout(() => {
                     setServidor(v);

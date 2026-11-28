@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Button, AttachmentField, useToast, type Attachment, type AttachmentFieldRef } from '../../../../src';
 
-// anexo já salvo no servidor: vem com url (o visualizador abre a imagem)
+// attachment already saved on the server: comes with a url (the viewer opens the image)
 const SALVOS: Attachment[] = [
   {
     name: 'logo-loja.svg',
@@ -18,7 +18,7 @@ export default function Exemplo() {
   const [anexos, setAnexos] = useState<Attachment[]>(SALVOS);
 
   const enviar = () => {
-    // o File de verdade (para o upload) sai por ref.arquivoDe(anexo); os já salvos devolvem null
+    // the real File (for upload) comes out through ref.getFile(attachment); already saved ones return null
     const novos = anexos.filter((a) => ref.current?.getFile(a));
     toast.info('Upload simulado', `${novos.length} arquivo(s) novo(s)`);
   };

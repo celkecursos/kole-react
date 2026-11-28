@@ -9,28 +9,28 @@ import { weekdayNames } from '../../i18n/languages';
 const LETRA_PT = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 
 export interface MiniCalendarProps {
-  /** Dia escolhido (destacado). */
+  /** Chosen day (highlighted). */
   value?: Date | null;
   onSelect?: (dia: Date) => void;
-  /** Dias com bolinha (ex.: os que têm evento). */
+  /** Days with a dot (e.g. the ones with an event). */
   checked?: Date[];
-  /** Faixa destacada, com `end` exclusivo (ex.: o `CalendarPeriod` da semana visível no `Calendar`). */
+  /** Highlighted range, with an exclusive `end` (e.g. the `CalendarPeriod` of the visible week in `Calendar`). */
   featured?: { start: Date; end: Date } | null;
-  /** Primeiro dia da semana: `0` = domingo (padrão), `1` = segunda. */
+  /** First day of the week: `0` = Sunday (default), `1` = Monday. */
   weekStart?: 0 | 1;
-  /** O mês mostrado mudou (setas ou teclado): o app pode buscar os `checked` dele. */
+  /** The shown month changed (arrows or keyboard): the app can fetch its `checked`. */
   onMonthChange?: (mes: Date) => void;
-  /** "Hoje" do calendário (para testes). Padrão: a data atual. */
+  /** The calendar's "today" (for tests). Default: the current date. */
   today?: Date;
-  /** Nome para leitor de tela. Padrão: "Escolher dia". */
+  /** Name for screen readers. Default: "Escolher dia". */
   label?: string;
   className?: string;
 }
 
 /**
- * Calendário pequeno de um mês, para a coluna lateral de uma agenda: escolhe o dia
- * (setas, Home/End, Page Up/Down e Enter também valem) e mostra os dias com evento.
- * Vai sozinho para o mês do `value` quando ele muda.
+ * Small one-month calendar, for the side column of a schedule: picks the day
+ * (arrows, Home/End, Page Up/Down and Enter also work) and shows the days with events.
+ * Moves to the month of `value` on its own when it changes.
  */
 export function MiniCalendar({
   value: valor,
@@ -46,7 +46,7 @@ export function MiniCalendar({
   const idioma = useLanguage();
   usarIdiomaCalendario(idioma);
   const rotulo = rotuloProp ?? TXT.escolherDia;
-  // pt-BR: D S T Q Q S S, como sempre; outros idiomas: a inicial do Intl
+  // pt-BR: D S T Q Q S S, as always; other languages: Intl's initial
   const letras = idioma === 'pt-BR' ? LETRA_PT : weekdayNames(idioma, 'narrow');
   const hoje = meiaNoite(hojeProp ?? new Date());
   const inicial = meiaNoite(valor ?? hoje);
@@ -84,7 +84,7 @@ export function MiniCalendar({
   const comEvento = useMemo(() => new Set(marcados.map(chave)), [marcados]);
   const ini = destaque ? meiaNoite(destaque.start) : null;
   const fim = destaque ? destaque.end : null;
-  // o dia focável fica sempre no mês mostrado
+  // the focusable day always stays in the shown month
   const focoNoMes = foco.getMonth() === mes.getMonth() && foco.getFullYear() === mes.getFullYear() ? foco : new Date(mes.getFullYear(), mes.getMonth(), 1);
 
   const irMes = (n: number) => {

@@ -4,7 +4,7 @@ import { Button, Progress } from '../../../../src';
 export default function Exemplo() {
   const [valor, setValor] = useState<number | null>(null);
 
-  // no app: o progresso do upload (XMLHttpRequest.upload.onprogress) ou da importação
+  // in the app: the upload progress (XMLHttpRequest.upload.onprogress) or the import's
   useEffect(() => {
     if (valor === null || valor >= 100) return;
     const t = setTimeout(() => setValor((v) => Math.min(100, (v ?? 0) + 10)), 250);

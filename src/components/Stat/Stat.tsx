@@ -11,29 +11,29 @@ export interface StatProps {
   label: string;
   value: number | string;
   icon?: IconProp;
-  /** Cor de destaque (qualquer cor CSS, de preferência um token: `var(--success-solid)`). */
+  /** Accent color (any CSS color, preferably a token: `var(--success-solid)`). */
   color?: string;
-  /** Torna o card um link. */
+  /** Makes the card a link. */
   href?: string;
   onClick?: () => void;
   loading?: boolean;
-  /** Variação em % (ex.: `1.31` ou `-9.26`): seta e cor ao lado do valor. */
+  /** Change in % (e.g. `1.31` or `-9.26`): arrow and color next to the value. */
   change?: number;
-  /** Qual direção é boa (verde). Padrão: `high`; use `low` para despesas, rejeições… */
+  /** Which direction is good (green). Default: `high`; use `low` for expenses, rejections… */
   goodChange?: 'high' | 'low';
-  /** Série para um minigráfico abaixo do valor, na cor de `color` (ou `--chart-1`). Sem eixos: só a forma da tendência. */
+  /** Series for a sparkline below the value, in the `color` color (or `--chart-1`). No axes: just the shape of the trend. */
   trend?: number[];
-  /** Anima o minigráfico da `trend` ao aparecer (nunca com "reduzir movimento"). Padrão `false`. */
+  /** Animates the `trend` sparkline when it appears (never with "reduce motion"). Default `false`. */
   animation?: boolean;
-  /** Linha miúda abaixo do valor (ex.: "há 6 min"). */
+  /** Small line below the value (e.g. "há 6 min"). */
   description?: ReactNode;
-  /** Rodapé (variação, comparação…). */
+  /** Footer (change, comparison…). */
   children?: ReactNode;
   className?: string;
 }
 
 
-/** Card de KPI para dashboards. */
+/** KPI card for dashboards. */
 export function Stat({ label: rotulo, value: valor, icon: icone, color: cor, href, onClick: aoClicar, loading: carregando, change: variacao, goodChange: variacaoBoa = 'high', trend: tendencia, animation: animacao, description: descricao, children, className }: StatProps) {
   const t = useMessages();
   const idioma = useLanguage();
@@ -77,7 +77,7 @@ export function Stat({ label: rotulo, value: valor, icon: icone, color: cor, hre
   );
 }
 
-/** Grade responsiva de indicadores. */
+/** Responsive grid of stats. */
 export function StatGroup({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cx('kl-stats', className)}>{children}</div>;
 }

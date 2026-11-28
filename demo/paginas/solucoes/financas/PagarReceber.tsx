@@ -38,7 +38,7 @@ export function PagarReceber() {
   const contar = (j: Janela) => doLado.filter((l) => naJanela(j, dias(l)));
   const visiveis = contar(janela);
 
-  // grupos: um por data (os atrasados juntos no topo)
+  // groups: one per date (overdue ones together at the top)
   const grupos: { chave: string; titulo: string; itens: Lancamento[]; atrasado?: boolean }[] = [];
   for (const l of visiveis) {
     const atrasado = dias(l) < 0;

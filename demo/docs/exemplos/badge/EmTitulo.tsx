@@ -7,7 +7,7 @@ export default function Exemplo() {
         Relatórios <Badge label="Novo" color="accent" size="inherit" />
       </h3>
       <div className="demo-linha">
-        {/* `inverso` = badge claro dentro de um botão sólido da mesma cor */}
+        {/* `inverse` = light badge inside a solid button of the same color */}
         <Button label="Mensagens">
           Mensagens <Badge label="4" appearance="inverse" />
         </Button>

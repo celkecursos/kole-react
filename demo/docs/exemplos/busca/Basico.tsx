@@ -11,7 +11,7 @@ export default function Exemplo() {
   const toast = useToast();
 
   return (
-    // atalho={false}: nesta página o Ctrl K já é da busca do topo
+    // shortcut={false}: on this page Ctrl K already belongs to the top search
     <CommandSearch
       shortcut={false}
       placeholder="Buscar páginas…"

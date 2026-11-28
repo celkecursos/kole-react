@@ -148,9 +148,9 @@ import {
 import { cx } from './cx';
 
 /**
- * Ícones registrados, pelo nome do Lucide (https://lucide.dev/icons).
- * Só estes entram no pacote; o app registra outros com `registerIcons`
- * ou passa o componente direto: `icon={<Rocket />}`.
+ * Registered icons, by Lucide name (https://lucide.dev/icons).
+ * Only these go into the package; the app registers others with `registerIcons`
+ * or passes the component directly: `icon={<Rocket />}`.
  */
 const ICONES: Record<string, LucideIcon> = {
   'thumbs-up': ThumbsUp,
@@ -298,19 +298,19 @@ const ICONES: Record<string, LucideIcon> = {
   'zoom-out': ZoomOut,
 };
 
-/** Nome de ícone registrado (ou qualquer outro, depois de `registerIcons`). */
+/** Registered icon name (or any other, after `registerIcons`). */
 export type IconName = keyof typeof ICONES | (string & {});
 
-/** Ícone aceito pelos componentes: nome do Lucide (`'save'`) ou um nó React (`<Rocket />`). */
+/** Icon accepted by the components: a Lucide name (`'save'`) or a React node (`<Rocket />`). */
 export type IconProp = IconName | ReactNode;
 
-/** Acrescenta ícones ao registro: `registerIcons({ rocket: Rocket })`. */
+/** Adds icons to the registry: `registerIcons({ rocket: Rocket })`. */
 export function registerIcons(icones: Record<string, LucideIcon>) {
   Object.assign(ICONES, icones);
 }
 
-// o bundler do APP substitui `process.env.NODE_ENV` (padrão das bibliotecas);
-// sem bundler, `process` não existe e os avisos ficam desligados
+// the APP's bundler replaces `process.env.NODE_ENV` (the library convention);
+// without a bundler, `process` doesn't exist and the warnings stay off
 declare const process: { env: { NODE_ENV?: string } };
 let DEV = false;
 try {
@@ -329,7 +329,7 @@ function avisar(msg: string) {
 export interface IconProps {
   icon?: IconProp;
   className?: string;
-  /** Gira continuamente (indicador de carregamento). */
+  /** Spins continuously (loading indicator). */
   rotate?: boolean;
 }
 

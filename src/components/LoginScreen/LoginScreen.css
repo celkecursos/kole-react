@@ -8,7 +8,7 @@
   isolation: isolate;
 }
 
-/* ---- fundo decorativo ---- */
+/* ---- decorative background ---- */
 .kl-login-background {
   position: absolute;
   inset: 0;
@@ -45,7 +45,7 @@
   opacity: 0.45;
 }
 
-/* ---- cabeçalho ---- */
+/* ---- header ---- */
 .kl-login-head {
   display: flex;
   align-items: center;
@@ -126,7 +126,7 @@
   justify-items: center;
 }
 
-/* apresentação */
+/* presentation */
 .kl-login-intro {
   display: flex;
   flex-direction: column;
@@ -186,7 +186,7 @@
   margin-top: 2.5rem;
 }
 
-/* cartão */
+/* card */
 .kl-login-card {
   display: flex;
   flex-direction: column;

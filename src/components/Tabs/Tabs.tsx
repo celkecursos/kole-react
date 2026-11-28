@@ -11,52 +11,52 @@ export interface TabProps {
   label: string;
   icon?: IconProp;
   disabled?: boolean;
-  /** Número de pendências (chip âmbar na aba). */
+  /** Number of pending items (amber chip on the tab). */
   pendingCount?: number;
-  /** Selo livre depois do rótulo (ex.: `<Badge>`). */
+  /** Free badge after the label (e.g. `<Badge>`). */
   badge?: ReactNode;
-  /** Abas vizinhas com o mesmo grupo viram uma aba com menu suspenso. */
+  /** Neighboring tabs in the same group become one tab with a dropdown menu. */
   group?: string;
   children?: ReactNode;
 }
 
-/** Painel de uma aba. Só funciona dentro de `<Tabs>`. */
+/** Panel of a tab. Only works inside `<Tabs>`. */
 export function Tab(_props: TabProps): null {
   return null;
 }
 
 /**
- * `underline` (padrão) · `classic` = aba com borda colada no painel ·
- * `pills` = ativa sólida · `soft` = ativa em fundo claro · `outline` =
- * todas com borda, ativa sólida · `segmented` = trilho cinza com a ativa
- * destacada · `steps` = círculos numerados · `card` = ativa e painel na
- * mesma cor · `blocks` = caixas com ícone em cima e seta para o painel.
+ * `underline` (default) · `classic` = bordered tab attached to the panel ·
+ * `pills` = solid active tab · `soft` = active tab on a light background · `outline` =
+ * all bordered, solid active tab · `segmented` = gray track with the active tab
+ * highlighted · `steps` = numbered circles · `card` = active tab and panel in the
+ * same color · `blocks` = boxes with an icon on top and an arrow to the panel.
  */
 export type TabsVariant = 'underline' | 'classic' | 'pills' | 'soft' | 'outline' | 'segmented' | 'steps' | 'card' | 'blocks';
 
-/** `fill` = abas crescem conforme o rótulo · `justified` = todas da mesma largura. */
+/** `fill` = tabs grow with their label · `justified` = all the same width. */
 export type TabsAlign = 'start' | 'center' | 'end' | 'fill' | 'justified';
 
 export interface TabsProps {
-  /** Aba ativa (controlado). Sem ele, começa na primeira. */
+  /** Active tab (controlled). Without it, starts on the first. */
   active?: string;
   onChange?: (valor: string) => void;
-  /** Nome acessível da lista de abas. */
+  /** Accessible name of the tab list. */
   label?: string;
   variant?: TabsVariant;
-  /** Padrão: `fill` no sublinhado, `start` nas demais. */
+  /** Default: `fill` for underline, `start` for the others. */
   align?: TabsAlign;
-  /** `responsive` = empilha as abas abaixo de 36rem. */
+  /** `responsive` = stacks the tabs below 36rem. */
   orientation?: 'horizontal' | 'vertical' | 'responsive';
-  /** Ícone acima do rótulo. */
+  /** Icon above the label. */
   iconOnTop?: boolean;
-  /** `box` = painel com borda e respiro. */
+  /** `box` = panel with border and padding. */
   panel?: 'custom' | 'box';
-  /** `base` = abas abaixo do painel (rodapé). */
+  /** `base` = tabs below the panel (footer). */
   barPosition?: 'top' | 'base';
-  /** Título à esquerda, na mesma linha das abas. */
+  /** Title on the left, on the same line as the tabs. */
   header?: ReactNode;
-  /** Modo página: cabeçalho com Voltar + título acima das abas. */
+  /** Page mode: header with Back + title above the tabs. */
   title?: string;
   brand?: string;
   onBack?: () => void;
@@ -117,7 +117,7 @@ export function Tabs({
     lista[j]?.focus();
   };
 
-  // abas vizinhas do mesmo grupo viram uma entrada só (aba com menu)
+  // neighboring tabs of the same group become a single entry (tab with a menu)
   const entradas: Entrada[] = [];
   abas.forEach((aba, i) => {
     const g = aba.props.group;

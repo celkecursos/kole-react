@@ -6,9 +6,9 @@ import './Accordion.css';
 
 export type AccordionColor = 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'accent' | 'dark';
 /**
- * `default` = caixa com borda · `no-border` = encostado no container ·
- * `solid` = cabeçalho aberto na cor · `soft` = cabeçalho aberto em tom
- * claro · `outline` = borda na cor.
+ * `default` = bordered box · `no-border` = flush with the container ·
+ * `solid` = open header in the color · `soft` = open header in a light
+ * tint · `outline` = border in the color.
  */
 export type AccordionVariant = 'default' | 'no-border' | 'solid' | 'soft' | 'outline';
 
@@ -21,25 +21,25 @@ const AcordeaoCtx = createContext<Ctx | null>(null);
 
 export interface AccordionProps {
   children: ReactNode;
-  /** Vários itens abertos ao mesmo tempo. */
+  /** Several items open at the same time. */
   multiple?: boolean;
-  /** Itens abertos (controlado). */
+  /** Open items (controlled). */
   open?: string[];
-  /** Itens abertos de início (não controlado). */
+  /** Items open at the start (uncontrolled). */
   defaultOpenItems?: string[];
   onChange?: (abertos: string[]) => void;
   variant?: AccordionVariant;
   color?: AccordionColor;
-  /** Itens soltos, com espaço entre eles. */
+  /** Separate items, with space between them. */
   separated?: boolean;
-  /** `arrow` (padrão) · `more` = + / − · `none`. */
+  /** `arrow` (default) · `more` = + / − · `none`. */
   icon?: 'arrow' | 'more' | 'none';
-  /** Lado do ícone. */
+  /** Side of the icon. */
   iconPosition?: 'end' | 'start';
   className?: string;
 }
 
-/** Lista de seções que abrem e fecham (acordeão). */
+/** List of sections that open and close (accordion). */
 export function Accordion({
   children,
   multiple: multiplo = false,
@@ -84,15 +84,15 @@ export function Accordion({
 export interface AccordionItemProps {
   value: string;
   title: ReactNode;
-  /** Ícone antes do título. */
+  /** Icon before the title. */
   icon?: IconProp;
-  /** Cor só deste item (sobrepõe a do acordeão). */
+  /** Color of this item only (overrides the accordion's). */
   color?: AccordionColor;
   disabled?: boolean;
   children: ReactNode;
 }
 
-/** Seção de um `Accordion`. */
+/** Section of an `Accordion`. */
 export function AccordionItem({ value: valor, title: titulo, icon: icone, color: cor, disabled: desabilitado = false, children }: AccordionItemProps) {
   const ctx = useContext(AcordeaoCtx);
   const id = useId();

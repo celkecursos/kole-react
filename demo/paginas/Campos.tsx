@@ -60,7 +60,7 @@ const SERVIDORES: Servidor[] = [
   'Marcelo Nunes',
 ].map((name, i) => ({ id: i + 1, name: name, matricula: `${2010 + i}${String(i * 37).padStart(4, '0')}`, lotacao: ['TI', 'RH', 'Financeiro', 'Jurídico'][i % 4] }));
 
-// simula a API do módulo: atraso variável, para mostrar o descarte de resposta velha
+// simulates the module's API: variable delay, to show stale responses being discarded
 const buscarServidores = (termo: string) =>
   new Promise<Servidor[]>((r) =>
     setTimeout(() => r(SERVIDORES.filter((s) => s.name.toLowerCase().includes(termo.toLowerCase()))), 300 + Math.random() * 500),

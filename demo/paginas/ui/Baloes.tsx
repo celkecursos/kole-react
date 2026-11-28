@@ -9,7 +9,7 @@ const DIRECOES = (t: TradutorDemo['t']): Array<{ posicao: PopoverPlacement; rotu
   { posicao: 'left', rotulo: t('paginas.baloes.textos.aEsquerda') },
 ]);
 
-/** Cor do balão + a severidade do botão que o abre (mesmos nomes, menos `pri`/`escuro`). */
+/** Popover color + the severity of the button that opens it (same names, except `primary`/`dark`). */
 const CORES = (t: TradutorDemo['t']): Array<{ cor: PopoverColor; rotulo: string; posicao: PopoverPlacement }> => ([
   { cor: 'primary', rotulo: t('paginas.baloes.textos.primario'), posicao: 'top' },
   { cor: 'secondary', rotulo: t('paginas.baloes.textos.secundario'), posicao: 'right' },

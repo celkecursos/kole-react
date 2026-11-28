@@ -14,21 +14,21 @@ export interface AppliedFilter {
 }
 
 export interface FilterBarProps {
-  /** Campos de filtro — de preferência com `variant="inline"`. */
+  /** Filter fields — preferably with `variant="inline"`. */
   children: ReactNode;
   onSearch: () => void;
   onClear?: () => void;
-  /** Chips dos filtros já aplicados. */
+  /** Chips of the filters already applied. */
   applied?: AppliedFilter[];
-  /** Há mudanças ainda não consultadas (ponto âmbar + aviso). */
+  /** There are changes not yet searched (amber dot + notice). */
   changed?: boolean;
   searching?: boolean;
-  /** `bar` = linha única em card · `section` = moldura com legenda "Filtros". */
+  /** `bar` = single line in a card · `section` = frame with the "Filtros" legend. */
   appearance?: 'bar' | 'section';
   className?: string;
 }
 
-/** Barra de filtros de listagem: campos + Consultar + Limpar + chips. */
+/** Listing filter bar: fields + Search + Clear + chips. */
 export function FilterBar({
   children,
   onSearch: aoConsultar,

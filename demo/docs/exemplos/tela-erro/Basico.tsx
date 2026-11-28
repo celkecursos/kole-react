@@ -2,7 +2,7 @@ import { Button, ErrorScreen } from '../../../../src';
 
 export default function Exemplo() {
   return (
-    // tela="contida": dentro de uma área; o padrão (cheia) ocupa a janela
+    // fullScreen="contained": inside an area; the default (full) takes the window
     <ErrorScreen
       fullScreen="contained"
       code={404}

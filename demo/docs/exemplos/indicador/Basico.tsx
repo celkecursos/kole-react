@@ -2,7 +2,7 @@ import { Stat, StatGroup } from '../../../../src';
 
 export default function Exemplo() {
   return (
-    // Indicadores = a grade dos cards do painel
+    // Stats = the grid of dashboard cards
     <StatGroup>
       <Stat
         label="Vendas do mês"
@@ -13,7 +13,7 @@ export default function Exemplo() {
         trend={[120, 132, 128, 150, 162, 158, 184]}
       />
       <Stat label="Pedidos abertos" value={37} icon="shopping-cart" color="var(--success-solid)" href="#/docs/componentes/tabela" />
-      {/* variacaoBoa="baixa": cair é bom (cancelamentos, prazo) */}
+      {/* goodChange="low": going down is good (cancellations, lead time) */}
       <Stat label="Cancelamentos" value="2,1%" icon="circle-x" color="var(--danger-solid)" change={-0.4} goodChange="low" />
       <Stat label="Ticket médio" value="" icon="wallet" loading />
     </StatGroup>

@@ -6,7 +6,7 @@ export interface BrState {
   description: string;
 }
 
-/** Os 26 estados + o Distrito Federal, em ordem alfabética da sigla. */
+/** The 26 states + the Federal District, in alphabetical order of the abbreviation. */
 export const BR_STATES: readonly BrState[] = [
   { uf: 'AC', description: 'Acre' },
   { uf: 'AL', description: 'Alagoas' },
@@ -37,13 +37,13 @@ export const BR_STATES: readonly BrState[] = [
   { uf: 'TO', description: 'Tocantins' },
 ];
 
-/** Só as siglas, derivadas de `BR_STATES`. */
+/** Just the abbreviations, derived from `BR_STATES`. */
 export const BR_STATE_CODES: readonly string[] = BR_STATES.map((e) => e.uf);
 
-/** Opções prontas para select: valor = sigla, rótulo = "PR — Paraná". */
+/** Ready-made select options: value = abbreviation, label = "PR — Paraná". */
 export const BR_STATE_OPTIONS: readonly Option[] = BR_STATES.map((e) => ({ value: e.uf, label: `${e.uf} — ${e.description}` }));
 
-/** Tipo de pessoa no formato rótulo/valor. `F`/`J` é a convenção comum dos backends. */
+/** Person type as label/value. `F`/`J` is the common backend convention. */
 export const PERSON_TYPES: readonly Option<'F' | 'J'>[] = [
   { label: 'Física', value: 'F' },
   { label: 'Jurídica', value: 'J' },

@@ -16,61 +16,61 @@ interface CtxForm {
 
 const FormCtx = createContext<CtxForm>({ layout: 'page' });
 
-/** Item do menu lateral: cada um leva a um formulário do mesmo cadastro. */
+/** Side menu item: each one leads to a form of the same record. */
 export interface FormMenuItem {
   id: string;
   label: string;
   icon?: IconProp;
-  /** Com `href` o item vira link (ex.: `#/pedidos/new/items`). */
+  /** With `href` the item becomes a link (e.g. `#/pedidos/new/items`). */
   href?: string;
-  /** Chip de pendências ao lado do rótulo. */
+  /** Pending-items chip next to the label. */
   pendingCount?: number;
   disabled?: boolean;
 }
 
 export interface FormProps {
-  /** `page` = tela cheia com menu lateral opcional · `modal` = dentro de diálogo. */
+  /** `page` = full screen with an optional side menu · `modal` = inside a dialog. */
   layout?: 'page' | 'modal';
   /**
-   * Título do cabeçalho. Com `entity`, pode ser omitido: vira
-   * "Cadastrar/Editar/Visualizar <entidade>" conforme o `mode`.
+   * Header title. With `entity`, it can be omitted: it becomes "Cadastrar/Editar/Visualizar <entidade>"
+   * according to `mode`.
    */
   title?: string;
-  /** Entidade do cadastro (`'veículo'` ou `{ name, new: 'Firmar contrato' }`). */
+  /** The record's entity (`'veículo'` or `{ name, new: 'Firmar contrato' }`). */
   entity?: string | Entity;
-  /** Fase do registro na tela (padrão: `new`). Em `readOnly` some o Salvar. */
+  /** The record's phase on screen (default: `new`). In `readOnly`, Save disappears. */
   mode?: Mode;
   /**
-   * Página: trilha de navegação abaixo do título. `true` = caminho automático
-   * do menu; lista = automático + estes passos no fim.
+   * Page: breadcrumb below the title. `true` = automatic path from the menu; a list = automatic + these steps
+   * at the end.
    */
   breadcrumb?: boolean | BreadcrumbItem[];
-  /** Identificação do registro (ex.: "Protocolo 2026/0012"). */
+  /** Record identification (e.g. "Protocolo 2026/0012"). */
   brand?: string;
   icon?: IconProp;
-  /** Modal: controla a abertura. */
+  /** Modal: controls whether it's open. */
   open?: boolean;
   size?: DialogSize;
   onSave?: () => void;
   onCancel?: () => void;
   saving?: boolean;
-  /** Quantos campos faltam corrigir — mostrado no rodapé. */
+  /** How many fields still need fixing — shown in the footer. */
   pendingCount?: number;
-  /** Página: menu lateral com os formulários do cadastro. */
+  /** Page: side menu with the registration's forms. */
   menu?: FormMenuItem[];
-  /** Título do card do menu (padrão: "Formulários"). */
+  /** Title of the menu card (default: "Formulários"). */
   menuTitle?: string;
-  /** `id` do item do menu que corresponde a este formulário. */
+  /** `id` of the menu item that corresponds to this form. */
   activeMenu?: string;
-  /** Clique num item do menu; num item com `href`, chame `preventDefault` para navegar por conta própria. */
+  /** Click on a menu item; on an item with `href`, call `preventDefault` to navigate on your own. */
   onMenuSelect?: (id: string, evento: MouseEvent) => void;
-  /** Botões extras no rodapé, antes de Cancelar/Salvar. */
+  /** Extra buttons in the footer, before Cancel/Save. */
   actions?: ReactNode;
-  /** Cancelar + Salvar no rodapé (padrão: sim). */
+  /** Cancel + Save in the footer (default: yes). */
   defaultActions?: boolean;
   /**
-   * Página: onde ficam os botões. `section` (padrão) = card logo abaixo das
-   * seções · `fixed` = barra presa ao pé da tela.
+   * Page: where the buttons go. `section` (default) = card right below the sections · `fixed` = bar pinned to
+   * the bottom of the screen.
    */
   actionsPosition?: 'section' | 'fixed';
   saveLabel?: string;
@@ -79,8 +79,8 @@ export interface FormProps {
 }
 
 /**
- * Formulário de cadastro. Agrupe os campos em `<FormSection>`; a grade de
- * colunas, o menu lateral e o rodapé com Salvar/Cancelar vêm prontos.
+ * Record form. Group the fields in `<FormSection>`; the column grid,
+ * the side menu and the footer with Save/Cancel come ready.
  */
 export function Form({
   layout: arranjo = 'page',
@@ -114,7 +114,7 @@ export function Form({
   const formId = `kl-form-${useId().replace(/:/g, '')}`;
   const titulo = tituloProp ?? (entidade ? entityTitle(entidade, modo) : '');
   const leitura = modo === 'view';
-  // cada envio revela as pendências de todos os campos; reabrir zera
+  // each submit reveals the issues of every field; reopening resets
   const [tentativas, setTentativas] = useState(0);
   useEffect(() => {
     if (aberto) setTentativas(0);
@@ -261,17 +261,17 @@ export function Form({
 export interface FormSectionProps {
   legend: string;
   icon?: IconProp;
-  /** Botões no cabeçalho da seção. */
+  /** Buttons in the section header. */
   actions?: ReactNode;
-  /** Colunas da grade (padrão: 4 na página, 3 no modal). */
+  /** Grid columns (default: 4 on a page, 3 in a modal). */
   columns?: number;
   children: ReactNode;
   className?: string;
 }
 
 /**
- * Seção de formulário: card com título e grade de campos.
- * Larguras: `className="kl-col-2"`, `kl-col-3` ou `kl-col-full` no campo.
+ * Form section: card with a title and a grid of fields.
+ * Widths: `className="kl-col-2"`, `kl-col-3` or `kl-col-full` on the field.
  */
 export function FormSection({ legend: legenda, icon: icone, actions: acoes, columns: colunas, children, className }: FormSectionProps) {
   const { layout: arranjo } = useContext(FormCtx);

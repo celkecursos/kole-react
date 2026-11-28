@@ -9,28 +9,28 @@ import { useLanguage } from '../../i18n/context';
 import { numberFormat, interpolate } from '../../i18n/languages';
 
 export interface DonutChartProps extends ChartBaseProps {
-  /** Cada item é uma fatia. Valores zero, negativos ou sem dado ficam de fora. */
+  /** Each item is a slice. Zero, negative or missing values are left out. */
   data: ChartDatum[];
-  /** Campo com o nome da fatia (ex.: a categoria). */
+  /** Field with the slice's name (e.g. the category). */
   labelKey: string;
   valueKey: string;
-  /** Campo com a cor de cada fatia (padrão: `--chart-1`, `--chart-2`… na ordem). */
+  /** Field with each slice's color (default: `--chart-1`, `--chart-2`… in order). */
   colorKey?: string;
-  /** Formata os valores (padrão: número pt-BR). Ex.: `(v) => formatCurrency(v)`. */
+  /** Formats the values (default: Brazilian number). E.g. `(v) => formatCurrency(v)`. */
   format?: (valor: number) => string;
-  /** Texto do meio quando nenhuma fatia está ativa. Padrão: "Total" e a soma das visíveis. */
+  /** Center text when no slice is active. Default: "Total" and the sum of the visible ones. */
   center?: { label?: string; value?: string };
   /**
-   * Junta as menores numa fatia "Outros" a partir desta quantidade (ex.: `6`
-   * mostra as 5 maiores e "Outros"). Sem ela, mostra todas.
+   * Merges the smallest into an "Outros" slice from this count on (e.g. `6` shows the 5 largest and
+   * "Outros"). Without it, shows all.
    */
   maxSlices?: number;
   othersLabel?: string;
-  /** Espessura do anel, em fração do raio (0,1 a 0,9). Padrão `0.32`. */
+  /** Ring thickness, as a fraction of the radius (0.1 to 0.9). Default `0.32`. */
   thickness?: number;
-  /** Legenda ao lado (`side`, se couber) ou `below`. Padrão `side`. */
+  /** Legend beside it (`side`, if it fits) or `below`. Default `side`. */
   legendPosition?: 'side' | 'below';
-  /** Clique numa fatia (ex.: filtrar os lançamentos da categoria). */
+  /** Click on a slice (e.g. filter the category's transactions). */
   onSelect?: (item: ChartDatum, indice: number) => void;
 }
 
@@ -39,12 +39,12 @@ interface Fatia {
   label: string;
   value: number;
   color: string;
-  /** Índice em `data` (-1 = "Outros"). */
+  /** Index in `data` (-1 = "Others"). */
   index: number;
 }
 
 const TAU = Math.PI * 2;
-/** Abaixo desta largura, a legenda desce para baixo do anel. */
+/** Below this width, the legend moves below the ring. */
 const LARGURA_LADO = 460;
 
 function fatiasDe({ data: dados, labelKey: chaveRotulo, valueKey: chaveValor, colorKey: chaveCor, maxSlices: maxFatias, othersLabel: rotuloOutros }: DonutChartProps & { othersLabel: string }): Fatia[] {
@@ -59,16 +59,16 @@ function fatiasDe({ data: dados, labelKey: chaveRotulo, valueKey: chaveValor, co
   const ordenadas = [...todas].sort((a, b) => b.value - a.value);
   const ficam = ordenadas.slice(0, Math.max(1, maxFatias - 1));
   const resto = ordenadas.slice(ficam.length);
-  // mantém a ordem original entre as que ficam
+  // keeps the original order among the ones that stay
   const visiveis = todas.filter((f) => ficam.includes(f));
   return [...visiveis, { key: 'outros', label: rotuloOutros, value: resto.reduce((s, f) => s + f.value, 0), color: 'var(--chart-text)', index: -1 }];
 }
 
-/** Ponto no círculo; ângulo 0 = topo, sentido horário. */
+/** Point on the circle; angle 0 = top, clockwise. */
 const ponto = (cx: number, cy: number, r: number, a: number) => [cx + r * Math.sin(a), cy - r * Math.cos(a)] as const;
 
 function arco(cx: number, cy: number, r0: number, r1: number, a0: number, a1: number): string {
-  // círculo inteiro: dois meios arcos (um arco SVG de 360° não desenha)
+  // full circle: two half arcs (a 360° SVG arc doesn't draw)
   if (a1 - a0 >= TAU - 1e-6) {
     const m = a0 + Math.PI;
     return `${arco(cx, cy, r0, r1, a0, m)} ${arco(cx, cy, r0, r1, m, a0 + TAU)}`;
@@ -81,7 +81,7 @@ function arco(cx: number, cy: number, r0: number, r1: number, a0: number, a1: nu
   return `M${x0} ${y0} A${r1} ${r1} 0 ${grande} 1 ${x1} ${y1} L${x2} ${y2} A${r0} ${r0} 0 ${grande} 0 ${x3} ${y3}Z`;
 }
 
-/** Participação de cada parte num todo (despesas por categoria, carteira, canais de venda). */
+/** Share of each part in a whole (expenses by category, portfolio, sales channels). */
 export function DonutChart(props: DonutChartProps) {
   const tg = useTextosGrafico();
   const idioma = useLanguage();
@@ -101,7 +101,7 @@ export function DonutChart(props: DonutChartProps) {
   };
 
   return (
-    // a legenda é própria (com valor e %): a da moldura fica desligada
+    // the legend is its own (with value and %): the frame's one is turned off
     <MolduraGrafico {...props} semDados={fatias.length === 0} itensLegenda={[]} table={tabela}>
       {(largura) => <Anel {...props} format={formatar} width={largura} fatias={fatias} ocultas={ocultas} alternar={(c) => alternar(c, fatias.length)} />}
     </MolduraGrafico>
@@ -143,7 +143,7 @@ function Anel({
   const r1 = c - 6;
   const r0 = r1 * (1 - Math.min(0.9, Math.max(0.1, espessura)));
 
-  // ângulos acumulados; uma fresta mínima separa as fatias
+  // accumulated angles; a minimal gap separates the slices
   let acc = 0;
   const arcos = visiveis.map((f) => {
     const a0 = (acc / total) * TAU;

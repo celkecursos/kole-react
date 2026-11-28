@@ -7,18 +7,18 @@ export type ListItemColor = 'primary' | 'secondary' | 'success' | 'warning' | 'd
 
 export interface ListProps {
   children: ReactNode;
-  /** `default` = caixa com borda · `no-border` = encostada no container (dentro de card). */
+  /** `default` = box with border · `no-border` = flush with the container (inside a card). */
   variant?: 'default' | 'no-border';
-  /** Numera os itens (1, 2, 3…). */
+  /** Numbers the items (1, 2, 3…). */
   numbered?: boolean;
-  /** Itens lado a lado; com breakpoint, só a partir dele (`sm` 36rem · `md` 48rem · `lg` 64rem · `xl` 75rem). */
+  /** Items side by side; with a breakpoint, only from it on (`sm` 36rem · `md` 48rem · `lg` 64rem · `xl` 75rem). */
   horizontal?: boolean | 'sm' | 'md' | 'lg' | 'xl';
-  /** Nome da lista para leitor de tela. */
+  /** List name for screen readers. */
   label?: string;
   className?: string;
 }
 
-/** Grupo de itens empilhados (list group): lista simples, de links, de seleção… */
+/** Group of stacked items (list group): simple list, links, selection… */
 export function List({ children, variant: variante = 'default', numbered: numerada = false, horizontal = false, label: rotulo, className }: ListProps) {
   const Tag = numerada ? 'ol' : 'ul';
   return (
@@ -39,35 +39,35 @@ export function List({ children, variant: variante = 'default', numbered: numera
 }
 
 export interface ListItemProps {
-  /** Conteúdo principal (ou a descrição, quando há `title`). */
+  /** Main content (or the description, when there's a `title`). */
   children?: ReactNode;
-  /** Linha em negrito acima do conteúdo. */
+  /** Bold line above the content. */
   title?: ReactNode;
-  /** Ícone à esquerda (atalho para `start`). */
+  /** Icon on the left (shortcut for `start`). */
   icon?: IconProp;
-  /** Conteúdo à esquerda: avatar, ícone em caixa… */
+  /** Content on the left: avatar, icon in a box… */
   start?: ReactNode;
-  /** Conteúdo à direita: badge, contagem, data… */
+  /** Content on the right: badge, count, date… */
   end?: ReactNode;
   active?: boolean;
   disabled?: boolean;
-  /** Tom do item: fundo claro da cor, ou sólido com `solid`. */
+  /** Item tone: light background of the color, or solid with `solid`. */
   color?: ListItemColor;
   solid?: boolean;
-  /** Vira link. */
+  /** Becomes a link. */
   href?: string;
-  /** Vira botão. */
+  /** Becomes a button. */
   onClick?: (e: MouseEvent<HTMLElement>) => void;
-  /** Vira item de seleção: caixa de marcação ou rádio. */
+  /** Becomes a selection item: checkbox or radio. */
   checkbox?: 'box' | 'radio';
   checked?: boolean;
   onCheck?: (marcado: boolean) => void;
-  /** Nome do grupo de rádios. */
+  /** Name of the radio group. */
   name?: string;
   className?: string;
 }
 
-/** Item de `List`. Estático, link (`href`), botão (`onClick`) ou seleção (`checkbox`). */
+/** `List` item. Static, link (`href`), button (`onClick`) or selection (`checkbox`). */
 export function ListItem({
   children,
   title: titulo,

@@ -64,13 +64,13 @@
 .kl-breadcrumb-icon {
   font-size: 0.875rem;
 }
-/* "‹" só aparece no modo estreito */
+/* "‹" only shows in narrow mode */
 .kl-breadcrumb-back {
   display: none;
   font-size: 0.875rem;
 }
 
-/* aparência com fundo: faixa suave */
+/* background appearance: soft strip */
 .kl-breadcrumb--background .kl-breadcrumb-list {
   display: inline-flex;
   padding: 0.3125rem 0.75rem;
@@ -78,7 +78,7 @@
   background: var(--surf-3);
 }
 
-/* tela estreita: só o link para o nível de cima ("‹ Pedidos") */
+/* narrow screen: only the link to the level above ("‹ Pedidos") */
 @media (max-width: 40rem) {
   .kl-breadcrumb-item:not(.is-pai) {
     display: none;

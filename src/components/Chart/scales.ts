@@ -6,38 +6,38 @@ import type { ChartAxis, ChartXAxis, ChartValue } from './types';
 
 /* ---------- idioma ---------- */
 
-// O idioma da renderização: cada gráfico registra o do contexto antes de
-// desenhar (há um idioma por app, então as funções puras daqui podem lê-lo).
+// The render language: each chart records the context's one before
+// drawing (there's one language per app, so the pure functions here can read it).
 let idioma: Language = 'pt-BR';
 
-/** Interno: o gráfico registra o idioma ativo antes de desenhar. */
+/** Internal: the chart records the active language before drawing. */
 export function usarIdiomaGrafico(i: Language): void {
   idioma = i;
 }
 
-/* ---------- números ---------- */
+/* ---------- numbers ---------- */
 
 const num = (v: number) => numberFormat(idioma, { maximumFractionDigits: 2 }).format(v);
 
-/** Valor da caixa de detalhes e da tabela: `1.234,5 mm`. */
+/** Value in the details box and the table: `1.234,5 mm`. */
 export function formatarValor(valor: ChartValue | undefined, eixo?: ChartAxis): string {
   if (valor === null || valor === undefined || !Number.isFinite(valor)) return getMessages(idioma).grafico.semDado;
   const texto = eixo?.format ? eixo.format(valor) : num(valor);
   return eixo?.unit ? `${texto} ${eixo.unit}` : texto;
 }
 
-/** Rótulo do eixo: compacto a partir de 10 mil (`12,4 mil`). */
+/** Axis label: compact from 10 thousand on (`12,4 mil`). */
 export function formatarPasso(valor: number, eixo?: ChartAxis): string {
   if (eixo?.format) return eixo.format(valor);
   return formatNumber(valor, { compact: Math.abs(valor) >= 10000, language: idioma });
 }
 
-/** Lê o campo como número; texto, `undefined` e `NaN` viram `null` (sem dado). */
+/** Reads the field as a number; text, `undefined` and `NaN` become `null` (no data). */
 export function lerNumero(valor: unknown): ChartValue {
   return typeof valor === 'number' && Number.isFinite(valor) ? valor : null;
 }
 
-/** Passo "redondo" de 1, 2 ou 5 × 10ⁿ, o mais próximo acima do passo bruto. */
+/** "Round" step of 1, 2 or 5 × 10ⁿ, the closest one above the raw step. */
 export function passoRedondo(bruto: number): number {
   if (!(bruto > 0)) return 1;
   const base = 10 ** Math.floor(Math.log10(bruto));
@@ -51,7 +51,7 @@ export interface DominioRedondo {
   passos: number[];
 }
 
-/** Domínio ampliado até múltiplos do passo, com cerca de `target` divisões. */
+/** Domain widened to multiples of the step, with about `target` divisions. */
 export function dominioRedondo(minimo: number, maximo: number, alvo = 5): DominioRedondo {
   let min = minimo;
   let max = maximo;
@@ -76,7 +76,7 @@ export interface EscalaLinear {
   passos: number[];
 }
 
-/** Escala linear de `[from, until]` para `[p0, p1]` (em px), com os passos redondos do domínio. */
+/** Linear scale from `[from, until]` to `[p0, p1]` (in px), with the domain's round steps. */
 export function escalaLinear(dominio: DominioRedondo, p0: number, p1: number): EscalaLinear {
   const { from: de, until: ate } = dominio;
   const k = ate === de ? 0 : (p1 - p0) / (ate - de);
@@ -87,7 +87,7 @@ export function escalaLinear(dominio: DominioRedondo, p0: number, p1: number): E
   return escala;
 }
 
-/** Domínio de um eixo Y a partir dos valores, respeitando `min`/`max` do eixo. */
+/** Y-axis domain from the values, respecting the axis' `min`/`max`. */
 export function dominioDoEixo(valores: number[], eixo: ChartAxis | undefined, alvo: number, comZero: boolean): DominioRedondo {
   let min = valores.length ? Math.min(...valores) : 0;
   let max = valores.length ? Math.max(...valores) : 1;
@@ -98,7 +98,7 @@ export function dominioDoEixo(valores: number[], eixo: ChartAxis | undefined, al
   if (eixo?.min !== undefined) min = eixo.min;
   if (eixo?.max !== undefined) max = eixo.max;
   const d = dominioRedondo(min, max, alvo);
-  // limite pedido pelo app é exato, sem arredondar para fora
+  // a limit asked by the app is exact, without rounding outward
   if (eixo?.min === undefined && eixo?.max === undefined) return d;
   const de = eixo?.min ?? d.from;
   const ate = eixo?.max ?? d.until;
@@ -108,18 +108,18 @@ export function dominioDoEixo(valores: number[], eixo: ChartAxis | undefined, al
 /* ---------- categorias ---------- */
 
 export interface EscalaBanda {
-  /** Início da faixa do item `i` (px). */
+  /** Start of item `i`'s band (px). */
   start(i: number): number;
   center(i: number): number;
-  /** Largura útil da faixa (sem o espaço entre faixas). */
+  /** Usable band width (without the gap between bands). */
   width: number;
-  /** Largura de uma faixa inteira, com o espaço. */
+  /** Width of a whole band, gap included. */
   step: number;
-  /** Item sob a posição em px. */
+  /** Item under the position in px. */
   index(px: number): number;
 }
 
-/** Uma faixa por item, com `spacing` (0 a 1) de folga entre elas. */
+/** One band per item, with `spacing` (0 to 1) of slack between them. */
 export function escalaBanda(n: number, p0: number, p1: number, espaco = 0.2): EscalaBanda {
   const passo = n > 0 ? (p1 - p0) / n : 0;
   const largura = passo * (1 - espaco);
@@ -132,11 +132,11 @@ export function escalaBanda(n: number, p0: number, p1: number, espaco = 0.2): Es
   };
 }
 
-/* ---------- datas ---------- */
+/* ---------- dates ---------- */
 
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
-/** `Date`, timestamp ou texto (`aaaa-mm-dd`, `aaaa-mm`, ISO). Texto sem hora é lido no fuso local. */
+/** `Date`, timestamp or text (`yyyy-mm-dd`, `yyyy-mm`, ISO). Text without a time is read in local time. */
 export function lerData(valor: unknown): Date | null {
   if (valor instanceof Date) return Number.isNaN(valor.getTime()) ? null : valor;
   if (typeof valor === 'number') return Number.isFinite(valor) ? new Date(valor) : null;
@@ -149,7 +149,7 @@ export function lerData(valor: unknown): Date | null {
 
 type Granularidade = 'day' | 'month' | 'year';
 
-/** Pela menor distância entre datas seguidas: anual, mensal ou diária. */
+/** By the smallest distance between consecutive dates: yearly, monthly or daily. */
 function granularidade(datas: Date[]): Granularidade {
   const t = datas.map((d) => d.getTime()).sort((a, b) => a - b);
   let menor = Infinity;
@@ -161,11 +161,11 @@ function granularidade(datas: Date[]): Granularidade {
 
 const doisDigitos = (n: number) => String(n).padStart(2, '0');
 
-/** Formatadores curto (eixo: `jan/21`) e completo (caixa de detalhes: `jan/2021`) para estas datas. */
+/** Short (axis: `jan/21`) and full (details box: `jan/2021`) formatters for these dates. */
 export function formatadoresDeData(datas: Date[]): { curto: (d: Date) => string; completo: (d: Date) => string } {
   const g = granularidade(datas);
   if (g === 'year') return { curto: (d) => String(d.getFullYear()), completo: (d) => String(d.getFullYear()) };
-  // pt-BR: jan/26 e 13/11 (como sempre foi); outros idiomas: nome curto do mês e a ordem do Intl
+  // pt-BR: jan/26 and 13/11 (as it always was); other languages: short month name and the Intl order
   const ptBR = idioma === 'pt-BR';
   const mes = (d: Date) => (ptBR ? MESES[d.getMonth()] : dateFormat(idioma, { month: 'short' }).format(d).replace('.', ''));
   if (g === 'month') {
@@ -183,7 +183,7 @@ export function formatadoresDeData(datas: Date[]): { curto: (d: Date) => string;
   return { curto: (d) => `${doisDigitos(d.getDate())}/${doisDigitos(d.getMonth() + 1)}`, completo: formatBrDate };
 }
 
-/** Rótulos do eixo X (curto) e da caixa de detalhes (completo), um por item. */
+/** X-axis (short) and details-box (full) labels, one per item. */
 export function rotulosDoEixoX(valores: unknown[], eixoX: ChartXAxis): { curtos: string[]; completos: string[] } {
   if (eixoX.format) {
     const f = eixoX.format;
@@ -203,7 +203,7 @@ export function rotulosDoEixoX(valores: unknown[], eixoX: ChartXAxis): { curtos:
   return { curtos: r, completos: r };
 }
 
-/** Valor numérico do eixo X (`date` vira timestamp); `null` se não der para ler. */
+/** Numeric X-axis value (`date` becomes a timestamp); `null` if unreadable. */
 export function posicaoX(valor: unknown, tipo: ChartXAxis['type']): number | null {
   if (tipo === 'date') return lerData(valor)?.getTime() ?? null;
   return lerNumero(valor);
@@ -212,16 +212,16 @@ export function posicaoX(valor: unknown, tipo: ChartXAxis['type']): number | nul
 /* ---------- texto ---------- */
 
 /**
- * Largura aproximada do texto em px (Inter a 12px, com folga). Estimativa fixa: o
- * desenho não depende da fonte já ter carregado, e o teste visual sai sempre igual.
+ * Approximate text width in px (Inter at 12px, with slack). A fixed estimate: the
+ * drawing doesn't depend on the font having loaded, and the visual test always comes out the same.
  */
 export function larguraTexto(texto: string, tamanho = 12): number {
   return texto.length * tamanho * 0.56;
 }
 
 /**
- * Índices cujos rótulos cabem sem se sobrepor, andando da esquerda para a direita
- * (o primeiro sempre entra). `posicoes` em px, na ordem dos itens.
+ * Indices whose labels fit without overlapping, walking from left to right
+ * (the first one always goes in). `posicoes` in px, in item order.
  */
 export function rotulosQueCabem(posicoes: number[], rotulos: string[], folga = 10): number[] {
   const escolhidos: number[] = [];
@@ -236,8 +236,8 @@ export function rotulosQueCabem(posicoes: number[], rotulos: string[], folga = 1
 }
 
 /**
- * Um rótulo a cada N itens, com N fixo (para faixas de mesmo tamanho): o mesmo
- * espaçamento do começo ao fim do eixo.
+ * One label every N items, with a fixed N (for same-size bands): the same
+ * spacing from start to end of the axis.
  */
 export function rotulosACadaN(passo: number, rotulos: string[], folga = 10): number[] {
   const maior = Math.max(0, ...rotulos.map((r) => larguraTexto(r)));
@@ -245,21 +245,21 @@ export function rotulosACadaN(passo: number, rotulos: string[], folga = 10): num
   return rotulos.map((_, i) => i).filter((i) => i % n === 0);
 }
 
-/* ---------- estatística ---------- */
+/* ---------- statistics ---------- */
 
 export interface LinearRegression {
   slope: number;
   intercept: number;
-  /** Correlação de Pearson. */
+  /** Pearson correlation. */
   r: number;
   r2: number;
   n: number;
 }
 
 /**
- * Reta dos mínimos quadrados (`y = slope × x + intercept`) com `r`, `r²` e `n`.
- * Pontos com `x` ou `y` não numérico ficam de fora. `null` com menos de 3 pontos ou
- * variância zero em `x` ou em `y`.
+ * Least-squares line (`y = slope × x + intercept`) with `r`, `r²` and `n`.
+ * Points with a non-numeric `x` or `y` are left out. `null` with fewer than 3 points or
+ * zero variance in `x` or `y`.
  */
 export function linearRegression(pontos: ReadonlyArray<{ x: number | null; y: number | null }>): LinearRegression | null {
   const validos = pontos.filter(

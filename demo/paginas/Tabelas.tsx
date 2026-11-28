@@ -38,14 +38,14 @@ function Bloco({ titulo, children }: { titulo: string; children: ReactNode }) {
 
 interface ConfigTabela<T> {
   titulo: string;
-  /** Título do cabeçalho da página no dicionário (demo/i18n). */
+  /** Page header title in the dictionary (demo/i18n). */
   chaveTitulo: ChaveTexto;
   icone: string;
-  /** Nome do registro no singular, para mensagens. */
+  /** Record name in the singular, for messages. */
   item: string;
   registros: T[];
   colunas: Column<T>[];
-  /** Texto que identifica o registro em toasts e confirmações. */
+  /** Text identifying the record in toasts and confirmations. */
   descrever: (linha: T) => string;
   ordemInicial: string;
 }
@@ -260,7 +260,7 @@ export function PaginaTabelas({ tabela }: { tabela: string }) {
         icon={config.icone}
         actions={<Button label={t('paginas.tabelas.textos.adicionar')} icon="plus" onClick={() => toast.info(t('paginas.tabelas.textos.adicionarItem', { item: config.item }))} />}
       />
-      {/* `key` reinicia o estado ao trocar de tabela. */}
+      {/* `key` resets the state when switching tables. */}
       <ExemplosTabela key={tabela} config={config as unknown as ConfigTabela<{ id: number }>} />
     </div>
   );

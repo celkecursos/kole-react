@@ -9,7 +9,7 @@ import { useMessages } from '../../i18n/context';
 type SevToast = Exclude<Severity, 'neutral'>;
 
 export type ToastColor = 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'accent' | 'dark';
-/** `soft` (padrão) = fundo claro da cor · `default` = fundo neutro, ícone na cor · `solid` · `translucent` = vidro fosco. */
+/** `soft` (default) = light tint of the color · `default` = neutral background, icon in the color · `solid` · `translucent` = frosted glass. */
 export type ToastAppearance = 'soft' | 'default' | 'solid' | 'translucent';
 export type ToastPosition =
   | 'top-left'
@@ -30,28 +30,28 @@ const ICONE: Record<SevToast, string> = {
 };
 
 export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
-  /** Dá o ícone e a cor padrão. */
+  /** Sets the default icon and color. */
   severity?: SevToast;
-  /** Cor no lugar da que vem da severidade. */
+  /** Color in place of the one from the severity. */
   color?: ToastColor;
   appearance?: ToastAppearance;
   title?: ReactNode;
   detail?: ReactNode;
-  /** Ícone no lugar do da severidade; `false` tira. */
+  /** Icon in place of the severity's; `false` removes it. */
   icon?: IconProp | false;
-  /** `header` = linha de cima com ícone, título, tempo e ×; o detalhe vai embaixo. */
+  /** `header` = top line with icon, title, time and ×; the detail goes below. */
   variant?: 'compact' | 'header';
-  /** Quando aconteceu (ex.: "há 11 min"), no modelo com cabeçalho. */
+  /** When it happened (e.g. "há 11 min"), in the header layout. */
   time?: string;
-  /** Botões ou links abaixo do texto. */
+  /** Buttons or links below the text. */
   actions?: ReactNode;
-  /** Mostra o × e é chamado ao fechar. */
+  /** Shows the × and is called on close. */
   onClose?: () => void;
 }
 
 /**
- * O cartão de aviso. Aparece sozinho via `useToast()`; use direto para um
- * aviso fixo na página.
+ * The notice card. Shows up on its own via `useToast()`; use it directly for a
+ * fixed notice on the page.
  */
 export function Toast({
   severity: severidade,
@@ -114,13 +114,13 @@ export interface ToastOptions {
   severity?: SevToast;
   title: string;
   detail?: string;
-  /** ms até sumir sozinho. 0 = só fecha no ×. */
+  /** ms until it goes away on its own. 0 = only closes on the ×. */
   duration?: number;
-  /** Canto/lado da tela. Padrão: `top-direita`. */
+  /** Screen corner/side. Default: `top-direita`. */
   position?: ToastPosition;
   color?: ToastColor;
   appearance?: ToastAppearance;
-  /** Ícone no lugar do da severidade; `false` tira. */
+  /** Icon in place of the severity's; `false` removes it. */
   icon?: IconProp | false;
 }
 
@@ -145,7 +145,7 @@ const Ctx = createContext<ToastApi | null>(null);
 const MAX_VISIVEIS = 4;
 let seq = 0;
 
-/** Fornece `useToast()` e renderiza a pilha. Já incluso no `UiProvider`. */
+/** Provides `useToast()` and renders the stack. Already included in `UiProvider`. */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [itens, setItens] = useState<ItemToast[]>([]);
   const timers = useRef(new Map<number, { t?: number; resta: number; start: number }>());
@@ -208,7 +208,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const ultimo = itens[itens.length - 1];
-  // uma pilha por posição, na ordem em que aparecem
+  // one stack per position, in the order they appear
   const posicoes = [...new Set(itens.map((t) => t.position))];
 
   return (
@@ -257,14 +257,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** `const toast = useToast(); toast.success('Salvo com sucesso');` */
+/** `const toast = useToast(); toast.success('Saved successfully');` */
 export function useToast(): ToastApi {
   const ctx = useContext(Ctx);
   if (!ctx) throw new Error('useToast precisa de <ProvedorToast> (ou <ProvedorUi>) acima na árvore.');
   return ctx;
 }
 
-/** Igual a `useToast`, mas devolve `null` fora do provedor. */
+/** Same as `useToast`, but returns `null` outside the provider. */
 export function useToastOpcional(): ToastApi | null {
   return useContext(Ctx);
 }

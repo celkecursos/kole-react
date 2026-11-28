@@ -13,9 +13,9 @@ import { useMessages } from '../../i18n/context';
 interface BaseSelectProps<V> extends FieldBaseProps {
   options: Option<V>[];
   placeholder?: string;
-  /** Digitar filtra as opções. */
+  /** Typing filters the options. */
   withSearch?: boolean;
-  /** Mostra o "×" para limpar quando há valor. */
+  /** Shows the "×" to clear when there's a value. */
   clearButton?: boolean;
   disabled?: boolean;
   id?: string;
@@ -99,7 +99,7 @@ function SelectInterno<V>({
 
   useCliqueFora([moldura, painel], aberto, fechar);
 
-  // mantém a opção ativa visível ao navegar por teclado
+  // keeps the active option visible while navigating by keyboard
   useEffect(() => {
     if (aberto && ativo >= 0) document.getElementById(`${id}-op-${ativo}`)?.scrollIntoView({ block: 'nearest' });
   }, [aberto, ativo, id]);
@@ -202,7 +202,7 @@ function SelectInterno<V>({
       <div
         ref={moldura}
         className={cx('kl-select', 'kl-select--list', !inline && 'kl-ctl-frame', erro && 'is-invalid', disabled && 'is-disabled')}
-        // clique na borda interna (fora do texto, da seta e do limpar) também abre/fecha
+        // a click on the inner border (outside the text, arrow and clear) also opens/closes
         onClick={(e) => {
           if (e.target !== e.currentTarget || disabled) return;
           if (aberto) fechar();
@@ -309,7 +309,7 @@ function SelectInterno<V>({
   );
 }
 
-/** Select de opção única. */
+/** Single-option select. */
 export function SelectField<V = string>({ value: valor, onChange: aoMudar, ...p }: SelectFieldProps<V>) {
   const temValor = valor !== null && valor !== undefined;
   return (
@@ -323,7 +323,7 @@ export function SelectField<V = string>({ value: valor, onChange: aoMudar, ...p 
   );
 }
 
-/** Select de várias opções (com caixas de marcação). */
+/** Multiple-option select (with checkboxes). */
 export function MultiSelectField<V = string>({ value: valor = [], onChange: aoMudar, ...p }: MultiSelectFieldProps<V>) {
   return (
     <SelectInterno<V>

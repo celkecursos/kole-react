@@ -11,26 +11,26 @@ import { interpolate } from '../../i18n/languages';
 
 export interface PeriodShortcut {
   label: string;
-  /** O período, ou uma função de "agora" (ex.: o mês passado). */
+  /** The period, or a function of "now" (e.g. last month). */
   period: Period | ((agora: Date) => Period);
 }
 
 export interface PeriodNavigatorProps {
   value: Period;
   onChange: (periodo: Period) => void;
-  /** Atalhos do painel. Padrão: este mês, mês passado, este trimestre, este ano e ano passado. */
+  /** Panel shortcuts. Default: this month, last month, this quarter, this year and last year. */
   shortcuts?: PeriodShortcut[];
-  /** Intervalo livre (de/até) no painel. Padrão `true`. */
+  /** Free range (from/to) in the panel. Default `true`. */
   custom?: boolean;
-  /** "Hoje" de referência (testes, fuso do servidor). */
+  /** Reference "today" (tests, server time zone). */
   now?: Date;
-  /** Nome do grupo para leitor de tela. Padrão "Período". */
+  /** Group name for screen readers. Default "Período". */
   label?: string;
   size?: ButtonProps['size'];
   className?: string;
 }
 
-/** Atalhos padrão com os rótulos em pt-BR (sem `shortcuts`, o componente usa os do idioma ativo). */
+/** Default shortcuts with labels in pt-BR (without `shortcuts`, the component uses the active language's). */
 export const PERIOD_SHORTCUTS: PeriodShortcut[] = [
   { label: 'Este mês', period: (a) => periodOf('month', a) },
   { label: 'Mês passado', period: (a) => shiftPeriod(periodOf('month', a), -1) },
@@ -47,8 +47,8 @@ function atalhosDoIdioma(t: Messages['periodo']): PeriodShortcut[] {
 const igual = (a: Period, b: Period) => a.type === b.type && a.from === b.from && a.until === b.until;
 
 /**
- * "‹ novembro de 2026 ›": anda de mês em mês (ou trimestre, ano, intervalo)
- * pelas setas, e o rótulo abre os atalhos e o intervalo livre.
+ * "‹ novembro de 2026 ›": steps month by month (or quarter, year, range)
+ * with the arrows, and the label opens the shortcuts and the custom range.
  */
 export function PeriodNavigator({ value: valor, onChange: aoMudar, shortcuts: atalhosProp, custom: personalizado = true, now: agora, label: rotuloProp, size: tamanho, className }: PeriodNavigatorProps) {
   const tp = useMessages().periodo;

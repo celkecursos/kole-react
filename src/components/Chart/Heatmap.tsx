@@ -13,27 +13,27 @@ export interface HeatmapCell {
 }
 
 export interface HeatmapProps extends Omit<ChartBaseProps, 'legend'> {
-  /** Rótulos das linhas, de cima para baixo (ex.: anos). */
+  /** Row labels, top to bottom (e.g. years). */
   rows: Array<string | number>;
-  /** Rótulos das colunas, da esquerda para a direita (ex.: meses). */
+  /** Column labels, left to right (e.g. months). */
   columns: Array<string | number>;
   values: HeatmapCell[];
-  /** Padrão: o menor valor. */
+  /** Default: the smallest value. */
   min?: number;
-  /** Padrão: o maior valor. */
+  /** Default: the largest value. */
   max?: number;
   format?: (valor: number) => string;
   unit?: string;
-  /** Padrão `true`: barra com a escala de cores abaixo da grade. */
+  /** Default `true`: bar with the color scale below the grid. */
   scaleLegend?: boolean;
-  /** Cabeçalho da coluna das linhas na tabela do "Ver dados". Padrão: "Linha". */
+  /** Header of the rows column in the "Ver dados" table. Default: "Linha". */
   rowsLabel?: string;
 }
 
 const PASSOS = 5;
 const chave = (l: string | number, c: string | number) => `${l}\u0000${c}`;
 
-/** Grade de células coloridas pela escala sequencial (`--chart-seq-1` a `--chart-seq-5`). */
+/** Grid of cells colored by the sequential scale (`--chart-seq-1` to `--chart-seq-5`). */
 export function Heatmap(props: HeatmapProps) {
   const tg = useTextosGrafico();
   const { rows: linhas, columns: colunas, values: valores, format: formatar, unit: unidade, rowsLabel: rotuloLinhas = tg.linha } = props;
@@ -108,7 +108,7 @@ function GradeCalor({
     setAtivo([Math.min(linhas.length - 1, Math.max(0, alvo[0])), Math.min(colunas.length - 1, Math.max(0, alvo[1]))]);
   };
 
-  // rótulos das colunas que não cabem: um a cada N, sem encavalar
+  // column labels that don't fit: one every N, without overlapping
   const larguraRotulos = Math.max(...linhas.map((l) => larguraTexto(String(l)))) + 8;
   const larguraColuna = (largura - larguraRotulos) / Math.max(1, colunas.length);
   const maiorColuna = Math.max(...colunas.map((c) => larguraTexto(String(c))));
@@ -148,7 +148,7 @@ function GradeCalor({
                     className={cx('kl-chart-map-cell', sem && 'is-sem-dado', ativo?.[0] === i && ativo?.[1] === j && 'is-ativa')}
                     style={{
                       ...(sem ? undefined : { background: `var(--chart-seq-${passo(v)})` }),
-                      // na entrada animada, as linhas surgem de cima para baixo
+                      // on the animated entrance, rows appear from top to bottom
                       ...(animacao ? { animationDelay: `${Math.min(i * 25, 450)}ms` } : undefined),
                     }}
                     onPointerEnter={() => setAtivo([i, j])}

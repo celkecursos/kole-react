@@ -4,26 +4,26 @@ import { useLinkSite } from './siteLink';
 import './NumberedList.css';
 
 export interface NumberedListItem {
-  /** Chave do item (padrão: o título). */
+  /** Item key (default: the title). */
   id?: string;
   title: string;
-  /** Linha miúda abaixo (ex.: data, quantidade). */
+  /** Small line below (e.g. date, quantity). */
   detail?: ReactNode;
-  /** Texto abaixo do título, em tamanho de leitura (ex.: passos de "Como funciona"). */
+  /** Text below the title, at reading size (e.g. "Como funciona" steps). */
   description?: ReactNode;
   href?: string;
 }
 
 export interface NumberedListProps {
   items: NumberedListItem[];
-  /** `default` = números grandes (ranking da semana) · `compact` = para colunas laterais. */
+  /** `default` = large numbers (weekly ranking) · `compact` = for side columns. */
   size?: 'default' | 'compact';
-  /** Nome da lista para leitor de tela. */
+  /** List name for screen readers. */
   label?: string;
   className?: string;
 }
 
-/** Lista numerada (01, 02…) com os números em laranja: mais lidos, ranking, passos de um processo. */
+/** Numbered list (01, 02…) with orange numbers: most read, ranking, steps of a process. */
 export function NumberedList({ items: itens, size: tamanho = 'default', label: rotulo, className }: NumberedListProps) {
   const link = useLinkSite();
   return (

@@ -8,19 +8,19 @@ import type { ChavePlural, ChaveTexto } from './tipos';
 type Valores = Record<string, string | number>;
 
 export interface TradutorDemo {
-  /** O idioma ativo (o mesmo do `useIdioma()` da biblioteca). */
+  /** The active language (the same as the library's `useLanguage()`). */
   idioma: Language;
-  /** `t('docs.instalacao.titulo')`, `t('chave', { nome: 'Ana' })` para `{nome}`. */
+  /** `t('docs.instalacao.titulo')`, `t('chave', { nome: 'Ana' })` for `{nome}`. */
   t: (chave: ChaveTexto, valores?: Valores) => string;
   /** `tp('docs.indice.textos.resumo', 12)` → `12 páginas, cada uma…`. */
   tp: (chave: ChavePlural, n: number, valores?: Valores) => string;
-  /** Dado de exemplo pelo texto em pt-BR: `tc(cliente.nome)`, `tc('Arroz tipo 1 — 5 kg')` (ver conteudo.ts). */
+  /** Sample data by its pt-BR text: `tc(cliente.nome)`, `tc('Arroz tipo 1 — 5 kg')` (see conteudo.ts). */
   tc: <T>(texto: T) => T;
 }
 
 /**
- * Textos da demo no idioma do seletor da topbar. Segue o `useIdioma()` da
- * biblioteca: trocar o idioma rerenderiza quem usa o hook, sem recarregar.
+ * Demo texts in the topbar picker's language. Follows the library's
+ * `useLanguage()`: switching the language re-renders whoever uses the hook, without reloading.
  */
 export function useT(): TradutorDemo {
   const idioma = useLanguage();

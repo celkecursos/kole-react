@@ -74,21 +74,21 @@ function listar(alvo, saida = []) {
   return saida;
 }
 
-// ---------------------------------------------------------------- relatório
-const mudancas = new Map(); // arquivo -> [{linha, de, para, tipo}]
+// ---------------------------------------------------------------- report
+const mudancas = new Map(); // file -> [{line, from, to, kind}]
 const pendencias = []; // {arquivo, linha, motivo, trecho}
 const anotar = (arq, linha, de, para, tipo) => { if (!mudancas.has(arq)) mudancas.set(arq, []); mudancas.get(arq).push({ linha, de, para, tipo }); };
 const pendente = (arq, linha, motivo, trecho) => pendencias.push({ arquivo: arq, linha, motivo, trecho: String(trecho).slice(0, 120) });
 const linhaDe = (texto, pos) => texto.slice(0, pos).split('\n').length;
 
-// ---------------------------------------------------------------- classes e tokens em texto
-// troca as classes `lp-…` e os tokens `--…` de um trecho de texto (CSS, className, style)
+// ---------------------------------------------------------------- classes and tokens in text
+// replaces the `lp-…` classes and `--…` tokens in a piece of text (CSS, className, style)
 const RE_CLASSE = /(?<![\w-])lp-[A-Za-z0-9_-]+/g;
 function trocarClasses(texto, arq, base, dinamicoNoFim = false) {
   return texto.replace(RE_CLASSE, (cls, pos) => {
-    if (cls === TAB.armazenamento.de) return cls; // a chave do navegador é tratada à parte
+    if (cls === TAB.armazenamento.de) return cls; // the browser storage key is handled separately
     let alvo = cls;
-    // termina em `-` ou `--`: pedaço de classe montada (`lp-btn--${x}`)
+    // ends in `-` or `--`: piece of a built class (`lp-btn--${x}`)
     const aberto = /-$/.test(cls);
     if (aberto || (dinamicoNoFim && pos + cls.length === texto.length)) {
       pendente(arq, linhaDe(base.texto, base.pos + pos), 'class built at runtime: rename the base and check the values', cls);
@@ -116,7 +116,7 @@ function trocarTokens(texto, arq, base) {
   });
 }
 function trocarDataAttr(texto, arq, base) {
-  // seletor com valor: [data-cor='ok'] → [data-color='success'] (o componente grava o valor novo)
+  // selector with a value: [data-cor='ok'] → [data-color='success'] (the component writes the new value)
   const comValor = texto.replace(/\[(data-[a-z][a-z-]*)=(['"]?)([A-Za-z0-9-]+)\2\]/g, (inteiro, attr, q, v, pos) => {
     const novoAttr = TAB.dataAttr.get(attr) ?? attr;
     const novoValor = attr === 'data-theme' ? v : TAB.literais.get(v) ?? v;
@@ -151,7 +151,7 @@ function migrarCss(arq, texto) {
   return s;
 }
 
-// ---------------------------------------------------------------- Blade e HTML
+// ---------------------------------------------------------------- Blade and HTML
 function migrarBlade(arq, texto) {
   const base = { texto, pos: 0 };
   // <x-kole::botao rotulo="…" :severidade="…"> → <x-kole::button label="…" :severity="…">
@@ -167,7 +167,7 @@ function migrarBlade(arq, texto) {
         saida = nomeAttr.includes('-') ? TAB.kebab(en) : en;
         anotar(arq, linhaDe(texto, pos), nomeAttr, saida, 'blade attribute');
       }
-      // valor estático (sem `:`) que é valor de prop conhecido
+      // static value (no `:`) that is a known prop value
       if (!dois && valor) {
         const v = valor.slice(1, -1);
         const lit = TAB.literais.get(v);
@@ -204,7 +204,7 @@ function migrarTs(arquivosTs, raizProjeto) {
   const programa = ts.createProgram(arquivosTs, opcoes);
   const tc = programa.getTypeChecker();
 
-  // onde estão as declarações do kole (dist do pacote, ou o src via `paths`)
+  // where kole's declarations are (the package's dist, or src via `paths`)
   const resolvido = ts.resolveModuleName(PACOTE, arquivosTs[0], opcoes, ts.sys).resolvedModule;
   const raizKole = resolvido ? dirname(resolve(resolvido.resolvedFileName)) : null;
   if (!raizKole) pendente('(project)', 0, `could not resolve ${PACOTE}: run kole-migrate with the 0.x package installed (only classes, tokens and imports were migrated)`, raizProjeto);
@@ -219,10 +219,10 @@ function migrarTs(arquivosTs, raizProjeto) {
     if (tipo.isUnionOrIntersection()) for (const t of tipo.types) { const q = propriedadeDe(t, nome); if (q) return q; }
     return undefined;
   }
-  // o símbolo da propriedade que um nome (de objeto literal, JSX ou desestruturação) representa
+  // the symbol of the property that a name (object literal, JSX or destructuring) represents
   function simboloDoNome(no) {
     const p = no.parent;
-    // atributo JSX: a prop vem do tipo esperado pelo componente (o símbolo do nome é o do próprio atributo)
+    // JSX attribute: the prop comes from the type expected by the component (the name's symbol is the attribute itself)
     if (ts.isJsxAttribute(p)) return propriedadeDe(tc.getContextualType(p.parent), p.name.getText());
     if ((ts.isPropertyAssignment(p) || ts.isShorthandPropertyAssignment(p) || ts.isMethodDeclaration(p)) && ts.isObjectLiteralExpression(p.parent)) {
       return propriedadeDe(tc.getContextualType(p.parent), no.text) ?? tc.getSymbolAtLocation(no);
@@ -231,10 +231,10 @@ function migrarTs(arquivosTs, raizProjeto) {
       return propriedadeDe(tc.getTypeAtLocation(p.parent), (p.propertyName ?? p.name).text);
     }
     if (ts.isPropertyAccessExpression(p) && p.name === no) return tc.getSymbolAtLocation(no);
-    if (ts.isPropertySignature(p) || ts.isPropertyDeclaration(p)) return undefined; // declaração do app
+    if (ts.isPropertySignature(p) || ts.isPropertyDeclaration(p)) return undefined; // the app's declaration
     return undefined;
   }
-  // quem recebe o valor (JSX, propriedade, argumento) é do kole?
+  // does whoever receives the value (JSX, property, argument) belong to kole?
   function donoEhKole(no) {
     let n = no;
     while (n.parent && (ts.isParenthesizedExpression(n.parent) || ts.isConditionalExpression(n.parent) || ts.isJsxExpression(n.parent) || ts.isAsExpression(n.parent)
@@ -276,7 +276,7 @@ function migrarTs(arquivosTs, raizProjeto) {
     const linha = (no) => sf.getLineAndCharacterOfPosition(no.getStart(sf)).line + 1;
 
     function nomeImportado(id) {
-      // identificador que é um import do kole sem apelido: `import { Botao }` → usos de `Botao`
+      // identifier that is a kole import without an alias: `import { Botao }` → uses of `Botao`
       const sim = tc.getSymbolAtLocation(id);
       if (!sim || !(sim.flags & ts.SymbolFlags.Alias)) return null;
       const decl = sim.declarations?.[0];
@@ -299,14 +299,14 @@ function migrarTs(arquivosTs, raizProjeto) {
           for (const el of nomes.elements) {
             const importado = el.propertyName ?? el.name;
             const novo = TAB.exports.get(importado.text);
-            if (!novo) continue; // nome que já está em inglês (Card, useToast…)
+            if (!novo) continue; // name already in English (Card, useToast…)
             trocar(importado, novo, importado.text, 'import');
           }
         return;
       }
       if (ts.isIdentifier(n)) {
         const p = n.parent;
-        // uso de um import sem apelido (inclusive como tag JSX e em tipos)
+        // use of an import without an alias (including as a JSX tag and in types)
         if (!ts.isImportSpecifier(p) && !ts.isExportSpecifier(p) && !(ts.isPropertyAccessExpression(p) && p.name === n) && !(ts.isQualifiedName(p) && p.right === n)
           && !ts.isPropertyAssignment(p) && !ts.isJsxAttribute(p) && !(ts.isBindingElement(p) && p.propertyName === n)) {
           const novo = nomeImportado(n);
@@ -320,7 +320,7 @@ function migrarTs(arquivosTs, raizProjeto) {
             return;
           }
         }
-        // prop / campo do kole: JSX, objeto literal, acesso, desestruturação
+        // kole prop / field: JSX, object literal, access, destructuring
         const novoCampo = TAB.campos.get(n.text);
         if (novoCampo && novoCampo !== n.text) {
           const ehNomeDeCampo = (ts.isJsxAttribute(p) && p.name === n) || ((ts.isPropertyAssignment(p) || ts.isMethodDeclaration(p)) && p.name === n)
@@ -337,7 +337,7 @@ function migrarTs(arquivosTs, raizProjeto) {
           }
         }
       }
-      // JSX com nome em kebab (`data-cor`) e propriedades entre aspas
+      // JSX with a kebab name (`data-cor`) and quoted properties
       if (ts.isJsxAttribute(n) && n.name.getText(sf).startsWith('data-')) {
         const nome = n.name.getText(sf);
         const novo = TAB.dataAttr.get(nome);
@@ -363,7 +363,7 @@ function migrarTs(arquivosTs, raizProjeto) {
           ts.forEachChild(n, visitar);
           return;
         }
-        // nome de propriedade entre aspas (`{ 'rotulo': … }`, `style={{ '--graf-1': … }}`)
+        // quoted property name (`{ 'rotulo': … }`, `style={{ '--graf-1': … }}`)
         if ((ts.isPropertyAssignment(p) && p.name === n)) {
           const tok = TAB.tokens.get(v);
           if (tok) { trocar(n, `'${tok}'`, v, 'token'); return; }
@@ -371,20 +371,20 @@ function migrarTs(arquivosTs, raizProjeto) {
           if (novo && doKole(simboloDoNome(n))) { trocar(n, `'${novo}'`, v, 'prop'); return; }
           return;
         }
-        // chave do navegador
+        // browser storage key
         if (v === TAB.armazenamento.de) {
           trocar(n, `'${TAB.armazenamento.para}'`, v, 'storage key');
           pendente(arq, linha(n), 'saved preferences key: 1.0 reads the old one, but code that reads it directly must use the new one', v);
           return;
         }
-        // valor de prop do kole: tamanho="pequeno" → size="small"
+        // kole prop value: tamanho="pequeno" → size="small"
         const lit = TAB.literais.get(v);
         if (lit && lit !== v && donoEhKole(n)) {
           const aspas = n.getText(sf)[0];
           trocar(n, `${aspas}${lit}${aspas}`, v, 'value');
           return;
         }
-        // classes, tokens e data-* dentro de strings (className, style, seletores)
+        // classes, tokens and data-* inside strings (className, style, selectors)
         if (/(?<![\w-])lp-|--[A-Za-z]|data-[a-z]/.test(v)) {
           if (n.getText(sf).slice(1, -1) !== v) { pendente(arq, linha(n), 'string with escapes: rename by hand', v); return; }
           const ini = n.getStart(sf) + 1;
@@ -398,7 +398,7 @@ function migrarTs(arquivosTs, raizProjeto) {
         return;
       }
       if (ts.isTemplateExpression(n)) {
-        // partes fixas do template: `lp-btn lp-btn--${x}` (a parte antes de ${} é dinâmica)
+        // fixed parts of the template: `lp-btn lp-btn--${x}` (the part before ${} is dynamic)
         const partes = [n.head, ...n.templateSpans.map((s) => s.literal)];
         partes.forEach((parte, i) => {
           const v = parte.text;
@@ -424,7 +424,7 @@ function migrarTs(arquivosTs, raizProjeto) {
     let s = texto;
     let ultimo = Infinity;
     for (const e of ed) {
-      if (e.fim > ultimo) continue; // sobreposição: fica a mais externa já aplicada
+      if (e.fim > ultimo) continue; // overlap: the outermost one already applied stays
       s = s.slice(0, e.ini) + e.novo + s.slice(e.fim);
       ultimo = e.ini;
     }

@@ -1,11 +1,11 @@
 /* ============================================================
-   Celke Kole — controles de formulário e utilitárias globais.
+   Celke Kole — form controls and global utilities.
 
-   `.kl-input`     — <input>/<textarea> com o visual de campo.
-   `.kl-ctl-frame` — moldura para controles ricos SEM borda própria
-                     (select, grupos com sufixo): a moldura desenha
-                     borda/altura/foco; o controle dentro é transparente.
-   Tudo token-driven — zero hex/px solto.
+   `.kl-input`     — <input>/<textarea> with the field look.
+   `.kl-ctl-frame` — frame for rich controls WITHOUT their own border
+                     (select, groups with a suffix): the frame draws
+                     border/height/focus; the control inside is transparent.
+   All token-driven — zero loose hex/px.
    ============================================================ */
 
 *,
@@ -57,12 +57,12 @@ body {
   color: var(--tdis);
   cursor: not-allowed;
 }
-/* pista de somente-leitura só no input solto */
+/* read-only hint only on a standalone input */
 .kl-input:read-only:not(:disabled):not(.kl-input--bare) {
   background: var(--surf-2);
   border-style: dashed;
 }
-/* ícones nativos de data/hora seguem a tinta do tema */
+/* native date/time icons follow the theme's ink */
 .kl-input::-webkit-calendar-picker-indicator {
   opacity: 0.6;
   cursor: pointer;
@@ -76,7 +76,7 @@ body {
   }
 }
 
-/* BARE: dentro de moldura alheia (pill inline, .kl-ctl-frame) */
+/* BARE: inside someone else's frame (inline pill, .kl-ctl-frame) */
 .kl-input--bare,
 .kl-input--bare:hover,
 .kl-input--bare:focus,
@@ -152,7 +152,7 @@ textarea.kl-input {
   color: var(--t5);
 }
 
-/* ícone-sufixo clicável (lupa, chevron, limpar) */
+/* clickable suffix icon (magnifier, chevron, clear) */
 .kl-ctl-suffix {
   flex: none;
   display: inline-flex;
@@ -176,7 +176,7 @@ textarea.kl-input {
   cursor: default;
 }
 
-/* ---- selo numérico ---- */
+/* ---- numeric badge ---- */
 .kl-counter {
   display: inline-flex;
   align-items: center;
@@ -193,7 +193,7 @@ textarea.kl-input {
   color: var(--ink-on-solid);
 }
 
-/* ---- texto só para leitor de tela ---- */
+/* ---- screen-reader-only text ---- */
 .kl-sr {
   position: absolute;
   width: 0.0625rem;
@@ -228,9 +228,9 @@ textarea.kl-input {
   border-color: var(--border-2);
 }
 
-/* ---- cores de componente (alerta, badge): cada um lê só estas 5 variáveis ----
-   fg = texto/ícone sobre fundo claro · bg/bd = fundo e borda suaves ·
-   solid = cor cheia · ink = texto sobre a cor cheia */
+/* ---- component colors (alert, badge): each one reads only these 5 variables ----
+   fg = text/icon on a light background · bg/bd = soft background and border ·
+   solid = full color · ink = text on the full color */
 [data-color='primary'] {
   --tone-fg: var(--primary);
   --tone-bg: var(--primary-bg);
@@ -243,7 +243,7 @@ textarea.kl-input {
   --tone-bg: color-mix(in srgb, var(--brand) 12%, var(--surface));
   --tone-bd: color-mix(in srgb, var(--brand) 38%, var(--surface));
   --tone-solid: var(--brand);
-  --tone-ink: var(--navy); /* marinho sobre laranja: 8,2:1 (branco daria 2,3:1) */
+  --tone-ink: var(--navy); /* navy on orange: 8.2:1 (white would give 2.3:1) */
 }
 [data-color='success'] {
   --tone-fg: var(--success-fg);
@@ -281,7 +281,7 @@ textarea.kl-input {
   --tone-ink: var(--surface);
 }
 
-/* ---- grade de formulário: larguras de coluna ---- */
+/* ---- form grid: column widths ---- */
 .kl-col-2 {
   grid-column: span 2;
 }
@@ -292,9 +292,9 @@ textarea.kl-input {
   grid-column: 1 / -1;
 }
 
-/* ---- ícones (Lucide, SVG) ----
-   O SVG mede 1em: o tamanho vem do font-size de quem o contém, e o traço
-   usa currentColor — as mesmas regras de cor/tamanho que valiam para a fonte. */
+/* ---- icons (Lucide, SVG) ----
+   The SVG measures 1em: the size comes from the font-size of its container, and the stroke
+   uses currentColor — the same color/size rules that applied to the font. */
 .kl-ic {
   display: inline-block;
   flex: none;

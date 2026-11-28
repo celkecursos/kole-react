@@ -7,24 +7,24 @@ import { useMessages } from '../../i18n/context';
 export interface PricingCardProps {
   name: string;
   description?: string;
-  /** Preço já formatado, sem a moeda (ex.: "99"). */
+  /** Price already formatted, without the currency (e.g. "99"). */
   price: string;
-  /** Padrão: "R$". */
+  /** Default: "R$". */
   currency?: string;
-  /** Depois do preço (ex.: "/mês"). */
+  /** After the price (e.g. "/mês"). */
   period?: string;
-  /** O que o plano inclui. */
+  /** What the plan includes. */
   items: string[];
-  /** Plano recomendado: cartão marinho e selo no alto. */
+  /** Recommended plan: navy card and a badge on top. */
   featured?: boolean;
-  /** Texto do selo do `featured`. Padrão: "Mais escolhido". */
+  /** Text of the `featured` badge. Default: "Mais escolhido". */
   accentLabel?: string;
-  /** Botão no pé do cartão (ex.: `<Button block …>`). */
+  /** Button at the bottom of the card (e.g. `<Button block …>`). */
   action?: ReactNode;
   className?: string;
 }
 
-/** Cartão de plano ou preço: nome, valor, lista do que inclui e o botão de contratar. */
+/** Plan or price card: name, price, list of what's included and the sign-up button. */
 export function PricingCard({ name: nome, description: descricao, price: preco, currency: moeda = 'R$', period: periodo, items: itens, featured: destaque, accentLabel: rotuloDestaqueProp, action: acao, className }: PricingCardProps) {
   const t = useMessages();
   const rotuloDestaque = rotuloDestaqueProp ?? t.site.maisEscolhido;

@@ -24,7 +24,7 @@ export default function Exemplo() {
           { value: 'pronto', label: 'Pronta' },
         ]}
       />
-      {/* carregando = silhuetas (primeira carga) · atualizando = mantém os dados, esmaecidos */}
+      {/* loading = silhouettes (first load) · refreshing = keeps the data, faded */}
       <Table
         label="Pedidos"
         columns={COLUNAS}

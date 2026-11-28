@@ -8,9 +8,9 @@ export default function Exemplo() {
 
   return (
     <div className="demo-grade-2">
-      {/* login: só o botão de revelar */}
+      {/* login: only the reveal button */}
       <PasswordField label="Senha atual" value={atual} onChange={setAtual} />
-      {/* troca de senha: medidor de força e política */}
+      {/* password change: strength meter and policy */}
       <PasswordField
         label="Nova senha"
         strength

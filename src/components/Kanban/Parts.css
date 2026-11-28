@@ -1,4 +1,4 @@
-/* ---- cor de coluna, etiqueta e cartão: --kanban-color pelo token ---- */
+/* ---- column, tag and card color: --kanban-color from the token ---- */
 .kl-kanban-color--primary { --kanban-color: var(--primary); }
 .kl-kanban-color--success { --kanban-color: var(--success-solid); }
 .kl-kanban-color--warning { --kanban-color: var(--warning-solid); }
@@ -13,7 +13,7 @@
 .kl-kanban-color--chart-5 { --kanban-color: var(--chart-5); }
 .kl-kanban-color--chart-6 { --kanban-color: var(--chart-6); }
 
-/* ---- Etiqueta: texto escuro (contraste) sobre o tom claro da cor, com o ponto na cor cheia ---- */
+/* ---- Tag: dark text (contrast) on the color's light tint, with the dot in the full color ---- */
 .kl-tag {
   display: inline-flex;
   align-items: center;
@@ -38,7 +38,7 @@
   background: var(--kanban-color, var(--t4));
 }
 
-/* ---- SeloPrioridade compacto: só a bandeira ---- */
+/* ---- compact PriorityBadge: just the flag ---- */
 .kl-priority-icon {
   display: inline-flex;
   align-items: center;

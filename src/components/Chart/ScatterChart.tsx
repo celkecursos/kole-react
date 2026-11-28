@@ -8,20 +8,20 @@ import { useLanguage, useMessages } from '../../i18n/context';
 import { numberFormat, interpolate } from '../../i18n/languages';
 
 export interface ScatterChartProps extends ChartBaseProps {
-  /** Cada item é um ponto. */
+  /** Each item is a point. */
   data: ChartDatum[];
-  /** Eixo horizontal (numérico). */
+  /** Horizontal axis (numeric). */
   xAxis?: ChartAxis;
   yAxis?: ChartAxis;
   xKey: string;
   yKey: string;
-  /** Campo mostrado como título da caixa de detalhes (ex.: o ano). */
+  /** Field shown as the title of the details box (e.g. the year). */
   labelKey?: string;
-  /** Campo booleano: pontos destacados com `--chart-2`. */
+  /** Boolean field: points highlighted with `--chart-2`. */
   accentKey?: string;
-  /** Desenha a reta dos mínimos quadrados e mostra `r`, `r²` e `n` no canto. */
+  /** Draws the least-squares line and shows `r`, `r²` and `n` in the corner. */
   regression?: boolean;
-  /** Texto abaixo do gráfico (ex.: p-valor calculado pelo app). */
+  /** Text below the chart (e.g. a p-value computed by the app). */
   rating?: ReactNode;
   pointsLabel?: string;
   accentLabel?: string;
@@ -44,7 +44,7 @@ interface Ponto {
   label: string;
 }
 
-/** Cruzamento de duas medidas, um ponto por item, com reta de regressão opcional. */
+/** Two measures crossed, one point per item, with an optional regression line. */
 export function ScatterChart(props: ScatterChartProps) {
   const { data: dados, xKey: chaveX, yKey: chaveY, labelKey: chaveRotulo, accentKey: chaveDestaque, regression: regressao, xAxis: eixoX, yAxis: eixoY } = props;
   const tg = useTextosGrafico();
@@ -100,7 +100,7 @@ function PlanoDispersao({
     if (x === null || y === null) return;
     todos.push({ index: indice, x, y, featured: !!(chaveDestaque && d[chaveDestaque]), label: chaveRotulo ? String(d[chaveRotulo] ?? '') : interpolate(tgp.pontoN, { n: indice + 1 }) });
   });
-  // o teclado anda da esquerda para a direita
+  // the keyboard walks from left to right
   todos.sort((a, b) => a.x - b.x || a.y - b.y);
   const visiveis = todos.filter((p) => !ocultas.has(p.featured ? 'destaque' : 'pontos'));
   const { ativo, setAtivo, aoTeclar } = usePontoAtivo(visiveis.length);
@@ -152,7 +152,7 @@ function PlanoDispersao({
     return melhor;
   };
 
-  // reta presa ao retângulo do gráfico
+  // line clipped to the chart rectangle
   let segmento: [number, number, number, number] | null = null;
   if (reta && !ocultas.has('regressao')) {
     const yDe = (x: number) => reta.slope * x + reta.intercept;
@@ -229,7 +229,7 @@ function PlanoDispersao({
             <circle
               key={v.index}
               className="kl-chart-dot kl-chart-dot-scatter"
-              // na entrada animada, os pontos surgem da esquerda para a direita
+              // on the animated entrance, points appear from left to right
               style={animacao ? { animationDelay: `${Math.round((i / Math.max(1, visiveis.length - 1)) * 350)}ms` } : undefined}
               cx={escX(v.x)}
               cy={escY(v.y)}

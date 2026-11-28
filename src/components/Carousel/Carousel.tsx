@@ -10,36 +10,36 @@ export interface CarouselSlide {
   alt: string;
   title?: ReactNode;
   description?: ReactNode;
-  /** Tempo deste slide, em ms (sobrepõe o `range` do carrossel). */
+  /** Duration of this slide, in ms (overrides the carousel's `range`). */
   range?: number;
 }
 
 export interface CarouselProps {
   slides: CarouselSlide[];
-  /** Nome do carrossel para leitor de tela. */
+  /** Carousel name for screen readers. */
   label: string;
-  /** Avança sozinho. Desligado para quem prefere menos movimento. */
+  /** Advances on its own. Off for people who prefer reduced motion. */
   autoplay?: boolean;
-  /** Tempo de cada slide, em ms. */
+  /** Duration of each slide, in ms. */
   range?: number;
-  /** Setas de anterior/próximo. */
+  /** Previous/next arrows. */
   controls?: boolean;
-  /** Tracinhos que levam a cada slide. */
+  /** Dashes that take you to each slide. */
   indicators?: boolean;
-  /** `slide` (padrão) ou `fade`. */
+  /** `slide` (default) or `fade`. */
   transition?: 'slide' | 'fade';
-  /** Controles e legendas escuros, para imagens claras. */
+  /** Dark controls and captions, for light images. */
   dark?: boolean;
-  /** Arrastar para os lados no toque/mouse troca o slide. */
+  /** Dragging sideways with touch/mouse changes the slide. */
   drag?: boolean;
-  /** Proporção da área (ex.: `'16 / 9'`). */
+  /** Aspect ratio of the area (e.g. `'16 / 9'`). */
   ratio?: string;
   className?: string;
 }
 
 const prefereMenosMovimento = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Carrossel de imagens com legendas, setas, indicadores e avanço automático. */
+/** Image carousel with captions, arrows, indicators and autoplay. */
 export function Carousel({
   slides,
   label: rotulo,
@@ -61,7 +61,7 @@ export function Carousel({
   const inicioArraste = useRef<number | null>(null);
 
   const ir = useCallback((i: number) => setAtual(((i % n) + n) % n), [n]);
-  // a partir do estado mais recente: cliques seguidos não usam um índice velho
+  // from the latest state: rapid clicks don't use a stale index
   const proximo = useCallback(() => setAtual((a) => (a + 1) % n), [n]);
   const anterior = () => setAtual((a) => (a - 1 + n) % n);
 
@@ -105,7 +105,7 @@ export function Carousel({
       <div
         className="kl-carousel-viewport"
         style={{ aspectRatio: proporcao }}
-        // anúncio só quando a troca vem do usuário: com avanço automático, silêncio
+        // announce only when the change comes from the user: with autoplay, silence
         aria-live={rodando ? 'off' : 'polite'}
         onPointerDown={aoPressionar}
         onPointerUp={aoSoltar}

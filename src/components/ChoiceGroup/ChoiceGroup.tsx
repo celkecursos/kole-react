@@ -8,14 +8,14 @@ export interface ChoiceGroupProps<V = string> extends Omit<FieldBaseProps, 'vari
   options: Option<V>[];
   value?: V | null;
   onChange?: (valor: V) => void;
-  /** `segmented` = botões colados · `radio` = lista de bolinhas. */
+  /** `segmented` = joined buttons · `radio` = list of dots. */
   appearance?: 'segmented' | 'radio';
   disabled?: boolean;
   ariaLabel?: string;
   id?: string;
 }
 
-/** Escolha única entre poucas opções (radiogroup). */
+/** Single choice among a few options (radiogroup). */
 export function ChoiceGroup<V = string>({
   label: rotulo,
   tooltip: dica,

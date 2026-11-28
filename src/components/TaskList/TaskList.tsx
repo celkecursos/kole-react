@@ -15,19 +15,19 @@ import { interpolate } from '../../i18n/languages';
 export interface TaskItem {
   id: string;
   title: string;
-  /** Marcada como feita (sem isto, vale `status === 'done'`). */
+  /** Marked as done (without it, `status === 'done'` applies). */
   done?: boolean;
-  /** Mostrada como selo quando é "Em andamento" ou "Bloqueada". */
+  /** Shown as a badge when it's "Em andamento" or "Bloqueada". */
   status?: TaskStatus;
   priority?: Priority;
-  /** Data de vencimento (`Date` ou `AAAA-MM-DD`). */
+  /** Due date (`Date` or `AAAA-MM-DD`). */
   dueDate?: Date | string;
   tags?: KanbanTag[];
   assignees?: AvatarPerson[];
   subtasks?: SubtaskCount;
 }
 
-/** O que `onReorder` recebe além da lista nova. */
+/** What `onReorder` receives besides the new list. */
 export interface TaskReorder<T> {
   task: T;
   from: number;
@@ -36,25 +36,25 @@ export interface TaskReorder<T> {
 
 export interface TaskListProps<T extends TaskItem> {
   tasks: T[];
-  /** Marcar ou desmarcar como concluída. Sem isto, o círculo não aparece. */
+  /** Mark or unmark as done. Without it, the circle doesn't show. */
   onComplete?: (tarefa: T, concluida: boolean) => void;
-  /** Clicar na tarefa abre o detalhe (ex.: um `Dialog` lateral). */
+  /** Clicking the task opens the details (e.g. a side `Dialog`). */
   onOpen?: (tarefa: T) => void;
-  /** Liga o arraste para reordenar; recebe a lista na ordem nova, ao soltar. */
+  /** Turns on dragging to reorder; receives the list in the new order, on drop. */
   onReorder?: (tarefas: T[], evento: TaskReorder<T>) => void;
-  /** Id da tarefa aberta no detalhe (fica destacada). */
+  /** Id of the task open in the details (stays highlighted). */
   selected?: string;
-  /** Visão e filtros: as tarefas com `false` somem, e a ordem das outras continua valendo ao arrastar. */
+  /** View and filters: tasks with `false` disappear, and the order of the others still holds when dragging. */
   filter?: (tarefa: T) => boolean;
-  /** Conteúdo a mais em cada linha, antes dos responsáveis. */
+  /** Extra content on each row, before the assignees. */
   extra?: (tarefa: T) => ReactNode;
   loading?: boolean;
   emptyTitle?: string;
   emptyDescription?: string;
   emptyActions?: ReactNode;
-  /** Referência de "hoje" para os prazos (padrão: agora). */
+  /** "Today" reference for the deadlines (default: now). */
   now?: Date;
-  /** Nome acessível da lista (padrão: "Tarefas"). */
+  /** Accessible name of the list (default: "Tarefas"). */
   label?: string;
   className?: string;
 }
@@ -62,8 +62,8 @@ export interface TaskListProps<T extends TaskItem> {
 const UNICA = 'tarefas';
 
 /**
- * Lista de tarefas: marcar como feita, prioridade, prazo, etiquetas e
- * responsáveis em cada linha; reordena arrastando (mouse, toque e teclado).
+ * Task list: mark as done, priority, due date, tags and
+ * assignees on each row; reorders by dragging (mouse, touch and keyboard).
  */
 export function TaskList<T extends TaskItem>({
   tasks: tarefas,

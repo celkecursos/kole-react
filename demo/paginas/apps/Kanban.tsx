@@ -56,7 +56,7 @@ const contarCartoes = (q: QuadroDemo) => q.colunas.reduce((n, c) => n + c.items.
 const concluidos = (q: QuadroDemo) => q.colunas.find((c) => c.id === q.colunaConcluida)?.items.length ?? 0;
 const novoId = (prefixo: string) => `${prefixo}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 
-/** Listagem (/apps/kanban) e quadro (/apps/kanban/<id>), com os quadros guardados aqui enquanto a demo está aberta. */
+/** Listing (/apps/kanban) and board (/apps/kanban/<id>), with the boards kept here while the demo is open. */
 export function PaginaKanban({ rota, navegar }: { rota: string; navegar: (rota: string) => void }) {
   const { t } = useT();
   const [quadros, setQuadros] = useState(quadrosIniciais);
@@ -277,7 +277,7 @@ function PaginaQuadro({
   const [filtroEtiquetas, setFiltroEtiquetas] = useState<string[]>([]);
   const [filtroPessoas, setFiltroPessoas] = useState<string[]>([]);
   const [filtroPrioridades, setFiltroPrioridades] = useState<Priority[]>([]);
-  // cartão aberto no detalhe: id existente, ou { coluna } para um novo
+  // card open in the detail: an existing id, or { coluna } for a new one
   const [aberto, setAberto] = useState<{ id?: string; coluna: string } | null>(null);
 
   const temFiltro = !!(busca || filtroEtiquetas.length || filtroPessoas.length || filtroPrioridades.length);
@@ -298,7 +298,7 @@ function PaginaQuadro({
   };
 
   const colunas = quadro.colunas;
-  // títulos das colunas de exemplo no idioma; ao mudar, volta o título guardado (o que a pessoa digitou fica como está)
+  // sample column titles in the language; on change, the stored title comes back (what the person typed stays as is)
   const colunasNoIdioma = useMemo(() => colunas.map((c) => ({ ...c, title: tc(c.title) })), [colunas, tc]);
   const tituloGuardado = (cs: ColunaDemo[]) => cs.map((c) => ({ ...c, title: colunas.find((o) => o.id === c.id)?.title ?? c.title }));
   const mudarColunas = (f: (cs: ColunaDemo[]) => ColunaDemo[]) => alterar((q) => ({ ...q, colunas: f(q.colunas) }));
@@ -311,7 +311,7 @@ function PaginaQuadro({
       const daqui = cs.find((col) => col.items.some((i) => i.id === c.id));
       return semEle.map((col) => {
         if (col.id !== colunaId) return col;
-        // na mesma coluna, fica no lugar; em outra, vai para o fim
+        // in the same column, it stays in place; in another, it goes to the end
         if (daqui?.id === colunaId) {
           const i = daqui.items.findIndex((x) => x.id === c.id);
           const itens = [...col.items];
@@ -418,7 +418,7 @@ function PaginaQuadro({
   );
 }
 
-/** O cartão do quadro, montado com os dados da demo (o funil de vendas usa o espaço `extra`). */
+/** The board card, built with the demo data (the sales pipeline uses the `extra` slot). */
 function CartaoQuadro({ cartao: c, alca, concluido, abrir }: { cartao: CartaoDemo; alca: ReactNode; concluido: boolean; abrir: () => void }) {
   const { t, tc } = useT();
   const feitas = c.subtarefas.filter((s) => s.feita).length;

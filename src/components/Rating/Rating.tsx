@@ -6,36 +6,36 @@ import { useLanguage, useMessages } from '../../i18n/context';
 import { numberFormat, interpolate } from '../../i18n/languages';
 
 export interface RatingProps {
-  /** Nota atual (0 = sem nota). */
+  /** Current rating (0 = no rating). */
   value: number;
   /**
-   * Muda a nota. Se devolver uma Promise (ex.: salvar no servidor), o
-   * componente fica ocupado até ela terminar.
+   * Changes the rating. If it returns a Promise (e.g. saving on the server), the component stays busy until
+   * it finishes.
    */
   onChange?: (valor: number) => void | Promise<unknown>;
-  /** Quantidade de estrelas. */
+  /** Number of stars. */
   max?: number;
-  /** `1` = estrelas inteiras · `0.5` = meias estrelas. */
+  /** `1` = whole stars · `0.5` = half stars. */
   step?: 1 | 0.5;
-  /** Só mostra a nota (aceita fração, ex.: 3.7). */
+  /** Only shows the rating (accepts fractions, e.g. 3.7). */
   readOnly?: boolean;
-  /** Nome para leitor de tela (ex.: "Avaliação do produto"). */
+  /** Name for screen readers (e.g. "Avaliação do produto"). */
   label: string;
   icon?: 'star' | 'heart';
   size?: 'small' | 'medium' | 'large';
-  /** Texto para cada nota inteira (índice 0 = 1 estrela), mostrado ao lado. */
+  /** Text for each whole rating (index 0 = 1 star), shown alongside. */
   messages?: string[];
-  /** Chamado ao passar o mouse (com a nota sob o ponteiro, ou `null` ao sair). */
+  /** Called on hover (with the rating under the pointer, or `null` on leave). */
   onHover?: (valor: number | null) => void;
-  /** Botão para limpar a nota. */
+  /** Button to clear the rating. */
   clearable?: boolean;
-  /** Texto enquanto `onChange` não termina. */
+  /** Text while `onChange` hasn't finished. */
   busyText?: string;
   className?: string;
 }
 
 
-/** Avaliação por estrelas (ou corações): editável, com meias estrelas, ou só leitura. */
+/** Star (or heart) rating: editable, with half stars, or read only. */
 export function Rating({
   value: valor,
   onChange: aoMudar,
@@ -74,7 +74,7 @@ export function Rating({
     }
   };
 
-  // nota sob o ponteiro: com meias estrelas, a metade esquerda vale x,5
+  // rating under the pointer: with half stars, the left half counts as x.5
   const notaNoPonteiro = (e: MouseEvent<HTMLSpanElement>, i: number) => {
     if (passo === 1) return i + 1;
     const r = e.currentTarget.getBoundingClientRect();
@@ -115,7 +115,7 @@ export function Rating({
       </span>
     );
 
-  // rádios escondidos: setas, Tab e leitor de tela funcionam sem código extra
+  // hidden radios: arrows, Tab and screen readers work without extra code
   const opcoes: number[] = [];
   for (let v = passo; v <= max; v += passo) opcoes.push(v);
 

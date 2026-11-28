@@ -1,4 +1,4 @@
-// Só dados: o menu (demo/nav.ts) e as páginas usam as mesmas rotas.
+// Data only: the menu (demo/nav.ts) and the pages use the same routes.
 const BASE = '/solucoes/financas';
 
 export const ROTAS = {

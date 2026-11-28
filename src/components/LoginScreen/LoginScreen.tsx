@@ -21,48 +21,45 @@ export interface LoginCredentials {
 }
 
 /**
- * Resposta do `onLogin`: nada = entrou · `'code'` = pedir o código de
- * verificação em duas etapas · `{ error }` = mensagem para o usuário.
+ * `onLogin` result: nothing = signed in · `'code'` = ask for the two-step
+ * verification code · `{ error }` = message for the user.
  */
 export type LoginResult = void | 'code' | { error: string };
 
-/** Painel institucional do modelo `content`. */
+/** Institutional panel of the `content` model. */
 export interface LoginIntro {
-  /** Chamada em caixa alta acima do título (ex.: "Plataforma comercial"). */
+  /** Uppercase tagline above the title (e.g. "Plataforma comercial"). */
   tagline?: string;
   title: string;
   description?: ReactNode;
-  /** Até 3–4 pontos fortes do sistema, cada um com ícone. */
+  /** Up to 3–4 strengths of the system, each with an icon. */
   highlights?: { icon: IconProp; text: string }[];
-  /** Conteúdo livre abaixo dos destaques (ilustração, gráfico, depoimento). */
+  /** Free content below the highlights (illustration, chart, testimonial). */
   extra?: ReactNode;
 }
 
 export interface LoginScreenProps {
   brand: Brand;
-  /**
-   * `content` (padrão) = apresentação do sistema à esquerda + cartão do
-   * formulário · `form` = só o cartão, centralizado.
-   */
+  /** `content` (default) = system presentation on the left + the form card · `form` = just the card, centered. */
   variant?: 'content' | 'form';
-  /** Conteúdo da lateral esquerda no modelo `content` (some em telas estreitas). */
+  /** Content of the left side in the `content` layout (disappears on narrow screens). */
   intro?: LoginIntro;
-  /** Selo de ambiente sob o subtítulo (Homologação, Treinamento…). Produção: omita. */
+  /** Environment badge under the subtitle (Staging, Training…). Production: omit it. */
   environment?: { label: string; severity?: 'warning' | 'danger' | 'info' | 'neutral' };
-  /** Como o usuário se identifica (padrão: CPF). */
+  /** How the user identifies themselves (default: CPF). */
   identifier?: 'cpf' | 'email' | 'user';
   title?: string;
   description?: string;
   onLogin: (credenciais: LoginCredentials) => Promise<LoginResult> | LoginResult;
-  /** Confirma o código de 6 dígitos; devolva `{ error }` para manter o diálogo aberto. */
+  /** Confirms the 6-digit code; return `{ error }` to keep the dialog open. */
   onCodeConfirm?: (codigo: string, confiarDispositivo: boolean) => Promise<void | { error: string }> | void | { error: string };
-  /** Mostra "Confiar neste dispositivo" no diálogo do código (padrão: sim). */
+  /** Shows "Confiar neste dispositivo" in the code dialog (default: yes). */
   trustDevice?: boolean;
-  /** Onde o usuário encontra o código (ex.: "Abra o aplicativo autenticador no celular…"). */
+  /** Where the user finds the code (e.g. "Abra o aplicativo autenticador no celular…"). */
   codeInstruction?: string;
-  /** Link sob a senha, alinhado à direita (ex.: "Esqueci minha senha"). */
+  /** Link under the password, right-aligned (e.g. "Esqueci minha senha"). */
   passwordLink?: ReactNode;
-  /** Links ou botões abaixo do Entrar. */
+  /** Links or buttons below Sign in. */
   actions?: ReactNode;
   footer?: ReactNode;
   className?: string;
@@ -70,7 +67,7 @@ export interface LoginScreenProps {
 
 const TAMANHO_CODIGO = 6;
 
-/** Tela de login institucional: imagem + painel com identificação, senha e 2FA. */
+/** Institutional login screen: image + panel with identification, password and 2FA. */
 export function LoginScreen({
   brand: marca,
   variant: modelo = 'content',
@@ -150,7 +147,7 @@ export function LoginScreen({
 
   return (
     <div className={cx('kl-login', comConteudo ? 'kl-login--content' : 'kl-login--form', className)}>
-      {/* fundo decorativo: duas manchas desfocadas + grade que some nas bordas */}
+      {/* decorative background: two blurred blobs + a grid that fades at the edges */}
       <div className="kl-login-background" aria-hidden="true">
         <span className="kl-login-blob kl-login-blob--1" />
         <span className="kl-login-blob kl-login-blob--2" />

@@ -3,11 +3,11 @@ import { Alert, Button } from '../../src';
 import { Codigo } from './Codigo';
 import { useT } from '../i18n/useT';
 
-// Cada arquivo em exemplos/ é ao mesmo tempo o exemplo que roda e o código que a página mostra.
+// Each file in exemplos/ is both the example that runs and the code the page shows.
 const MODULOS = import.meta.glob<{ default: ComponentType }>('./exemplos/**/*.tsx', { eager: true });
 const FONTES = import.meta.glob<string>('./exemplos/**/*.tsx', { eager: true, query: '?raw', import: 'default' });
 
-/** Um exemplo que quebra mostra o erro no lugar dele, sem derrubar a página. */
+/** An example that breaks shows the error in its place, without bringing the page down. */
 class Isolar extends Component<{ children: ReactNode }, { erro: Error | null }> {
   state = { erro: null as Error | null };
   static getDerivedStateFromError(erro: Error) {
@@ -18,14 +18,14 @@ class Isolar extends Component<{ children: ReactNode }, { erro: Error | null }> 
   }
 }
 
-/** O código como o app escreveria: importando do pacote, não do src/ da demo. */
+/** The code as the app would write it: importing from the package, not from the demo's src/. */
 function comoNoApp(fonte: string) {
   return fonte.replace(/from '(\.\.\/)+src'/g, "from '@celke/kole-react'").trim();
 }
 
 /**
- * Exemplo ao vivo + código. `id` = caminho em exemplos/ sem a extensão
- * (ex.: `botao/Cores` → exemplos/botao/Cores.tsx).
+ * Live example + code. `id` = path in exemplos/ without the extension
+ * (e.g. `botao/Cores` → exemplos/botao/Cores.tsx).
  */
 export function Exemplo({ id, titulo, children }: { id: string; titulo: string; children?: ReactNode }) {
   const { t } = useT();

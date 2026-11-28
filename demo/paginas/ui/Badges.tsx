@@ -13,7 +13,7 @@ const CORES = (t: TradutorDemo['t']): { cor: BadgeColor; nome: string }[] => ([
   { cor: 'neutral', nome: t('paginas.badges.textos.neutro') },
 ]);
 
-/** Uma linha com o badge em todas as cores. */
+/** A row with the badge in every color. */
 function Todas(props: Omit<BadgeProps, 'color' | 'label'>) {
   const { t, tc } = useT();
   return (
@@ -25,7 +25,7 @@ function Todas(props: Omit<BadgeProps, 'color' | 'label'>) {
   );
 }
 
-// recebe o `t` do componente: os textos ficam no dicionário
+// takes the component's `t`: the texts live in the dictionary
 const titulosDe = (t: TradutorDemo['t']): [string, ReactNode][] => [
   ['h1', <h1 key="1">{t('paginas.badges.textos.tituloDeExemplo')}<Badge size="inherit" label={t('paginas.badges.textos.novo')} /></h1>],
   ['h2', <h2 key="2">{t('paginas.badges.textos.tituloDeExemplo')}<Badge size="inherit" label={t('paginas.badges.textos.novo')} /></h2>],

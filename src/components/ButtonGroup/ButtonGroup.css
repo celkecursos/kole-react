@@ -1,4 +1,4 @@
-/* Os filhos podem ser o próprio .kl-btn ou o .kl-tooltip-target que o envolve. */
+/* Children can be the .kl-btn itself or the .kl-tooltip-target wrapping it. */
 .kl-btn-group {
   display: inline-flex;
   align-items: stretch;
@@ -16,7 +16,7 @@
   z-index: 1;
 }
 
-/* cantos: só as pontas do grupo ficam arredondadas */
+/* corners: only the ends of the group are rounded */
 .kl-btn-group > .kl-btn:not(:first-child),
 .kl-btn-group > :not(:first-child) > .kl-btn {
   border-start-start-radius: 0;
@@ -28,7 +28,7 @@
   border-end-end-radius: 0;
 }
 
-/* botões sólidos colados: filete separando um do outro */
+/* joined solid buttons: a thin line separating them */
 .kl-btn-group > .kl-btn:is(.kl-btn--solid, .kl-btn--gradient):not(:first-child),
 .kl-btn-group > :not(:first-child) > .kl-btn:is(.kl-btn--solid, .kl-btn--gradient) {
   border-inline-start-color: color-mix(in srgb, var(--btn-tint-solid) 24%, var(--btn-background));
@@ -65,7 +65,7 @@
   border-block-start-color: color-mix(in srgb, var(--btn-tint-solid) 24%, var(--btn-background));
 }
 
-/* ---- barra de ferramentas ---- */
+/* ---- toolbar ---- */
 .kl-toolbar-btn {
   display: flex;
   flex-wrap: wrap;

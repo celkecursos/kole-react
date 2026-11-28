@@ -36,7 +36,7 @@ function Imagem({ src, altura = '10rem' }: { src: string; altura?: string }) {
 
 const LOREM = 'Acompanhe pedidos, pagamentos e entregas num só lugar, com os números reais da operação.';
 
-/** Título de seção da página (fora de card), como no Velvet. */
+/** Page section title (outside a card), as in Velvet. */
 function Secao({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <section className="demo-secao-cards">
@@ -78,7 +78,7 @@ const VEICULOS: Veiculo[] = ([
   { id: 6, placa: 'QBZ-1F88', uf: 'PR', modelo: 'Renault Duster', cor: 'Azul', ano: 2021, situacao: 'Licenciamento vencido', proprietario: 'Fábio Andrade' },
 ]);
 
-/** A situação é a chave (severidade, filtros); o texto mostrado vem do dicionário. */
+/** The status is the key (severity, filters); the displayed text comes from the dictionary. */
 const rotuloSituacao = (t: TradutorDemo['t'], s: Veiculo['situacao']) =>
   ({ Regular: t('paginas.cards.textos.regular'), 'Licenciamento vencido': t('paginas.cards.textos.licenciamentoVencido'), 'Em manutenção': t('paginas.cards.textos.emManutencao') })[s];
 

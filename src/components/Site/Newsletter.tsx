@@ -5,21 +5,21 @@ import './Newsletter.css';
 import { useMessages } from '../../i18n/context';
 
 export interface NewsletterProps {
-  /** Recebe o e-mail já conferido. Pode devolver uma Promise (o botão espera). */
+  /** Receives the already checked email. It can return a Promise (the button waits). */
   onSubscribe: (email: string) => void | Promise<void>;
-  /** Com `appearance="card"`: título do cartão. */
+  /** With `appearance="card"`: the card's title. */
   title?: string;
   description?: string;
   placeholder?: string;
   buttonLabel?: string;
-  /** Mensagem depois de inscrever. */
+  /** Message after subscribing. */
   successMessage?: string;
-  /** `card` = bloco marinho com título (coluna lateral) · `row` = campo e botão numa pílula (rodapé). */
+  /** `card` = navy block with a title (side column) · `row` = field and button in a pill (footer). */
   appearance?: 'card' | 'row';
   className?: string;
 }
 
-/** Inscrição por e-mail (newsletter), para fundo marinho: rodapé ou coluna lateral. */
+/** Email signup (newsletter), for a navy background: footer or side column. */
 export function Newsletter({
   onSubscribe: aoInscrever,
   title: tituloProp,

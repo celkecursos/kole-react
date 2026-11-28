@@ -7,7 +7,7 @@ export default function Exemplo() {
 
   return (
     <div className="demo-grade-2">
-      {/* `0` = dígito · `A` = letra · `S` = letra ou dígito */}
+      {/* `0` = digit · `A` = letter · `S` = letter or digit */}
       <TextField label="CPF" mask="000.000.000-00" value={cpf} onChange={setCpf} inputMode="numeric" />
       <TextField label="Placa" mask="AAA-0S00" uppercase value={placa} onChange={setPlaca} />
     </div>

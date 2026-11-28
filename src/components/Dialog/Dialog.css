@@ -154,12 +154,12 @@
   max-width: 75rem;
 }
 
-/* ---- posição e rolagem ---- */
+/* ---- position and scrolling ---- */
 .kl-overlay--top {
   align-items: flex-start;
   padding-top: 2rem;
 }
-/* rolagem da página: o diálogo cresce e a máscara rola */
+/* page scrolling: the dialog grows and the backdrop scrolls */
 .kl-overlay--scroll {
   align-items: flex-start;
   overflow-y: auto;
@@ -173,7 +173,7 @@
   overflow: visible;
 }
 
-/* ---- tela cheia abaixo de uma largura ---- */
+/* ---- full screen below a width ---- */
 @media (max-width: 35.98rem) {
   .kl-overlay--full-sm { padding: 0; }
   .kl-dialog--full-sm { max-width: none; max-height: none; height: 100%; border-radius: 0; }
@@ -195,7 +195,7 @@
   .kl-dialog--full-xxl { max-width: none; max-height: none; height: 100%; border-radius: 0; }
 }
 
-/* ---- fundo estático: tremidinho ao clicar fora ---- */
+/* ---- static backdrop: a little shake when clicking outside ---- */
 .kl-overlay > .kl-overlay-reject {
   animation: kl-overlay-reject 0.3s ease;
 }
@@ -205,7 +205,7 @@
   }
 }
 
-/* ---- efeitos de entrada ---- */
+/* ---- entrance effects ---- */
 .kl-overlay:has(.kl-dialog[class*='kl-dlg--anim-']) {
   perspective: 75rem;
 }
@@ -238,7 +238,7 @@
   }
 }
 
-/* ---- lateral (gaveta à direita) ---- */
+/* ---- side (drawer on the right) ---- */
 .kl-overlay--side {
   justify-content: flex-end;
   align-items: stretch;

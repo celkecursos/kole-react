@@ -1,12 +1,12 @@
-# Prepara no npm a versão do package.json, sem token: o npm confia neste workflow
-# (Trusted Publisher configurado em npmjs.com → @celke/kole-react → Settings) pelo
-# OpenID Connect do GitHub. Gera também o atestado de procedência (provenance).
+# Stages the package.json version on npm, without a token: npm trusts this workflow
+# (Trusted Publisher configured at npmjs.com → @celke/kole-react → Settings) through
+# GitHub's OpenID Connect. Also generates the provenance attestation.
 #
-# O Trusted Publisher tem a permissão "npm stage publish": o workflow só deixa a
-# versão em espera (staged) e ela vai ao ar depois que um mantenedor aprova com
-# 2FA — `npm stage list @celke/kole-react` e `npm stage approve <id>`, ou pelo site.
+# The Trusted Publisher has the "npm stage publish" permission: the workflow only leaves the
+# version waiting (staged) and it goes live after a maintainer approves it with
+# 2FA — `npm stage list @celke/kole-react` and `npm stage approve <id>`, or on the site.
 #
-# Rode à mão na main: Actions → Publicar → Run workflow.
+# Run it by hand on main: Actions → Publicar → Run workflow.
 name: Publicar
 
 on:
@@ -31,7 +31,7 @@ jobs:
           node-version: 26
           registry-url: https://registry.npmjs.org
 
-      # a publicação confiável (OIDC) precisa do npm 11.5.1 ou mais novo
+      # trusted publishing (OIDC) needs npm 11.5.1 or newer
       - run: npm install -g npm@latest
 
       - name: Conferir a versão
@@ -43,7 +43,7 @@ jobs:
           fi
           echo "Preparando a versão $versao"
 
-      # o `prepare` roda o build da biblioteca
+      # `prepare` runs the library build
       - run: npm ci
       - run: npm run typecheck
 

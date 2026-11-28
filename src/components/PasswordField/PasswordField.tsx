@@ -8,20 +8,20 @@ import { useLanguage, useMessages } from '../../i18n/context';
 import { interpolate } from '../../i18n/languages';
 
 export interface PasswordFieldProps extends Omit<TextFieldProps, 'type' | 'mask' | 'uppercase' | 'prefix' | 'suffix'> {
-  /** Botão de olho para mostrar/ocultar (padrão: sim). */
+  /** Eye button to show/hide (default: yes). */
   revealable?: boolean;
   /**
-   * Liga o medidor de força E a validação pela `policy`. Desligado no
-   * login — não se cobra política de uma senha que já existe.
+   * Turns on the strength meter AND validation by `policy`. Off on login — you don't enforce a policy on a
+   * password that already exists.
    */
   strength?: boolean;
   policy?: PasswordPolicy;
-  /** `new-password` em cadastro/troca de senha (padrão: `current-password`). */
+  /** `new-password` on sign-up/password change (default: `current-password`). */
   autoComplete?: string;
 }
 
 
-/** Senha com olho, aviso de Caps Lock e medidor de força opcional. */
+/** Password with an eye toggle, Caps Lock warning and an optional strength meter. */
 export function PasswordField({
   revealable: revelavel = true,
   strength: forca = false,

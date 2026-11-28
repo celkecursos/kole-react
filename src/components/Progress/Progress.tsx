@@ -7,40 +7,40 @@ export type ProgressColor = 'primary' | 'secondary' | 'success' | 'warning' | 'd
 export interface ProgressSegment {
   value: number;
   color?: ProgressColor;
-  /** Nome do segmento (leitor de tela e texto `inside`). */
+  /** Segment name (screen readers and the `inside` text). */
   label?: string;
 }
 
 export interface ProgressProps {
-  /** Valor atual (0 a `max`). Ignorado quando há `segments`. */
+  /** Current value (0 to `max`). Ignored when there are `segments`. */
   value?: number;
   max?: number;
-  /** Várias barras empilhadas na mesma trilha. */
+  /** Several bars stacked on the same track. */
   segments?: ProgressSegment[];
   color?: ProgressColor;
-  /** `striped` = faixas diagonais · `gradient` = clareia no começo. */
+  /** `striped` = diagonal stripes · `gradient` = lighter at the start. */
   appearance?: 'solid' | 'striped' | 'gradient';
-  /** Faixas em movimento (com `striped`). */
+  /** Moving stripes (with `striped`). */
   animated?: boolean;
-  /** A barra cresce do zero ao aparecer. */
+  /** The bar grows from zero when it appears. */
   animateIn?: boolean;
   height?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   /**
-   * Onde mostrar o valor: `inside` da barra · no `end` da linha · `popover`
-   * acima da ponta · `pill` na ponta da barra.
+   * Where to show the value: `inside` the bar · at the `end` of the line · `popover` above the tip · `pill`
+   * at the tip of the bar.
    */
   showValue?: 'none' | 'inside' | 'end' | 'popover' | 'pill';
-  /** Bolinha na ponta da barra. */
+  /** Dot at the tip of the bar. */
   marker?: boolean;
-  /** Pontos de marco ao longo da trilha (valores, ex.: `[25, 50, 75]`). */
+  /** Milestone points along the track (values, e.g. `[25, 50, 75]`). */
   milestones?: number[];
-  /** Trilha com o tom claro da cor. */
+  /** Track in the light tone of the color. */
   coloredTrack?: boolean;
-  /** Selo colorido no começo da barra (ex.: "Celulares"). */
+  /** Colored badge at the start of the bar (e.g. "Celulares"). */
   tag?: string;
-  /** Nome acessível (ex.: "Envio do arquivo"). */
+  /** Accessible name (e.g. "Envio do arquivo"). */
   label?: string;
-  /** Formata o valor exibido (padrão: porcentagem). */
+  /** Formats the displayed value (default: percentage). */
   format?: (valor: number, max: number) => string;
   className?: string;
 }
@@ -48,7 +48,7 @@ export interface ProgressProps {
 const pct = (v: number, max: number) => Math.max(0, Math.min(100, (v / max) * 100));
 const PADRAO = (v: number, max: number) => `${Math.round(pct(v, max))}%`;
 
-/** Barra de progresso: simples, listrada, em gradiente, com marcos, balão de valor ou várias barras. */
+/** Progress bar: simple, striped, gradient, with milestones, a value popover or several bars. */
 export function Progress({
   value: valor = 0,
   max = 100,
@@ -72,7 +72,7 @@ export function Progress({
   const classeBarra = (c: ProgressColor) =>
     cx(
       'kl-progress-bar',
-      // sempre explícita: num segmento `primary` dentro de barra de outra cor
+      // always explicit: in a `primary` segment inside a bar of another color
       `kl-progress--${c}`,
       aparencia !== 'solid' && `kl-progress-bar--${aparencia}`,
       animado && 'kl-progress-bar--animated',

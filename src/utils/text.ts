@@ -1,15 +1,15 @@
 /**
- * Texto e número: listas e valores por extenso (documentos), leitura de
- * caminho, formatação, saudação, iniciais, normalização para busca.
- * Os números e valores por extenso seguem as regras do português (documentos
- * brasileiros) e não mudam com o idioma.
+ * Text and numbers: lists and amounts in words (documents), path
+ * reading, formatting, greeting, initials, normalization for search.
+ * Numbers and amounts in words follow Portuguese rules (Brazilian
+ * documents) and don't change with the language.
  */
 import { listFormat, numberFormat, activeLanguage, type Language } from '../i18n/languages';
 import { getMessages } from '../i18n/messages';
 
 /**
  * `['A']` → `A` · `['A','B']` → `A e B` · `['A','B','C']` → `A, B e C`.
- * Em outro `language`, a conjunção dele (`A, B and C`).
+ * In another `language`, its conjunction (`A, B and C`).
  */
 export function joinList(itens: readonly string[], idioma: Language = activeLanguage()): string {
   const l = itens.map((i) => i.trim()).filter(Boolean);
@@ -58,14 +58,14 @@ export function numberToWords(num: number): string {
     grupos.push(n % 1000);
     n = Math.floor(n / 1000);
   }
-  // o "e" entra antes do último grupo quando ele é < 100 ou centena redonda
+  // the "e" goes before the last group when it's < 100 or a round hundred
   const ultimo = grupos.findIndex((g) => g > 0);
   const partes: string[] = [];
   for (let i = grupos.length - 1; i >= 0; i--) {
     const g = grupos[i];
     if (!g) continue;
     let texto = grupoPorExtenso(g);
-    // "mil", não "um mil"; "um milhão" / "dois milhões"
+    // "mil", not "um mil"; "um milhão" / "dois milhões"
     if (i === 1) texto = g === 1 ? 'mil' : `${texto} mil`;
     else if (i > 1) texto = `${texto} ${g === 1 ? ESCALAS[i][0] : ESCALAS[i][1]}`;
     const comE = partes.length > 0 && i === ultimo && (g < 100 || g % 100 === 0);
@@ -74,7 +74,7 @@ export function numberToWords(num: number): string {
   return partes.join(' ');
 }
 
-/** Valor em reais por extenso: `1500.5` → `mil e quinhentos reais e cinquenta cents`. */
+/** Amount in reais in words: `1500.5` → `mil e quinhentos reais e cinquenta centavos`. */
 export function currencyToWords(valor: number): string {
   const total = Math.round(Math.abs(valor) * 100);
   const inteiro = Math.floor(total / 100);
@@ -83,7 +83,7 @@ export function currencyToWords(valor: number): string {
 
   const partes: string[] = [];
   if (inteiro) {
-    // "dois milhões de reais", mas "quinhentos mil reais"
+    // "dois milhões de reais", but "quinhentos mil reais"
     const de = inteiro >= 1_000_000 && inteiro % 1_000_000 === 0 ? ' de' : '';
     partes.push(`${numberToWords(inteiro)}${de} ${inteiro === 1 ? 'real' : 'reais'}`);
   }
@@ -92,7 +92,7 @@ export function currencyToWords(valor: number): string {
   return valor < 0 ? `menos ${texto}` : texto;
 }
 
-/** Lê um caminho com ponto (`a.b.c`); `undefined` se algum trecho faltar. */
+/** Reads a dotted path (`a.b.c`); `undefined` if any segment is missing. */
 export function readField(obj: unknown, caminho: string): unknown {
   if (!caminho) return obj;
   return caminho
@@ -100,12 +100,12 @@ export function readField(obj: unknown, caminho: string): unknown {
     .reduce<unknown>((o, k) => (o !== null && typeof o === 'object' ? (o as Record<string, unknown>)[k] : undefined), obj);
 }
 
-/** `1243` → `1.243` · compacto: `12400` → `12,4 mil` (deixe o valor cheio no `title`). `language` padrão: o idioma ativo do app, `en` fora do provedor. */
+/** `1243` → `1,243` · compact: `12400` → `12.4K` (keep the full value in `title`). Default `language`: the app's active language, `en` outside the provider. */
 export function formatNumber(valor: number, opcoes?: { compact?: boolean; language?: Language }): string {
   return numberFormat(opcoes?.language ?? activeLanguage(), opcoes?.compact ? { notation: 'compact', maximumFractionDigits: 1 } : undefined).format(valor);
 }
 
-/** 5–11h Bom dia · 12–17h Boa tarde · demais Boa noite (no `language`, padrão: o idioma ativo do app, `en` fora do provedor). */
+/** 5–11h Good morning · 12–17h Good afternoon · otherwise Good evening (in `language`, default: the app's active language, `en` outside the provider). */
 export function greetingByHour(agora: Date = new Date(), idioma: Language = activeLanguage()): string {
   const t = getMessages(idioma).tempo;
   const h = agora.getHours();
@@ -114,7 +114,7 @@ export function greetingByHour(agora: Date = new Date(), idioma: Language = acti
   return t.boaNoite;
 }
 
-/** Primeira letra das duas primeiras palavras: `Gabrielly Ribeiro da Silva` → `GR`. */
+/** First letter of the first two words: `Gabrielly Ribeiro da Silva` → `GR`. */
 export function initials(nome: string): string {
   return (nome ?? '')
     .trim()
@@ -126,7 +126,7 @@ export function initials(nome: string): string {
     .toUpperCase();
 }
 
-/** Sem acento e em minúsculas — a comparação de toda busca/filtro. */
+/** Without accents and lowercase — the comparison behind every search/filter. */
 export function normalize(s: string): string {
   return (s ?? '')
     .normalize('NFD')
@@ -134,7 +134,7 @@ export function normalize(s: string): string {
     .toLowerCase();
 }
 
-/** Formata CPF (até 11 dígitos) ou CNPJ (12 a 14) enquanto digita. */
+/** Formats CPF (up to 11 digits) or CNPJ (12 to 14) while typing. */
 export function formatCpfCnpj(v: string): string {
   const d = (v ?? '').replace(/\D/g, '').slice(0, 14);
   if (d.length <= 11) {
@@ -150,7 +150,7 @@ export function formatCpfCnpj(v: string): string {
     .replace(/\/(\d{4})(\d{1,2})$/, '/$1-$2');
 }
 
-/** Nome em caixa de título (pt-BR): `GABRIELLY RIBEIRO` → `Gabrielly Ribeiro`. */
+/** Name in title case (pt-BR): `GABRIELLY RIBEIRO` → `Gabrielly Ribeiro`. */
 export function properName(valor: string): string {
   return (valor ?? '')
     .trim()
@@ -161,7 +161,7 @@ export function properName(valor: string): string {
     .join(' ');
 }
 
-/** Primeiro + último nome: `GABRIELLY RIBEIRO DA SILVA` → `Gabrielly Silva`. */
+/** First + last name: `GABRIELLY RIBEIRO DA SILVA` → `Gabrielly Silva`. */
 export function shortName(valor: string): string {
   const p = properName(valor).split(' ');
   return p.length > 1 ? `${p[0]} ${p[p.length - 1]}` : p[0] ?? '';

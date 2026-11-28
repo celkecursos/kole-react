@@ -2,28 +2,28 @@ import type { CSSProperties, ImgHTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import './Image.css';
 
-/** `square` · `rounded` = cantos do card · `circle` = pílula/círculo. */
+/** `square` · `rounded` = card corners · `circle` = pill/circle. */
 export type ImageCorners = 'square' | 'rounded' | 'circle';
-/** `left`/`right` = flutua com o texto em volta · `center` = bloco centralizado. */
+/** `left`/`right` = floats with the text around it · `center` = centered block. */
 export type ImageAlign = 'left' | 'center' | 'right';
 
 export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'alt' | 'width'> {
   src: string;
-  /** Texto alternativo. Use `''` só para imagem decorativa. */
+  /** Alternative text. Use `''` only for a decorative image. */
   alt: string;
-  /** Encolhe para caber no container (largura máx. 100%). Padrão: true. */
+  /** Shrinks to fit the container (max width 100%). Default: true. */
   responsive?: boolean;
   corners?: ImageCorners;
-  /** Moldura de miniatura: borda fina e respiro em volta. */
+  /** Thumbnail frame: thin border and padding around it. */
   thumbnail?: boolean;
   align?: ImageAlign;
-  /** Recorta na proporção dada (ex.: `'1 / 1'`, `'16 / 9'`) sem distorcer. */
+  /** Crops to the given ratio (e.g. `'1 / 1'`, `'16 / 9'`) without distortion. */
   ratio?: string;
-  /** Largura (ex.: `'12rem'`, `'50%'`). */
+  /** Width (e.g. `'12rem'`, `'50%'`). */
   width?: string;
 }
 
-/** Imagem responsiva com cantos, miniatura, recorte e alinhamento. */
+/** Responsive image with corners, thumbnail, crop and alignment. */
 export function Image({
   responsive: responsiva = true,
   corners: cantos = 'square',
@@ -57,21 +57,21 @@ export function Image({
 export interface FigureProps {
   src: string;
   alt: string;
-  /** Legenda abaixo da imagem. */
+  /** Caption below the image. */
   legend?: ReactNode;
   legendAlign?: 'start' | 'center' | 'end';
   corners?: ImageCorners;
   thumbnail?: boolean;
   ratio?: string;
-  /** Posição da figura inteira (imagem + legenda). */
+  /** Position of the whole figure (image + caption). */
   align?: ImageAlign;
-  /** Largura da figura (ex.: `'14rem'`). */
+  /** Width of the figure (e.g. `'14rem'`). */
   width?: string;
   className?: string;
   style?: CSSProperties;
 }
 
-/** Imagem com legenda (`<figure>` + `<figcaption>`). */
+/** Image with a caption (`<figure>` + `<figcaption>`). */
 export function Figure({
   src,
   alt,

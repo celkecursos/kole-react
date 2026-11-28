@@ -18,20 +18,20 @@
   font-weight: 600;
 }
 
-/* anel: borda com um trecho vazado, girando */
+/* ring: a border with a gap, spinning */
 .kl-spinner--ring .kl-spinner-shape {
   border: max(0.125rem, calc(var(--gir-tam) * 0.12)) solid currentColor;
   border-right-color: transparent;
   border-radius: 50%;
   animation: kl-spinner-rotate 0.75s linear infinite;
 }
-/* pulso: círculo que cresce e some */
+/* pulse: a circle that grows and fades */
 .kl-spinner--pulse .kl-spinner-shape {
   border-radius: 50%;
   background: currentColor;
   animation: kl-spinner-pulse 0.75s linear infinite;
 }
-/* pontos: três pontos piscando em sequência */
+/* dots: three dots blinking in sequence */
 .kl-spinner--dots .kl-spinner-shape {
   align-items: center;
   justify-content: space-between;
@@ -80,7 +80,7 @@
     scale: 1;
   }
 }
-/* menos movimento: continua indicando atividade, só mais devagar */
+/* reduced motion: still signals activity, just slower */
 @media (prefers-reduced-motion: reduce) {
   .kl-spinner-shape,
   .kl-spinner-shape > span {

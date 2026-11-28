@@ -2,7 +2,7 @@ import { Button, Toast } from '../../../../src';
 
 export default function Exemplo() {
   return (
-    // o cartão do toast direto na página, como aviso fixo
+    // the toast card directly on the page, as a fixed notice
     <Toast
       severity="info"
       variant="header"

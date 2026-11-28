@@ -6,12 +6,12 @@ import './Button.css';
 
 export type ButtonSeverity = 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'accent' | 'dark';
 /**
- * `solid` · `outline` · `text` · `soft` = fundo claro da cor · `gradient`
- * · `ghost` = contorno discreto que se preenche no hover.
+ * `solid` · `outline` · `text` · `soft` = light tint of the color · `gradient`
+ * · `ghost` = subtle outline that fills on hover.
  */
 export type ButtonAppearance = 'solid' | 'outline' | 'text' | 'soft' | 'gradient' | 'ghost';
 
-/** Padrões que um grupo (`ButtonGroup`) repassa aos botões de dentro. */
+/** Defaults a group (`ButtonGroup`) passes down to the buttons inside. */
 export interface ButtonDefaults {
   severity?: ButtonSeverity;
   appearance?: ButtonAppearance;
@@ -26,20 +26,20 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   iconPosition?: 'left' | 'right';
   severity?: ButtonSeverity;
   appearance?: ButtonAppearance;
-  /** Mostra spinner e recusa o clique (o botão segue focável). */
+  /** Shows a spinner and refuses the click (the button stays focusable). */
   loading?: boolean;
-  /** Ocupa 100% da largura. */
+  /** Takes 100% of the width. */
   block?: boolean;
-  /** `pill` (padrão) · `rectangle` = cantos levemente arredondados. */
+  /** `pill` (default) · `rectangle` = slightly rounded corners. */
   format?: 'pill' | 'rectangle';
   size?: 'small' | 'medium' | 'large';
-  /** Sombra fixa, ou `raised` (sombra da cor que sobe no hover). */
+  /** Fixed shadow, or `raised` (colored shadow that rises on hover). */
   shadow?: 'small' | 'medium' | 'large' | 'raised';
-  /** Ícone num segmento mais escuro, colado à borda ("botão com rótulo"). */
+  /** Icon in a darker segment, attached to the edge ("labeled button"). */
   highlightedIcon?: boolean;
-  /** Botão de alternância: liga/desliga (vira `aria-pressed`). */
+  /** Toggle button: on/off (becomes `aria-pressed`). */
   pressed?: boolean;
-  /** Balão de dica — use em botões só com ícone. */
+  /** Tooltip bubble — use it on icon-only buttons. */
   tooltip?: string;
   children?: ReactNode;
 }

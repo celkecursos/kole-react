@@ -14,7 +14,7 @@ const CLIENTES: Cliente[] = [
   { id: 4, nome: 'Supermercado Central', cidade: 'Cascavel' },
 ];
 
-// no app, aqui vai a chamada à API: fetch(`/api/clientes?busca=${termo}`)
+// in the app, the API call goes here: fetch(`/api/clientes?busca=${termo}`)
 const buscarClientes = (termo: string) =>
   new Promise<Cliente[]>((ok) =>
     setTimeout(() => ok(CLIENTES.filter((c) => c.nome.toLowerCase().includes(termo.toLowerCase()))), 400),

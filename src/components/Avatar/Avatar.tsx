@@ -4,12 +4,12 @@ import './Avatar.css';
 
 export interface AvatarProps {
   photo?: string;
-  /** Nome completo — gera as iniciais quando não há foto. */
+  /** Full name — generates the initials when there's no photo. */
   name?: string;
   initials?: string;
   tone?: 'light' | 'dark';
   format?: 'circle' | 'square';
-  /** Tamanho CSS (ex.: `2rem`). */
+  /** CSS size (e.g. `2rem`). */
   size?: string;
   className?: string;
 }

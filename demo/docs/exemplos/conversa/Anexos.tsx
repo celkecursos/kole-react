@@ -11,7 +11,7 @@ export default function Exemplo() {
     { id: 'b', name: 'planilha-de-fretes.xlsx', size: 96_000, progress: 60 },
     { id: 'c', name: 'video-da-reuniao.mp4', error: 'Maior que 20 MB' },
   ]);
-  // arrastar para o campo ou colar (Ctrl+V) também chama aoAdicionarArquivos
+  // dragging onto the field or pasting (Ctrl+V) also calls onFilesAdd
   const adicionar = (arquivos: File[]) => setAnexos((l) => [...l, ...arquivos.map((f) => ({ id: ++id, name: f.name, size: f.size, type: f.type }))]);
 
   return (

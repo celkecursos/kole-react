@@ -11,30 +11,30 @@ import './SearchField.css';
 import { useMessages } from '../../i18n/context';
 
 export interface SearchFieldProps<T> extends FieldBaseProps {
-  /** A busca do módulo: termo → registros. */
+  /** The module's search: term → records. */
   search: (termo: string) => Promise<T[]>;
-  /** Texto do registro (no campo e em cada linha do painel). */
+  /** Record text (in the field and on each row of the panel). */
   toLabel: (item: T) => string;
-  /** Linha secundária opcional no painel (ex.: CPF, lotação). */
+  /** Optional secondary line in the panel (e.g. CPF, department). */
   toDetail?: (item: T) => string | undefined;
-  /** Chave de cada resultado (padrão: `item.id` ou o rótulo). */
+  /** Key of each result (default: `item.id` or the label). */
   getKey?: (item: T) => Key;
-  /** O REGISTRO escolhido — texto digitado sem escolha não é valor. */
+  /** The chosen RECORD — typed text without a choice is not a value. */
   value?: T | null;
   onChange?: (valor: T | null) => void;
-  /** Mínimo de caracteres para buscar (padrão: 1). */
+  /** Minimum number of characters to search (default: 1). */
   min?: number;
   delay?: number;
   placeholder?: string;
   disabled?: boolean;
   id?: string;
-  /** Mensagem quando a busca não acha nada. */
+  /** Message when the search finds nothing. */
   emptyText?: string;
 }
 
 /**
- * Autocompletar com busca no servidor: o jeito canônico de buscar e vincular
- * uma entidade (pessoa, servidor, fornecedor…) grande demais para carregar inteira.
+ * Autocomplete with server-side search: the canonical way to search and link
+ * an entity (person, employee, supplier…) too large to load whole.
  */
 export function SearchField<T>({
   label: rotulo,
@@ -147,7 +147,7 @@ export function SearchField<T>({
           onChange={(e) => {
             setEditando(true);
             setTermo(e.target.value);
-            // texto digitado não casa mais com o registro escolhido
+            // the typed text no longer matches the chosen record
             if (valor) aoMudar?.(null);
           }}
           onKeyDown={aoTeclar}

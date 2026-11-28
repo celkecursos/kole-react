@@ -32,50 +32,50 @@ import './Calendar.css';
 import { useLanguage, useMessages } from '../../i18n/context';
 import { interpolate, pluralize } from '../../i18n/languages';
 
-/** `primary`, `success`, `warning`, `danger`, `info`, `featured` ou uma série dos gráficos (`chart-1` a `chart-6`). */
+/** `primary`, `success`, `warning`, `danger`, `info`, `featured` or a chart series (`chart-1` to `chart-6`). */
 export type EventColor = 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'accent' | 'chart-1' | 'chart-2' | 'chart-3' | 'chart-4' | 'chart-5' | 'chart-6';
 
 export interface CalendarEvent {
   id: string | number;
   title: string;
   start: Date;
-  /** Sem `end`, o evento ocupa só o horário (ou o dia) de início. */
+  /** Without `end`, the event takes only the start time (or day). */
   end?: Date;
-  /** Evento sem horário (aparece primeiro no dia, sem hora). */
+  /** Event with no time (shows first on the day, without a time). */
   allDay?: boolean;
-  /** Padrão: `primary`. */
+  /** Default: `primary`. */
   color?: EventColor;
-  /** Texto miúdo na visão lista (ex.: "Entrega", "Reunião"). */
+  /** Small text in the list view (e.g. "Entrega", "Reunião"). */
   category?: string;
-  /** Mostra o ícone de repetição (o `expandRecurrence` já marca). */
+  /** Shows the repeat icon (`expandRecurrence` already sets it). */
   recurrence?: boolean;
-  /** Id do evento base de uma série (o `expandRecurrence` preenche): o app sabe qual série mudar. */
+  /** Id of a series' base event (`expandRecurrence` fills it in): the app knows which series to change. */
   series?: string | number;
-  /** Com `onEventChange`, este evento não pode ser arrastado nem esticado. */
+  /** With `onEventChange`, this event can't be dragged or stretched. */
   fixed?: boolean;
 }
 
-/** Evento provisório, desenhado tracejado (ex.: o do formulário de novo evento aberto). */
+/** Provisional event, drawn dashed (e.g. the one from the open new-event form). */
 export interface CalendarDraft {
   start: Date;
   end?: Date;
-  /** Padrão: "(sem título)". */
+  /** Default: "(sem título)". */
   title?: string;
   color?: EventColor;
   allDay?: boolean;
 }
 
-/** Intervalo escolhido na faixa de horários (fim exclusivo). */
+/** Range picked in the time grid (end exclusive). */
 export interface TimeRange {
   start: Date;
   end: Date;
 }
 
-/** Novo horário de um evento arrastado ou esticado. */
+/** New time of a dragged or resized event. */
 export interface EventChange {
   start: Date;
   end?: Date;
-  /** `move`: mudou de dia ou de horário, com a mesma duração; `resize`: mudou só o fim. */
+  /** `move`: changed day or time, with the same duration; `resize`: only the end changed. */
   type: 'move' | 'resize';
 }
 
@@ -83,67 +83,67 @@ export type CalendarView = 'month' | 'week' | 'day' | 'list';
 
 export interface CalendarPeriod {
   start: Date;
-  /** Exclusivo: o primeiro dia depois do período. */
+  /** Exclusive: the first day after the period. */
   end: Date;
   view: CalendarView;
 }
 
 export interface CalendarProps {
   events: CalendarEvent[];
-  /** Mês mostrado no começo. Padrão: hoje. */
+  /** Month shown at the start. Default: today. */
   defaultDate?: Date;
-  /** Padrão: `month`. */
+  /** Default: `month`. */
   defaultView?: CalendarView;
-  /** Visões oferecidas na barra. Padrão: mês, semana, dia e lista. */
+  /** Views offered on the bar. Default: month, week, day and list. */
   views?: CalendarView[];
-  /** Primeiro dia da semana: `0` = domingo (padrão), `1` = segunda. */
+  /** First day of the week: `0` = Sunday (default), `1` = Monday. */
   weekStart?: 0 | 1;
-  /** Eventos por dia na visão mês antes do "+N mais". Padrão: `3`. */
+  /** Events per day in the month view before "+N more". Default: `3`. */
   maxPerDay?: number;
-  /** O período visível mudou: o app busca os eventos dele. Chamado também ao montar. */
+  /** The visible period changed: the app fetches its events. Also called on mount. */
   onPeriodChange?: (periodo: CalendarPeriod) => void;
   onDayClick?: (dia: Date) => void;
   onEventClick?: (evento: CalendarEvent) => void;
   loading?: boolean;
-  /** Visão lista sem eventos no mês. */
+  /** List view with no events in the month. */
   emptyText?: string;
-  /** Nome do calendário para leitor de tela. */
+  /** Calendar name for screen readers. */
   label?: string;
-  /** "Hoje" do calendário (para testes). Padrão: a data atual. */
+  /** The calendar's "today" (for tests). Default: the current date. */
   today?: Date;
-  /** Semana e dia: primeira e última hora da faixa de horários. Padrão: 7 e 21. */
+  /** Week and day: first and last hour of the time range. Default: 7 and 21. */
   startTime?: number;
   endTime?: number;
-  /** Semana e dia: clique num horário vazio, arredondado para a meia hora (ex.: criar evento ali). */
+  /** Week and day: click on an empty slot, rounded to the half hour (e.g. create an event there). */
   onTimeClick?: (dataHora: Date) => void;
-  /** Hora da linha do "agora" (para testes). Padrão: a hora atual, atualizada a cada minuto. */
+  /** Time of the "now" line (for tests). Default: the current time, updated every minute. */
   now?: Date;
   /**
-   * Liga o arrastar: o evento vai para outro dia (mês) ou horário (semana e dia, de 15 em 15
-   * minutos), e a borda de baixo do bloco estica a duração. No toque, segure o evento antes de
-   * arrastar. Pelo teclado: Alt+setas movem e Alt+Shift+↑↓ esticam. O app grava a mudança e
-   * devolve o evento novo em `events`; até lá o calendário mostra o evento onde estava.
+   * Turns on dragging: the event moves to another day (month) or time (week and day, in 15-minute steps), and
+   * the block's bottom edge stretches the duration. On touch, hold the event before dragging. On the
+   * keyboard: Alt+arrows move and Alt+Shift+↑↓ stretch. The app saves the change and returns the new event in
+   * `events`; until then the calendar shows the event where it was.
    */
   onEventChange?: (evento: CalendarEvent, mudanca: EventChange) => void;
   /**
-   * Semana e dia: arrastar sobre horários vazios escolhe um intervalo (de 15 em 15 minutos), e um
-   * clique escolhe a meia hora. Pelo teclado, Shift+↑↓ no cursor aumentam o intervalo e Enter
-   * confirma. Com ele, clique e Enter na faixa de horários chamam este, e não o `onTimeClick`.
+   * Week and day: dragging over empty slots picks a range (in 15-minute steps), and a click picks the half
+   * hour. On the keyboard, Shift+↑↓ on the cursor widen the range and Enter confirms. With it, click and
+   * Enter on the time range call this, not `onTimeClick`.
    */
   onTimeSelect?: (intervalo: TimeRange) => void;
-  /** Evento provisório, tracejado, em qualquer visão (ex.: enquanto o formulário de novo evento está aberto). */
+  /** Provisional, dashed event, in any view (e.g. while the new event form is open). */
   draft?: CalendarDraft | null;
-  /** Dia mostrado. Mudar a prop leva o calendário até ele (ex.: o dia escolhido num `MiniCalendar`). */
+  /** Day shown. Changing the prop takes the calendar to it (e.g. the day picked in a `MiniCalendar`). */
   date?: Date;
   className?: string;
 }
 
-/** Eventos de cada dia (um evento de vários dias aparece em todos), dia inteiro primeiro, depois pela hora. */
+/** Events of each day (a multi-day event shows in all of them), all-day first, then by time. */
 function porDia(eventos: CalendarEvent[]): Map<string, CalendarEvent[]> {
   const mapa = new Map<string, CalendarEvent[]>();
   for (const e of eventos) {
     const ultimo = meiaNoite(e.end && e.end > e.start ? e.end : e.start);
-    // fim à meia-noite exata não conta o dia seguinte
+    // an end at exactly midnight doesn't count the next day
     const fimReal = e.end && e.end.getHours() === 0 && e.end.getMinutes() === 0 && !mesmoDia(e.end, e.start) ? somaDias(ultimo, -1) : ultimo;
     for (let d = meiaNoite(e.start); d <= fimReal; d = somaDias(d, 1)) {
       const k = chave(d);
@@ -165,19 +165,19 @@ const MIN_DIA = 24 * 60;
 const PASSO_MIN = 15;
 const arredonda = (min: number) => Math.round(min / PASSO_MIN) * PASSO_MIN;
 
-/** Arrasto em andamento: o evento e onde ele ficaria se soltasse agora. */
+/** Drag in progress: the event and where it would land if dropped now. */
 interface Arrasto {
   ev: CalendarEvent;
   new: EventChange;
 }
 type ModoArrasto = 'day' | 'time' | 'resize';
-/** Começa o arrasto de um evento (o `day` é a célula ou coluna onde ele foi pego). */
+/** Starts dragging an event (`day` is the cell or column where it was grabbed). */
 type IniciarArrasto = (e: PointerEventReact<HTMLElement>, ev: CalendarEvent, modo: ModoArrasto, dia: Date) => void;
 
 const ATALHOS_MES = 'Alt+ArrowLeft Alt+ArrowRight Alt+ArrowUp Alt+ArrowDown';
 const ATALHOS_HORA = 'Alt+ArrowLeft Alt+ArrowRight Alt+ArrowUp Alt+ArrowDown Alt+Shift+ArrowUp Alt+Shift+ArrowDown';
 
-/** Elementos debaixo do ponteiro (inclusive o que está sendo arrastado e os de baixo dele). */
+/** Elements under the pointer (including the one being dragged and those below it). */
 function sobPonteiro<T>(x: number, y: number, ler: (el: HTMLElement) => T | undefined): T | undefined {
   for (const el of document.elementsFromPoint(x, y)) {
     const v = el instanceof HTMLElement ? ler(el) : undefined;
@@ -188,7 +188,7 @@ function sobPonteiro<T>(x: number, y: number, ler: (el: HTMLElement) => T | unde
 
 interface EventoPosicionado {
   ev: CalendarEvent;
-  /** Minutos desde a meia-noite do dia, já recortados ao dia. */
+  /** Minutes since the day's midnight, already clipped to the day. */
   ini: number;
   end: number;
   col: number;
@@ -196,8 +196,8 @@ interface EventoPosicionado {
 }
 
 /**
- * Eventos com horário de um dia, prontos para a faixa de horários: os que se
- * sobrepõem ficam lado a lado, cada grupo dividindo a largura em colunas.
+ * Timed events of one day, ready for the time grid: overlapping ones sit
+ * side by side, each group splitting the width into columns.
  */
 function posicionar(lista: CalendarEvent[], dia: Date): EventoPosicionado[] {
   const base = meiaNoite(dia).getTime();
@@ -229,7 +229,7 @@ function posicionar(lista: CalendarEvent[], dia: Date): EventoPosicionado[] {
   return itens;
 }
 
-/** Calendário de eventos com visão mês, semana, dia e lista, em pt-BR. Os eventos vêm do app; o componente só mostra e avisa os cliques. */
+/** Event calendar with month, week, day and list views. Events come from the app; the component only shows them and reports clicks. */
 export function Calendar({
   events: eventos,
   defaultDate: dataInicial,
@@ -273,7 +273,7 @@ export function Calendar({
   const [diaAberto, setDiaAberto] = useState<Date | null>(null);
   const grade = useRef<HTMLDivElement>(null);
   const raiz = useRef<HTMLElement>(null);
-  // o foco só segue o dia escolhido quando a mudança veio do teclado (clicar não rouba o foco)
+  // focus only follows the chosen day when the change came from the keyboard (clicking doesn't steal focus)
   const peloTeclado = useRef(false);
 
   const dias = useMemo(() => gradeDoMes(ref, inicioSemana), [ref, inicioSemana]);
@@ -288,7 +288,7 @@ export function Calendar({
     return { start: new Date(ref.getFullYear(), ref.getMonth(), 1), end: new Date(ref.getFullYear(), ref.getMonth() + 1, 1), view: visao };
   }, [dias, ref, visao, inicioSemana]);
 
-  // a prop `date` leva o calendário até o dia (só quando muda)
+  // the `date` prop takes the calendar to that day (only when it changes)
   const dataMs = data ? meiaNoite(data).getTime() : null;
   useEffect(() => {
     if (dataMs == null) return;
@@ -308,7 +308,7 @@ export function Calendar({
     grade.current?.querySelector<HTMLElement>(`[data-day="${chave(foco)}"]`)?.focus();
   }, [foco, ref]);
 
-  /** Anterior/próximo: um mês, uma semana ou um dia, conforme a visão. */
+  /** Previous/next: a month, a week or a day, depending on the view. */
   const irMes = (n: number) => {
     const novo =
       visao === 'week' ? somaDias(ref, 7 * n) : visao === 'day' ? somaDias(ref, n) : new Date(ref.getFullYear(), ref.getMonth() + n, 1);
@@ -336,12 +336,12 @@ export function Calendar({
     if (alvo.getMonth() !== ref.getMonth() || alvo.getFullYear() !== ref.getFullYear()) setRef(new Date(alvo.getFullYear(), alvo.getMonth(), 1));
   };
 
-  /* ---- arrastar e esticar ---- */
+  /* ---- drag and resize ---- */
   const [arrasto, setArrasto] = useState<Arrasto | null>(null);
   const [anuncio, setAnuncio] = useState('');
-  // depois de soltar, o clique que o navegador dispara não abre o evento
+  // after dropping, the click the browser fires doesn't open the event
   const suprimirClique = useRef(false);
-  // depois de mover pelo teclado, o foco volta ao evento quando o app devolver a lista nova
+  // after moving with the keyboard, focus returns to the event when the app hands back the new list
   const focarEvento = useRef<CalendarEvent['id'] | null>(null);
   const alterar = useRef(aoAlterarEvento);
   alterar.current = aoAlterarEvento;
@@ -374,7 +374,7 @@ export function Calendar({
     const toque = e.pointerType !== 'mouse';
     const x0 = e.clientX;
     const y0 = e.clientY;
-    /** Coluna da faixa de horários debaixo do ponteiro: o dia e o minuto (do dia) na altura dele. */
+    /** Time-grid column under the pointer: the day and the minute (of the day) at its height. */
     const minutoEm = (x: number, y: number) =>
       sobPonteiro(x, y, (el) => {
         const col = el.dataset.col;
@@ -406,7 +406,7 @@ export function Calendar({
         const min = arredonda(p.min - pegou.min);
         return { type: 'move', start: somaDiasHora(ev.start, n, min), end: ev.end && somaDiasHora(ev.end, n, min) };
       }
-      // esticar: o fim segue o ponteiro na própria coluna, com 15 minutos no mínimo
+      // resize: the end follows the pointer in its own column, 15 minutes minimum
       const fim = new Date(dia.getFullYear(), dia.getMonth(), dia.getDate(), 0, arredonda(p.min));
       const minimo = new Date(ev.start.getTime() + PASSO_MIN * 60000);
       return { type: 'resize', start: ev.start, end: fim < minimo ? minimo : fim };
@@ -420,7 +420,7 @@ export function Calendar({
       if (p.pointerId !== e.pointerId) return;
       const longe = Math.hypot(p.clientX - x0, p.clientY - y0);
       if (!ativo) {
-        // toque: segurar antes de arrastar; mexer antes disso é rolar a página
+        // touch: hold before dragging; moving before that scrolls the page
         if (toque) {
           if (longe > 8) encerrar();
           return;
@@ -449,7 +449,7 @@ export function Calendar({
         encerrar();
       }
     };
-    // durante o arrasto pelo toque, a página não rola; e segurar não abre o menu do navegador
+    // while dragging by touch, the page doesn't scroll; and holding doesn't open the browser menu
     const travarRolagem = (t: TouchEvent) => ativo && t.cancelable && t.preventDefault();
     const semMenu = (m: Event) => m.preventDefault();
     const encerrar = () => {
@@ -472,7 +472,7 @@ export function Calendar({
     window.addEventListener('contextmenu', semMenu, true);
   };
 
-  /** Alt+setas no evento: ←→ um dia; ↑↓ uma semana (mês) ou 15 minutos (semana e dia); Alt+Shift+↑↓ estica. */
+  /** Alt+arrows on the event: ←→ one day; ↑↓ one week (month) or 15 minutes (week and day); Alt+Shift+↑↓ resizes. */
   const teclarEvento = (e: KeyboardEvent<HTMLElement>, ev: CalendarEvent, naGradeHoras: boolean) => {
     e.stopPropagation();
     if (!e.altKey || !podeMover(ev) || !e.key.startsWith('Arrow')) return;
@@ -494,7 +494,7 @@ export function Calendar({
     }
     e.preventDefault();
     focarEvento.current = ev.id;
-    // o evento que sai do período visível leva o calendário junto
+    // an event leaving the visible period takes the calendar along
     if (visao === 'month') {
       if (m.start.getMonth() !== ref.getMonth() || m.start.getFullYear() !== ref.getFullYear()) setRef(new Date(m.start.getFullYear(), m.start.getMonth(), 1));
     } else if (m.start < periodo.start || m.start >= periodo.end) setRef(meiaNoite(m.start));
@@ -518,7 +518,7 @@ export function Calendar({
     </span>
   );
 
-  // onde o evento arrastado ficaria: as células do mês que ele cobre
+  // where the dragged event would land: the month cells it covers
   const diasAlvo = useMemo(() => {
     if (!arrasto) return null;
     return new Set(porDia([{ ...arrasto.ev, start: arrasto.new.start, end: arrasto.new.end }]).keys());
@@ -530,13 +530,13 @@ export function Calendar({
     if (visao === 'week') {
       const ini = periodo.start;
       const fim = somaDias(ini, 6);
-      // mesmo mês: "8 – 14 de novembro de 2026"; senão "29 de nov – 5 de dez de 2026"
+      // same month: "8 – 14 de novembro de 2026"; otherwise "29 de nov – 5 de dez de 2026"
       if (ini.getMonth() === fim.getMonth()) return interpolate(TXT.semanaMesmoMes, { ini: ini.getDate(), fim: fim.getDate(), mes: MES.format(fim) });
       return interpolate(TXT.semanaMeses, { ini: SEMANA_TITULO.format(ini).replace('.', ''), fim: SEMANA_TITULO.format(fim).replace('.', ''), ano: fim.getFullYear() });
     }
     return primeiraMaiuscula(MES.format(ref));
   })();
-  /** Evento em linha (mês, faixa de dia inteiro e lista do "+N mais"). Com `day`, pode ser arrastado para outro dia. */
+  /** Inline event (month, all-day strip and the "+N more" list). With `day`, it can be dragged to another day. */
   const chip = (ev: CalendarEvent, completo = false, dia?: Date, naGradeHoras = false) => {
     const movel = !!dia && podeMover(ev);
     return (
@@ -569,7 +569,7 @@ export function Calendar({
     );
   };
 
-  // visão lista: dias do mês com evento, em ordem
+  // list view: days of the month with events, in order
   const diasLista = useMemo(() => {
     const ini = new Date(ref.getFullYear(), ref.getMonth(), 1);
     const fim = new Date(ref.getFullYear(), ref.getMonth() + 1, 1);
@@ -723,7 +723,7 @@ export function Calendar({
   );
 }
 
-/** Ícone de evento que se repete (com texto para leitor de tela). */
+/** Recurring-event icon (with text for screen readers). */
 function SeRepete() {
   return (
     <span className="kl-calendar-repeat" title={TXT.repete}>
@@ -748,7 +748,7 @@ interface GradeHorariosProps {
   onTimeSelect?: (intervalo: TimeRange) => void;
   draft: CalendarEvent | null;
   chipRascunho: (ev: CalendarEvent) => ReactNode;
-  /** Sair pela borda com o teclado: semana (ou dia) anterior ou seguinte. */
+  /** Leaving through the edge with the keyboard: previous or next week (or day). */
   onNavigate: (n: number) => void;
   arrasto: Arrasto | null;
   podeMover: (ev: CalendarEvent) => boolean;
@@ -756,7 +756,7 @@ interface GradeHorariosProps {
   teclarEvento: (e: KeyboardEvent<HTMLElement>, ev: CalendarEvent, naGradeHoras: boolean) => void;
 }
 
-/** Semana ou dia: faixa de dia inteiro e, embaixo, os eventos posicionados pela hora. */
+/** Week or day: all-day strip and, below it, events positioned by time. */
 function GradeHorarios({
   days: dias,
   mapa,
@@ -779,10 +779,10 @@ function GradeHorarios({
   teclarEvento,
 }: GradeHorariosProps) {
   const idiomaG = useLanguage();
-  // cursor do teclado: um horário de 30 minutos (dia da coluna + faixa)
+  // keyboard cursor: a 30-minute slot (column day + slot)
   const nFaixas = (horaFim - horaInicio) * 2;
   const indiceHoje = dias.findIndex((d) => mesmoDia(d, hoje));
-  // n: quantas faixas de 30 minutos o cursor cobre (Shift+↑↓, com `onTimeSelect`)
+  // n: how many 30-minute slots the cursor covers (Shift+↑↓, with `onTimeSelect`)
   const [cursor, setCursor] = useState(() => ({
     d: Math.max(0, indiceHoje),
     f: Math.min(nFaixas - 1, Math.max(0, (agora.getHours() - horaInicio) * 2)),
@@ -816,7 +816,7 @@ function GradeHorarios({
     else if (e.key === 'End') f = nFaixas - 1;
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       nd = dc + (e.key === 'ArrowLeft' ? -1 : 1);
-      // saiu pela borda: semana (ou dia) vizinha, com o cursor na outra ponta
+      // left through the edge: neighboring week (or day), with the cursor at the other end
       if (nd < 0 || nd >= dias.length) {
         aoNavegar(nd < 0 ? -1 : 1);
         nd = nd < 0 ? dias.length - 1 : 0;
@@ -831,7 +831,7 @@ function GradeHorarios({
     } else return;
     e.preventDefault();
     focarCursor.current = true;
-    // mover o cursor volta a meia hora; Shift+↑↓ mudam só o tamanho
+    // moving the cursor goes back to half an hour; Shift+↑↓ only change the size
     setCursor({ d: nd, f, n: e.shiftKey ? n : 1 });
   };
   const cursorTexto = (() => {
@@ -864,7 +864,7 @@ function GradeHorarios({
     else aoClicarHorario?.(naHora(dia, min));
   };
 
-  // arrastar sobre horários vazios: escolhe um intervalo (mouse e caneta; no toque, o toque escolhe a meia hora)
+  // dragging over empty slots: picks a range (mouse and pen; on touch, a tap picks the half hour)
   const [selecao, setSelecao] = useState<{ dia: Date; ini: number; end: number } | null>(null);
   const selecionou = useRef(false);
   const comecarSelecao = (e: PointerEventReact<HTMLDivElement>, dia: Date) => {
@@ -896,7 +896,7 @@ function GradeHorarios({
     const tecla = (k: globalThis.KeyboardEvent) => {
       if (k.key !== 'Escape' || !atual) return;
       k.preventDefault();
-      // cancelado: o clique que vem ao soltar também não escolhe nada
+      // cancelled: the click that comes on release doesn't pick anything either
       selecionou.current = true;
       window.setTimeout(() => (selecionou.current = false), 0);
       encerrar();
@@ -968,7 +968,7 @@ function GradeHorarios({
             >
               {itens.map((it) => {
                 const movel = podeMover(it.ev);
-                // a alça de esticar só aparece no dia em que o evento termina
+                // the resize handle only shows on the day the event ends
                 const terminaAqui = !it.ev.end || it.ev.end <= somaDias(d, 1);
                 return (
                   <button

@@ -21,7 +21,7 @@
   font-style: italic;
 }
 
-/* simples: filete colorido na lateral */
+/* simple: colored rule on the side */
 .kl-quote--simple {
   padding: 0.25rem 0 0.25rem 1rem;
   border-inline-start: 0.1875rem solid var(--ct-color);
@@ -36,7 +36,7 @@
   border-inline-start: 0;
 }
 
-/* cartão: fundo claro, ícone no canto e aspas grandes ao fundo */
+/* card: light background, corner icon and large quote marks behind */
 .kl-quote--card {
   padding: 1.25rem 1.25rem 1rem;
   border: var(--hairline) solid color-mix(in srgb, var(--ct-color) 30%, transparent);

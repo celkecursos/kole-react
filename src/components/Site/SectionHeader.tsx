@@ -4,21 +4,21 @@ import './SectionHeader.css';
 
 export interface SectionHeaderProps {
   title: string;
-  /** Texto curto acima do título, em maiúsculas e laranja (ex.: "Novidades"). */
+  /** Short text above the title, uppercase and orange (e.g. "Novidades"). */
   eyebrow?: string;
   description?: ReactNode;
-  /** À direita (ex.: um link "Ver todos →"). */
+  /** On the right (e.g. a "Ver todos →" link). */
   action?: ReactNode;
-  /** Nível do título. Padrão: `2`. */
+  /** Heading level. Default: `2`. */
   level?: 1 | 2 | 3;
-  /** `title` de página (maior) ou de `section` (padrão). */
+  /** Page `title` (larger) or `section` (default). */
   size?: 'page' | 'section';
-  /** `center` para seções centralizadas (FAQ, planos). */
+  /** `center` for centered sections (FAQ, plans). */
   align?: 'start' | 'center';
   className?: string;
 }
 
-/** Título de seção ou de página do site, com sobretítulo e ação. */
+/** Site section or page title, with an eyebrow and an action. */
 export function SectionHeader({ title: titulo, eyebrow: sobretitulo, description: descricao, action: acao, level: nivel = 2, size: tamanho = 'section', align: alinhamento = 'start', className }: SectionHeaderProps) {
   const Titulo = `h${nivel}` as 'h1' | 'h2' | 'h3';
   return (

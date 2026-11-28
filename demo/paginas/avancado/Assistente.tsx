@@ -26,10 +26,10 @@ import { useT, type TradutorDemo } from '../../i18n/useT';
 import { rico } from '../../i18n/rico';
 
 /*
- * Página modelo de um assistente de IA dentro do sistema. Tudo aqui é simulado, sem rede:
- * num app de verdade, a resposta vem da API (em pedaços, por streaming), o histórico é
- * salvo no banco e o Markdown da resposta é renderizado pelo app (ex.: react-markdown,
- * com o `BlocoCodigo` no lugar do `code`). Os "blocos" abaixo fazem o papel desse Markdown.
+ * Template page of an AI assistant inside the system. Everything here is simulated, with no network:
+ * in a real app, the answer comes from the API (in chunks, by streaming), the history is
+ * saved in the database and the answer's Markdown is rendered by the app (e.g. react-markdown,
+ * with `CodeBlock` in place of `code`). The "blocks" below play the role of that Markdown.
  */
 
 type BlocoResposta =
@@ -49,7 +49,7 @@ interface MsgIA {
   autor: 'user' | 'assistant';
   texto?: string;
   resposta?: Resposta;
-  /** Quantos blocos já chegaram (a resposta aparece aos poucos). */
+  /** How many blocks have arrived (the answer shows up little by little). */
   visiveis?: number;
   anexos?: MessageAttachment[];
   ferramentas?: string[];
@@ -181,7 +181,7 @@ function responderA(texto: string, anexos: MessageAttachment[], tx: TradutorDemo
   return GENERICA;
 }
 
-/** Texto puro da resposta, para o botão de copiar. */
+/** Plain text of the answer, for the copy button. */
 function textoDe(r: Resposta, tc: TradutorDemo['tc']): string {
   const tx = (n: string): string => tc(n).replace(/<[^>]+>/g, '');
   return r.blocos
@@ -197,7 +197,7 @@ function textoDe(r: Resposta, tc: TradutorDemo['tc']): string {
     .join('\n\n');
 }
 
-/** "Markdown renderizado": no app, viria do renderizador de Markdown. */
+/** "Rendered Markdown": in the app, it would come from the Markdown renderer. */
 function ConteudoResposta({ resposta, visiveis }: { resposta: Resposta; visiveis: number }) {
   const { tc } = useT();
   return (
@@ -245,7 +245,7 @@ function ConteudoResposta({ resposta, visiveis }: { resposta: Resposta; visiveis
   );
 }
 
-/* ---------- histórico inicial ---------- */
+/* ---------- initial history ---------- */
 
 const AGORA = new Date();
 const horasAtras = (h: number) => new Date(AGORA.getTime() - h * 3600000);
@@ -290,7 +290,7 @@ const FERRAMENTAS = (t: TradutorDemo['t']): Record<string, string> => ({ docs: t
 
 let seq = 1000;
 
-/* ---------- a página ---------- */
+/* ---------- the page ---------- */
 
 export function PaginaAssistente() {
   const { t: tx, idioma, tc } = useT();
@@ -314,7 +314,7 @@ export function PaginaAssistente() {
   const mudarMsg = (idConv: string, idMsg: number, m: Partial<MsgIA>) =>
     setConversas((l) => l.map((c) => (c.id === idConv ? { ...c, mensagens: c.mensagens.map((x) => (x.id === idMsg ? { ...x, ...m } : x)) } : c)));
 
-  /** A resposta "chega" um bloco por vez, como num streaming. */
+  /** The answer "arrives" one block at a time, as in streaming. */
   const transmitir = (idConv: string, idMsg: number, resposta: Resposta) => {
     setGerando(true);
     depois(800, () => {
@@ -341,7 +341,7 @@ export function PaginaAssistente() {
       { id: idR, autor: 'assistant', estado: 'generating', hora: agora, visiveis: 0 },
     ];
     if (!idConv) {
-      // conversa nova: o título vem da primeira pergunta (o app pode pedir um título à IA)
+      // new conversation: the title comes from the first question (the app can ask the AI for a title)
       idConv = `c${++seq}`;
       const titulo = t ? (t.length > 42 ? `${t.slice(0, 40)}…` : t) : (anexosProntos[0]?.name ?? tc('Nova conversa'));
       setConversas((l) => [{ id: idConv!, titulo, date: agora, mensagens: novas }, ...l]);
@@ -376,7 +376,7 @@ export function PaginaAssistente() {
     if (nova) toast.success(t('paginas.assistente.textos.obrigadoPeloRetorno'), nova === 'boa' ? t('paginas.assistente.textos.issoAjudaAMelhorar') : t('paginas.assistente.textos.vamosUsarIssoPara'));
   };
 
-  // anexos: o "upload" sobe aos poucos (no app, o progresso viria do envio de verdade)
+  // attachments: the "upload" goes up little by little (in the app, the progress would come from the real upload)
   const anexar = (arquivos: File[]) => {
     const grande = 20 * 1024 * 1024;
     const novos = arquivos.map((f) => ({ id: ++seq, name: f.name, size: f.size, type: f.type, progress: 0, error: f.size > grande ? t('paginas.assistente.textos.maiorQue20Mb') : undefined }));

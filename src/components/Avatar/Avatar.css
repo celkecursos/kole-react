@@ -43,7 +43,7 @@
   color: var(--ink-on-solid);
 }
 
-/* ---- GrupoAvatares: sobrepostos, com "+N" ---- */
+/* ---- AvatarGroup: overlapping, with "+N" ---- */
 .kl-avatar-group {
   display: inline-flex;
   align-items: center;
@@ -55,7 +55,7 @@
 .kl-avatar-group > .kl-avatar + .kl-avatar {
   margin-left: calc(var(--av-size, 2rem) * -0.2);
 }
-/* iniciais menores: o vizinho cobre a borda direita de cada avatar */
+/* smaller initials: the neighbor covers each avatar's right edge */
 .kl-avatar-group .kl-avatar-initials {
   font-size: calc(var(--av-size, 2rem) * 0.34);
   letter-spacing: 0;

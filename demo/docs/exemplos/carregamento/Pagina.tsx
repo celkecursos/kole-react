@@ -4,7 +4,7 @@ import { Button, Card, Details, Skeleton } from '../../../../src';
 export default function Exemplo() {
   const [carregando, setCarregando] = useState(true);
 
-  // no app: o fetch dos dados da página, ao abrir
+  // in the app: fetching the page data, on open
   const carregar = () => {
     setCarregando(true);
     setTimeout(() => setCarregando(false), 1500);
@@ -14,7 +14,7 @@ export default function Exemplo() {
     <div className="demo-pilha-p">
       <Card title="Pedido PED-2026-0042" aria-busy={carregando}>
         {carregando ? (
-          // silhueta com o mesmo formato do conteúdo: a página não pula quando os dados chegam
+          // a silhouette with the same shape as the content: the page doesn't jump when the data arrives
           <div className="demo-grade">
             {[0, 1, 2].map((i) => (
               <div key={i} className="demo-pilha-p">

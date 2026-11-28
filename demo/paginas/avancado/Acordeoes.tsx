@@ -8,7 +8,7 @@ const TEXTO = (t: TradutorDemo['t']) => ((
   <>{rico(t('paginas.acordeoes.textos.esteEOCorpo'))}</>
 ));
 
-/** Os 3 itens de exemplo, com o primeiro aberto. */
+/** The 3 sample items, with the first one open. */
 function Exemplo(props: Omit<AccordionProps, 'children'> & { icones?: boolean }) {
   const { t } = useT();
   const { icones, ...resto } = props;

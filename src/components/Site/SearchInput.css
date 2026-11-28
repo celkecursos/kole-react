@@ -29,7 +29,7 @@
 .kl-search-input-input::placeholder {
   color: var(--t5);
 }
-/* o "x" nativo do type=search destoa da pílula */
+/* type=search's native "x" clashes with the pill */
 .kl-search-input-input::-webkit-search-cancel-button {
   -webkit-appearance: none;
 }
@@ -54,8 +54,8 @@
   outline-offset: 0.125rem;
 }
 
-/* na faixa marinha: pílula branca grande, botão laranja (cores fixas de propósito:
-   a faixa é escura nos dois temas, então a pílula também é branca nos dois) */
+/* on the navy strip: large white pill, orange button (fixed colors on purpose:
+   the strip is dark in both themes, so the pill is white in both too) */
 .kl-search-input--accent {
   width: min(100%, 35rem);
   padding: 0.375rem 0.375rem 0.375rem 1.25rem;

@@ -12,7 +12,7 @@ export default function Exemplo() {
 
   return (
     <div className="demo-linha">
-      {/* o botão continua focável e recusa o clique repetido */}
+      {/* the button stays focusable and refuses repeated clicks */}
       <Button label={enviando ? 'Enviando…' : 'Enviar pedido'} icon="send" loading={enviando} onClick={() => simular(setEnviando)} />
       <RowAction icon="download" label="Baixar nota" severity="primary" loading={baixando} onClick={() => simular(setBaixando)} />
     </div>

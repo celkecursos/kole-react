@@ -1,4 +1,4 @@
-/** Fonte única de severidades; cada componente usa um recorte dela. */
+/** Single source of severities; each component uses a subset of it. */
 export const SEVERITIES = ['primary', 'success', 'warning', 'danger', 'info', 'neutral'] as const;
 
 export type FullSeverity = (typeof SEVERITIES)[number];
@@ -12,12 +12,12 @@ const CORES: Record<FullSeverity, string> = {
   neutral: 'var(--t3)',
 };
 
-/** Cor SÓLIDA da severidade (`var(--token)`) — para filete, tile ou marcador fora de um selo. */
+/** SOLID severity color (`var(--token)`) — for a rule, tile or marker outside a badge. */
 export function severityColor(sev: FullSeverity): string {
   return CORES[sev];
 }
 
-/** O texto é um dos nomes de severidade? */
+/** Is the text one of the severity names? */
 export function isSeverity(valor: string): valor is FullSeverity {
   return (SEVERITIES as readonly string[]).includes(valor);
 }

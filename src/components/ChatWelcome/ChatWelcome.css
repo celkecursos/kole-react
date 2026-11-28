@@ -94,7 +94,7 @@
   color: var(--t4);
 }
 
-/* pílulas: painel estreito, sugestões como respostas rápidas */
+/* pills: narrow panel, suggestions as quick replies */
 .kl-chat-welcome--pills {
   align-items: flex-start;
   gap: 0.5rem;

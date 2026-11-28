@@ -7,9 +7,9 @@ export default function Exemplo() {
   return (
     <div className="demo-linha">
       <Photo name="Ana Paula Souza" photos={retrato('#1f5fe0')} zoomable />
-      {/* várias fotos: setas para folhear */}
+      {/* several photos: arrows to page through */}
       <Photo name="Carlos Lima" photos={[retrato('#15803d'), retrato('#b45309')]} zoomable />
-      {/* sem foto: as iniciais do nome */}
+      {/* no photo: the name's initials */}
       <Photo name="Beatriz Rocha" size="sm" />
     </div>
   );

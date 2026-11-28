@@ -4,8 +4,8 @@ import { createPortal } from 'react-dom';
 const semAssinatura = () => () => {};
 
 /**
- * `true` só no navegador depois da hidratação. No servidor (SSR/Next.js) e no
- * render de hidratação fica `false`, sem render extra num app só cliente.
+ * `true` only in the browser after hydration. On the server (SSR/Next.js) and in the
+ * hydration render it's `false`, with no extra render in a client-only app.
  */
 export function useNoNavegador(): boolean {
   return useSyncExternalStore(
@@ -19,7 +19,7 @@ function Portal({ children }: { children: ReactNode }) {
   return useNoNavegador() ? createPortal(children, document.body) : null;
 }
 
-/** `createPortal(no, document.body)` que não quebra no SSR (lá não existe `document`). */
+/** `createPortal(node, document.body)` that doesn't break on SSR (there's no `document` there). */
 export function portal(no: ReactNode) {
   return <Portal>{no}</Portal>;
 }

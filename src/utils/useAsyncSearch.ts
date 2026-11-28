@@ -1,22 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 
-/** Espera padrão entre a última tecla e a busca (ms). */
+/** Default wait between the last keystroke and the search (ms). */
 export const SEARCH_DELAY_MS = 300;
 
 export interface AsyncSearchOptions<T> {
-  /** A busca é do módulo: termo → registros. */
+  /** The search belongs to the module: term → records. */
   search: (termo: string) => Promise<T[]>;
-  /** Só busca enquanto `true` (ex.: painel aberto). Ao ligar, busca na hora, sem espera. */
+  /** Only searches while `true` (e.g. panel open). When turned on, searches right away, with no delay. */
   active?: boolean;
-  /** Mínimo de caracteres; abaixo dele limpa sem chamar a API. */
+  /** Minimum number of characters; below it, clears without calling the API. */
   min?: number;
   delay?: number;
 }
 
 /**
- * Busca remota com espera de digitação e descarte de resposta velha: só a
- * requisição MAIS RECENTE escreve o resultado ("ab" que volta depois de
- * "abc" é ignorada). Erro da API vira lista vazia.
+ * Remote search with typing debounce and stale-response discarding: only the
+ * MOST RECENT request writes the result ("ab" coming back after
+ * "abc" is ignored). An API error becomes an empty list.
  */
 export function useAsyncSearch<T>({ search: buscar, active: ativo = true, min: minimo = 0, delay: atraso = SEARCH_DELAY_MS }: AsyncSearchOptions<T>) {
   const [termo, setTermo] = useState('');

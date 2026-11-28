@@ -14,7 +14,7 @@ import './financas.css';
 export { SeletorEspaco } from './comum';
 export { ehFinancas } from './rotas';
 
-/** Solução de finanças pessoal e empresarial: uma tela por rota, com o espaço escolhido no topo. */
+/** Personal and business finance solution: one screen per route, with the space chosen at the top. */
 export function PaginaFinancas({ rota, navegar }: { rota: string; navegar: (r: string) => void }) {
   let pagina;
   if (rota === ROTAS.lancamentos) pagina = <Lancamentos />;
@@ -26,7 +26,7 @@ export function PaginaFinancas({ rota, navegar }: { rota: string; navegar: (r: s
   else if (rota === ROTAS.relatorios) pagina = <Relatorios />;
   else pagina = <VisaoGeral navegar={navegar} />;
   return (
-    // o "ocultar valores" fica lembrado no navegador
+    // "hide amounts" is remembered in the browser
     <AmountsProvider storageKey="demo-financas-ocultos">
       <ProvedorEditor>{pagina}</ProvedorEditor>
     </AmountsProvider>

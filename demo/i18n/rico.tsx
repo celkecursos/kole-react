@@ -1,14 +1,14 @@
 import { createElement, type ReactNode } from 'react';
 
-// Marcação aceita num texto do dicionário (sem atributos, sem aninhar):
-// `código` (o <C> da documentação), <code>, <strong>, <b>, <em>, <i>, <small>,
-// <kbd>, <u>, <s>, <mark>, <sub>, <sup> e <br/>.
+// Markup accepted in a dictionary text (no attributes, no nesting):
+// `code` (the documentation's <C>), <code>, <strong>, <b>, <em>, <i>, <small>,
+// <kbd>, <u>, <s>, <mark>, <sub>, <sup> and <br/>.
 const MARCACAO = /`([^`]*)`|<(code|strong|b|em|i|small|kbd|u|s|mark|sub|sup)>([\s\S]*?)<\/\2>|<br\s*\/?>/g;
 
 /**
- * Texto do dicionário com marcação inline → nós React. Sem marcação, devolve a
- * própria string. `'Use o \`ProvedorUi\` uma <strong>única</strong> vez'` →
- * Use o <code class="doc-c">ProvedorUi</code> uma <strong>única</strong> vez.
+ * Dictionary text with inline markup → React nodes. Without markup, returns the
+ * string itself. `'Use o \`UiProvider\` uma <strong>única</strong> vez'` →
+ * Use o <code class="doc-c">UiProvider</code> uma <strong>única</strong> vez.
  */
 export function rico(texto: string): ReactNode {
   if (!/[`<]/.test(texto)) return texto;

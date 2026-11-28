@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 
-// Projeto `pt-BR`: as telas com texto da biblioteca, com o português salvo (o
-// padrão é o inglês, que as telas de demo.spec.ts já cobrem). Da demo, saem em
-// português o menu, a trilha, os títulos, as legendas, os cards e os dados.
+// `pt-BR` project: the screens with library text, with Portuguese saved (the
+// default is English, which demo.spec.ts screens already cover). From the demo, these come out in
+// Portuguese: the menu, breadcrumb, titles, captions, cards and data.
 
 const preparar = async (page: Page, rota: string) => {
   await page.addInitScript(() => localStorage.setItem('kl-preferences', JSON.stringify({ theme: 'light', density: 'comfortable', language: 'pt-BR' })));
@@ -23,7 +23,7 @@ test('pt-BR: paginação', async ({ page }) => {
   await preparar(page, '/docs/componentes/paginacao');
   const pag = page.locator('.kl-pagination').first();
   await pag.scrollIntoViewIfNeeded();
-  // o <select> nativo varia 1 px entre capturas (desenho do navegador, não texto da lib)
+  // the native <select> varies 1 px between captures (browser drawing, not library text)
   await expect(pag).toHaveScreenshot('paginacao.png', { mask: [pag.locator('select')] });
 });
 
@@ -39,7 +39,7 @@ test('pt-BR: topbar com o seletor de idioma aberto', async ({ page }) => {
   await expect(page).toHaveScreenshot('topbar-idioma.png', { clip: { x: 0, y: 0, width: 1440, height: 260 } });
 });
 
-// moldura traduzida da demo: menu, trilha e título (só a janela, sem rolar)
+// translated demo frame: menu, breadcrumb and title (only the window, no scrolling)
 test('pt-BR: documentação de componente', async ({ page }) => {
   await preparar(page, '/docs/componentes/botao');
   await expect(page).toHaveScreenshot('moldura-docs.png');

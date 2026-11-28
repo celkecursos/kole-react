@@ -5,14 +5,14 @@ import './CloseButton.css';
 import { useMessages } from '../../i18n/context';
 
 export interface CloseButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
-  /** `light` = para fundos escuros. */
+  /** `light` = for dark backgrounds. */
   variant?: 'default' | 'light';
   size?: 'small' | 'medium';
-  /** Nome para leitor de tela (padrão: "Fechar"). */
+  /** Name for screen readers (default: "Fechar"). */
   label?: string;
 }
 
-/** O × de fechar (avisos, diálogos, painéis), com o nome acessível. */
+/** The closing × (notices, dialogs, panels), with an accessible name. */
 export function CloseButton({ variant: variante = 'default', size: tamanho = 'medium', label: rotuloProp, className, type = 'button', ...resto }: CloseButtonProps) {
   const t = useMessages();
   const rotulo = rotuloProp ?? t.comum.fechar;

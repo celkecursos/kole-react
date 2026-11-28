@@ -12,7 +12,7 @@ export default function Exemplo() {
       <Tooltip text="Dica embaixo" position="bottom" color="primary">
         <Button label="Embaixo" appearance="outline" />
       </Tooltip>
-      {/* no Botao, a prop dica faz o mesmo; o nome acessível continua no aria-label */}
+      {/* on Button, the tooltip prop does the same; the accessible name stays in aria-label */}
       <Button icon="printer" aria-label="Imprimir" tooltip="Imprimir" appearance="soft" />
     </div>
   );

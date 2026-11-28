@@ -164,7 +164,7 @@
   margin: 0 .125rem;
 }
 
-/* opção navegável por teclado (menu e conteúdo do app com data-search-option) */
+/* keyboard-navigable option (menu and app content with data-search-option) */
 .kl-cmd-palette-item.is-ativa,
 .kl-search [data-search-option].is-ativa {
   background: var(--surf-raised-2);

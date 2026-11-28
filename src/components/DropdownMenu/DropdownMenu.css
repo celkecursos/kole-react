@@ -14,13 +14,13 @@
 .kl-dropdown .kl-btn.is-aberto .kl-dropdown-arrow {
   opacity: 1;
 }
-/* seta do botão dividido: mais estreita que um botão de ícone comum */
+/* split-button arrow: narrower than a regular icon button */
 .kl-dropdown .kl-btn.kl-dropdown-divider {
   width: auto;
   padding-inline: 0.5rem;
 }
 
-/* ---- painel ---- */
+/* ---- panel ---- */
 .kl-dropdown-panel {
   --mn-background: var(--primary);
   --mn-tint: var(--on-primary);
@@ -144,7 +144,7 @@
   border-top: var(--hairline) solid var(--border);
 }
 
-/* ---- painel colorido: item em foco e ativo na cor escolhida ---- */
+/* ---- colored panel: focused and active item in the chosen color ---- */
 .kl-dropdown-panel--colored .kl-dropdown-item:is(:hover, :focus-visible, .is-ativo):not([aria-disabled='true']) {
   background: var(--mn-background);
   color: var(--mn-tint);
@@ -185,7 +185,7 @@
   --mn-halo: var(--info-bg);
   --mn-color: var(--info-fg);
 }
-/* laranja da marca: texto marinho no sólido (branco daria 2,3:1) */
+/* brand orange: navy text on solid (white would give 2.3:1) */
 .kl-dropdown-panel--accent {
   --mn-background: var(--brand);
   --mn-tint: var(--navy);
@@ -193,7 +193,7 @@
   --mn-color: var(--accent-fg);
 }
 
-/* ---- painel escuro ---- */
+/* ---- dark panel ---- */
 .kl-dropdown-panel--dark {
   --mn-halo: rgb(255 255 255 / 0.12);
   --mn-color: #ffffff;

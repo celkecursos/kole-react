@@ -8,7 +8,7 @@
 .kl-tasks--empty {
   padding: 2rem 1rem;
 }
-/* uma coluna só, linhas coladas: sem o vão e o tracejado do quadro */
+/* a single column, rows joined: without the board's gap and dashes */
 .kl-tasks .kl-board {
   display: block;
 }
@@ -47,7 +47,7 @@
 .kl-task--skeleton + .kl-task--skeleton {
   border-top: var(--hairline) solid var(--border);
 }
-/* na cópia que segue o ponteiro: borda e cantos de card */
+/* on the copy that follows the pointer: card border and corners */
 .kl-board-ghost > .kl-task {
   border: var(--hairline) solid var(--border);
   border-radius: var(--r-card);
@@ -112,7 +112,7 @@
   text-decoration: inherit;
   cursor: pointer;
 }
-/* a linha inteira abre o detalhe; o círculo e a alça ficam acima */
+/* the whole row opens the detail; the circle and the handle sit above it */
 .kl-task-open::after {
   content: '';
   position: absolute;
@@ -152,7 +152,7 @@
   gap: 0.5rem;
 }
 
-/* tela estreita: prazo, prioridade e pessoas descem para baixo do título */
+/* narrow screen: due date, priority and people move below the title */
 @media (max-width: 40rem) {
   .kl-task {
     flex-wrap: wrap;

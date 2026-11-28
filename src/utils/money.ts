@@ -1,32 +1,32 @@
 /**
- * Dinheiro e porcentagem. Os formatadores ficam em cache por idioma e
- * combinação de opções: criar um `Intl.NumberFormat` a cada célula pesa.
- * O idioma muda só a formatação (`R$ 1.234,50` · `R$1,234.50`); a moeda vem
- * de `currency` (BRL por padrão).
+ * Money and percentage. Formatters are cached per language and
+ * combination of options: creating an `Intl.NumberFormat` per cell is costly.
+ * The language only changes the formatting (`R$ 1.234,50` · `R$1,234.50`); the currency comes
+ * from `currency` (BRL by default).
  */
 import { numberFormat, activeLanguage, type Language } from '../i18n/languages';
 
 export interface CurrencyOptions {
-  /** Código ISO 4217. Padrão `BRL`. */
+  /** ISO 4217 code. Default `BRL`. */
   currency?: string;
-  /** `+ R$ 10,00` nos positivos (os negativos sempre levam `−`). */
+  /** `+ R$ 10,00` for positives (negatives always get `−`). */
   sign?: boolean;
-  /** `R$ 12,4 mil` · `R$ 1,2 mi` (deixe o valor cheio no `title`). */
+  /** `R$ 12,4 mil` · `R$ 1,2 mi` (keep the full value in `title`). */
   compact?: boolean;
-  /** Padrão `true`. `false` arredonda para reais inteiros. */
+  /** Default `true`. `false` rounds to whole reais. */
   cents?: boolean;
-  /** Sem o símbolo: `1.234,56`. */
+  /** Without the symbol: `1.234,56`. */
   noSymbol?: boolean;
-  /** Idioma da formatação. Padrão: o idioma ativo do app, `en` fora do provedor. */
+  /** Formatting language. Default: the app's active language, `en` outside the provider. */
   language?: Language;
 }
 
-/** O sinal de menos tipográfico (U+2212): mais legível que o hífen em colunas de valores. */
+/** The typographic minus sign (U+2212): more readable than the hyphen in value columns. */
 export const MINUS_SIGN = '−';
 
 /**
- * `1234.5` → `R$ 1.234,50` · `-80` → `−R$ 80,00` · com `sign`: `+R$ 10,00`.
- * O espaço depois de `R$` é inseparável (não quebra a linha no meio do valor).
+ * `1234.5` → `R$ 1.234,50` · `-80` → `−R$ 80,00` · with `sign`: `+R$ 10,00`.
+ * The space after `R$` is non-breaking (the line doesn't break in the middle of the value).
  */
 export function formatCurrency(valor: number, opcoes: CurrencyOptions = {}): string {
   const { currency: moeda = 'BRL', sign: sinal, compact: compacto, cents: centavos = true, noSymbol: semSimbolo, language: idioma = activeLanguage() } = opcoes;
@@ -37,7 +37,7 @@ export function formatCurrency(valor: number, opcoes: CurrencyOptions = {}): str
   });
   const v = Object.is(valor, -0) ? 0 : valor;
   const texto = f.format(Math.abs(v));
-  // `−0,00` não existe: o que arredonda para zero sai sem sinal
+  // `−0,00` doesn't exist: whatever rounds to zero comes out without a sign
   const zero = Number(f.format(Math.abs(v)).replace(/[^\d]/g, '')) === 0;
   if (v < 0 && !zero) return `${MINUS_SIGN}${texto}`;
   if (sinal && v > 0 && !zero) return `+${texto}`;
@@ -45,17 +45,17 @@ export function formatCurrency(valor: number, opcoes: CurrencyOptions = {}): str
 }
 
 export interface PercentOptions {
-  /** Casas decimais. Padrão `1`. */
+  /** Decimal places. Default `1`. */
   decimals?: number;
-  /** `+12,5%` nos positivos. */
+  /** `+12,5%` for positives. */
   sign?: boolean;
-  /** `value` já está em fração (`0.125` = 12,5%). Padrão: em pontos (`12.5`). */
+  /** `value` is already a fraction (`0.125` = 12,5%). Default: in points (`12.5`). */
   fraction?: boolean;
-  /** Idioma da formatação. Padrão: o idioma ativo do app, `en` fora do provedor. */
+  /** Formatting language. Default: the app's active language, `en` outside the provider. */
   language?: Language;
 }
 
-/** `12.5` → `12,5%` · `-3` → `−3,0%` · com `fraction`: `0.125` → `12,5%`. */
+/** `12.5` → `12,5%` · `-3` → `−3,0%` · with `fraction`: `0.125` → `12,5%`. */
 export function formatPercent(valor: number, opcoes: PercentOptions = {}): string {
   const { decimals: casas = 1, sign: sinal, fraction: fracao, language: idioma = activeLanguage() } = opcoes;
   const f = numberFormat(idioma, { minimumFractionDigits: casas, maximumFractionDigits: casas });
@@ -67,15 +67,15 @@ export function formatPercent(valor: number, opcoes: PercentOptions = {}): strin
   return texto;
 }
 
-/** Variação de `anterior` para `atual`, em pontos (`10 → 12` = `20`). `null` quando `anterior` é zero. */
+/** Change from `anterior` to `atual`, in points (`10 → 12` = `20`). `null` when `anterior` is zero. */
 export function percentChange(atual: number, anterior: number): number | null {
   if (!anterior) return null;
   return ((atual - anterior) / Math.abs(anterior)) * 100;
 }
 
 /**
- * Divide `total` em `n` parcelas com centavos exatos: a diferença do
- * arredondamento vai para a primeira (`100 / 3` → `33,34 · 33,33 · 33,33`).
+ * Splits `total` into `n` installments with exact cents: the rounding
+ * difference goes to the first one (`100 / 3` → `33,34 · 33,33 · 33,33`).
  */
 export function splitInstallments(total: number, n: number): number[] {
   if (n < 1) return [];
@@ -85,7 +85,7 @@ export function splitInstallments(total: number, n: number): number[] {
   return Array.from({ length: n }, (_, i) => (base + (i === 0 ? resto : 0)) / 100);
 }
 
-/** Soma sem o erro de ponto flutuante (`0.1 + 0.2` = `0.3`), arredondando em centavos. */
+/** Sum without the floating-point error (`0.1 + 0.2` = `0.3`), rounding to cents. */
 export function sumCurrency(valores: readonly number[]): number {
   return valores.reduce((s, v) => s + Math.round(v * 100), 0) / 100;
 }

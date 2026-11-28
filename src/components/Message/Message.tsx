@@ -9,52 +9,52 @@ import './Message.css';
 import { useLanguage, useMessages } from '../../i18n/context';
 import { dateFormat, type Language } from '../../i18n/languages';
 
-/** `user` = à direita, em destaque · `assistant` = à esquerda, neutra · `system` = aviso centralizado. */
+/** `user` = on the right, emphasized · `assistant` = on the left, neutral · `system` = centered notice. */
 export type MessageAuthor = 'user' | 'assistant' | 'system';
 /**
- * `sending` = ainda não confirmada · `generating` = a resposta está chegando
- * (sem conteúdo, mostra os três pontos) · `done` · `error`.
+ * `sending` = not yet confirmed · `generating` = the answer is arriving
+ * (without content, shows the three dots) · `done` · `error`.
  */
 export type MessageState = 'sending' | 'generating' | 'done' | 'error';
 
 export interface MessageProps {
   author?: MessageAuthor;
-  /** O conteúdo. Texto puro preserva as quebras de linha; Markdown chega já renderizado pelo app. */
+  /** The content. Plain text keeps line breaks; Markdown arrives already rendered by the app. */
   children?: ReactNode;
-  /** Nome de quem escreveu, acima da bolha. */
+  /** Name of the author, above the bubble. */
   name?: string;
-  /** `true` = iniciais do `name` · texto = URL da foto · ou um nó próprio (`<Avatar>`, ícone). */
+  /** `true` = `name` initials · text = photo URL · or a node of your own (`<Avatar>`, icon). */
   avatar?: ReactNode;
-  /** Quando foi enviada. `Date` vira `HH:mm` (hoje) ou `dd/mm/aaaa HH:mm`; texto aparece como veio. */
+  /** When it was sent. `Date` becomes `HH:mm` (today) or `dd/mm/aaaa HH:mm`; text shows as it came. */
   time?: Date | string;
   state?: MessageState;
-  /** Texto do erro, com `state="error"`. */
+  /** Error text, with `state="error"`. */
   error?: ReactNode;
-  /** Mostra "Tentar novamente" no erro. */
+  /** Shows "Tentar novamente" on error. */
   onRetry?: () => void;
-  /** Botão que copia o texto da mensagem. */
+  /** Button that copies the message text. */
   copyable?: boolean;
-  /** O que copiar, quando o conteúdo não é texto puro. Padrão: o texto visível. */
+  /** What to copy, when the content isn't plain text. Default: the visible text. */
   copyText?: string;
-  /** Outras ações abaixo da bolha (botões pequenos). */
+  /** Other actions below the bubble (small buttons). */
   actions?: ReactNode;
-  /** Abaixo do conteúdo, dentro da bolha (ex.: `Sources`). */
+  /** Below the content, inside the bubble (e.g. `Sources`). */
   footer?: ReactNode;
   retryLabel?: string;
   copyLabel?: string;
-  /** Lido pelo leitor de tela no lugar dos três pontos. */
+  /** Read by the screen reader in place of the three dots. */
   generatingLabel?: string;
   sendingLabel?: string;
   className?: string;
 }
 
 function formatarHora(d: Date, idioma: Language) {
-  // pt-BR: 14:05 ou 13/11/2026 14:05, como sempre; outros idiomas pelo Intl
+  // pt-BR: 14:05 or 13/11/2026 14:05, as always; other languages via Intl
   if (idioma === 'pt-BR') return d.toDateString() === new Date().toDateString() ? formatBrTime(d) : formatBrDateTime(d);
   return dateFormat(idioma, d.toDateString() === new Date().toDateString() ? { timeStyle: 'short' } : { dateStyle: 'short', timeStyle: 'short' }).format(d);
 }
 
-/** Uma mensagem da `Chat`: bolha com autor, hora, estado e ações. */
+/** A `Chat` message: bubble with author, time, state and actions. */
 export function Message({
   author: autor = 'assistant',
   children,
@@ -128,7 +128,7 @@ export function Message({
   return (
     <div
       className={cx('kl-message', `kl-message--${autor}`, `is-${estado}`, className)}
-      // a resposta ainda está mudando: o leitor de tela espera ela terminar
+      // the answer is still changing: the screen reader waits for it to finish
       aria-busy={gerando || undefined}
     >
       {blocoAvatar && <div className="kl-message-avatar">{blocoAvatar}</div>}
@@ -139,7 +139,7 @@ export function Message({
             {hora && <time dateTime={dataHora}>{hora instanceof Date ? formatarHora(hora, idioma) : hora}</time>}
           </div>
         )}
-        {/* erro antes de qualquer conteúdo: só a faixa de erro, sem bolha vazia */}
+        {/* error before any content: just the error strip, without an empty bubble */}
         {(!vazio || gerando || rodape) && (
           <div className="kl-message-bubble">
             {gerando && vazio ? (

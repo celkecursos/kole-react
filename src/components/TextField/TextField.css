@@ -27,7 +27,7 @@
   padding-left: calc(var(--rotulo-w, 0px) + 0.375rem + 1.375em);
 }
 
-/* com prefixo/sufixo: a moldura é a borda */
+/* with prefix/suffix: the frame is the border */
 .kl-field-frame {
   gap: 0.375rem;
 }

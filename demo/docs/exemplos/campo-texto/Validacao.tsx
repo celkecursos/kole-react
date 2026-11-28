@@ -7,7 +7,7 @@ export default function Exemplo() {
 
   return (
     <div className="demo-grade-2">
-      {/* o erro aparece ao sair do campo depois de digitar */}
+      {/* the error shows when leaving the field after typing */}
       <TextField
         label="E-mail"
         type="email"

@@ -28,7 +28,7 @@ export default function Exemplo() {
       columns={colunas}
       onChange={setColunas}
       itemName={(t) => t.nome}
-      // alca = o botão de arrastar; coloque onde quiser no item
+      // handle = the drag button; put it wherever you want in the item
       renderItem={(t, alca) => (
         <Card title={t.nome} tools={alca}>
           {t.responsavel}

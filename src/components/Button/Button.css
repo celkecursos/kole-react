@@ -16,7 +16,7 @@
   cursor: pointer;
   user-select: none;
   outline: none;
-  /* fundo, texto e borda mudam juntos (senão o texto troca antes do fundo e some por um instante) */
+  /* background, text and border change together (otherwise the text switches before the background and vanishes for an instant) */
   transition: box-shadow 0.2s ease, outline-color 0.2s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   --btn-background: var(--primary);
   --btn-background-hover: var(--primary-ink);
@@ -94,7 +94,7 @@
   --btn-border: var(--info-fg);
   --btn-halo: var(--info-bg);
 }
-/* laranja da marca: texto marinho no sólido (branco daria 2,3:1) */
+/* brand orange: navy text on solid (white would give 2.3:1) */
 .kl-btn--accent {
   --btn-background: var(--brand);
   --btn-background-hover: var(--brand-light);
@@ -136,7 +136,7 @@
   background: var(--btn-halo);
 }
 
-/* ---- aparências extras ---- */
+/* ---- extra appearances ---- */
 .kl-btn--soft {
   background: var(--btn-halo);
   border-color: var(--btn-halo);
@@ -171,7 +171,7 @@
   color: var(--btn-tint-solid);
 }
 
-/* ---- formato e tamanho ---- */
+/* ---- format and size ---- */
 .kl-btn--rectangle {
   border-radius: var(--r-btn);
 }
@@ -221,7 +221,7 @@
   }
 }
 
-/* ---- ícone em segmento ("botão com rótulo") ---- */
+/* ---- icon in a segment ("labeled button") ---- */
 .kl-btn--icon-highlighted {
   padding-inline-start: 0;
   overflow: hidden;
@@ -239,7 +239,7 @@
   background: color-mix(in srgb, currentColor 14%, transparent);
 }
 
-/* ---- alternância ---- */
+/* ---- toggle ---- */
 .kl-btn.is-pressionado {
   box-shadow: inset 0 0.125rem 0.375rem color-mix(in srgb, var(--ink) 30%, transparent);
 }

@@ -14,7 +14,7 @@ const CORES = (t: TradutorDemo['t']): { cor: ButtonSeverity; nome: string }[] =>
   { cor: 'dark', nome: t('paginas.botoes.textos.escuro') },
 ]);
 
-/** O botão em todas as cores. */
+/** The button in every color. */
 function Todas(props: Omit<ButtonProps, 'severity' | 'label'>) {
   const { t, tc } = useT();
   return (

@@ -4,7 +4,7 @@ export default function Exemplo() {
   const confirmar = useConfirm();
   const toast = useToast();
 
-  // cada chamada devolve uma Promise: true (aceitou) ou false (recusou/fechou)
+  // each call returns a Promise: true (accepted) or false (declined/closed)
   const enviar = async () => {
     const ok = await confirmar({ title: 'Enviar pedido?', message: 'O cliente recebe a confirmação por e-mail.', acceptLabel: 'Enviar' });
     if (ok) toast.success('Pedido enviado');

@@ -40,7 +40,7 @@ export default function Exemplo() {
             : (t) => !t.done && (visao === 'pendentes' || (!!t.dueDate && dueStatus(t.dueDate).status === 'overdue'))
         }
         onComplete={(t, concluida) => setTarefas((ts) => ts.map((x) => (x.id === t.id ? { ...x, done: concluida } : x)))}
-        // a lista na ordem nova, ao soltar (grave a ordem no servidor aqui)
+        // the list in the new order, on drop (save the order to the server here)
         onReorder={setTarefas}
         onOpen={(t) => setAberta(t.id)}
         selected={aberta}

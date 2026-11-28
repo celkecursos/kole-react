@@ -9,7 +9,7 @@ export default function Exemplo() {
       title="Algo deu errado do nosso lado"
       description="Já fomos avisados. Tente de novo em alguns minutos."
       icon="triangle-alert"
-      // detalhe: o identificador para o suporte encontrar o erro
+      // detail: the identifier for support to find the error
       detail="Código do erro: 7f3a-91c2"
       actions={<Button label="Tentar de novo" icon="refresh-cw" />}
     />

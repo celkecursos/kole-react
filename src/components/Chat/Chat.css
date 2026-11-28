@@ -1,4 +1,4 @@
-/* ocupa a altura do pai: em contêiner flex cresce; fora dele, 100% da altura definida */
+/* takes the parent's height: grows in a flex container; outside one, 100% of the defined height */
 .kl-chat {
   --chat-width: none;
   display: flex;
@@ -20,7 +20,7 @@
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  /* a largura da bolha se ajusta à da conversa, não à da janela */
+  /* the bubble width follows the conversation's, not the window's */
   container: kl-chat / inline-size;
   outline: none;
 }

@@ -1,13 +1,13 @@
 import { isoDate, sumCurrency } from '../../../../src';
 
-// Dados de exemplo das finanças. Tudo é gerado a partir de "hoje" com uma
-// semente fixa: a mesma data dá sempre os mesmos números (o teste visual
-// congela o relógio).
+// Finance sample data. Everything is generated from "today" with a
+// fixed seed: the same date always gives the same numbers (the visual test
+// freezes the clock).
 
 export type Espaco = 'pessoal' | 'empresa';
 export type TipoLancamento = 'income' | 'expense' | 'transferencia';
 export type TipoConta = 'corrente' | 'poupanca' | 'investimento' | 'carteira' | 'card';
-/** Linha do DRE em que a categoria entra (só na empresa). */
+/** DRE line the category goes into (company only). */
 export type GrupoDre = 'income' | 'deducao' | 'custo' | 'expense' | 'financeiro';
 
 export interface Conta {
@@ -17,9 +17,9 @@ export interface Conta {
   tipo: TipoConta;
   instituicao: string;
   cor: string;
-  /** Saldo no primeiro dia dos dados. */
+  /** Balance on the first day of the data. */
   saldoInicial: number;
-  /** Cartão: limite, dia de fechamento e de vencimento da fatura. */
+  /** Card: limit, closing day and statement due day. */
   limite?: number;
   fechamento?: number;
   vencimento?: number;
@@ -33,7 +33,7 @@ export interface Categoria {
   tipo: 'income' | 'expense';
   icone: string;
   cor: string;
-  /** Orçamento mensal (despesas). */
+  /** Monthly budget (expenses). */
   orcamento?: number;
   dre?: GrupoDre;
 }
@@ -54,13 +54,13 @@ export interface Lancamento {
   espaco: Espaco;
   tipo: TipoLancamento;
   descricao: string;
-  /** Sempre positivo: o sentido vem do `tipo`. */
+  /** Always positive: the direction comes from `tipo`. */
   value: number;
-  /** Vencimento (ou data da compra), `AAAA-MM-DD`. É a data de competência do DRE. */
+  /** Due date (or purchase date), `YYYY-MM-DD`. It's the DRE accrual date. */
   data: string;
   pago: boolean;
   conta: string;
-  /** Transferência: a conta que recebe. */
+  /** Transfer: the receiving account. */
   contaDestino?: string;
   categoria?: string;
   centroCusto?: string;
@@ -154,13 +154,13 @@ export const hoje = () => new Date(HOJE);
 /** Hoje + `n` dias, `AAAA-MM-DD`. */
 export const dia = (n: number) => isoDate(new Date(HOJE.getFullYear(), HOJE.getMonth(), HOJE.getDate() + n));
 
-/** Dia `d` do mês `deslocamento` meses a partir do atual (o dia passa do fim → último dia). */
+/** Day `d` of the month `deslocamento` months from the current one (a day past the end → last day). */
 function noMes(deslocamento: number, d: number): string {
   const ultimo = new Date(HOJE.getFullYear(), HOJE.getMonth() + deslocamento + 1, 0).getDate();
   return isoDate(new Date(HOJE.getFullYear(), HOJE.getMonth() + deslocamento, Math.min(d, ultimo)));
 }
 
-/** Gerador pseudoaleatório com semente (mulberry32): mesmos números a cada carga. */
+/** Seeded pseudo-random generator (mulberry32): the same numbers on every load. */
 function sorteador(semente: number) {
   let a = semente >>> 0;
   const proximo = () => {
@@ -178,10 +178,10 @@ function sorteador(semente: number) {
   };
 }
 
-/** Meses de dados: 12 para trás, o atual e 3 à frente (cobre a projeção de 90 dias). */
+/** Months of data: 12 back, the current one and 3 ahead (covers the 90-day projection). */
 export const MES_INICIAL = -12;
 const MES_FINAL = 3;
-/** Primeiro dia dos dados (base dos saldos iniciais). */
+/** First day of the data (base of the opening balances). */
 export const INICIO_DADOS = noMes(MES_INICIAL, 1);
 
 let seq = 0;
@@ -192,8 +192,8 @@ function gerar(): Lancamento[] {
   const lista: Lancamento[] = [];
   const hojeIso = dia(0);
   const add = (l: Omit<Lancamento, 'id' | 'pago'> & { pago?: boolean }) => {
-    // no futuro só existe o que já se sabe: o fixo, a parcela e a nota emitida
-    // para um cliente ou fornecedor (a compra do mercado de semana que vem, não)
+    // in the future only what's already known exists: the fixed ones, the installment and the issued invoice
+    // for a customer or supplier (next week's grocery shopping, no)
     if (l.data > hojeIso && l.pago === undefined && !l.recorrente && !l.parcela && !l.contato) return;
     lista.push({ ...l, id: novoIdBase(), pago: l.pago ?? l.data <= hojeIso });
   };
@@ -246,17 +246,17 @@ function gerar(): Lancamento[] {
     add({ espaco: E, tipo: 'expense', descricao: 'Tarifas do mês', value: r.entre(45, 95), data: noMes(m, 31), conta: 'e-azul', categoria: 'e-tarifas', centroCusto: 'adm' });
   }
 
-  // compra parcelada: notebook em 10x, começou há 4 meses
+  // installment purchase: a notebook in 10x, started 4 months ago
   for (let i = 0; i < 10; i++) add({ espaco: P, tipo: 'expense', descricao: 'Notebook', value: 389.9, data: noMes(-4 + i, 12), conta: 'p-cartao', categoria: 'p-compras', parcela: { numero: i + 1, total: 10 } });
 
-  // impostos: 6% do faturamento do mês anterior, no dia 20
+  // taxes: 6% of the previous month's revenue, on the 20th
   for (let m = MES_INICIAL + 1; m <= MES_FINAL; m++) {
     const [de, ate] = [noMes(m - 1, 1), noMes(m - 1, 31)];
     const fat = sumCurrency(lista.filter((l) => l.espaco === E && l.tipo === 'income' && l.categoria !== 'e-financeiras' && l.data >= de && l.data <= ate).map((l) => l.value));
     add({ espaco: E, tipo: 'expense', descricao: 'Simples Nacional (DAS)', value: Math.round(fat * 6) / 100, data: noMes(m, 20), conta: 'e-azul', categoria: 'e-impostos', centroCusto: 'adm', recorrente: true });
   }
 
-  // fatura dos cartões: as compras do mês anterior, paga pela conta corrente
+  // card statements: the previous month's purchases, paid from the checking account
   for (const cartao of CONTAS.filter((c) => c.tipo === 'card')) {
     const origem = cartao.espaco === P ? 'p-corrente' : 'e-azul';
     for (let m = MES_INICIAL + 1; m <= MES_FINAL; m++) {
@@ -266,7 +266,7 @@ function gerar(): Lancamento[] {
     }
   }
 
-  // o que pede atenção hoje: atrasados, vencendo e a receber
+  // what needs attention today: overdue, due soon and receivable
   add({ espaco: P, tipo: 'expense', descricao: 'IPVA (3ª parcela)', value: 412.3, data: dia(-3), pago: false, conta: 'p-corrente', categoria: 'p-transporte', parcela: { numero: 3, total: 3 } });
   add({ espaco: P, tipo: 'expense', descricao: 'Seguro do carro', value: 189, data: dia(0), pago: false, conta: 'p-corrente', categoria: 'p-transporte', recorrente: true });
   add({ espaco: P, tipo: 'income', descricao: 'Freelance: loja da padaria', value: 1800, data: dia(4), pago: false, conta: 'p-corrente', categoria: 'p-freela' });

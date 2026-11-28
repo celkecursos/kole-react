@@ -1,4 +1,4 @@
-/* ---- pilhas (uma por posição) ---- */
+/* ---- stacks (one per position) ---- */
 .kl-toasts {
   position: fixed;
   z-index: var(--z-toast);
@@ -50,7 +50,7 @@
   color: var(--t3);
 }
 
-/* ---- o cartão ---- */
+/* ---- the card ---- */
 .kl-toast {
   --ts-solid: var(--primary);
   --ts-tint: var(--on-primary);
@@ -136,7 +136,7 @@
   outline-offset: 0.0625rem;
 }
 
-/* ---- modelo com cabeçalho ---- */
+/* ---- model with a header ---- */
 .kl-toast--header {
   flex-direction: column;
   align-items: stretch;
@@ -173,7 +173,7 @@
   font-size: var(--fs-body-2);
 }
 
-/* ---- aparências ---- */
+/* ---- appearances ---- */
 .kl-toast--soft {
   background: var(--ts-halo);
   border-color: var(--ts-bd);
@@ -236,7 +236,7 @@
   --ts-bd: var(--info-bd);
   --ts-color: var(--info-fg);
 }
-/* laranja da marca: texto marinho no sólido (branco daria 2,3:1) */
+/* brand orange: navy text on solid (white would give 2.3:1) */
 .kl-toast--accent {
   --ts-solid: var(--brand);
   --ts-tint: var(--navy);

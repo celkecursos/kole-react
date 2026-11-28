@@ -4,7 +4,7 @@ export default function Exemplo() {
   const toast = useToast();
 
   return (
-    // dividido: a ação principal fica separada da seta que abre o menu
+    // split: the main action is separate from the arrow that opens the menu
     <DropdownMenu
       label="Salvar"
       icon="save"

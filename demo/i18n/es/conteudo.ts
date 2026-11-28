@@ -1,4 +1,4 @@
-/** Dados de exemplo em espanhol, pelo texto em pt-BR (ver ../conteudo.ts). */
+/** Sample data in Spanish, keyed by the pt-BR text (see ../conteudo.ts). */
 export const conteudoEs: Record<string, string> = {
   'Design': 'Diseño',
   'Conteúdo': 'Contenido',

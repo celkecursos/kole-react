@@ -39,7 +39,7 @@
   font-size: var(--fs-caption);
 }
 
-/* ---- variante inline (pílula com rótulo dentro) ---- */
+/* ---- inline variant (pill with the label inside) ---- */
 .kl-field--inline {
   position: relative;
   flex-direction: row;

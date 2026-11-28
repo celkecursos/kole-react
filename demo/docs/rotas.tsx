@@ -8,7 +8,7 @@ import { DocTailwind } from './paginas/Tailwind';
 import { DocTema } from './paginas/Tema';
 import { CATEGORIAS, rotaComponente } from './nav';
 
-/** Páginas gerais. */
+/** General pages. */
 const GUIAS: Record<string, ComponentType> = {
   '/docs': DocInstalacao,
   '/docs/instalacao': DocInstalacao,
@@ -19,7 +19,7 @@ const GUIAS: Record<string, ComponentType> = {
   '/docs/componentes': DocIndice,
 };
 
-// Página de componente = paginas/componentes/<slug>.tsx (export default); o slug vem do catálogo em nav.ts.
+// Component page = paginas/componentes/<slug>.tsx (export default); the slug comes from the catalog in nav.ts.
 const MODULOS = import.meta.glob<{ default: ComponentType }>('./paginas/componentes/*.tsx', { eager: true });
 const COMPONENTES: Record<string, ComponentType> = {};
 for (const { items: itens } of CATEGORIAS) {
@@ -30,7 +30,7 @@ for (const { items: itens } of CATEGORIAS) {
   }
 }
 
-/** Página da documentação para a rota, ou `null` se não existe. */
+/** Documentation page for the route, or `null` if it doesn't exist. */
 export function paginaDocs(rota: string): ReactNode {
   const Pagina = GUIAS[rota] ?? COMPONENTES[rota];
   return Pagina ? <Pagina /> : null;

@@ -1,4 +1,4 @@
-/* contorno da cor do fundo: a estatística e a reta continuam legíveis sobre os pontos */
+/* outline in the background color: the statistic and the line stay readable over the points */
 .kl-chart-stats {
   paint-order: stroke;
   stroke: var(--surface);

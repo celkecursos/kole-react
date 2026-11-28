@@ -3,7 +3,7 @@ import { Button, ButtonGroup } from '../../../../src';
 export default function Exemplo() {
   return (
     <div className="demo-linha">
-      {/* severidade, aparencia, formato e tamanho do grupo viram o padrão dos botões de dentro */}
+      {/* the group's severity, appearance, format and size become the default of the buttons inside */}
       <ButtonGroup label="Formatação" appearance="outline" format="rectangle">
         <Button icon="arrow-left" aria-label="Voltar" tooltip="Voltar" />
         <Button label="Hoje" />

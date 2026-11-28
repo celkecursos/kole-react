@@ -1,14 +1,14 @@
-// Transformações do CSS da biblioteca, usadas pelo plugin do vite.config.ts
-// (no dev, na demo e no build, para os três verem o mesmo CSS).
+// Transformations of the library's CSS, used by the vite.config.ts plugin
+// (in dev, in the demo and in the build, so all three see the same CSS).
 
 export const CAMADA = 'kole';
 
 /**
- * Põe o CSS na camada `@layer kole`. CSS fora de camada sempre vence CSS em
- * camada: o CSS do app personaliza o kole sem disputar especificidade nem ordem
- * de import, e com Tailwind 4 o app declara a ordem
- * `@layer theme, base, kole, components, utilities;` (utilitários vencem os
- * componentes, que vencem o preflight).
+ * Puts the CSS in the `@layer kole` layer. Unlayered CSS always beats layered
+ * CSS: the app's CSS customizes kole without fighting over specificity or import
+ * order, and with Tailwind 4 the app declares the order
+ * `@layer theme, base, kole, components, utilities;` (utilities beat the
+ * components, which beat the preflight).
  */
 export function naCamada(css) {
   return `@layer ${CAMADA} {\n${css.trimEnd()}\n}\n`;
@@ -17,17 +17,17 @@ export function naCamada(css) {
 const SELETOR_ESCURO = '[data-theme="dark"], .theme-dark {';
 
 /**
- * Tema `sistema` (`<html data-theme="system">`): segue o modo do sistema
- * operacional. Copia as declarações do bloco escuro do tokens.css para um
- * `@media (prefers-color-scheme: dark)` — os tokens escuros ficam escritos uma
- * vez só no fonte.
+ * `system` theme (`<html data-theme="system">`): follows the operating
+ * system's mode. Copies the declarations of tokens.css's dark block into a
+ * `@media (prefers-color-scheme: dark)` — the dark tokens are written only
+ * once in the source.
  */
 export function comTemaSistema(css) {
   const inicio = css.indexOf(SELETOR_ESCURO);
   if (inicio < 0) throw new Error(`css-kole: bloco do tema escuro (${SELETOR_ESCURO}) não encontrado no tokens.css`);
   const abre = inicio + SELETOR_ESCURO.length;
   const fecha = css.indexOf('}', abre);
-  // as declarações não têm chaves; se aparecer uma, o bloco mudou de formato
+  // declarations have no braces; if one shows up, the block changed shape
   if (fecha < 0 || css.slice(abre, fecha).includes('{')) throw new Error('css-kole: bloco do tema escuro com formato inesperado');
   const declaracoes = css.slice(abre, fecha).trim();
   return `${css.trimEnd()}\n\n/* tema "sistema": gerado do bloco escuro acima (scripts/css-kole.mjs) */\n@media screen and (prefers-color-scheme: dark) {\n  [data-theme="system"] {\n    ${declaracoes}\n  }\n}\n`;

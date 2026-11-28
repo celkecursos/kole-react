@@ -6,7 +6,7 @@ export default function Exemplo() {
       <Progress label="Envio dos arquivos" value={42} showValue="end" />
       <Progress label="Meta do mês" value={78} color="success" height="lg" showValue="inside" milestones={[50, 100]} />
       <Progress label="Importação" value={65} color="accent" appearance="striped" animated showValue="popover" />
-      {/* segmentos: várias partes na mesma barra */}
+      {/* segments: several parts in the same bar */}
       <Progress
         label="Espaço usado"
         max={100}

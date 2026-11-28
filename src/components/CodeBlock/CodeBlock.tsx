@@ -7,18 +7,21 @@ import { useMessages } from '../../i18n/context';
 
 export interface CodeBlockProps {
   code: string;
-  /** Nome no topo (ex.: `sql`, `tsx`). Vai também em `date-linguagem` e na classe `language-*`, para um realce do app. */
+  /**
+   * Name at the top (e.g. `sql`, `tsx`). Also goes into `date-linguagem` and the `language-*` class, for
+   * highlighting by the app.
+   */
   language?: string;
-  /** Botão de copiar. Padrão: `true`. */
+  /** Copy button. Default: `true`. */
   copyable?: boolean;
-  /** Quebra as linhas longas em vez de rolar para o lado. */
+  /** Wraps long lines instead of scrolling sideways. */
   wrapLines?: boolean;
   className?: string;
 }
 
 /**
- * Bloco de código com a linguagem e o botão de copiar. Sem realce de sintaxe (o app pode
- * aplicar o dele). Serve de componente `code`/`pre` para um renderizador de Markdown.
+ * Code block with the language and a copy button. No syntax highlighting (the app can
+ * apply its own). Works as the `code`/`pre` component of a Markdown renderer.
  */
 export function CodeBlock({ code: codigo, language: linguagem, copyable: copiavel = true, wrapLines: quebrarLinhas, className }: CodeBlockProps) {
   const t = useMessages();

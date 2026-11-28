@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Calendar, MiniCalendar, expandRecurrence, type CalendarPeriod } from '../../../../src';
 
-// a série fica no app: o evento base e a regra
+// the series lives in the app: the base event and the rule
 const hoje = new Date();
 const reuniao = {
   base: { id: 'reuniao', title: 'Reunião de vendas', start: new Date(hoje.getFullYear(), hoje.getMonth(), 1, 9), end: new Date(hoje.getFullYear(), hoje.getMonth(), 1, 10) },
@@ -11,7 +11,7 @@ const reuniao = {
 export default function Exemplo() {
   const [periodo, setPeriodo] = useState<CalendarPeriod | null>(null);
   const [dia, setDia] = useState(hoje);
-  // só as ocorrências do período visível
+  // only the occurrences of the visible period
   const eventos = useMemo(() => (periodo ? expandRecurrence(reuniao.base, reuniao.regra, periodo) : []), [periodo]);
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-start' }}>

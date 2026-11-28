@@ -1,4 +1,4 @@
-/* Solução Finanças da demo (prefixo fin-). */
+/* Demo Finances solution (fin- prefix). */
 
 .fin-ic {
   flex: none;
@@ -66,7 +66,7 @@
   color: var(--success-fg);
 }
 
-/* ---- linhas de lista (vencimentos, contas, últimos) ---- */
+/* ---- list rows (due dates, accounts, latest) ---- */
 .fin-linhas {
   list-style: none;
   margin: 0;
@@ -130,7 +130,7 @@
   font-weight: 600;
 }
 
-/* ---- orçamento ---- */
+/* ---- budget ---- */
 .fin-orc-lista {
   display: grid;
   gap: 1rem;
@@ -194,7 +194,7 @@
   justify-self: end;
 }
 
-/* ---- lançamentos ---- */
+/* ---- transactions ---- */
 .fin-resumo {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -287,7 +287,7 @@
   color: var(--t4);
 }
 
-/* ---- diálogo de lançamento e de meta ---- */
+/* ---- transaction and goal dialog ---- */
 .fin-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -313,7 +313,7 @@
   margin-right: auto;
 }
 
-/* ---- contas e cartões ---- */
+/* ---- accounts and cards ---- */
 .fin-conta .kl-card-body,
 .fin-conta {
   display: flex;
@@ -447,7 +447,7 @@
   color: var(--t3);
 }
 
-/* ---- a pagar e receber ---- */
+/* ---- payable and receivable ---- */
 .fin-lado {
   align-self: flex-start;
   max-width: 100%;
@@ -543,7 +543,7 @@
   align-self: flex-start;
 }
 
-/* ---- relatório / DRE ---- */
+/* ---- report / DRE ---- */
 .fin-dre-barra {
   display: flex;
   justify-content: space-between;

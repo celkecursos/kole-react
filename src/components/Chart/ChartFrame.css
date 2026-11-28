@@ -63,7 +63,7 @@
   color: var(--t3);
 }
 
-/* área desenhada: recebe foco e as setas do teclado */
+/* drawn area: takes focus and the keyboard arrows */
 .kl-chart-plot {
   position: relative;
   border-radius: var(--r-field);
@@ -86,7 +86,7 @@
 .kl-chart-text--axis {
   font-weight: 700;
 }
-/* contorno da cor do fundo: o rótulo continua legível sobre linhas e barras */
+/* outline in the background color: the label stays readable over lines and bars */
 .kl-chart-text--background {
   paint-order: stroke;
   stroke: var(--surface);
@@ -140,7 +140,7 @@
   pointer-events: none;
 }
 
-/* caixa de detalhes */
+/* details box */
 .kl-chart-box {
   position: absolute;
   z-index: 2;
@@ -183,8 +183,8 @@
   fill: var(--chart-text);
 }
 
-/* ---- entrada animada (prop `animation`): só CSS, só na primeira vez que o
-   elemento aparece. Com "reduzir movimento" no sistema, nada se mexe. ---- */
+/* ---- animated entrance (`animation` prop): CSS only, only the first time the
+   element appears. With "reduce motion" in the system, nothing moves. ---- */
 @media (prefers-reduced-motion: no-preference) {
   .kl-chart--animated .kl-chart-reveal {
     transform-box: fill-box;
@@ -206,7 +206,7 @@
   .kl-chart--animated .kl-chart-svg--horizontal .kl-chart-bar.is-neg {
     transform-origin: right center;
   }
-  /* rótulos e referências chegam depois dos dados */
+  /* labels and references arrive after the data */
   .kl-chart--animated .kl-chart-after {
     animation: kl-chart-appear 0.3s ease-out 0.5s both;
   }

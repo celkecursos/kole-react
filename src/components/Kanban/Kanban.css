@@ -21,12 +21,12 @@
   gap: 0.5rem;
   min-height: 4rem;
 }
-/* a cópia da coluna arrastada não tem o fundo da página atrás */
+/* the copy of the dragged column has no page background behind it */
 .kl-board-column--ghost.kl-kanban-column {
   background: var(--surf-2);
 }
 
-/* altura fixa: o quadro não passa da altura e cada coluna rola por dentro */
+/* fixed height: the board doesn't grow past it and each column scrolls inside */
 .kl-kanban--height .kl-board {
   height: var(--kb-altura);
 }
@@ -41,12 +41,12 @@
   min-height: 3rem;
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  /* folga para a sombra e o contorno de foco dos cartões */
+  /* slack for the cards' shadow and focus outline */
   padding: 0.1875rem;
   margin: -0.1875rem;
 }
 
-/* ---- cabeçalho ---- */
+/* ---- header ---- */
 .kl-kanban-head {
   display: flex;
   align-items: center;
@@ -101,7 +101,7 @@
   min-width: 0;
 }
 
-/* recolhida: faixa estreita com o título na vertical */
+/* collapsed: narrow strip with the title written vertically */
 .kl-kanban-column.is-recolhida {
   width: 3rem;
   padding: 0.5rem 0.25rem;
@@ -137,7 +137,7 @@
   outline-offset: 0.0625rem;
 }
 
-/* ---- adicionar cartão / coluna ---- */
+/* ---- add card / column ---- */
 .kl-kanban-add,
 .kl-kanban-new-column:not(.kl-btn) {
   display: flex;

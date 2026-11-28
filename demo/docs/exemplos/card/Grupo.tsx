@@ -2,7 +2,7 @@ import { Card, CardGroup } from '../../../../src';
 
 export default function Exemplo() {
   return (
-    // GrupoCards: cards colados numa faixa só, com borda comum
+    // CardGroup: cards joined in a single strip, with a shared border
     <CardGroup>
       <Card title="Hoje">37 pedidos</Card>
       <Card title="Semana">212 pedidos</Card>

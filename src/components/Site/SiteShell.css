@@ -24,7 +24,7 @@
   top: 0.75rem;
 }
 
-/* ---- barra de aviso ---- */
+/* ---- notice bar ---- */
 .kl-site-warning {
   background: var(--navy);
   color: var(--site-dark-t3);
@@ -64,7 +64,7 @@
   }
 }
 
-/* ---- cabeçalho ---- */
+/* ---- header ---- */
 .kl-site-top {
   position: sticky;
   top: 0;
@@ -159,7 +159,7 @@
 .kl-site-nav-item:hover {
   color: var(--ink);
 }
-/* item ativo: barra laranja embaixo, como na Estrutura */
+/* active item: orange bar below, as in AppShell */
 .kl-site-nav-item.is-ativo {
   color: var(--ink);
   box-shadow: inset 0 -0.1875rem 0 var(--brand);
@@ -199,7 +199,7 @@
   display: none;
 }
 
-/* painel do menu no celular */
+/* mobile menu panel */
 .kl-site-drawer {
   display: flex;
   flex-direction: column;
@@ -251,7 +251,7 @@
   outline: none;
 }
 
-/* ---- rodapé ---- */
+/* ---- footer ---- */
 .kl-site-footer {
   background: var(--navy);
   color: var(--site-dark-t3);

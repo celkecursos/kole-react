@@ -4,39 +4,39 @@ import { Icon, type IconProp } from '../../utils/Icon';
 import './Breadcrumb.css';
 import { useMessages } from '../../i18n/context';
 
-/** Um passo da trilha. Sem `route`, aparece como texto (grupo do menu). */
+/** A breadcrumb step. Without `route`, it shows as text (menu group). */
 export interface BreadcrumbItem {
   label: string;
   route?: string;
   icon?: IconProp;
 }
 
-/** Separadores prontos, ou qualquer nó React (ex.: `'|'` ou um ícone). */
+/** Built-in separators, or any React node (e.g. `'|'` or an icon). */
 export type BreadcrumbSeparator = 'chevron' | 'bar' | 'double' | 'arrow' | 'tilde' | 'dot' | ReactNode;
 
-/** Aparência da trilha — pode valer para o sistema todo (`AppShell.breadcrumbTemplate`). */
+/** Breadcrumb appearance — can apply to the whole system (`AppShell.breadcrumbTemplate`). */
 export interface BreadcrumbStyle {
-  /** Padrão: `chevron` (›). */
+  /** Default: `chevron` (›). */
   separator?: BreadcrumbSeparator;
-  /** Ícones: só no Início (padrão), em todos os passos que têm, ou nenhum. */
+  /** Icons: only on Home (default), on every step that has one, or none. */
   icons?: 'start' | 'all' | 'none';
-  /** `simple` (padrão) · `background` = faixa com fundo suave. */
+  /** `simple` (default) · `background` = strip with a soft background. */
   appearance?: 'simple' | 'background';
 }
 
 interface CtxTrilha {
-  /** Caminho da página atual, calculado do menu (já com "Início"). */
+  /** Path of the current page, computed from the menu (already with "Home"). */
   items: BreadcrumbItem[];
-  /** Desenha um link pelo mesmo caminho dos links do menu (renderLink/aoNavegar). */
+  /** Renders a link through the same path as the menu links (renderLink/onNavigate). */
   link: (rota: string, conteudo: ReactNode, className: string) => ReactNode;
-  /** Modelo padrão do sistema. */
+  /** System default style. */
   variant?: BreadcrumbStyle;
 }
 
 const TrilhaCtx = createContext<CtxTrilha | null>(null);
 export const ProvedorTrilha = TrilhaCtx.Provider;
 
-/** Caminho calculado pela `AppShell` para a rota atual (vazio fora dela). */
+/** Path computed by `AppShell` for the current route (empty outside it). */
 export function useBreadcrumb(): BreadcrumbItem[] {
   return useContext(TrilhaCtx)?.items ?? [];
 }
@@ -49,9 +49,9 @@ interface NoMenu {
 }
 
 /**
- * Caminho no menu até o item da rota atual: seção › grupo(s) › item. Vence o
- * item de rota mais longa que casa (em `/pedidos/new`, "Novo pedido" ganha
- * de "Pedidos").
+ * Path in the menu to the current route's item: section › group(s) › item. The
+ * item with the longest matching route wins (on `/pedidos/new`, "Novo pedido"
+ * wins over "Pedidos").
  */
 export function menuPath(
   secoes: { label?: string; items: NoMenu[] }[],
@@ -82,18 +82,18 @@ const SEPARADORES: Record<string, ReactNode> = {
 };
 
 export interface BreadcrumbProps extends BreadcrumbStyle {
-  /** Passos explícitos. Sem a prop, usa o caminho calculado pela `AppShell`. */
+  /** Explicit steps. Without the prop, uses the path computed by `AppShell`. */
   items?: BreadcrumbItem[];
-  /** Passos acrescentados ao final do caminho automático (ex.: o registro aberto). */
+  /** Steps added to the end of the automatic path (e.g. the open record). */
   extras?: BreadcrumbItem[];
-  /** Mostra mesmo com um passo só (por padrão, some: o título já diz onde se está). */
+  /** Shows even with a single step (by default it hides: the title already says where you are). */
   showSingle?: boolean;
   className?: string;
 }
 
 /**
- * Trilha de navegação (breadcrumb). O último passo é a página atual; os do
- * meio com rota são links. Em tela estreita vira só "‹ nível de cima".
+ * Navigation trail (breadcrumb). The last step is the current page; the
+ * middle ones with a route are links. On a narrow screen it becomes just "‹ level above".
  */
 export function Breadcrumb({ items: explicitos, extras = [], showSingle: mostrarUnico = false, separator: separador, icons: icones, appearance: aparencia, className }: BreadcrumbProps) {
   const t = useMessages();
@@ -110,7 +110,7 @@ export function Breadcrumb({ items: explicitos, extras = [], showSingle: mostrar
   const ultimo = itens.length - 1;
   const desenharLink = (it: BreadcrumbItem, conteudo: ReactNode, classe: string) =>
     ctx ? ctx.link(it.route!, conteudo, classe) : <a href={it.route} className={classe}>{conteudo}</a>;
-  // nível de cima com destino: o único passo que aparece em tela estreita
+  // level above with a destination: the only step shown on a narrow screen
   let pai = -1;
   for (let i = ultimo - 1; i >= 0; i--)
     if (itens[i].route) {

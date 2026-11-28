@@ -69,7 +69,7 @@ function tituloDoEixo(eixo?: ChartAxis): string {
   return eixo.label ?? eixo.unit ?? '';
 }
 
-/** Caminho SVG com falhas nos `null`: cada trecho contínuo começa com um `M`. */
+/** SVG path with gaps at `null`s: each continuous stretch starts with an `M`. */
 function caminho(pontos: Array<[number, number] | null>): string {
   let d = '';
   let novo = true;
@@ -84,7 +84,7 @@ function caminho(pontos: Array<[number, number] | null>): string {
   return d;
 }
 
-/** Trechos contínuos (sem `null`), para a área e para os pontos isolados. */
+/** Continuous stretches (no `null`), for the area and for isolated points. */
 function trechos(pontos: Array<[number, number] | null>): Array<Array<[number, number]>> {
   const lista: Array<Array<[number, number]>> = [];
   let atual: Array<[number, number]> = [];
@@ -100,8 +100,8 @@ function trechos(pontos: Array<[number, number] | null>): Array<Array<[number, n
 }
 
 /**
- * Rótulo de categoria em até duas linhas de no máximo `max` px, quebrando nas
- * palavras. Só corta (com "…") o que não couber nem em duas linhas.
+ * Category label in up to two lines of at most `max` px, breaking at
+ * words. Only truncates (with "…") what doesn't fit even in two lines.
  */
 function quebrarRotulo(texto: string, maximo: number): string[] {
   if (larguraTexto(texto) <= maximo) return [texto];
@@ -120,7 +120,7 @@ function quebrarRotulo(texto: string, maximo: number): string[] {
   return [primeira, resto.length > cabe ? `${resto.slice(0, cabe - 1)}…` : resto];
 }
 
-/** Texto do eixo X sem sair do SVG nas pontas. */
+/** X-axis text that doesn't leave the SVG at the ends. */
 function ancoraNaBorda(x: number, texto: string, largura: number): 'start' | 'middle' | 'end' {
   const meia = larguraTexto(texto) / 2;
   if (x - meia < 0) return 'start';
@@ -129,8 +129,8 @@ function ancoraNaBorda(x: number, texto: string, largura: number): 'start' | 'mi
 }
 
 /**
- * Motor comum de `LineChart`, `BarChart` e `ComboChart`: eixo X por
- * categoria (faixas), data ou número, um ou dois eixos Y, barras agrupadas e linhas.
+ * Shared engine of `LineChart`, `BarChart` and `ComboChart`: X axis by
+ * category (bands), date or number, one or two Y axes, grouped bars and lines.
  */
 export function Cartesiano(props: CartesianoProps) {
   const { data: dados, xAxis: eixoX, yAxis: eixoY, rightYAxis: eixoYDireito, series } = props;
@@ -235,7 +235,7 @@ function Plano({
     eixoX,
   );
 
-  // ---- domínios dos eixos de valor ----
+  // ---- value axis domains ----
   const valoresDo = (lado: Lado) => {
     const v: number[] = [];
     for (const s of visiveis) {
@@ -254,17 +254,17 @@ function Plano({
   const tituloEsq = tituloDoEixo(eixoY);
   const tituloDir = tituloDoEixo(eixoYDireito);
   const topo = tituloEsq || tituloDir ? 24 : 10;
-  // categorias no eixo X: o nome que não cabe numa linha quebra em duas, em vez de
-  // sumir (pular nomes esconde de qual categoria é cada barra); datas e números pulam
+  // categories on the X axis: a name that doesn't fit on one line wraps to two, instead of
+  // disappearing (skipping names hides which category each bar is); dates and numbers skip
   const passoEstimado = (largura - 90) / Math.max(1, n);
   const quebrados =
     !horizontal && eixoX.type === 'category' && curtos.some((c) => larguraTexto(c) > passoEstimado - 6)
       ? curtos.map((c) => quebrarRotulo(c, passoEstimado - 6))
       : null;
-  // abaixo de ~3 letras por faixa, nem abreviado dá para ler: aí pula nomes, como nas datas
+  // below ~3 letters per band, not even abbreviated is readable: then skip names, as with dates
   const quebraCabe = !!quebrados && passoEstimado >= larguraTexto('mmm') + 6;
   const baixo = quebraCabe ? 40 : 26;
-  // ranking: rótulo longo quebra em duas linhas, e a faixa cresce para caber
+  // ranking: a long label wraps to two lines, and the band grows to fit
   const limiteRotulo = largura * 0.5 - 12;
   const rotulosCat = horizontal ? curtos.map((c) => quebrarRotulo(c, limiteRotulo)) : [];
   const quebrou = rotulosCat.some((r) => r.length > 1);
@@ -285,7 +285,7 @@ function Plano({
     const valores = valoresDo('left');
     const maiorValor = rotulosNasBarras ? Math.max(0, ...valores.map((v) => larguraTexto(formatarValor(v, { ...eixoY, unit: undefined })))) + 8 : 0;
     x1 = largura - Math.max(14, maiorValor);
-    // menos passos quando os rótulos (ex.: "R$ 40.000") não cabem entre eles
+    // fewer steps when the labels (e.g. "R$ 40.000") don't fit between them
     let alvo = Math.max(2, Math.floor((x1 - x0) / 60));
     let dom = dominioDoEixo(valores, eixoY, alvo, true);
     const largo = (d: typeof dom) => Math.max(...d.passos.map((p) => larguraTexto(formatarPasso(p, eixoY))));
@@ -306,10 +306,10 @@ function Plano({
     escE = escalaLinear(domE, y1, y0);
   }
   const escalaDo = (lado: Lado) => (lado === 'right' && escD ? escD : escE);
-  /** Valor 0 preso ao domínio: base das barras e da área. */
+  /** Value 0 clamped to the domain: base of bars and area. */
   const base = (esc: EscalaLinear) => esc(Math.min(esc.until, Math.max(esc.from, 0)));
 
-  // ---- eixo das categorias (X na vertical, Y na horizontal) ----
+  // ---- category axis (X when vertical, Y when horizontal) ----
   const banda = horizontal ? escalaBanda(n, y0, y1, 0.25) : escalaBanda(n, x0, x1, barras.length ? 0.2 : 0);
   const xsLineares = !usaBanda ? dados.map((d) => posicaoX(d[eixoX.key], eixoX.type)) : [];
   const xsValidos = xsLineares.filter((v): v is number => v !== null);
@@ -335,7 +335,7 @@ function Plano({
     }
   }
 
-  // ---- faixas sombreadas no eixo X ----
+  // ---- shaded bands on the X axis ----
   const indicePorValor = (v: string | number) => dados.findIndex((d) => String(d[eixoX.key]) === String(v));
   const retFaixas = horizontal
     ? []
@@ -359,7 +359,7 @@ function Plano({
         return [{ x: a, w: b - a, rotulo: f.label }];
       });
 
-  // ---- caixa de detalhes ----
+  // ---- details box ----
   const linhasDetalhe = (i: number): LinhaDetalhe[] =>
     visiveis.map((s) => {
       const v = valor(s, i);
@@ -388,7 +388,7 @@ function Plano({
     return melhor < 0 ? null : melhor;
   };
 
-  // eixo de valores na horizontal: em tela estreita, só os rótulos que cabem (a grade fica toda)
+  // horizontal value axis: on narrow screens, only the labels that fit (the grid stays whole)
   const passosVisiveis = new Set(
     horizontal
       ? rotulosQueCabem(
@@ -400,7 +400,7 @@ function Plano({
   const marcarPontos = pontos ?? n <= 60;
   const nome = descricao ? `${titulo}. ${descricao}` : titulo;
   const desenhos: ReactNode[] = [];
-  // linhas, áreas e pontos: revelados juntos pelo recorte na entrada animada
+  // lines, areas and points: revealed together by the clip on the animated entrance
   const tracos: ReactNode[] = [];
   const { recorte, definicao } = useRevelacao(animacao, largura, altura);
 
@@ -448,7 +448,7 @@ function Plano({
     });
   }
 
-  // linhas (com área abaixo da primeira e pontos)
+  // lines (with an area below the first one, and points)
   linhas.forEach((s) => {
     const esc = escalaDo(ladoDe(s));
     const cor = corDe(s);
@@ -468,7 +468,7 @@ function Plano({
     tracos.push(
       <path key={`l${s.key}`} className="kl-chart-row" d={caminho(pts)} stroke={cor} strokeDasharray={s.dashed ? '6 4' : undefined} />,
     );
-    // ponto sem vizinhos (entre dois `null`) não vira traço: marca sempre
+    // a point without neighbors (between two `null`s) doesn't become a stroke: always marked
     trechos(pts).forEach((t, k) => {
       if (marcarPontos || t.length === 1)
         t.forEach(([x, y], m) => tracos.push(<circle key={`p${s.key}${k}-${m}`} className="kl-chart-dot" cx={x} cy={y} r={3} fill={cor} />));
@@ -510,7 +510,7 @@ function Plano({
           </g>
         ))}
 
-        {/* destaque da categoria ativa, atrás dos dados */}
+        {/* highlight of the active category, behind the data */}
         {ativo !== null && usaBanda && (
           horizontal ? (
             <rect className="kl-chart-crosshair-band" x={x0} y={banda.center(ativo) - banda.step / 2} width={x1 - x0} height={banda.step} />
@@ -519,7 +519,7 @@ function Plano({
           )
         )}
 
-        {/* grade e rótulos do eixo de valores */}
+        {/* value axis grid and labels */}
         {horizontal
           ? escE.passos.map((p, i) => (
               <g key={`g${p}`}>
@@ -555,7 +555,7 @@ function Plano({
           </text>
         )}
 
-        {/* eixo das categorias */}
+        {/* category axis */}
         {horizontal ? (
           <>
             <line className="kl-chart-axis" x1={x0} x2={x0} y1={y0} y2={y1} />
@@ -590,7 +590,7 @@ function Plano({
           </>
         )}
 
-        {/* linha do zero: destacada nas divergentes e quando o eixo cruza o zero */}
+        {/* zero line: emphasized on diverging charts and when the axis crosses zero */}
         {(divergente || (escE.from < 0 && escE.until > 0)) &&
           (horizontal ? (
             <line className="kl-chart-zero" x1={escE(0)} x2={escE(0)} y1={y0} y2={y1} />
@@ -642,7 +642,7 @@ function Plano({
         />
       )}
     </div>
-    {/* fora do role="img", que esconde os filhos do leitor de tela */}
+    {/* outside the role="img", which hides its children from screen readers */}
     <div className="kl-sr" aria-live="polite">
       {ativo !== null ? textoDetalhe(completos[ativo], linhasDetalhe(ativo)) : ''}
     </div>

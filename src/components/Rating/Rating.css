@@ -39,7 +39,7 @@
   color: var(--rating-empty);
   fill: var(--rating-empty);
 }
-/* camada cheia recortada na fração da nota */
+/* full layer clipped at the rating's fraction */
 .kl-rating-full {
   position: absolute;
   inset: 0;

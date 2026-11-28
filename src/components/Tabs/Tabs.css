@@ -169,7 +169,7 @@
   justify-content: flex-end;
 }
 
-/* ---- cabeçalho na linha das abas ---- */
+/* ---- header on the tabs' line ---- */
 .kl-tabs-top {
   display: flex;
   flex-wrap: wrap;
@@ -186,7 +186,7 @@
   border-bottom: 0;
 }
 
-/* ---- ícone acima do rótulo ---- */
+/* ---- icon above the label ---- */
 .kl-tabs--icon-above .kl-tabs-tab {
   flex-direction: column;
   gap: 0.25rem;
@@ -196,7 +196,7 @@
   font-size: 1.125rem;
 }
 
-/* ---- painel em caixa ---- */
+/* ---- boxed panel ---- */
 .kl-tabs--panel-box .kl-tabs-panel {
   margin-top: 0.875rem;
   padding: 1rem;
@@ -204,7 +204,7 @@
   border-radius: var(--r-card);
 }
 
-/* ---- barra no rodapé ---- */
+/* ---- bar at the bottom ---- */
 .kl-tabs--bar-base {
   display: flex;
   flex-direction: column;
@@ -223,12 +223,12 @@
   margin-top: 0;
 }
 
-/* ---- variantes sem trilho de baixo ---- */
+/* ---- variants without the bottom track ---- */
 .kl-tabs:is(.kl-tabs--pills, .kl-tabs--soft, .kl-tabs--outline, .kl-tabs--segmented, .kl-tabs--steps, .kl-tabs--card, .kl-tabs--blocks) .kl-tabs-bar {
   gap: 0.375rem;
   border-bottom: 0;
 }
-/* abas soltas quebram linha em vez de rolar de lado */
+/* separate tabs wrap instead of scrolling sideways */
 .kl-tabs:is(.kl-tabs--pills, .kl-tabs--soft, .kl-tabs--outline, .kl-tabs--segmented, .kl-tabs--steps, .kl-tabs--blocks) .kl-tabs-bar {
   flex-wrap: wrap;
   overflow: visible;
@@ -239,7 +239,7 @@
   border-radius: var(--r-btn);
 }
 
-/* clássica: aba com borda que se funde ao painel */
+/* classic: a bordered tab that merges with the panel */
 .kl-tabs--classic .kl-tabs-bar {
   gap: 0.125rem;
   overflow: visible;
@@ -261,19 +261,19 @@
   color: var(--ink);
 }
 
-/* pílulas: ativa sólida */
+/* pills: solid active tab */
 .kl-tabs--pills .kl-tabs-tab.is-on {
   background: var(--primary);
   color: var(--on-primary);
 }
 
-/* suave: ativa em fundo claro */
+/* soft: active tab on a light background */
 .kl-tabs--soft .kl-tabs-tab.is-on {
   background: var(--primary-bg);
   color: var(--primary);
 }
 
-/* contorno: todas com borda, ativa sólida */
+/* outline: all bordered, solid active tab */
 .kl-tabs--outline .kl-tabs-tab {
   border: var(--hairline) solid color-mix(in srgb, var(--primary) 45%, transparent);
   color: var(--primary);
@@ -287,7 +287,7 @@
   color: var(--on-primary);
 }
 
-/* segmentado: trilho com a ativa destacada */
+/* segmented: track with the active tab highlighted */
 .kl-tabs--segmented .kl-tabs-bar {
   gap: 0.25rem;
   padding: 0.25rem;
@@ -307,7 +307,7 @@
   box-shadow: 0 0.0625rem 0.1875rem var(--overlay-shadow);
 }
 
-/* passos: círculo numerado acima do rótulo */
+/* steps: numbered circle above the label */
 .kl-tabs--steps .kl-tabs-bar {
   gap: 1.75rem;
 }
@@ -343,7 +343,7 @@
   background: transparent;
 }
 
-/* cartão: ativa e painel na mesma cor */
+/* card: active tab and panel in the same color */
 .kl-tabs--card .kl-tabs-bar {
   gap: 0.125rem;
 }
@@ -361,7 +361,7 @@
   color: var(--on-primary);
 }
 
-/* blocos: caixas com seta apontando para o painel */
+/* blocks: boxes with an arrow pointing to the panel */
 .kl-tabs--blocks .kl-tabs-tab {
   position: relative;
   flex-direction: column;
@@ -396,7 +396,7 @@
   border-left-color: var(--primary);
 }
 
-/* desabilitada vence o estilo da variante */
+/* disabled wins over the variant style */
 .kl-tabs .kl-tabs-tab.is-off,
 .kl-tabs .kl-tabs-tab.is-off:hover {
   background: transparent;
@@ -446,7 +446,7 @@
   margin-top: 0;
 }
 
-/* responsiva: empilha no celular */
+/* responsive: stacks on mobile */
 @media (max-width: 35.99rem) {
   .kl-tabs--responsive .kl-tabs-bar {
     flex-direction: column;

@@ -3,15 +3,15 @@ import { cx } from '../../utils/cx';
 import './ArticleContent.css';
 
 export interface ArticleContentProps {
-  /** HTML comum do texto: `p`, `h2`, `h3`, `ul`, `ol`, `blockquote`, `a`, `img`, `figure`. */
+  /** Plain HTML for the text: `p`, `h2`, `h3`, `ul`, `ol`, `blockquote`, `a`, `img`, `figure`. */
   children: ReactNode;
   className?: string;
 }
 
 /**
- * Área de leitura de posts e páginas de texto (termos, privacidade): largura de
- * cerca de 70 caracteres e o estilo dos elementos comuns. Markdown convertido em
- * HTML pelo app deve chegar já sanitizado.
+ * Reading area for posts and text pages (terms, privacy): a width of
+ * about 70 characters and the style of common elements. Markdown converted to
+ * HTML by the app must arrive already sanitized.
  */
 export function ArticleContent({ children, className }: ArticleContentProps) {
   return <div className={cx('kl-article', className)}>{children}</div>;

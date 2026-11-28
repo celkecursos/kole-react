@@ -35,8 +35,8 @@ const INICIAL = (t: TradutorDemo['t']): DragColumn<ItemCard>[] => ([
   },
 ]);
 
-/** O conteúdo de cada card; `alca` é o botão de arrastar. */
-// recebe o `t` de quem renderiza: é chamada pelo QuadroArrastavel, não é um componente
+/** The content of each card; `alca` is the drag button. */
+// takes the `t` of whoever renders: it's called by DragBoard, it isn't a component
 function conteudo(item: ItemCard, alca: ReactNode, t: TradutorDemo['t']) {
   switch (item.id) {
     case 'tela-cheia':

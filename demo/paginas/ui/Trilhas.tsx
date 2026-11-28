@@ -2,7 +2,7 @@ import { Button, PageHeader, ChoiceGroup, Breadcrumb, type BreadcrumbItem, type 
 import { Bloco } from '../Bloco';
 import { useT, type TradutorDemo } from '../../i18n/useT';
 
-/** Modelos prontos — os mesmos que o seletor "Usar no sistema" aplica. */
+/** Ready-made styles — the same ones the "Use in the system" picker applies. */
 export const MODELOS_TRILHA: { id: string; nome: string; modelo: BreadcrumbStyle; codigo: string }[] = [
   { id: 'padrao', nome: 'Padrão (›)', modelo: {}, codigo: '{}' },
   { id: 'barra', nome: 'Barra (/)', modelo: { separator: 'bar', icons: 'none' }, codigo: "{ separator: 'bar', icons: 'none' }" },
@@ -13,7 +13,7 @@ export const MODELOS_TRILHA: { id: string; nome: string; modelo: BreadcrumbStyle
   { id: 'fundo', nome: 'Com fundo', modelo: { appearance: 'background' }, codigo: "{ appearance: 'background' }" },
 ];
 
-// os passos de exemplo recebem o `t` de quem desenha: os rótulos ficam no dicionário
+// sample steps take the `t` of whoever draws them: the labels live in the dictionary
 const niveisDe = (t: TradutorDemo['t']): BreadcrumbItem[][] => {
   const inicio: BreadcrumbItem = { label: t('paginas.trilha.textos.inicio'), route: '/', icon: 'house' };
   const pedidos: BreadcrumbItem = { label: t('paginas.trilha.textos.pedidos'), route: '/pedidos', icon: 'shopping-cart' };
@@ -21,7 +21,7 @@ const niveisDe = (t: TradutorDemo['t']): BreadcrumbItem[][] => {
   return [[inicio], [inicio, pedidos], [inicio, pedidos, pedido]];
 };
 
-/** Os três níveis (1, 2 e 3 passos), num modelo — sem herdar o modelo do sistema. */
+/** The three levels (1, 2 and 3 steps), in one style — without inheriting the system style. */
 function Niveis({ separator: separador = 'chevron', icons: icones = 'start', appearance: aparencia = 'simple' }: BreadcrumbStyle) {
   const { t } = useT();
   return (

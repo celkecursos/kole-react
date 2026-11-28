@@ -44,7 +44,7 @@ const ICONES = (t: TradutorDemo['t']) => ([
   { value: 'target', label: t('paginas.finMetas.textos.alvo') },
 ]);
 
-/** Meses inteiros até o prazo (no mínimo 1). */
+/** Whole months until the deadline (at least 1). */
 const mesesAte = (prazo: string) => Math.max(1, Math.ceil(daysBetween(hoje(), prazo) / 30.44));
 
 function DialogoMeta({ inicial, aoFechar }: { inicial: Meta; aoFechar: () => void }) {

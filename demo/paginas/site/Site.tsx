@@ -41,14 +41,14 @@ import { useT, type TradutorDemo } from '../../i18n/useT';
 import { rico } from '../../i18n/rico';
 
 /*
- * Páginas modelo de site institucional genérico (EstruturaSite), com os textos
- * de exemplo do modelo: troque "Sua Marca" e os textos pelos da empresa.
- * Dados fixos, para o teste visual.
+ * Template pages of a generic institutional website (SiteShell), with the template's
+ * sample texts: replace "Sua Marca" and the texts with the company's.
+ * Fixed data, for the visual test.
  */
 
 const MARCA = 'Sua Marca';
 
-/** Marca do modelo: quadrado marinho, losango azul e ponto laranja (SVG, sem arquivo). */
+/** Template brand: navy square, blue diamond and orange dot (SVG, no file). */
 const LOGO = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36"><defs><clipPath id="m"><rect width="36" height="36" rx="10"/></clipPath></defs><g clip-path="url(#m)"><rect width="36" height="36" fill="#0b1a36"/><rect x="18" y="18" width="22" height="22" rx="6" fill="#1f5fe0" transform="rotate(45 29 29)"/></g><circle cx="18" cy="18" r="5" fill="#ff9a2e"/></svg>',
 )}`;
@@ -84,7 +84,7 @@ const POSTS = (t: TradutorDemo['t']): Post[] => ((
   ] as const
 ).map(([cat, titulo, data]) => ({ cat, titulo, data })));
 
-/** Área de imagem do modelo (listrada, com legenda), para trocar pela foto de verdade. */
+/** Template image area (striped, with a caption), to be replaced by the real photo. */
 function Imagem({ legenda, proporcao, className }: { legenda?: string; proporcao?: string; className?: string }) {
   return (
     <div className={`demo-site-img ${className ?? ''}`} style={proporcao ? { aspectRatio: proporcao } : undefined} aria-hidden="true">
@@ -93,7 +93,7 @@ function Imagem({ legenda, proporcao, className }: { legenda?: string; proporcao
   );
 }
 
-/** Link interno da demo (rotas em `#hash`, para o Ctrl+clique abrir a página certa). */
+/** Internal demo link (routes in `#hash`, so Ctrl+click opens the right page). */
 function LinkDemo({ rota, children }: { rota: string; children: ReactNode }) {
   return (
     <a className="demo-site-link" href={`#${rota}`}>
@@ -104,7 +104,7 @@ function LinkDemo({ rota, children }: { rota: string; children: ReactNode }) {
 
 export function PaginaSite({ rota, navegar }: { rota: string; navegar: (rota: string) => void }) {
   const { t, tc } = useT();
-  // página nova começa do topo (o site rola a janela, não um painel)
+  // a new page starts at the top (the site scrolls the window, not a panel)
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [rota]);
@@ -126,7 +126,7 @@ export function PaginaSite({ rota, navegar }: { rota: string; navegar: (rota: st
       brand={{ name: MARCA, href: '/site', logo: LOGO }}
       nav={NAV(t)}
       currentRoute={rota}
-      // rotas da demo ficam no #hash: o link de verdade aponta para "#/site/…"
+      // demo routes live in the #hash: the real link points to "#/site/…"
       renderLink={(p) => (
         <a href={`#${p.href}`} className={p.className} onClick={p.onClick} aria-current={p['aria-current']}>
           {p.children}
@@ -433,7 +433,7 @@ function Sobre() {
   );
 }
 
-/* ---------------- Serviços e planos ---------------- */
+/* ---------------- Services and plans ---------------- */
 
 const PLANOS = (t: TradutorDemo['t']) => ([
   { nome: t('paginas.site.textos.basico'), descricao: t('paginas.site.textos.paraQuemEstaComecando'), mensal: '49', anual: '39', itens: [t('paginas.site.textos.recursoEssencial1'), t('paginas.site.textos.recursoEssencial2'), t('paginas.site.textos.suportePorEMail'), t('paginas.site.textos.umUsuario')] },
@@ -599,7 +599,7 @@ function Blog() {
   );
 }
 
-/* ---------------- Post (sem e com coluna lateral) ---------------- */
+/* ---------------- Post (without and with a side column) ---------------- */
 
 const TRILHA_POST = (t: TradutorDemo['t']) => ([{ label: t('paginas.site.textos.home'), route: '/site', icon: 'house' as const }, { label: t('paginas.site.textos.blog'), route: '/site/blog' }, { label: t('paginas.site.textos.guias') }]);
 
@@ -655,7 +655,7 @@ function LeiaTambem() {
   );
 }
 
-/** Coluna da direita do blog: newsletter, mais lidos e banner (a mesma da listagem). */
+/** The blog's right column: newsletter, most read and banner (the same as the listing's). */
 function LateralBlog() {
   const { t, tc } = useT();
   return (
@@ -669,7 +669,7 @@ function LateralBlog() {
   );
 }
 
-/** Post sem coluna lateral: cabeçalho, capa e texto na mesma coluna de leitura, centralizada. */
+/** Post without a side column: header, cover and text in the same centered reading column. */
 function PostCompleto() {
   const { t } = useT();
   return (
@@ -688,7 +688,7 @@ function PostCompleto() {
   );
 }
 
-/** Post com a coluna da direita do blog: o texto fica na coluna da esquerda, alinhado a ela. */
+/** Post with the blog's right column: the text stays in the left column, aligned to it. */
 function PostComLateral() {
   const { t } = useT();
   return (
@@ -766,7 +766,7 @@ function Contato() {
   );
 }
 
-/* ---------------- Páginas legais (termos, privacidade, cookies) ---------------- */
+/* ---------------- Legal pages (terms, privacy, cookies) ---------------- */
 
 interface SecaoLegal {
   id: string;
@@ -774,7 +774,7 @@ interface SecaoLegal {
   conteudo: ReactNode;
 }
 
-/** Modelo das páginas legais: sumário ao lado, aviso de texto de exemplo e seções numeradas. */
+/** Legal pages template: table of contents on the side, sample-text notice and numbered sections. */
 function PaginaLegal({ atual, titulo, atualizacao, introducao, secoes }: { atual: string; titulo: string; atualizacao: string; introducao: ReactNode; secoes: SecaoLegal[] }) {
   const { t, tc } = useT();
   const numeradas = secoes.map((s, i) => ({ ...s, label: `${i + 1}. ${tc(s.titulo)}` }));
@@ -806,7 +806,7 @@ function PaginaLegal({ atual, titulo, atualizacao, introducao, secoes }: { atual
   );
 }
 
-// recebe o `t` de quem usa: o texto fica no dicionário
+// takes the `t` of the caller: the text lives in the dictionary
 const contatoLegal = (t: TradutorDemo['t']) => (
   <p>{t('paginas.site.textos.duvidas2')}<a href="#/site/contato">{t('paginas.site.textos.faleComAGente2')}</a>{t('paginas.site.textos.escrevaParaContatoSuamarca')}</p>
 );

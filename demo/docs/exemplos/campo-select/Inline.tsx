@@ -5,7 +5,7 @@ export default function Exemplo() {
   const [situacao, setSituacao] = useState<string | null>(null);
 
   return (
-    // variante="inline": pílula com o rótulo dentro, para barras de filtro
+    // variant="inline": a pill with the label inside, for filter bars
     <SelectField
       variant="inline"
       label="Situação"

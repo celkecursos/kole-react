@@ -5,15 +5,15 @@ import './Collapsible.css';
 export interface CollapsibleProps {
   open: boolean;
   children: ReactNode;
-  /** `vertical` (padrão) anima a altura; `horizontal`, a largura. */
+  /** `vertical` (default) animates the height; `horizontal`, the width. */
   orientation?: 'vertical' | 'horizontal';
   id?: string;
   className?: string;
 }
 
 /**
- * Mostra/esconde o conteúdo com animação. Fechado, o conteúdo sai da ordem de
- * foco e do leitor de tela (`inert`).
+ * Shows/hides content with animation. When closed, the content leaves the focus
+ * order and the screen reader (`inert`).
  */
 export function Collapsible({ open: aberto, children, orientation: orientacao = 'vertical', id, className }: CollapsibleProps) {
   return (

@@ -5,14 +5,14 @@ import { useT } from '../i18n/useT';
 import { Codigo } from './Codigo';
 import { TabelaProps } from './TabelaProps';
 
-/** `import { … } from '@celke/kole-react'`, quebrando em linhas quando passa de 80 colunas. */
+/** `import { … } from '@celke/kole-react'`, wrapping into lines past 80 columns. */
 function linhaImport(nomes: string[]) {
   const pacote = "from '@celke/kole-react';";
   const curta = `import { ${nomes.join(', ')} } ${pacote}`;
   return curta.length <= 80 ? curta : `import {\n${nomes.map((n) => `  ${n},`).join('\n')}\n} ${pacote}`;
 }
 
-/** Seção da página de documentação (título com âncora). */
+/** Documentation page section (title with an anchor). */
 export function Secao({ id, titulo, children }: { id: string; titulo: string; children: ReactNode }) {
   return (
     <section className="doc-secao" id={id}>
@@ -22,25 +22,25 @@ export function Secao({ id, titulo, children }: { id: string; titulo: string; ch
   );
 }
 
-/** Página da documentação no dicionário: `docs.<pagina>` (demo/i18n/pt-BR/docs). `comum` são os textos de PaginaDoc/TabelaProps/Exemplo. */
+/** Documentation page in the dictionary: `docs.<pagina>` (demo/i18n/pt-BR/docs). `comum` holds the texts of PaginaDoc/TabelaProps/Exemplo. */
 export type PaginaDocChave = Exclude<keyof TextosDemo['docs'], 'comum'>;
 
 /**
- * Título e resumo da página no idioma ativo: `docs.<pagina>.titulo` e
- * `docs.<pagina>.textos.resumo` (o resumo, por enquanto, só em pt-BR). Um
- * `resumo` passado na prop vale mais que o do dicionário (ex.: com contagem).
+ * Page title and summary in the active language: `docs.<pagina>.titulo` and
+ * `docs.<pagina>.textos.resumo` (the summary, for now, only in pt-BR). A
+ * `resumo` passed in the prop wins over the dictionary's (e.g. with a count).
  */
 function useCabecalhoDoc(pagina: PaginaDocChave, resumo?: ReactNode) {
   const { t } = useT();
   return {
     t,
     titulo: t(`docs.${pagina}.titulo`),
-    // nem toda página tem um resumo de texto simples (o índice usa plural): a chave é conferida aqui, não no tipo
+    // not every page has a plain-text summary (the index uses a plural): the key is checked here, not in the type
     resumo: resumo ?? t(`docs.${pagina}.textos.resumo` as ChaveTexto),
   };
 }
 
-/** Página-guia (Instalação, Tema): cabeçalho + texto. */
+/** Guide page (Installation, Theme): header + text. */
 export function PaginaGuia({ pagina, icone, resumo, children }: { pagina: PaginaDocChave; icone: IconProp; resumo?: ReactNode; children: ReactNode }) {
   const cab = useCabecalhoDoc(pagina, resumo);
   return (
@@ -54,30 +54,30 @@ export function PaginaGuia({ pagina, icone, resumo, children }: { pagina: Pagina
 }
 
 interface PaginaComponenteProps {
-  /** Chave da página no dicionário (`docs.<pagina>`): dá o título e o resumo. */
+  /** Page key in the dictionary (`docs.<pagina>`): gives the title and the summary. */
   pagina: PaginaDocChave;
   icone: IconProp;
-  /** Nome exportado pelo pacote (também a chave em props.gerado.json). */
+  /** Name exported by the package (also the key in props.gerado.json). */
   componente: string;
-  /** Outros componentes da página que também ganham tabela de props (ex.: `Aba` em Abas). */
+  /** Other components on the page that also get a props table (e.g. `Tab` in Tabs). */
   outros?: string[];
-  /** Tabelas extras de tipos usados pelo componente (ex.: `Coluna`, `OpcoesToast`). */
+  /** Extra tables of types used by the component (e.g. `Column`, `ToastOptions`). */
   tipos?: string[];
-  /** Sem tabela do próprio componente (quando a API é um hook: só `tipos`). */
+  /** No table for the component itself (when the API is a hook: only `tipos`). */
   semPropsProprias?: boolean;
-  /** Outros nomes que o import do exemplo mostra (tipos, hooks). */
+  /** Other names the example's import shows (types, hooks). */
   importar?: string[];
-  /** Só quando o resumo do dicionário não serve (ex.: tem contagem ou marcação). */
+  /** Only when the dictionary summary doesn't fit (e.g. it has a count or markup). */
   resumo?: ReactNode;
-  /** Padrões que não saem da desestruturação (ver TabelaProps). */
+  /** Defaults that don't come out of the destructuring (see TabelaProps). */
   padroes?: Record<string, string>;
-  /** Exemplos e seções de uso. */
+  /** Examples and usage sections. */
   children: ReactNode;
-  /** Notas finais: acessibilidade, quando usar. */
+  /** Closing notes: accessibility, when to use. */
   notas?: ReactNode;
 }
 
-/** Página de um componente: resumo, import, exemplos, props e notas. */
+/** Component page: summary, import, examples, props and notes. */
 export function PaginaComponente({
   pagina,
   icone,

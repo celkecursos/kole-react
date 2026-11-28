@@ -9,7 +9,7 @@ export default function Exemplo() {
       <Popover appearance="header" color="accent" position="bottom" title="Novidade" content="Agora dá para exportar os pedidos em planilha.">
         <Button label="Cabeçalho colorido" severity="accent" appearance="outline" />
       </Popover>
-      {/* gatilho="passar": abre no hover e no foco, como uma dica rica */}
+      {/* trigger="hover": opens on hover and focus, like a rich tooltip */}
       <Popover trigger="hover" position="right" content="Abre no hover e no foco.">
         <Button label="Passe o mouse" appearance="text" />
       </Popover>

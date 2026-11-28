@@ -1,6 +1,6 @@
 import type { CalendarEvent } from '../../../../src';
 
-/** Eventos em volta de hoje (o teste visual fixa o relógio, então saem sempre iguais). */
+/** Events around today (the visual test freezes the clock, so they always come out the same). */
 export function eventosExemplo(): CalendarEvent[] {
   const h = new Date();
   const em = (dias: number, hora = 0, min = 0) => new Date(h.getFullYear(), h.getMonth(), h.getDate() + dias, hora, min);

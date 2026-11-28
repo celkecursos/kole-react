@@ -17,29 +17,29 @@ import { interpolate } from '../../i18n/languages';
 
 export interface DragColumn<T> {
   id: string;
-  /** Nome da coluna (anunciado ao mover pelo teclado). */
+  /** Column name (announced when moving with the keyboard). */
   title?: string;
   items: T[];
-  /** Recolhida: os itens somem e soltar nela põe o item no fim. */
+  /** Collapsed: the items disappear and dropping on it puts the item at the end. */
   collapsed?: boolean;
 }
 
-/** Lugar de um item: id da coluna e posição nela (contando sem o próprio item). */
+/** Place of an item: column id and position in it (counting without the item itself). */
 export interface BoardPosition {
   column: string;
   index: number;
 }
 
-/** O que `onDrop` recebe quando um item muda de lugar. */
+/** What `onDrop` receives when an item changes place. */
 export interface ItemDrop<T, C = DragColumn<T>> {
   item: T;
   from: BoardPosition;
   to: BoardPosition;
-  /** As colunas já com o item no lugar novo (as mesmas de `onChange`). */
+  /** The columns with the item already in its new place (the same as in `onChange`). */
   columns: C[];
 }
 
-/** O que `onColumnDrop` recebe quando uma coluna muda de lugar. */
+/** What `onColumnDrop` receives when a column changes place. */
 export interface ColumnDrop<C> {
   column: C;
   from: number;
@@ -48,43 +48,43 @@ export interface ColumnDrop<C> {
 }
 
 export interface DragBoardProps<T extends { id: string }, C extends DragColumn<T> = DragColumn<T>> {
-  /** Colunas com os itens; podem ter campos a mais (cor, limite…), que voltam em `onChange`. */
+  /** Columns with the items; they can have extra fields (color, limit…), which come back in `onChange`. */
   columns: (DragColumn<T> & C)[];
-  /** Recebe as colunas na ordem nova, uma vez, ao soltar (durante o arraste o quadro mostra uma prévia). */
+  /** Receives the columns in the new order, once, on drop (while dragging the board shows a preview). */
   onChange: (colunas: C[]) => void;
-  /** Avisa de onde para onde o item foi, ao soltar: é o que o servidor precisa para gravar. */
+  /** Reports from where to where the item went, on drop: that's what the server needs to save. */
   onDrop?: (evento: ItemDrop<T, C>) => void;
   /**
-   * Regra de destino: `false` impede soltar o item ali (ex.: coluna cheia).
-   * `from` é o lugar onde o arraste começou.
+   * Destination rule: `false` prevents dropping the item there (e.g. a full column). `from` is where the drag
+   * started.
    */
   canDrop?: (item: T, para: BoardPosition, de: BoardPosition) => boolean;
-  /** Filtro: os itens com `false` ficam escondidos, mas continuam no lugar ao arrastar os outros. */
+  /** Filter: items with `false` stay hidden, but keep their place when dragging the others. */
   visible?: (item: T) => boolean;
-  /** Desenha o item; ponha a `handle` (botão de arrastar) onde quiser, ex.: no cabeçalho do card. */
+  /** Draws the item; put the `handle` (drag button) wherever you like, e.g. in the card header. */
   renderItem: (item: T, alca: ReactNode) => ReactNode;
-  /** Nome de cada item para leitor de tela (ex.: o título do card). */
+  /** Name of each item for screen readers (e.g. the card's title). */
   itemName: (item: T) => string;
   /**
-   * `grid` (padrão) = as colunas dividem a largura e quebram linha ·
-   * `band` = colunas de largura fixa lado a lado, com rolagem horizontal (kanban).
+   * `grid` (default) = the columns split the width and wrap · `band` = fixed-width columns side by side, with
+   * horizontal scrolling (kanban).
    */
   layout?: 'grid' | 'band';
-  /** Na `band`, a largura de cada coluna; na `grid`, a largura mínima (padrão: 18rem e 16rem). */
+  /** In `band`, each column's width; in `grid`, the minimum width (default: 18rem and 16rem). */
   columnWidth?: string;
-  /** Topo de cada coluna. `handle` é o botão de arrastar a coluna (com `draggableColumns`). */
+  /** Top of each column. `handle` is the column's drag button (with `draggableColumns`). */
   columnHeader?: (coluna: C, alca: ReactNode) => ReactNode;
-  /** Pé de cada coluna (ex.: "Adicionar cartão"). Some na coluna recolhida. */
+  /** Foot of each column (e.g. "Adicionar cartão"). Disappears on a collapsed column. */
   columnFooter?: (coluna: C) => ReactNode;
-  /** As colunas também se reordenam, pela alça do cabeçalho. */
+  /** Columns also reorder, by the header handle. */
   draggableColumns?: boolean;
-  /** Avisa a coluna que mudou de lugar, ao soltar. */
+  /** Reports the column that moved, on drop. */
   onColumnDrop?: (evento: ColumnDrop<C>) => void;
-  /** Conteúdo depois da última coluna, na mesma fileira (ex.: "Adicionar coluna"). */
+  /** Content after the last column, on the same row (e.g. "Adicionar coluna"). */
   end?: ReactNode;
-  /** Classe extra de cada coluna (vale também para a cópia que segue o ponteiro). */
+  /** Extra class for each column (also applies to the copy that follows the pointer). */
   columnClass?: (coluna: C) => string | undefined;
-  /** Nome acessível do quadro. */
+  /** Accessible name of the board. */
   label?: string;
   className?: string;
 }
@@ -101,7 +101,7 @@ interface Arraste {
 
 type Posicao = { column: number; index: number };
 
-/** Distância da borda (px) em que a rolagem automática começa, e a velocidade máxima por quadro. */
+/** Distance from the edge (px) where auto-scroll starts, and the maximum speed per frame. */
 const BORDA_ROLAGEM = 56;
 const VELOCIDADE_ROLAGEM = 20;
 
@@ -128,8 +128,8 @@ function moverColuna<C>(colunas: C[], de: number, para: number): C[] {
 }
 
 /**
- * Posição real numa lista para a posição `visible` contada só entre os itens
- * visíveis: antes do N-ésimo visível, ou logo depois do último.
+ * Real position in a list for the `visible` position counted only among visible
+ * items: before the Nth visible one, or right after the last.
  */
 function indiceReal<T>(itens: T[], visivel: number, eVisivel: (item: T) => boolean): number {
   const visiveis: number[] = [];
@@ -138,7 +138,7 @@ function indiceReal<T>(itens: T[], visivel: number, eVisivel: (item: T) => boole
   return visiveis.length ? visiveis[visiveis.length - 1] + 1 : itens.length;
 }
 
-/** Elementos que rolam, do mais interno ao documento, a partir de `el`. */
+/** Scrolling elements, from the innermost up to the document, starting at `el`. */
 function rolaveis(el: Element | null, conjunto: Set<Element>) {
   for (let e = el; e && e !== document.documentElement && e !== document.body; e = e.parentElement) {
     const s = getComputedStyle(e);
@@ -148,7 +148,7 @@ function rolaveis(el: Element | null, conjunto: Set<Element>) {
   }
 }
 
-/** Rola `el` se o ponteiro estiver perto de uma borda dele. Devolve se rolou. */
+/** Scrolls `el` if the pointer is near one of its edges. Returns whether it scrolled. */
 function rolarNaBorda(el: Element, x: number, y: number): boolean {
   const doc = el === document.scrollingElement;
   const r = doc ? { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight } : el.getBoundingClientRect();
@@ -168,9 +168,9 @@ function rolarNaBorda(el: Element, x: number, y: number): boolean {
 }
 
 /**
- * Colunas de itens (cards) que se reordenam arrastando, entre colunas
- * inclusive. Mouse, toque e teclado: na alça, Espaço pega/solta, setas movem,
- * Esc devolve ao lugar de origem. Perto da borda, a tela rola sozinha.
+ * Columns of items (cards) that reorder by dragging, across columns
+ * too. Mouse, touch and keyboard: on the handle, Space picks up/drops, arrows move,
+ * Esc puts it back where it was. Near the edge, the screen scrolls on its own.
  */
 export function DragBoard<T extends { id: string }, C extends DragColumn<T> = DragColumn<T>>({
   columns: colunas,
@@ -193,9 +193,9 @@ export function DragBoard<T extends { id: string }, C extends DragColumn<T> = Dr
 }: DragBoardProps<T, C>) {
   const tq = useMessages().quadro;
   const [arraste, setArraste] = useState<Arraste | null>(null);
-  // pego pelo teclado
+  // picked up by keyboard
   const [pego, setPego] = useState<{ type: 'item' | 'column'; id: string } | null>(null);
-  // as colunas enquanto algo está sendo movido; ao soltar, vão para `onChange`
+  // the columns while something is being moved; on drop, they go to `onChange`
   const [previa, setPrevia] = useState<C[] | null>(null);
   const [bloqueada, setBloqueada] = useState<string | null>(null);
   const [anuncio, setAnuncio] = useState('');
@@ -231,7 +231,7 @@ export function DragBoard<T extends { id: string }, C extends DragColumn<T> = Dr
     setPrevia(novas);
   };
 
-  /** Termina o movimento: grava (`onChange` + `onDrop*`) ou devolve tudo ao lugar. */
+  /** Ends the move: saves (`onChange` + `onDrop*`) or puts everything back. */
   const terminar = (gravar: boolean) => {
     const o = origem.current;
     const final = colsRef.current;
@@ -263,7 +263,7 @@ export function DragBoard<T extends { id: string }, C extends DragColumn<T> = Dr
   const terminarRef = useRef(terminar);
   terminarRef.current = terminar;
 
-  // ---- ponteiro (mouse e toque) ----
+  // ---- pointer (mouse and touch) ----
   const aoPressionar = (e: PointerEvent<HTMLButtonElement>, tipo: 'item' | 'column', id: string) => {
     if (e.button !== 0) return;
     const el = e.currentTarget.closest<HTMLElement>(tipo === 'item' ? '[data-board-item]' : '[data-board-column]');
@@ -275,7 +275,7 @@ export function DragBoard<T extends { id: string }, C extends DragColumn<T> = Dr
     setArraste({ type: tipo, id, x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, width: r.width });
   };
 
-  // coluna sob o ponteiro (ou a mais próxima; em tela estreita elas ficam empilhadas)
+  // column under the pointer (or the nearest; on narrow screens they're stacked)
   const colunaMaisProxima = (x: number, y: number, ignorar?: string) => {
     let alvo = -1;
     let menor = Infinity;
@@ -293,7 +293,7 @@ export function DragBoard<T extends { id: string }, C extends DragColumn<T> = Dr
     return alvo;
   };
 
-  // ouvido na janela: ao trocar de coluna a alça é remontada e perderia o ponteiro
+  // listened on the window: changing columns remounts the handle, which would lose the pointer
   const aoMoverPonteiro = useRef<(x: number, y: number) => void>(() => {});
   aoMoverPonteiro.current = (x, y) => {
     const a = arraste;
@@ -318,7 +318,7 @@ export function DragBoard<T extends { id: string }, C extends DragColumn<T> = Dr
     let indice: number;
     if (col.collapsed) indice = outrosItens.length;
     else {
-      // posição: quantos itens visíveis (fora o arrastado) têm o meio acima do ponteiro
+      // position: how many visible items (besides the dragged one) have their middle above the pointer
       const el = refsColunas.current.get(col.id)!;
       const visiveis = Array.from(el.querySelectorAll<HTMLElement>('[data-board-item]')).filter((n) => n.dataset.boardItem !== a.id);
       const acima = visiveis.filter((n) => {
@@ -361,7 +361,7 @@ export function DragBoard<T extends { id: string }, C extends DragColumn<T> = Dr
       e.preventDefault();
       cancelar();
     };
-    // rolagem automática: perto da borda do quadro, de uma coluna ou da janela
+    // auto-scroll: near the edge of the board, of a column or of the window
     let quadro = 0;
     const passo = () => {
       const p = ponteiro.current;
@@ -390,7 +390,7 @@ export function DragBoard<T extends { id: string }, C extends DragColumn<T> = Dr
     };
   }, [arrastando]);
 
-  // pelo teclado, mover remonta a alça: devolve o foco a ela
+  // by keyboard, moving remounts the handle: give focus back to it
   useLayoutEffect(() => {
     if (!pego) return;
     const seletor =
@@ -449,7 +449,7 @@ export function DragBoard<T extends { id: string }, C extends DragColumn<T> = Dr
     const col = cs[de.column];
     let para: Posicao | null = null;
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-      // troca com o vizinho visível
+      // swap with the visible neighbor
       const passo = e.key === 'ArrowUp' ? -1 : 1;
       for (let j = de.index + passo; j >= 0 && j < col.items.length; j += passo) {
         if (!eVisivel(col.items[j])) continue;
@@ -457,7 +457,7 @@ export function DragBoard<T extends { id: string }, C extends DragColumn<T> = Dr
         break;
       }
     } else {
-      // a coluna vizinha (pula as recolhidas e as que não aceitam), na mesma altura
+      // the neighboring column (skips collapsed ones and those that don't accept), at the same height
       const passo = e.key === 'ArrowLeft' ? -1 : 1;
       const altura = col.items.slice(0, de.index).filter(eVisivel).length;
       for (let c = de.column + passo; c >= 0 && c < cs.length; c += passo) {
@@ -482,7 +482,7 @@ export function DragBoard<T extends { id: string }, C extends DragColumn<T> = Dr
   };
 
   const aoSairDaAlca = (tipo: 'item' | 'column', id: string) => {
-    // adiado: se a alça só foi remontada, o foco volta a ela antes disto rodar
+    // deferred: if the handle was only remounted, focus returns to it before this runs
     window.setTimeout(() => {
       const ativo = document.activeElement as HTMLElement | null;
       const seletor = tipo === 'item' ? '[data-board-item]' : '[data-board-column]';
@@ -525,7 +525,7 @@ export function DragBoard<T extends { id: string }, C extends DragColumn<T> = Dr
       </button>
     ) : null;
 
-  // na cópia que segue o ponteiro: só o desenho da alça
+  // on the copy that follows the pointer: only the handle's drawing
   const alcaFalsa = (
     <span className="kl-board-handle">
       <Icon icon="grip-vertical" />

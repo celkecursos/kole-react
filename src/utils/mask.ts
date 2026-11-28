@@ -1,10 +1,10 @@
 /**
- * Máscara de digitação simples, sem dependências.
+ * Simple typing mask, without dependencies.
  *
- * Coringas do padrão: `0` dígito · `A` letra · `S` letra ou dígito · `*` qualquer.
- * Qualquer outro caractere é literal e entra sozinho.
- * Vários padrões (array) = o primeiro que comporta o texto digitado vence
- * (ex.: telefone fixo × celular).
+ * Pattern wildcards: `0` digit · `A` letter · `S` letter or digit · `*` anything.
+ * Any other character is a literal and goes in by itself.
+ * Several patterns (array) = the first one that fits the typed text wins
+ * (e.g. landline × mobile phone).
  */
 export type Mask = string | string[];
 
@@ -19,7 +19,7 @@ function capacidade(padrao: string): number {
   return [...padrao].filter((c) => c in CORINGAS).length;
 }
 
-/** Remove os literais da máscara, deixando só o que o usuário digitou. */
+/** Removes the mask's literals, leaving only what the user typed. */
 export function unmask(valor: string): string {
   return valor.replace(/[^a-zA-Z0-9]/g, '');
 }
@@ -37,7 +37,7 @@ export function applyMask(valor: string, mascara: Mask): string {
     if (i >= cru.length) break;
     const coringa = CORINGAS[c];
     if (coringa) {
-      // descarta o que não casa com o coringa até achar um caractere válido
+      // discards what doesn't match the wildcard until it finds a valid character
       while (i < cru.length && !coringa.test(cru[i])) i++;
       if (i >= cru.length) break;
       saida += cru[i++];

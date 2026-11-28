@@ -5,7 +5,7 @@ import { DEFAULT_LANGUAGE, registrarIdioma, type Language } from '../../i18n/lan
 import { ConfirmProvider } from '../Confirm/Confirm';
 import { ToastProvider } from '../Toast/Toast';
 
-/** `system` = segue o modo do sistema operacional, inclusive quando ele muda com a página aberta. */
+/** `system` = follows the operating system's mode, even when it changes with the page open. */
 export type Theme = 'light' | 'dark' | 'system';
 export type Density = 'compact' | 'comfortable' | 'spacious';
 
@@ -20,32 +20,32 @@ const ATRIBUTO_TEMA: Record<Theme, string> = { light: 'light', dark: 'dark', sys
 const CONSULTA_ESCURO = '(prefers-color-scheme: dark)';
 
 /**
- * Sem escolha salva nem `defaultTheme`, segue o sistema operacional. Antes, o
- * tema do sistema era lido na primeira visita e salvo como claro/escuro, e o
- * app parava de acompanhar se o sistema mudasse depois.
+ * With no saved choice nor `defaultTheme`, follows the operating system. Before, the
+ * system theme was read on the first visit and saved as light/dark, and the
+ * app stopped following if the system changed later.
  */
 const TEMA_PADRAO: Theme = 'system';
 
 export interface Preferences {
   theme: Theme;
-  /** O tema que está na tela: com `system`, o do sistema operacional agora. */
+  /** The theme on screen: with `system`, the operating system's right now. */
   dark: boolean;
   density: Density;
-  /** Idioma dos textos da biblioteca (padrão `en`). */
+  /** Language of the library's texts (default `en`). */
   language: Language;
   setTheme: (t: Theme) => void;
   toggleTheme: () => void;
   setDensity: (d: Density) => void;
-  /** Troca o idioma: todos os componentes mudam na hora, e a escolha fica lembrada. */
+  /** Changes the language: every component switches right away, and the choice is remembered. */
   setLanguage: (i: Language) => void;
 }
 
 const Ctx = createContext<Preferences | null>(null);
 
 const CHAVE = 'kl-preferences';
-/** Chave da 0.x: lida (e convertida) enquanto a da 1.0 não existe. */
+/** 0.x key: read (and converted) while the 1.0 one doesn't exist. */
 const CHAVE_ANTIGA = 'lp-preferencias';
-/** Valores da 0.x (`theme: 'dark'`, `density: 'compact'`) → 1.0. */
+/** 0.x values (`theme: 'dark'`, `density: 'compact'`) → 1.0. */
 const VALOR_ANTIGO: Record<string, string> = {
   claro: 'light', escuro: 'dark', sistema: 'system',
   compacta: 'compact', confortavel: 'comfortable', espacosa: 'spacious',
@@ -53,7 +53,7 @@ const VALOR_ANTIGO: Record<string, string> = {
 
 type Salvo = Partial<{ theme: Theme; density: Density; language: Language }>;
 
-/** O que está salvo, no formato da 1.0 (aceita o da 0.x: `{ theme, density, language }` em pt). */
+/** What is saved, in the 1.0 format (accepts the 0.x one: `{ theme, density, language }` in pt). */
 function ler(): Salvo {
   try {
     const bruto = JSON.parse(localStorage.getItem(CHAVE) ?? localStorage.getItem(CHAVE_ANTIGA) ?? '{}') ?? {};
@@ -78,7 +78,7 @@ function sistemaEscuro(): boolean {
   }
 }
 
-/** Acompanha o modo do sistema operacional, só enquanto o tema é `system`. */
+/** Follows the operating system's mode, only while the theme is `system`. */
 function useSistemaEscuro(ativo: boolean): boolean {
   const [escuro, setEscuro] = useState(sistemaEscuro);
   useEffect(() => {
@@ -98,13 +98,13 @@ function useSistemaEscuro(ativo: boolean): boolean {
 }
 
 /**
- * Script para o `<head>` que aplica tema e densidade ANTES da primeira pintura.
- * Sem ele, o `PreferencesProvider` só aplica no primeiro efeito, e quem salvou
- * o tema escuro vê a página clara piscar ao abrir. Lê a mesma chave do
- * `localStorage`; passe o mesmo `defaultTheme`/`defaultDensity` do provedor.
+ * Script for the `<head>` that applies theme and density BEFORE the first paint.
+ * Without it, `PreferencesProvider` only applies them on the first effect, and whoever saved
+ * the dark theme sees the light page flash on open. Reads the same
+ * `localStorage` key; pass the same `defaultTheme`/`defaultDensity` as the provider.
  *
  * SSR: `<script dangerouslySetInnerHTML={{ __html: initialThemeScript() }} />`.
- * Vite/HTML estático: o README traz o script pronto para colar no index.html.
+ * Vite/static HTML: the README has the script ready to paste into index.html.
  */
 export function initialThemeScript({
   defaultTheme: temaInicial,
@@ -113,11 +113,11 @@ export function initialThemeScript({
 }: { defaultTheme?: Theme; defaultDensity?: Density; defaultLanguage?: Language } = {}): string {
   return (
     `(function(){var p={};try{p=JSON.parse(localStorage.getItem(${JSON.stringify(CHAVE)})||localStorage.getItem(${JSON.stringify(CHAVE_ANTIGA)})||"{}")||{}}catch(e){}` +
-    // aceita o formato da 0.x (`theme: 'dark'`, `density: 'compact'`)
+    // accepts the 0.x format (`theme: 'dark'`, `density: 'compact'`)
     `var A=${JSON.stringify(VALOR_ANTIGO)};` +
     `var t=p.theme||p.tema||${JSON.stringify(temaInicial ?? TEMA_PADRAO)};t=A[t]||t;` +
     `var h=document.documentElement;h.setAttribute("data-theme",${JSON.stringify(ATRIBUTO_TEMA)}[t]||"light");` +
-    // o lang só muda quando há idioma salvo ou `defaultLanguage`: sem isso, fica o do HTML
+    // lang only changes when there's a saved language or `defaultLanguage`: otherwise the HTML's stays
     `var l=p.language||p.idioma||${JSON.stringify(idiomaInicial ?? '')};if(l)h.lang=l;` +
     `var e=p.density||p.densidade||${JSON.stringify(densidadeInicial)};e=A[e]||e;` +
     `var d=${JSON.stringify(CLASSE_DENSIDADE)}[e];if(d)h.classList.add(d)})();`
@@ -126,38 +126,36 @@ export function initialThemeScript({
 
 export interface PreferencesProviderProps {
   children: ReactNode;
-  /** Tema enquanto a pessoa não escolhe outro. Padrão: `system`. */
+  /** Theme until the person picks another. Default: `system`. */
   defaultTheme?: Theme;
   defaultDensity?: Density;
   /**
-   * Idioma enquanto a pessoa não escolhe outro (ex.: o `users.locale` do
-   * servidor). Padrão: `en`; para português, `defaultLanguage="pt-BR"`. O
-   * navegador não é consultado.
+   * Language until the person picks another (e.g.: the server's `users.locale`). Default: `en`; for
+   * Portuguese, `defaultLanguage="pt-BR"`. The browser isn't consulted.
    */
   defaultLanguage?: Language;
   /**
-   * Chamado ao montar e a cada troca de idioma: o lugar de sincronizar o i18n
-   * do sistema (ex.: `i18n.changeLanguage`) e de gravar a escolha no servidor.
+   * Called on mount and on every language change: the place to sync the system's i18n (e.g.
+   * `i18n.changeLanguage`) and save the choice on the server.
    */
   onLanguageChange?: (idioma: Language) => void;
   /**
-   * Textos por idioma, por cima dos da biblioteca: troca um texto
-   * (`{ 'pt-BR': { table: { label: 'Lista' } } }`) ou acrescenta um idioma
-   * (`{ fr: { … } }`; o que faltar sai em inglês).
+   * Texts per language, on top of the library's: replaces a text (`{ 'pt-BR': { table: { label: 'Lista' } }
+   * }`) or adds a language (`{ fr: { … } }`; whatever is missing comes out in English).
    */
   messages?: Partial<Record<Language, PartialMessages>>;
 }
 
 /**
- * Tema (claro/escuro/sistema) e densidade, lembrados no navegador. Aplica
- * `date-theme` (`light`/`dark`/`system`) no <html> e a classe de densidade no
- * <body>. Para não piscar ao abrir, use também o `initialThemeScript` no <head>.
+ * Theme (light/dark/system) and density, remembered in the browser. Applies
+ * `data-theme` (`light`/`dark`/`system`) on <html> and the density class on
+ * <body>. To avoid a flash on open, also use `initialThemeScript` in the <head>.
  */
 export function PreferencesProvider({ children, defaultTheme: temaInicial, defaultDensity: densidadeInicial = 'comfortable', defaultLanguage: idiomaInicial, onLanguageChange: aoMudarIdioma, messages: textos }: PreferencesProviderProps) {
   const [tema, setTema] = useState<Theme>(() => ler().theme ?? temaInicial ?? TEMA_PADRAO);
   const [densidade, setDensidade] = useState<Density>(() => ler().density ?? densidadeInicial);
-  // `escolhido`: o idioma veio de uma escolha (salva ou agora). Só ele é gravado,
-  // para o `defaultLanguage` do servidor continuar valendo enquanto a pessoa não troca.
+  // `escolhido`: the language came from a choice (saved or just now). Only that one is stored,
+  // so the server's `defaultLanguage` keeps applying while the person doesn't switch.
   const [{ language: idioma, escolhido }, setIdioma] = useState<{ language: Language; escolhido: boolean }>(() => {
     const salvo = ler().language;
     return { language: salvo ?? idiomaInicial ?? DEFAULT_LANGUAGE, escolhido: !!salvo };
@@ -188,7 +186,7 @@ export function PreferencesProvider({ children, defaultTheme: temaInicial, defau
     }
   }, [tema, densidade, idioma, escolhido]);
 
-  // sem idioma salvo nem `defaultLanguage`, o `lang` do HTML do sistema fica como está
+  // with no saved language nor `defaultLanguage`, the system HTML's `lang` stays as it is
   useEffect(() => {
     if (explicito) document.documentElement.lang = idioma;
   }, [idioma, explicito]);
@@ -201,7 +199,7 @@ export function PreferencesProvider({ children, defaultTheme: temaInicial, defau
   registrarIdioma(idioma);
   const valorIdioma = useMemo(() => ({ language: idioma, messages: getMessages(idioma) }), [idioma, textos]);
 
-  // alterna o que está na tela: no `system`, sai dele para o oposto do atual
+  // toggles what's on screen: on `system`, leaves it for the opposite of the current one
   const alternarTema = useCallback(() => setTema(escuro ? 'light' : 'dark'), [escuro]);
 
   const valor = useMemo<Preferences>(
@@ -231,7 +229,7 @@ export function usePreferences(): Preferences {
   return ctx;
 }
 
-/** Tudo que a biblioteca precisa na raiz do app: preferências, toasts e confirmação. */
+/** Everything the library needs at the app root: preferences, toasts and confirmation. */
 export function UiProvider({ children, ...prefs }: PreferencesProviderProps) {
   return (
     <PreferencesProvider {...prefs}>
@@ -242,7 +240,7 @@ export function UiProvider({ children, ...prefs }: PreferencesProviderProps) {
   );
 }
 
-/** Igual a `usePreferences`, mas devolve `null` fora do provedor. */
+/** Same as `usePreferences`, but returns `null` outside the provider. */
 export function useOptionalPreferences(): Preferences | null {
   return useContext(Ctx);
 }

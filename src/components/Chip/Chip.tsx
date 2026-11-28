@@ -6,11 +6,11 @@ import { interpolate } from '../../i18n/languages';
 
 export interface ChipProps {
   label: string;
-  /** Nome do que está etiquetado (ex.: "Protocolo" → PROTOCOLO: 123). */
+  /** Name of what is tagged (e.g. "Protocolo" → PROTOCOLO: 123). */
   field?: string;
-  /** Mostra o "×" e dispara `onRemove`. */
+  /** Shows the "×" and fires `onRemove`. */
   onRemove?: () => void;
-  /** `false` tira o "×" da ordem do Tab (chips dentro de controles compostos). */
+  /** `false` takes the "×" out of the Tab order (chips inside composite controls). */
   focusable?: boolean;
   className?: string;
 }

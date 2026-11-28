@@ -1,9 +1,9 @@
-// Pós-build da fonte: põe a Inter variável (do @fontsource) dentro do pacote,
-// para quem instala a biblioteca não precisar instalar nem importar a fonte.
-// - copia os .woff2 para dist/fonts/;
-// - coloca os @font-face no topo do dist/styles.css apontando para eles.
-// Fica fora do Vite porque, no modo biblioteca, ele embute toda fonte em base64
-// (o CSS triplicava e o navegador baixava todos os alfabetos, mesmo sem usar).
+// Font post-build: puts the variable Inter (from @fontsource) inside the package,
+// so whoever installs the library doesn't need to install or import the font.
+// - copies the .woff2 files to dist/fonts/;
+// - puts the @font-face rules at the top of dist/styles.css pointing to them.
+// It stays outside Vite because, in library mode, Vite inlines every font as base64
+// (the CSS tripled and the browser downloaded every alphabet, even unused).
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
@@ -18,7 +18,7 @@ if (!arquivos.length) throw new Error('embutir-fonte: nenhum .woff2 encontrado n
 
 mkdirSync(join(DIST, 'fonts'), { recursive: true });
 for (const arquivo of arquivos) copyFileSync(join(ORIGEM, 'files', arquivo), join(DIST, 'fonts', arquivo));
-// a SIL OFL exige a licença junto da fonte redistribuída
+// the SIL OFL requires the license alongside the redistributed font
 copyFileSync(join(ORIGEM, 'LICENSE'), join(DIST, 'fonts', 'LICENSE'));
 
 const estilos = join(DIST, 'styles.css');

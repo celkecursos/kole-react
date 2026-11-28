@@ -11,10 +11,10 @@ const MES = dataNoIdioma({ month: 'short', year: '2-digit' });
 interface Linha {
   id: string;
   rotulo: string;
-  /** Um valor por mês (o total é a soma). */
+  /** One value per month (the total is the sum). */
   valores: number[];
   tipo: 'grupo' | 'item' | 'subtotal' | 'total' | 'percentual';
-  /** Sinal mostrado antes do nome: (−) dedução, (=) subtotal. */
+  /** Sign shown before the name: (−) deduction, (=) subtotal. */
   sinal?: string;
   filhos?: Linha[];
 }
@@ -22,7 +22,7 @@ interface Linha {
 const soma = (linhas: Linha[], n: number) => Array.from({ length: n }, (_, i) => sumCurrency(linhas.map((l) => l.valores[i])));
 const menos = (a: number[], b: number[]) => a.map((v, i) => sumCurrency([v, -b[i]]));
 
-/** As colunas: os meses do período, ou os 6 que terminam nele quando o período é um mês só. */
+/** The columns: the period's months, or the 6 ending in it when the period is a single month. */
 function mesesDoRelatorio(p: { type: string; from: string; until: string }) {
   const lista = monthsInPeriod({ type: 'custom', from: p.from, until: p.until });
   if (lista.length > 1) return lista;
@@ -44,7 +44,7 @@ export function Relatorios() {
     return { from: m, until: isoDate(new Date(d.getFullYear(), d.getMonth() + 1, 0)) };
   });
   const todos = doEspaco(lancamentos, espaco);
-  // regime de competência: vale a data do lançamento, pago ou não
+  // accrual basis: the transaction date counts, paid or not
   const porMes = intervalos.map((i) => noIntervalo(todos, i));
 
   const itens = (filtro: (cat: { id: string; tipo: string; dre?: GrupoDre }) => boolean, tipo: 'income' | 'expense'): Linha[] =>
@@ -104,7 +104,7 @@ export function Relatorios() {
       [tc('Linha'), ...nomes, tc('Total')].join(';'),
       ...planas.map((l) => [`${l.tipo === 'item' ? '   ' : ''}${l.sinal ? `${l.sinal} ` : ''}${tc(l.rotulo)}`, ...l.valores.map((v) => csv(v, l)), csv(total(l), l)].map((c) => `"${c}"`).join(';')),
     ].join('\r\n');
-    // BOM: o Excel abre os acentos certos
+    // BOM: Excel opens the accents correctly
     const url = URL.createObjectURL(new Blob(['﻿', conteudo], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;

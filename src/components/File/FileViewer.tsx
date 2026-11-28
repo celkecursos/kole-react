@@ -10,7 +10,7 @@ import { interpolate } from '../../i18n/languages';
 
 export interface FileViewerProps {
   file: Attachment | null;
-  /** A imagem/vídeo/áudio falhou ao carregar (URL expirada, 404, codec). */
+  /** The image/video/audio failed to load (expired URL, 404, codec). */
   onFail?: (arquivo: Attachment) => void;
   className?: string;
 }
@@ -18,11 +18,11 @@ export interface FileViewerProps {
 const NIVEIS = [1, 1.5, 2, 3, 4];
 
 /**
- * Superfície de exibição de UM anexo: imagem (zoom, giro, arrasto), PDF,
- * vídeo e áudio nativos; o resto cai num estado com botão "Baixar".
+ * Display surface of ONE attachment: image (zoom, rotate, drag), native PDF,
+ * video and audio; anything else falls into a state with a "Download" button.
  */
 export function FileViewer({ file: arquivo, onFail: aoFalhar, className }: FileViewerProps) {
-  // a identidade do anexo zera zoom/giro/arrasto ao trocar de arquivo
+  // the attachment's identity resets zoom/rotation/drag when switching files
   const chave = arquivo ? `${arquivo.url ?? ''}|${arquivo.name}` : 'vazio';
   return (
     <div className={cx('kl-viewer', className)}>
@@ -90,7 +90,7 @@ function Imagem({ url, name: nome, onFail: aoFalhar }: { url: string; name: stri
   const limitar = (x: number, y: number) => {
     const r = palco.current?.getBoundingClientRect();
     if (!r) return { x, y };
-    // a imagem nunca sai inteira da área visível
+    // the image never leaves the visible area completely
     const mx = (r.width * (zoom - 1)) / 2 + r.width * 0.25;
     const my = (r.height * (zoom - 1)) / 2 + r.height * 0.25;
     return { x: Math.max(-mx, Math.min(mx, x)), y: Math.max(-my, Math.min(my, y)) };

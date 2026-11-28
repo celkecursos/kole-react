@@ -6,7 +6,7 @@ export default function Exemplo() {
   const mudar = (campo: keyof typeof d) => (valor: string) => setD({ ...d, [campo]: valor });
 
   return (
-    // máscara, placeholder e validação (inclusive dígito verificador) já vêm prontos
+    // mask, placeholder and validation (including the check digit) come ready
     <div className="demo-grade-2">
       <CpfField label="CPF" value={d.cpf} onChange={mudar('cpf')} />
       <CnpjField label="CNPJ" value={d.cnpj} onChange={mudar('cnpj')} />

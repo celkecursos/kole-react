@@ -12,7 +12,7 @@ export default function Exemplo() {
       <Tab value="enderecos" label="Endereços" icon="map-pin">
         Rua das Flores, 120 — Curitiba/PR
       </Tab>
-      {/* pendentes: chip âmbar com o número de pendências */}
+      {/* pending: amber chip with the number of pending items */}
       <Tab value="documentos" label="Documentos" icon="paperclip" pendingCount={2}>
         Dois documentos aguardam envio.
       </Tab>

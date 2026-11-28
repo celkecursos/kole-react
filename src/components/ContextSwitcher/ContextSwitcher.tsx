@@ -9,25 +9,25 @@ import { interpolate } from '../../i18n/languages';
 export interface ContextOption {
   id: string;
   name: string;
-  /** Linha miúda (ex.: "Pessoal", o CNPJ, a cidade da filial). */
+  /** Small line (e.g. "Pessoal", the CNPJ, the branch's city). */
   description?: string;
-  /** Ícone no quadrado; sem ele, as iniciais do nome. */
+  /** Icon in the square; without it, the name's initials. */
   icon?: IconProp;
-  /** Cor do quadrado: `primary`, `success`, `warning`, `danger`, `info`, `chart-1` a `chart-6` ou qualquer cor CSS. */
+  /** Square color: `primary`, `success`, `warning`, `danger`, `info`, `chart-1` to `chart-6` or any CSS color. */
   color?: string;
 }
 
 export interface ContextSwitcherProps {
   options: ContextOption[];
-  /** `id` da opção atual. */
+  /** `id` of the current option. */
   value: string;
   onChange: (id: string) => void;
-  /** Título do menu e nome acessível. Padrão "Trocar de espaço". */
+  /** Menu title and accessible name. Default "Trocar de espaço". */
   label?: string;
-  /** Itens depois das opções (ex.: "Gerenciar espaços"), separados por um divisor. */
+  /** Items after the options (e.g. "Gerenciar espaços"), separated by a divider. */
   actions?: DropdownMenuItem[];
   onActionSelect?: (id: string) => void;
-  /** Só o quadrado, sem o nome (topo estreito). Padrão: some sozinho abaixo de 40rem. */
+  /** Just the square, without the name (narrow top bar). Default: hides on its own below 40rem. */
   compact?: boolean;
   className?: string;
 }
@@ -49,9 +49,9 @@ function Quadro({ opcao }: { opcao: ContextOption }) {
 }
 
 /**
- * Troca o contexto do sistema inteiro: Pessoal × Empresa, a empresa do grupo,
- * a filial, a escola. Fica no topo (prop `context` da `AppShell`) ou onde o
- * app quiser.
+ * Switches the context of the whole system: Personal × Company, the group's company,
+ * the branch, the school. Sits at the top (`AppShell`'s `context` prop) or wherever the
+ * app wants.
  */
 export function ContextSwitcher({ options: opcoes, value: valor, onChange: aoMudar, label: rotuloProp, actions: acoes, onActionSelect: aoEscolherAcao, compact: compacto, className }: ContextSwitcherProps) {
   const t = useMessages();

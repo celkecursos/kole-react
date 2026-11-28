@@ -26,7 +26,7 @@
   flex-direction: column;
   gap: 0.75rem;
 }
-/* o campo é claro nos dois temas: ele fica sempre sobre o marinho */
+/* the field is light in both themes: it always sits on navy */
 .kl-newsletter-input {
   min-width: 0;
   height: 2.75rem;
@@ -77,7 +77,7 @@
   color: var(--brand-soft);
 }
 
-/* linha: campo e botão numa pílula translúcida (rodapé) */
+/* row: field and button in a translucent pill (footer) */
 .kl-newsletter--row .kl-newsletter-field {
   flex-direction: row;
   gap: 0.5rem;

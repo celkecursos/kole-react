@@ -5,7 +5,7 @@ import type { Severity } from '../../utils/types';
 import './Alert.css';
 import { useMessages } from '../../i18n/context';
 
-/** Cores do alerta: as severidades + `primary` (azul de ação) e `featured` (laranja da marca). */
+/** Alert colors: the severities + `primary` (action blue) and `featured` (brand orange). */
 export type AlertColor = Severity | 'primary' | 'accent';
 
 export type AlertAppearance = 'soft' | 'solid' | 'outline' | 'accent' | 'band' | 'card';
@@ -23,32 +23,31 @@ const ICONES: Record<AlertColor, string> = {
 export interface AlertProps {
   severity?: AlertColor;
   /**
-   * `soft` (padrão) = fundo claro · `solid` = fundo cheio · `outline` =
-   * só a borda · `featured` = fundo neutro com filete lateral colorido ·
-   * `band` = título numa faixa sólida sobre o texto · `card` = bloco
-   * centralizado com ícone grande (avisos de página, confirmações).
+   * `soft` (default) = light background · `solid` = full background · `outline` = border only · `featured` =
+   * neutral background with a colored side stripe · `band` = title in a solid strip above the text · `card` =
+   * centered block with a large icon (page notices, confirmations).
    */
   appearance?: AlertAppearance;
-  /** `pill` = cantos totalmente arredondados. */
+  /** `pill` = fully rounded corners. */
   format?: 'default' | 'pill';
   shadow?: 'small' | 'medium' | 'large';
-  /** Linha em negrito acima da mensagem. */
+  /** Bold line above the message. */
   title?: ReactNode;
   message?: ReactNode;
   children?: ReactNode;
-  /** Ícone da severidade por padrão; outro ícone, ou `false` para nenhum. */
+  /** The severity icon by default; another icon, or `false` for none. */
   icon?: IconProp | false;
-  /** Imagem/avatar no lugar do ícone. */
+  /** Image/avatar in place of the icon. */
   media?: ReactNode;
-  /** Botões ou links. */
+  /** Buttons or links. */
   actions?: ReactNode;
-  /** `side` = à direita da mensagem (padrão) · `below` = sob o texto. */
+  /** `side` = to the right of the message (default) · `below` = below the text. */
   actionsPosition?: 'side' | 'below';
-  /** Mostra o "×" e some ao clicar (sem controle externo). */
+  /** Shows the "×" and disappears on click (no external control). */
   dismissible?: boolean;
-  /** Mostra o "×" e avisa o app (que decide se o alerta sai da tela). */
+  /** Shows the "×" and notifies the app (which decides whether the alert leaves the screen). */
   onClose?: () => void;
-  /** `circle` = "×" num círculo sólido da cor do alerta. */
+  /** `circle` = "×" in a solid circle in the alert's color. */
   closeButton?: 'simple' | 'circle';
   className?: string;
 }

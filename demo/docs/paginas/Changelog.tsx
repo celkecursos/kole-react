@@ -6,7 +6,7 @@ import { useT } from '../../i18n/useT';
 import { C } from '../Codigo';
 import { PaginaGuia } from '../PaginaDoc';
 
-/** Texto com `código` e **negrito**. */
+/** Text with `code` and **bold**. */
 function Inline({ texto }: { texto: string }) {
   return (
     <>
@@ -19,7 +19,7 @@ function Inline({ texto }: { texto: string }) {
   );
 }
 
-/** Markdown do CHANGELOG.md: títulos, parágrafos e listas (o que o arquivo usa). */
+/** CHANGELOG.md Markdown: headings, paragraphs and lists (what the file uses). */
 function renderizar(md: string): ReactNode[] {
   const blocos: ReactNode[] = [];
   let lista: string[] = [];
@@ -33,7 +33,7 @@ function renderizar(md: string): ReactNode[] {
     paragrafo = [];
   };
   for (const linha of md.split('\n')) {
-    if (/^#\s/.test(linha)) continue; // o "# Changelog" já é o título da página
+    if (/^#\s/.test(linha)) continue; // "# Changelog" is already the page title
     const titulo = /^(#{2,3})\s+(.*)/.exec(linha);
     const item = /^[-*]\s+(.*)/.exec(linha);
     if (titulo) {
@@ -59,7 +59,7 @@ function renderizar(md: string): ReactNode[] {
   return blocos;
 }
 
-/** O CHANGELOG de cada idioma (o pt-BR é o original; os outros são traduções dele). */
+/** Each language's CHANGELOG (pt-BR is the original; the others are translations of it). */
 const POR_IDIOMA: Record<string, string> = { en: CHANGELOG_EN, es: CHANGELOG_ES };
 
 export function DocChangelog() {

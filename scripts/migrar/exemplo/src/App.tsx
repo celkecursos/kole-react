@@ -1,10 +1,10 @@
-// App de exemplo com a API 0.x: o teste copia esta pasta, roda o kole-migrate e confere o resultado.
+// Sample app with the 0.x API: the test copies this folder, runs kole-migrate and checks the result.
 import { useState, type CSSProperties } from 'react';
 import { Botao, CampoTexto, Tabela, type BotaoProps, formatarMoeda, useToast, usePreferencias } from '@celke/kole-react';
 import * as Kole from '@celke/kole-react';
 import '@celke/kole-react/estilos.css';
 
-// dados do próprio app: os campos `rotulo` e `valor` NÃO são do kole e ficam
+// the app's own data: the `rotulo` and `valor` fields are NOT kole's and stay
 interface Pedido {
   id: number;
   rotulo: string;

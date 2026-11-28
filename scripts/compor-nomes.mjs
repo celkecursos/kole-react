@@ -1,7 +1,7 @@
-// Monta a tabela de nomes da 1.0 a partir do inventário e do dicionário de
-// palavras (migracao/1.0/palavras-*.tsv), dos exports nomeados à mão
-// (exports.tsv) e das correções à mão de campos e valores (campos.tsv,
-// literais.tsv). Gera migracao/1.0/migracao-1.0.json e o relatório para revisão.
+// Builds the 1.0 name table from the inventory and the word dictionary
+// (migracao/1.0/palavras-*.tsv), the hand-named exports
+// (exports.tsv) and the hand corrections of fields and values (campos.tsv,
+// literais.tsv). Generates migracao/1.0/migracao-1.0.json and the review report.
 //   node scripts/inventario-nomes.mjs && node scripts/compor-nomes.mjs
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -15,7 +15,7 @@ const lerTsv = (arq) =>
     ? readFileSync(arq, 'utf8').split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'))
     : [];
 
-// ---------------------------------------------------------------- dicionário
+// ---------------------------------------------------------------- dictionary
 const PALAVRA = new Map();
 const DUVIDA_PALAVRA = new Set();
 for (const f of readdirSync(PASTA).filter((f) => /^palavras-.*\.tsv$/.test(f)).sort())
@@ -28,7 +28,7 @@ const tr = (p) => PALAVRA.get(p) ?? p;
 const quebrar = (n) => n.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').split(/[\s_-]+/).filter(Boolean).map((p) => p.toLowerCase());
 const camel = (ps) => ps.map((p, i) => (i ? p[0].toUpperCase() + p.slice(1) : p)).join('');
 const pascal = (ps) => ps.map((p) => p[0].toUpperCase() + p.slice(1)).join('');
-// palavras inglesas de várias partes no dicionário (`inProgress`, `content-card`)
+// multi-part English words in the dictionary (`inProgress`, `content-card`)
 const partes = (en) => quebrar(en);
 
 // ---------------------------------------------------------------- exports
@@ -66,7 +66,7 @@ function comporCampo(nome) {
   // abertoInicial → defaultOpen
   if (ws.at(-1) === 'inicial' && ws.length >= 2)
     return { en: camel(['default', ...ws.slice(0, -1).reverse().flatMap((w) => partes(tr(w)))]), regra: '…Inicial → default…', duvida, nota };
-  // verbo ou modificador na frente: mantém a ordem (mostrarRotulo → showLabel, maxCaracteres → maxChars)
+  // verb or modifier in front: keeps the order (mostrarRotulo → showLabel, maxCaracteres → maxChars)
   if (VERBOS.has(ws[0]) || PREFIXOS_MANTEM.has(ws[0]) || ws.length === 1)
     return { en: camel(ws.flatMap((w) => partes(tr(w)))), regra: ws.length === 1 ? 'palavra' : 'ordem mantida', duvida, nota };
   // substantivos compostos: inverte (rotuloBotao → buttonLabel, larguraColuna → columnWidth)
@@ -81,14 +81,14 @@ const campos = [...new Set([...Object.keys(inv.campos), ...CAMPO_MAO.keys()])].m
   return { pt, ...c, onde: (inv.campos[pt] ?? []).slice(0, 4) };
 });
 
-// ---------------------------------------------------------------- literais (valores de prop)
+// ---------------------------------------------------------------- literals (prop values)
 const LIT_MAO = new Map(lerTsv(join(PASTA, 'literais.tsv')).map(([pt, en, nota = '']) => [pt, { en, nota }]));
 // Values the inventory misses (unions mixed with ReactNode, e.g. BreadcrumbSeparator) come only from literais.tsv.
 const chavesLiterais = [...new Set([...Object.keys(inv.literais), ...LIT_MAO.keys()])];
 const literais = chavesLiterais.map((pt) => {
   const m = LIT_MAO.get(pt);
   if (m) return { pt, en: m.en, regra: 'à mão', duvida: m.nota.startsWith('?'), nota: m.nota, onde: (inv.literais[pt] ?? []).slice(0, 4) };
-  // camelCase (chave de opções, tipo de campo): mesmas regras dos campos
+  // camelCase (option key, field type): same rules as the fields
   if (/[a-z][A-Z]/.test(pt) && !pt.includes('-')) {
     const c = comporCampo(pt);
     return { pt, en: c.en, regra: 'camelCase: ' + c.regra, duvida: c.duvida, onde: inv.literais[pt].slice(0, 4) };
@@ -100,7 +100,7 @@ const literais = chavesLiterais.map((pt) => {
 
 // ---------------------------------------------------------------- CSS
 const LITERAL_NOVO = new Map(literais.map((l) => [l.pt, l.en]));
-// o bloco da classe que é o nome de um componente sai do nome novo dele (lp-campo-mensagem → kl-message-input)
+// a class block that is a component name comes from its new name (lp-campo-mensagem → kl-message-input)
 const BLOCOS = new Map(lerTsv(join(PASTA, 'blocos-css.tsv')).map(([pt, en]) => [pt, en]));
 const TOKEN_MAO = new Map(lerTsv(join(PASTA, 'tokens.tsv')).map(([pt, en]) => [pt, en]));
 function comporClasse(cls, prefixoNovo) {
@@ -109,17 +109,17 @@ function comporClasse(cls, prefixoNovo) {
   const [base, ...mods] = sem.split('--');
   let palavras = base.split('-');
   let saida = [];
-  // maior prefixo da base que é bloco de componente
+  // longest prefix of the base that is a component block
   for (let n = palavras.length; n >= 1; n--) {
     const cand = palavras.slice(0, n).join('-');
     if (BLOCOS.has(cand)) { saida = [BLOCOS.get(cand)]; palavras = palavras.slice(n); break; }
   }
   saida.push(...palavras.map((w) => (/^\d+$/.test(w) ? w : partes(tr(w)).join('-'))));
-  // modificador montado do valor da prop (`lp-btn--${severidade}`): usa o mapa dos valores
+  // modifier built from the prop value (`lp-btn--${severidade}`): uses the value map
   const modsEn = mods.map((m) => LITERAL_NOVO.get(m) ?? m.split('-').map((w) => (/^\d+$/.test(w) ? w : LITERAL_NOVO.get(w) ?? partes(tr(w)).join('-'))).join('-'));
   return `${prefixoNovo}${saida.filter(Boolean).join('-')}${modsEn.map((m) => `--${m}`).join('')}`;
 }
-// classes e animações com lp- que o inventário do CSS não pega (keyframes, classes só no TSX)
+// lp- classes and animations the CSS inventory misses (keyframes, TSX-only classes)
 const EXTRAS = existsSync(join(PASTA, 'classes-extra.txt'))
   ? readFileSync(join(PASTA, 'classes-extra.txt'), 'utf8').split(/\r?\n/).filter((l) => /^lp-/.test(l.trim())).map((l) => l.trim())
   : [];
@@ -137,7 +137,7 @@ const dataAttr = Object.keys(inv.dataAttr).map((pt) => ({ pt, en: 'data-' + pt.s
 const ARQ_MAO = new Map(lerTsv(join(PASTA, 'arquivos.tsv')).map(([pt, en]) => [pt, en]));
 const nomeArq = (n) => ARQ_MAO.get(n) ?? EXPORT.get(n) ?? n;
 const arquivos = inv.arquivos.map((pt) => {
-  // cada pedaço do caminho: pasta (Abas/) ou arquivo (Abas.tsx, datas.ts)
+  // each piece of the path: folder (Abas/) or file (Abas.tsx, datas.ts)
   const en = pt.split('/').map((parte) => {
     if (!parte) return parte;
     const m = /^(.+?)(\.(?:tsx|ts|css))?$/.exec(parte);
@@ -146,14 +146,14 @@ const arquivos = inv.arquivos.map((pt) => {
   return { pt, en };
 }).filter((a) => a.pt !== a.en);
 
-// ---------------------------------------------------------------- colisões
+// ---------------------------------------------------------------- collisions
 function colisoes(lista, chave = 'en') {
   const m = new Map();
   for (const x of lista) { if (!m.has(x[chave])) m.set(x[chave], []); m.get(x[chave]).push(x.pt); }
   return [...m].filter(([, v]) => v.length > 1).map(([en, pts]) => ({ en, pts }));
 }
 const exportsLista = [...EXPORT].map(([pt, en]) => ({ pt, en, duvida: DUVIDA_EXPORT.has(pt) }));
-// campos: só é conflito quando dois campos do MESMO tipo ganham o mesmo nome
+// fields: it's only a conflict when two fields of the SAME type get the same name
 function colisoesPorTipo() {
   const porTipo = new Map();
   for (const [pt, ondes] of Object.entries(inv.campos))

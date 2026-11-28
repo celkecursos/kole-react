@@ -1,6 +1,6 @@
 import { useEffect, type RefObject } from 'react';
 
-/** Chama `aoClicarFora` em pointerdown fora de TODOS os elementos dados. */
+/** Calls `aoClicarFora` on pointerdown outside ALL the given elements. */
 export function useCliqueFora(
   refs: Array<RefObject<HTMLElement | null>>,
   ativo: boolean,

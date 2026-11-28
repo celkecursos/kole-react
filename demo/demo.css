@@ -256,7 +256,7 @@
   }
 }
 
-/* ---- grades das páginas de UI Elements ---- */
+/* ---- grids of the UI Elements pages ---- */
 .demo-colunas {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -280,7 +280,7 @@
   gap: var(--d-gap);
   align-items: stretch;
 }
-/* bloco que ocupa 2 ou 3 colunas da grade de 4 */
+/* block spanning 2 or 3 columns of the 4-column grid */
 .demo-span-2 { grid-column: span 2; }
 .demo-span-3 { grid-column: span 3; }
 :is(.demo-span-2, .demo-span-3) > .demo-bloco { height: 100%; }
@@ -297,7 +297,7 @@
   .demo-span-3 { grid-column: auto; }
 }
 
-/* ---- página de badges ---- */
+/* ---- badges page ---- */
 .demo-linha--centro {
   align-items: center;
 }
@@ -334,14 +334,14 @@
   padding-right: 0.875rem;
 }
 
-/* ---- página de trilha ---- */
+/* ---- breadcrumb page ---- */
 .demo-trilhas {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
-/* ---- página de botões ---- */
+/* ---- buttons page ---- */
 .demo-botoes-meio {
   display: flex;
   flex-direction: column;
@@ -351,7 +351,7 @@
   width: 100%;
 }
 
-/* ---- página de menus suspensos ---- */
+/* ---- dropdown menus page ---- */
 .demo-menu-form {
   display: flex;
   flex-direction: column;
@@ -379,7 +379,7 @@
 .demo-menu-texto p { margin: 0 0 0.5rem; line-height: 1.5; }
 .demo-menu-texto p:last-child { margin-bottom: 0; }
 
-/* ---- página de imagens ---- */
+/* ---- images page ---- */
 .demo-img-fluxo {
   display: flow-root;
 }
@@ -390,7 +390,7 @@
   color: var(--t3);
 }
 
-/* ---- página de listas ---- */
+/* ---- lists page ---- */
 .demo-lista-caixa {
   display: inline-flex;
   align-items: center;
@@ -407,7 +407,7 @@
   color: inherit;
 }
 
-/* ---- página de abas ---- */
+/* ---- tabs page ---- */
 .demo-abas-texto p {
   margin: 0 0 0.625rem;
   font-size: var(--fs-body-2);
@@ -433,7 +433,7 @@
   min-width: 0;
 }
 
-/* ---- página de balões ---- */
+/* ---- popovers page ---- */
 .demo-balao-icone {
   display: inline-flex;
   align-items: center;
@@ -464,7 +464,7 @@
 }
 .demo-balao-rico p { margin: 0 0 0.5rem; }
 
-/* ---- página de progresso ---- */
+/* ---- progress page ---- */
 .demo-prog-pilha {
   display: flex;
   flex-direction: column;
@@ -502,7 +502,7 @@
   color: var(--t2);
 }
 
-/* ---- página de giradores ---- */
+/* ---- spinners page ---- */
 .demo-gir-flex {
   display: flex;
   align-items: center;
@@ -520,13 +520,13 @@
 .demo-gir-margem { margin: 1.5rem; }
 .demo-gir-nota { margin: 0; }
 
-/* ---- página de toasts ---- */
+/* ---- toasts page ---- */
 .demo-toasts-pilha {
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
 }
-/* toasts da página não flutuam: sem a sombra de "pairando" */
+/* the page's toasts don't float: no "hovering" shadow */
 .demo-toasts-pilha .kl-toast,
 .demo-bloco-corpo > .kl-toast {
   box-shadow: none;
@@ -548,7 +548,7 @@
   width: min(22rem, 100%);
 }
 
-/* ---- página de dicas ---- */
+/* ---- tooltips page ---- */
 .demo-dicas-texto {
   margin: 0;
   font-size: var(--fs-body-2);
@@ -590,7 +590,7 @@
   cursor: pointer;
 }
 
-/* ---- página de tipografia ---- */
+/* ---- typography page ---- */
 .demo-tipo-titulos :is(h1, h2, h3, h4, h5, h6) {
   margin: 0 0 0.5rem;
   font-weight: 800;
@@ -694,7 +694,7 @@
   font-size: var(--fs-body-2);
 }
 
-/* ---- página de acordeões ---- */
+/* ---- accordions page ---- */
 .demo-recolhivel-caixa {
   margin-top: 0.75rem;
   padding: 0.875rem 1rem;
@@ -713,7 +713,7 @@
   margin-top: 0;
 }
 
-/* ---- página de cards arrastáveis ---- */
+/* ---- draggable cards page ---- */
 .demo-arrasta-ajuda { margin: 0; }
 .demo-arrasta-texto {
   margin: 0.375rem 0 0;
@@ -741,7 +741,7 @@
 .demo-arrasta-perfil span { opacity: 0.8; }
 .demo-arrasta-badges { display: flex; gap: 0.375rem; margin-top: 0.25rem; opacity: 1 !important; }
 
-/* ---- página de modais ---- */
+/* ---- modals page ---- */
 .demo-modais-texto {
   margin: 0;
   font-size: var(--fs-body);
@@ -782,7 +782,7 @@
   background: var(--navy);
 }
 
-/* ---- página de avaliações ---- */
+/* ---- ratings page ---- */
 .demo-aval {
   display: flex;
   flex-direction: column;
@@ -804,7 +804,7 @@
 .demo-aval-num { color: var(--danger-fg); }
 .demo-aval--leitura { gap: 1rem; }
 
-/* ---- página de widgets ---- */
+/* ---- widgets page ---- */
 .demo-wid-grade-6,
 .kl-stats.demo-wid-linha-ind {
   display: grid;
@@ -834,7 +834,7 @@
 @media (max-width: 51.25rem) {
   .demo-wid-dois, .demo-wid-dois--largo, .demo-wid-tres { grid-template-columns: minmax(0, 1fr); }
 }
-/* indicador usado como peça dentro de outro card */
+/* stat used as a piece inside another card */
 .demo-wid-sem-borda.kl-stat {
   padding: 0;
   border: 0;
@@ -960,7 +960,7 @@
 .demo-wid-barra-b { fill: var(--border-2); }
 .demo-wid-eixo { font-family: var(--font-ui); font-size: 9px; fill: var(--t4); }
 
-/* ---- página de cards ---- */
+/* ---- cards page ---- */
 .demo-cards-2,
 .demo-cards-3,
 .demo-cards-4,
@@ -1091,7 +1091,7 @@
   height: 26rem;
 }
 
-/* ---- páginas modelo de site (demo/paginas/site) ---- */
+/* ---- site template pages (demo/paginas/site) ---- */
 .demo-site-link {
   font-size: var(--fs-body);
   font-weight: 700;
@@ -1127,7 +1127,7 @@
   gap: 3rem;
   align-items: center;
 }
-/* área de imagem do modelo: listrada, com legenda */
+/* template image area: striped, with a caption */
 .demo-site-img {
   display: grid;
   place-items: center;
@@ -1157,7 +1157,7 @@
   color: var(--site-dark-t4);
   box-shadow: 0 1.875rem 3.75rem -1.5rem rgb(0 0 0 / 0.6);
 }
-/* imagem da faixa escura com o cartão de destaque flutuando */
+/* image of the dark strip with the featured card floating */
 .demo-site-hero-midia {
   position: relative;
   padding: 0 0 1.125rem 1.125rem;
@@ -1364,13 +1364,13 @@
     position: static;
   }
 }
-/* cada seção da página legal: mesmo espaço entre parágrafos do ConteudoArtigo */
+/* each section of the legal page: same spacing between paragraphs as ArticleContent */
 .demo-site-legal-secao {
   display: flex;
   flex-direction: column;
   gap: 1.125rem;
 }
-/* post com coluna lateral: cabeçalho, capa e texto na coluna da esquerda */
+/* post with a side column: header, cover and text in the left column */
 .demo-site-post-coluna {
   display: flex;
   flex-direction: column;
@@ -1388,7 +1388,7 @@
   }
 }
 
-/* ---- página do calendário: minicalendário ao lado da agenda ---- */
+/* ---- calendar page: mini calendar next to the schedule ---- */
 .demo-agenda {
   display: grid;
   grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
@@ -1401,11 +1401,11 @@
   }
 }
 
-/* ---- página modelo do assistente: histórico ao lado da conversa ---- */
+/* ---- assistant template page: history next to the conversation ---- */
 .demo-ia {
   display: grid;
   grid-template-columns: 16.5rem minmax(0, 1fr);
-  /* cabe na tela abaixo do cabeçalho da página */
+  /* fits on screen below the page header */
   height: calc(100dvh - 18.5rem);
   min-height: 32rem;
   overflow: hidden;

@@ -11,14 +11,14 @@ interface ValorIdioma {
 export const ContextoIdioma = createContext<ValorIdioma>({ language: DEFAULT_LANGUAGE, messages: messagesEn });
 
 /**
- * O dicionário do idioma ativo. Fora de um `PreferencesProvider` (ou
- * `UiProvider`), devolve o inglês: os componentes funcionam sozinhos.
+ * The active language's dictionary. Outside a `PreferencesProvider` (or
+ * `UiProvider`), returns English: components work on their own.
  */
 export function useMessages(): Messages {
   return useContext(ContextoIdioma).messages;
 }
 
-/** O idioma ativo (`en` fora do provedor): para formatar datas e números. */
+/** The active language (`en` outside the provider): for formatting dates and numbers. */
 export function useLanguage(): Language {
   return useContext(ContextoIdioma).language;
 }

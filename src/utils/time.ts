@@ -1,7 +1,7 @@
 /**
- * Tempo relativo em pt-BR ("há 5 min", "ontem", "em 3 dias") e situação de
- * um prazo (atrasado, vence hoje, em breve). Datas `AAAA-MM-DD` valem no fuso
- * local (não em UTC, como o `new Date('2026-11-13')` faria).
+ * Relative time ("5 min ago", "yesterday", "in 3 days") and the status of
+ * a deadline (overdue, due today, soon). `YYYY-MM-DD` dates apply in local
+ * time (not in UTC, as `new Date('2026-11-13')` would).
  */
 
 import { dateFormat, activeLanguage, interpolate, pluralize, type Language } from '../i18n/languages';
@@ -9,24 +9,24 @@ import { getMessages } from '../i18n/messages';
 
 const DIA_MS = 86_400_000;
 
-/** `Date`, ISO completo ou só a data (`AAAA-MM-DD`, lida no fuso local). */
+/** `Date`, full ISO or just the date (`YYYY-MM-DD`, read in local time). */
 export function toDate(valor: Date | string): Date {
   if (valor instanceof Date) return valor;
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(valor.trim());
   return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(valor);
 }
 
-/** Dias de calendário de `from` até `until` (negativo se `until` é antes), ignorando a hora. */
+/** Calendar days from `from` to `until` (negative if `until` is before), ignoring the time. */
 export function daysBetween(de: Date | string, ate: Date | string): number {
   const a = toDate(de);
   const b = toDate(ate);
-  // pelo meio-dia: a troca de horário de verão não tira nem põe um dia
+  // at noon: daylight saving changes neither remove nor add a day
   const ua = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
   const ub = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
   return Math.round((ub - ua) / DIA_MS);
 }
 
-/** `13/11` no mesmo ano de `now`; `13/11/2025` em outro. */
+/** `13/11` in the same year as `now`; `13/11/2025` in another. */
 export function shortDate(valor: Date | string, agora: Date = new Date(), idioma: Language = activeLanguage()): string {
   const d = toDate(valor);
   const mesmoAno = d.getFullYear() === agora.getFullYear();
@@ -39,8 +39,8 @@ function dataNumerica(d: Date, idioma: Language): string {
 }
 
 /**
- * Quanto tempo falta ou passou: "agora mesmo", "há 5 min", "há 2 h",
- * "ontem", "há 3 dias", "há 2 meses", "em 10 min", "amanhã", "em 4 dias"…
+ * How much time is left or has passed: "just now", "5 min ago", "2 h ago",
+ * "yesterday", "3 days ago", "2 months ago", "in 10 min", "tomorrow", "in 4 days"…
  */
 export function relativeTime(valor: Date | string, agora: Date = new Date(), idioma: Language = activeLanguage()): string {
   const t = getMessages(idioma).tempo;
@@ -65,17 +65,17 @@ export type DueStatus = 'overdue' | 'today' | 'soon' | 'on-time';
 
 export interface DueInfo {
   status: DueStatus;
-  /** Dias de hoje até o vencimento (negativo = atrasado). */
+  /** Days from today to the due date (negative = overdue). */
   days: number;
-  /** Curto, para o selo: "Atrasado", "Hoje", "Amanhã", "13/11". */
+  /** Short, for the badge: "Atrasado", "Hoje", "Amanhã", "13/11". */
   label: string;
-  /** Por extenso, para dica e leitor de tela: "Venceu há 2 dias (11/11/2026)". */
+  /** Spelled out, for the tooltip and screen readers: "Venceu há 2 dias (11/11/2026)". */
   description: string;
 }
 
 /**
- * Situação de um vencimento em relação a hoje. `soonDays` = quantos dias
- * antes passa a ser "em breve" (padrão: 2).
+ * Status of a due date relative to today. `soonDays` = how many days
+ * before it becomes "soon" (default: 2).
  */
 export function dueStatus(vencimento: Date | string, agora: Date = new Date(), emBreve = 2, idioma: Language = activeLanguage()): DueInfo {
   const t = getMessages(idioma).tempo;

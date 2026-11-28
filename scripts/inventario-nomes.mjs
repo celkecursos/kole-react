@@ -1,5 +1,5 @@
-// Levanta tudo o que tem nome na API pública e no CSS do kole, para a tabela
-// de nomes da 1.0 (migracao-1.0). Só lê: não muda nenhum arquivo do projeto.
+// Collects everything that has a name in kole's public API and CSS, for the
+// 1.0 name table (migracao-1.0). Read only: it doesn't change any project file.
 //   node scripts/inventario-nomes.mjs   (grava migracao/1.0/inventario.json)
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -19,8 +19,8 @@ const exportados = tc.getExportsOfModule(modulo);
 
 const rel = (f) => relative(RAIZ, f).replace(/\\/g, '/');
 const exports = [];
-const campos = new Map(); // nome do campo -> Set("Tipo.campo")
-const literais = new Map(); // valor literal -> Set("Tipo.campo" | "Tipo")
+const campos = new Map(); // field name -> Set("Type.field")
+const literais = new Map(); // literal value -> Set("Type.field" | "Type")
 const anotar = (mapa, chave, onde) => { if (!mapa.has(chave)) mapa.set(chave, new Set()); mapa.get(chave).add(onde); };
 
 function literaisDe(tipo, onde, visto = new Set()) {
@@ -32,7 +32,7 @@ function literaisDe(tipo, onde, visto = new Set()) {
 function camposDe(tipo, dono) {
   for (const p of tc.getPropertiesOfType(tipo)) {
     const decl = p.valueDeclaration ?? p.declarations?.[0];
-    // só o que é do kole (não as props herdadas do HTML/React)
+    // only what belongs to kole (not the props inherited from HTML/React)
     if (!decl || !rel(decl.getSourceFile().fileName).startsWith('src/')) continue;
     anotar(campos, p.name, `${dono}.${p.name}`);
     literaisDe(tc.getNonNullableType(tc.getTypeOfSymbolAtLocation(p, decl)), `${dono}.${p.name}`);
@@ -57,7 +57,7 @@ for (const s of exportados) {
   }
   if (tipo === 'constante' && decl) {
     const t = tc.getTypeOfSymbolAtLocation(alvo, decl);
-    // chaves de um objeto de configuração (`{ pequeno: …, medio: … }`); listas não contam
+    // keys of a configuration object (`{ pequeno: …, medio: … }`); lists don't count
     if (t.flags & ts.TypeFlags.Object && !tc.isArrayType(t) && !tc.isTupleType(t))
       for (const p of tc.getPropertiesOfType(t)) anotar(literais, p.name, `${s.name} (chave)`);
   }
@@ -79,7 +79,7 @@ for (const f of css) {
   for (const m of s.matchAll(/\.(lp-[A-Za-z0-9_-]+)/g)) anotar(classes, m[1], rel(f));
   for (const m of s.matchAll(/(--[A-Za-z0-9-]+)\s*:/g)) anotar(tokens, m[1], rel(f));
 }
-// classes montadas no TSX ('lp-' + …) e atributos data-*
+// classes built in TSX ('lp-' + …) and data-* attributes
 const tsx = [];
 (function ler(d) {
   for (const f of readdirSync(d)) {

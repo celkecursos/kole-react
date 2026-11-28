@@ -1,22 +1,22 @@
-/** Metadados de anexo — serializável, sem o `File` (que vive só na sessão). */
+/** Attachment metadata — serializable, without the `File` (which lives only in the session). */
 export interface Attachment {
   name: string;
-  /** Tamanho em bytes. */
+  /** Size in bytes. */
   size: number;
-  /** MIME (pode chegar vazio do navegador). */
+  /** MIME type (may come empty from the browser). */
   type: string;
-  /** Endereço do arquivo já armazenado (abrir/baixar). */
+  /** Address of the already stored file (open/download). */
   url?: string;
-  /** Miniatura da MESMA imagem, quando o backend serve dois tamanhos. */
+  /** Thumbnail of the SAME image, when the backend serves two sizes. */
   thumbnail?: string;
 }
 
-/** Como o anexo pode ser EXIBIDO pelo navegador. */
+/** How the browser can DISPLAY the attachment. */
 export type FileKind = 'image' | 'pdf' | 'video' | 'audio' | 'other';
 
 const UNIDADES_BYTES = ['B', 'KB', 'MB', 'GB', 'TB'];
 
-/** `1536` → `1.5 KB` · uma casa decimal abaixo de 10. */
+/** `1536` → `1.5 KB` · one decimal place below 10. */
 export function formatBytes(bytes: number): string {
   if (!bytes || bytes < 0) return '0 B';
   let v = bytes;
@@ -31,7 +31,7 @@ export function formatBytes(bytes: number): string {
 
 const extensao = (nome: string) => /\.([a-z0-9]+)$/i.exec(nome ?? '')?.[1]?.toLowerCase() ?? '';
 
-/** Classifica pelo MIME e, na falta, pela extensão do nome. */
+/** Classifies by MIME type and, failing that, by the name's extension. */
 export function fileKind(tipo: string, nome = ''): FileKind {
   const t = (tipo ?? '').toLowerCase();
   const ext = extensao(nome);
@@ -42,7 +42,7 @@ export function fileKind(tipo: string, nome = ''): FileKind {
   return 'other';
 }
 
-/** Nome do ícone (Lucide) do anexo, pela família do documento. */
+/** Attachment icon name (Lucide), by document family. */
 export function fileIcon(tipo: string, nome = ''): string {
   const exibicao = fileKind(tipo, nome);
   if (exibicao === 'image') return 'image';

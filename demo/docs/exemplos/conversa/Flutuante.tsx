@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { MessageInput, ChatWidget, Chat, ChatWelcome, Message } from '../../../../src';
 
-// o botão fica fixo no canto da página: veja em baixo, à direita
+// the button stays fixed in the page corner: look at the bottom right
 export default function Exemplo() {
   const [texto, setTexto] = useState('');
   const [mensagens, setMensagens] = useState<string[]>([]);

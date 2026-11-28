@@ -30,7 +30,7 @@ import { numeroNoIdioma } from '../i18n/formatos';
 
 const BRL = numeroNoIdioma({ style: 'currency', currency: 'BRL' });
 
-// Cada item do menu é um formulário próprio, com rota e botão Salvar independentes.
+// Each menu item is its own form, with an independent route and Save button.
 const FORMULARIOS = [
   { id: 'cliente', rota: '/pedidos/novo', label: 'Cliente e entrega', icone: 'user' },
   { id: 'itens', rota: '/pedidos/novo/itens', label: 'Itens e valores', icone: 'shopping-cart' },
@@ -38,7 +38,7 @@ const FORMULARIOS = [
 ] as const;
 
 type IdFormulario = (typeof FORMULARIOS)[number]['id'];
-/** O rótulo de cada formulário vem do dicionário (a lista acima guarda o id e a rota). */
+/** Each form's label comes from the dictionary (the list above keeps the id and the route). */
 const ROTULO_FORMULARIO: Record<IdFormulario, ChaveTexto> = {
   cliente: 'paginas.novoPedido.textos.clienteEEntrega',
   itens: 'paginas.novoPedido.textos.itensEValores',

@@ -1,7 +1,7 @@
 import type { ChaveMenu, ItemNavDemo, SecaoNavDemo } from '../i18n/menu';
 
-// Só dados: o teste visual importa o menu no Node, sem CSS nem páginas.
-// `rotulo` é o texto em pt-BR; `chave` aponta para o dicionário (demo/i18n).
+// Data only: the visual test imports the menu in Node, without CSS or pages.
+// `label` is the pt-BR text; `chave` points to the dictionary (demo/i18n).
 
 export const GUIAS: ItemNavDemo[] = [
   { chave: 'menu.docs.guias.instalacao', route: '/docs/instalacao', label: 'Instalação', icon: 'download' },
@@ -12,16 +12,16 @@ export const GUIAS: ItemNavDemo[] = [
 ];
 
 export interface ComponenteDoc {
-  /** Final da rota: /docs/componentes/<slug>. */
+  /** End of the route: /docs/componentes/<slug>. */
   slug: string;
-  /** Chave do rótulo no dicionário (`menu.docs.itens.<slug>`). */
+  /** Label key in the dictionary (`menu.docs.itens.<slug>`). */
   chave: ChaveMenu;
   label: string;
-  /** Uma linha para o índice de componentes. */
+  /** One line for the component index. */
   desc: string;
 }
 
-/** Catálogo da documentação: categoria → componentes (o menu e o índice seguem esta lista). */
+/** Documentation catalog: category → components (the menu and the index follow this list). */
 export const CATEGORIAS: { chave: ChaveMenu; label: string; icone: string; items: ComponenteDoc[] }[] = [
   {
     chave: 'menu.docs.categorias.acoes',
@@ -136,7 +136,7 @@ export const CATEGORIAS: { chave: ChaveMenu; label: string; icone: string; items
 
 export const rotaComponente = (slug: string) => `/docs/componentes/${slug}`;
 
-/** Seção "Documentação" do menu da demo. */
+/** "Documentation" section of the demo menu. */
 export const NAV_DOCS: SecaoNavDemo = {
   chave: 'menu.secoes.documentacao',
   label: 'Documentação',

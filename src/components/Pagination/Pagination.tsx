@@ -6,13 +6,13 @@ import { interpolate } from '../../i18n/languages';
 
 export interface PaginationProps {
   total: number;
-  /** Página atual, começando em 1. */
+  /** Current page, starting at 1. */
   page: number;
   size: number;
   optionsSize?: number[];
   onPageChange: (pagina: number) => void;
   onSizeChange?: (tamanho: number) => void;
-  /** Sem borda própria (dentro do card da tabela). */
+  /** No border of its own (inside the table's card). */
   embedded?: boolean;
   className?: string;
 }
@@ -37,7 +37,7 @@ export function Pagination({
   className,
 }: PaginationProps) {
   const t = useMessages();
-  // "Exibindo " e " de 33" em volta da faixa em negrito
+  // "Showing " and " of 33" around the bold range
   const exibindo = interpolate(t.paginacao.exibindo, { total }).split('{faixa}');
   const totalPaginas = Math.max(1, Math.ceil(total / tamanho));
   const atual = Math.min(Math.max(1, pagina), totalPaginas);

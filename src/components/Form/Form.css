@@ -38,7 +38,7 @@
   color: var(--success-fg);
 }
 
-/* ---- seção ---- */
+/* ---- section ---- */
 .kl-form-section {
   border: var(--hairline) solid var(--border);
   border-radius: var(--r-card);
@@ -99,7 +99,7 @@
   inset-block-start: 0;
   inset-inline-end: 0.5rem;
   font-size: var(--fs-micro);
-  /* o topo do fieldset fica no meio da legenda: sobe meia linha a mais */
+  /* the fieldset's top sits at the middle of the legend: move up half a line more */
   transform: translateY(calc(-50% - 0.5lh));
   padding: 0.3125rem 0.375rem;
   border-radius: var(--r-pill);
@@ -110,7 +110,7 @@
   padding-block-start: calc(var(--d-h) / 2 + 0.375rem);
 }
 
-/* grade de campos */
+/* field grid */
 .kl-form-section-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -150,7 +150,7 @@
   }
 }
 
-/* ---- página ---- */
+/* ---- page ---- */
 .kl-form-page {
   --kl-menu-w: 15rem;
   --kl-head-h: calc(3.5rem + var(--hairline));

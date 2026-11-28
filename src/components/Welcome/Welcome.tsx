@@ -8,28 +8,28 @@ import { useLanguage, useMessages } from '../../i18n/context';
 import { dateFormat, interpolate } from '../../i18n/languages';
 
 export interface WelcomeProps {
-  /** Nome completo (a saudação usa primeiro + último). */
+  /** Full name (the greeting uses first + last). */
   name: string;
   role?: string;
-  /** Sigla da unidade (ex.: RH). */
+  /** Unit abbreviation (e.g. HR). */
   initials?: string;
   photo?: string;
-  /** Último acesso; sem ele a linha some. */
+  /** Last access; without it the line disappears. */
   lastAccess?: Date | null;
-  /** Ações da página inicial (ex.: "Novo cadastro"). */
+  /** Home page actions (e.g. "Novo cadastro"). */
   children?: ReactNode;
   className?: string;
 }
 
 
 /**
- * Cabeçalho de sessão da página inicial: foto, data por extenso, saudação
- * pela hora, cargo · unidade e último acesso. Substitui o `PageHeader` na home.
+ * Session header of the home page: photo, full date, greeting
+ * by time of day, role · unit and last access. Replaces `PageHeader` on the home page.
  */
 export function Welcome({ name: nome, role: cargo, initials: sigla, photo: foto, lastAccess: ultimoAcesso, children, className }: WelcomeProps) {
   const t = useMessages();
   const idioma = useLanguage();
-  // congelados no primeiro render: a página não fica aberta virando a hora
+  // frozen on the first render: the page doesn't stay open while the hour turns
   const [agora] = useState(() => new Date());
   const cargoLinha = [cargo, sigla].filter(Boolean).join(' · ');
   const hoje = dateFormat(idioma, { dateStyle: 'full' }).format(agora);

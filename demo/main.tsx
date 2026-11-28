@@ -2,8 +2,8 @@ import { StrictMode, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/inter';
 import './demo.css';
-// tokens e base direto, como o app importa o styles.css: o `sideEffects` do package.json deixa o
-// bundler pular o src/index.ts (e os imports de CSS dele) no build da demo
+// tokens and base directly, as the app imports styles.css: package.json's `sideEffects` lets the
+// bundler skip src/index.ts (and its CSS imports) in the demo build
 import '../src/styles/tokens.css';
 import '../src/styles/base.css';
 import { AppShell, UiProvider, useToast } from '../src';
@@ -66,7 +66,7 @@ function App() {
   const { t: tx } = useT();
   const [rota, setRota] = useState(rotaDoHash);
   const [perfil, setPerfil] = useState<DadosPerfil>(PERFIL_INICIAL);
-  // modelo de trilha escolhido na página "Trilha de navegação" (lembrado no navegador)
+  // breadcrumb style chosen on the "Breadcrumb" page (remembered in the browser)
   const [modeloTrilha, setModeloTrilha] = useState(() => {
     try {
       return localStorage.getItem('demo-modelo-trilha') ?? 'padrao';
@@ -83,7 +83,7 @@ function App() {
     }
   };
   const toast = useToast();
-  // o menu no idioma do seletor da topbar: a trilha e a busca Ctrl K saem dele
+  // the menu in the topbar picker's language: the breadcrumb and the Ctrl K search come from it
   const { idioma, tc } = useT();
   const nav = useMemo(() => traduzirNav(NAV, idioma), [idioma]);
 
@@ -142,12 +142,12 @@ function App() {
   else if (rota.startsWith('/tabelas/')) pagina = <PaginaTabelas tabela={rota.slice('/tabelas/'.length)} />;
   else pagina = <PaginaPainel navegar={navegar} />;
 
-  // a tela de login ocupa a janela inteira, fora da moldura do sistema
+  // the login screen takes the whole window, outside the system frame
   if (rota === '/login' || rota === '/login/simples')
     return <PaginaLogin key={rota} navegar={navegar} modelo={rota === '/login' ? 'content' : 'form'} />;
-  // o site público tem a própria moldura (EstruturaSite), fora da do sistema
+  // the public website has its own frame (SiteShell), outside the system's
   if (rota === '/site' || rota.startsWith('/site/')) return <PaginaSite rota={rota} navegar={navegar} />;
-  // as páginas de erro também ocupam a janela inteira
+  // error pages also take the whole window
   if (rota === '/erro/401' || rota === '/erro/404' || rota === '/erro/500')
     return <PaginaErro codigo={rota.slice('/erro/'.length) as '401' | '404' | '500'} navegar={navegar} />;
 
@@ -156,9 +156,9 @@ function App() {
       brand={{ name: 'Gestor', subtitle: t('paginas.moldura.textos.gestaoComercial') }}
       nav={nav}
       currentRoute={rota}
-      // seletor de idioma na topbar: os textos da biblioteca e o menu da demo (demo/i18n)
+      // language picker in the topbar: the library texts and the demo menu (demo/i18n)
       languages={['pt-BR', 'en', 'es']}
-      // nas finanças, o topo troca entre o pessoal e a empresa
+      // in finances, the top switches between personal and company
       context={ehFinancas(rota) ? <SeletorEspaco /> : undefined}
       onNavigate={navegar}
       breadcrumbTemplate={MODELOS_TRILHA.find((m) => m.id === modeloTrilha)?.modelo}
@@ -181,7 +181,7 @@ function App() {
       devMenu={[{ id: 'cache', label: t('paginas.moldura.textos.limparCache'), icon: 'refresh-cw' }]}
       onDevMenuSelect={() => toast.success(t('paginas.moldura.textos.cacheLimpo'))}
       environment={{ label: t('paginas.moldura.textos.homologacao'), severity: 'warning' }}
-      // a versão do pacote, lida do package.json: acompanha cada release
+      // the package version, read from package.json: follows each release
       version={`v${version}`}
       footer={
         <>

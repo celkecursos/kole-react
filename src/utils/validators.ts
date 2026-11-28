@@ -1,7 +1,7 @@
 /**
- * Validadores de dados brasileiros: predicados `is*` + o despachante `validate()`.
- * Lógica pura, sem React. A máscara de cada tipo mora em `tiposCampo.ts`.
- * As regras são as brasileiras em qualquer idioma; só a mensagem é traduzida.
+ * Validators for Brazilian data: `is*` predicates + the `validate()` dispatcher.
+ * Pure logic, no React. Each type's mask lives in `fieldTypes.ts`.
+ * The rules are the Brazilian ones in any language; only the message is translated.
  */
 import { activeLanguage, type Language } from '../i18n/languages';
 import { getMessages } from '../i18n/messages';
@@ -28,14 +28,14 @@ export type FieldType = (typeof FIELD_TYPE_LIST)[number];
 const digitos = (v: string) => (v ?? '').replace(/\D/g, '');
 const repetido = (d: string) => /^(\d)\1*$/.test(d);
 
-/** Dígito verificador mod-11 (CPF/CNPJ): pesos aplicados da esquerda para a direita. */
+/** Mod-11 check digit (CPF/CNPJ): weights applied from left to right. */
 function dvMod11(base: string, pesos: number[]): number {
   const soma = [...base].reduce((s, c, i) => s + Number(c) * pesos[i], 0);
   const resto = soma % 11;
   return resto < 2 ? 0 : 11 - resto;
 }
 
-/** CPF com os dois dígitos verificadores; rejeita sequências repetidas. */
+/** CPF with both check digits; rejects repeated sequences. */
 export function isCpf(v: string): boolean {
   const d = digitos(v);
   if (d.length !== 11 || repetido(d)) return false;
@@ -44,7 +44,7 @@ export function isCpf(v: string): boolean {
   return dv1 === Number(d[9]) && dv2 === Number(d[10]);
 }
 
-/** CNPJ com os dois dígitos verificadores; rejeita sequências repetidas. */
+/** CNPJ with both check digits; rejects repeated sequences. */
 export function isCnpj(v: string): boolean {
   const d = digitos(v);
   if (d.length !== 14 || repetido(d)) return false;
@@ -53,7 +53,7 @@ export function isCnpj(v: string): boolean {
   return dv1 === Number(d[12]) && dv2 === Number(d[13]);
 }
 
-/** Mais de 11 dígitos = CNPJ; senão, CPF. */
+/** More than 11 digits = CNPJ; otherwise, CPF. */
 export function isCpfCnpj(v: string): boolean {
   return digitos(v).length > 11 ? isCnpj(v) : isCpf(v);
 }
@@ -66,30 +66,30 @@ export function isCep(v: string): boolean {
   return digitos(v).length === 8;
 }
 
-/** Fixo (10 dígitos) ou celular (11), sempre com DDD. */
+/** Landline (10 digits) or mobile (11), always with the area code. */
 export function isPhone(v: string): boolean {
   const n = digitos(v).length;
   return n === 10 || n === 11;
 }
 
-/** Placa antiga `AAA0000` ou Mercosul `AAA0A00` (aceita hífen). */
+/** Old plate `AAA0000` or Mercosul `AAA0A00` (accepts a hyphen). */
 export function isLicensePlate(v: string): boolean {
   const p = (v ?? '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
   return /^[A-Z]{3}\d[A-Z0-9]\d{2}$/.test(p);
 }
 
-/** RENAVAM: por enquanto só o tamanho (9 a 11 dígitos); o dígito verificador fica para depois. */
+/** RENAVAM: for now only the length (9 to 11 digits); the check digit comes later. */
 export function isRenavam(v: string): boolean {
   const n = digitos(v).length;
   return n >= 9 && n <= 11 && n === (v ?? '').replace(/\s/g, '').length;
 }
 
-/** Chassi (VIN): 17 caracteres alfanuméricos, sem I, O e Q. */
+/** Chassis (VIN): 17 alphanumeric characters, without I, O and Q. */
 export function isChassis(v: string): boolean {
   return /^[A-HJ-NPR-Z0-9]{17}$/.test((v ?? '').trim().toUpperCase());
 }
 
-/** CNH: 9 dígitos + 2 verificadores (algoritmo do DENATRAN). */
+/** CNH: 9 digits + 2 check digits (DENATRAN algorithm). */
 export function isCnh(v: string): boolean {
   const d = digitos(v);
   if (d.length !== 11 || repetido(d)) return false;
@@ -110,7 +110,7 @@ export function isCnh(v: string): boolean {
   return dv1 === Number(d[9]) && dv2 === Number(d[10]);
 }
 
-/** IMEI: 15 dígitos validados por Luhn; rejeita sequências repetidas. */
+/** IMEI: 15 digits validated by Luhn; rejects repeated sequences. */
 export function isImei(v: string): boolean {
   const d = digitos(v);
   if (d.length !== 15 || repetido(d)) return false;
@@ -126,13 +126,13 @@ export function isImei(v: string): boolean {
   return soma % 10 === 0;
 }
 
-/** `HH:mm` entre 00:00 e 23:59. */
+/** `HH:mm` between 00:00 and 23:59. */
 export function isTime(v: string): boolean {
   const m = /^(\d{2}):(\d{2})$/.exec((v ?? '').trim());
   return !!m && Number(m[1]) <= 23 && Number(m[2]) <= 59;
 }
 
-/** `dd/mm/aaaa` existente no calendário (31/02 é recusado). */
+/** `dd/mm/yyyy` that exists in the calendar (31/02 is rejected). */
 export function isDate(v: string): boolean {
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec((v ?? '').trim());
   if (!m) return false;
@@ -148,8 +148,8 @@ export function isDateTime(v: string): boolean {
 }
 
 /**
- * Telefone, opcionalmente restrito a um formato. Vazio é válido
- * (obrigatoriedade é assunto do campo, não do validador).
+ * Phone, optionally restricted to a format. Empty is valid
+ * (being required is the field's concern, not the validator's).
  */
 export function validatePhone(v: string, tipo?: 'fixed' | 'mobile', idioma: Language = activeLanguage()): string {
   const n = digitos(v).length;
@@ -161,8 +161,8 @@ export function validatePhone(v: string, tipo?: 'fixed' | 'mobile', idioma: Lang
 }
 
 /**
- * Mensagem de validação do tipo, ou `''` quando vazio ou válido.
- * Separa "incompleto" (ainda digitando) de "inválido" (errado).
+ * Validation message for the type, or `''` when empty or valid.
+ * Tells "incomplete" (still typing) apart from "invalid" (wrong).
  */
 export function validate(tipo: FieldType, valor: string, idioma: Language = activeLanguage()): string {
   const v = (valor ?? '').trim();

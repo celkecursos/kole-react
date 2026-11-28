@@ -13,20 +13,20 @@ import { useMessages } from '../../i18n/context';
 import { interpolate } from '../../i18n/languages';
 
 export interface Column<T> {
-  /** Chave do campo no registro (aceita caminho com ponto: `endereco.city`). */
+  /** Field key in the record (accepts a dotted path: `endereco.city`). */
   field: string;
   label: string;
   sortable?: boolean;
   align?: 'left' | 'center' | 'right';
-  /** Texto forte (coluna principal). */
+  /** Strong text (main column). */
   featured?: boolean;
   uppercase?: boolean;
   width?: string;
-  /** Formata o valor cru da célula. */
+  /** Formats the cell's raw value. */
   format?: (valor: unknown, linha: T) => ReactNode;
-  /** Renderiza a célula como selo de situação. */
+  /** Renders the cell as a status badge. */
   severity?: (linha: T) => Severity;
-  /** Célula totalmente customizada. */
+  /** Fully custom cell. */
   render?: (linha: T) => ReactNode;
 }
 
@@ -38,15 +38,15 @@ export interface Sort {
 export interface TableProps<T> {
   columns: Column<T>[];
   rows: T[];
-  /** Chave de cada linha (padrão: `row.id` ou o índice). */
+  /** Key of each row (default: `row.id` or the index). */
   getRowKey?: (linha: T, indice: number) => Key;
-  /** Botões de ação por linha (use `<RowAction>`), na última coluna. */
+  /** Action buttons per row (use `<RowAction>`), in the last column. */
   actions?: (linha: T) => ReactNode;
   appearance?: 'striped' | 'grid';
   label?: string;
-  /** Primeira carga: silhuetas no lugar das linhas. */
+  /** First load: skeletons in place of the rows. */
   loading?: boolean;
-  /** Recarga (paginar/ordenar): mantém a tabela esmaecida. */
+  /** Reload (paging/sorting): keeps the table dimmed. */
   refreshing?: boolean;
   error?: string | boolean;
   onReload?: () => void;
@@ -60,12 +60,12 @@ export interface TableProps<T> {
   selected?: Key[];
   onSelectionChange?: (chaves: Key[]) => void;
   onRowClick?: (linha: T) => void;
-  /** Paginação controlada (servidor). */
+  /** Controlled pagination (server). */
   pagination?: Omit<PaginationProps, 'embedded' | 'className'>;
   className?: string;
 }
 
-/** Mantido por compatibilidade: é o `readField` dos utilitários. */
+/** Kept for compatibility: it's the utilities' `readField`. */
 export const fieldValue = readField;
 
 function CaixaSelecao({ checked: marcado, indeterminado, label: rotulo, onChange: aoMudar }: { checked: boolean; indeterminado?: boolean; label: string; onChange: () => void }) {

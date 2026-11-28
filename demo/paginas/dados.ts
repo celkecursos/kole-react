@@ -1,19 +1,19 @@
 import type { Severity } from '../../src';
 
-/* ---------------- pedidos ---------------- */
+/* ---------------- orders ---------------- */
 
 export type SituacaoPedido = 'Aguardando pagamento' | 'Pago' | 'Enviado' | 'Entregue' | 'Cancelado';
 
 export interface Pedido {
   id: number;
-  /** Número exibido (ex.: PED-2026-0001). */
+  /** Displayed number (e.g. PED-2026-0001). */
   numero: string;
   cliente: string;
   uf: string;
   itens: number;
   total: number;
   pagamento: string;
-  /** Previsão de entrega, ISO `aaaa-mm-dd`. */
+  /** Expected delivery, ISO `yyyy-mm-dd`. */
   entrega: string;
   situacao: SituacaoPedido;
 }
@@ -91,9 +91,9 @@ export interface FormaPagamento {
   id: number;
   nome: string;
   tipo: 'À vista' | 'A prazo';
-  /** Taxa cobrada pela operadora, em %. */
+  /** Fee charged by the processor, in %. */
   taxa: number;
-  /** Dias para o dinheiro cair na conta. */
+  /** Days for the money to land in the account. */
   prazo: number;
 }
 

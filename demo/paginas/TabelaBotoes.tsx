@@ -14,7 +14,7 @@ import {
 import { TABELA_CATEGORIAS, type Categoria } from './dados';
 import { useT } from '../i18n/useT';
 
-/** Modelo de tabela com BOTÕES (texto + ícone) nas ações, em vez de só ícones. */
+/** Table template with BUTTONS (text + icon) in the actions, instead of icons only. */
 export function PaginaTabelaBotoes() {
   const { t, tc } = useT();
   const toast = useToast();

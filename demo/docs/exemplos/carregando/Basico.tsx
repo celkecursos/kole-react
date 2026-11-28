@@ -11,9 +11,9 @@ export default function Exemplo() {
 
   return (
     <div className="demo-pilha-p">
-      {/* dentro de uma área */}
+      {/* inside an area */}
       <Loading message="Carregando pedidos" />
-      {/* bloqueante: cobre a tela e segura o foco até terminar */}
+      {/* blocking: covers the screen and holds focus until it's done */}
       <div className="demo-linha">
         <Button label="Gerar relatório (2 s)" icon="file-text" onClick={gerar} />
       </div>

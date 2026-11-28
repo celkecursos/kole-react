@@ -6,7 +6,7 @@ export default function Exemplo() {
 
   return (
     <div className="demo-pilha">
-      {/* a seção monta a grade: colunas={3} e as classes kl-col-2, kl-col-3 e kl-col-full */}
+      {/* the section builds the grid: columns={3} and the kl-col-2, kl-col-3 and kl-col-full classes */}
       <FormSection legend="Produto" icon="package">
         <TextField className="kl-col-2" label="Nome" required value={f.nome} onChange={(nome) => setF({ ...f, nome })} />
         <SelectField

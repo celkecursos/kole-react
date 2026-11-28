@@ -1,7 +1,7 @@
-// Pós-build dos tipos (roda depois do `tsc -p tsconfig.build.json`):
-// - remove `import './X.css'` dos .d.ts — o CSS de cada componente vira um só
-//   `dist/styles.css`, então esses arquivos não existem no pacote;
-// - põe `.js` nos imports relativos, exigido por quem usa
+// Post-build of the types (runs after `tsc -p tsconfig.build.json`):
+// - removes `import './X.css'` from the .d.ts — each component's CSS becomes a single
+//   `dist/styles.css`, so these files don't exist in the package;
+// - adds `.js` to relative imports, required by consumers using
 //   `moduleResolution: node16/nodenext` num pacote `"type": "module"`.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -35,7 +35,7 @@ for (const arquivo of arquivosDts(DIST)) {
     total++;
   }
 }
-// tipo vazio para `import '@celke/kole-react/styles.css'` (e tokens.css) passar no TS sem
+// empty type so `import '@celke/kole-react/styles.css'` (and tokens.css) passes in TS without
 // `vite/client` — Next.js, tsc puro (TS 6 liga `noUncheckedSideEffectImports`)
 writeFileSync(join(DIST, 'css.d.ts'), 'export {};\n');
 

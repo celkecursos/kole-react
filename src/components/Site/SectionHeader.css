@@ -41,7 +41,7 @@
   align-items: center;
   gap: 0.5rem;
 }
-/* sobre a faixa marinha (SecaoSite fundo="escuro") */
+/* on the navy strip (SiteSection background="dark") */
 .kl-site-section--dark .kl-header-section-title {
   color: var(--site-dark-ink);
 }

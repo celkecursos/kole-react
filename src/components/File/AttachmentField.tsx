@@ -11,32 +11,32 @@ import { useLanguage, useMessages } from '../../i18n/context';
 import { interpolate, pluralize } from '../../i18n/languages';
 
 export interface AttachmentFieldProps extends Omit<FieldBaseProps, 'variant' | 'required'> {
-  /** Lista serializável de anexos (sem o `File`). */
+  /** Serializable list of attachments (without the `File`). */
   value?: Attachment[];
   onChange?: (valor: Attachment[]) => void;
-  /** Filtro do seletor nativo (ex.: `image/*,.pdf`). */
+  /** Native picker filter (e.g. `image/*,.pdf`). */
   accept?: string;
-  /** Vários arquivos (padrão: sim). Com `false`, a nova escolha substitui. */
+  /** Several files (default: yes). With `false`, a new choice replaces the old one. */
   multiple?: boolean;
-  /** Tamanho máximo por arquivo, em bytes (0 = sem limite). */
+  /** Maximum size per file, in bytes (0 = no limit). */
   maxSize?: number;
-  /** Mínimo de anexos; acima de zero o campo é obrigatório. */
+  /** Minimum number of attachments; above zero the field is required. */
   min?: number;
   disabled?: boolean;
   id?: string;
 }
 
-/** O que a `ref` do `AttachmentField` expõe. */
+/** What `AttachmentField`'s `ref` exposes. */
 export interface AttachmentFieldRef {
-  /** O `File` da sessão por trás do anexo, ou `null` (anexo já salvo no backend). */
+  /** The session's `File` behind the attachment, or `null` (attachment already saved on the backend). */
   getFile: (anexo: Pick<Attachment, 'name' | 'size'>) => File | null;
 }
 
 const chaveDe = (a: Pick<Attachment, 'name' | 'size'>) => `${a.name}|${a.size}`;
 
 /**
- * Zona de anexos (clicar ou arrastar). O valor é `Attachment[]`; o `File` real fica
- * na sessão e sai por `ref.current.getFile(attachment)` na hora do upload.
+ * Attachment drop zone (click or drag). The value is `Attachment[]`; the real `File` stays
+ * in the session and comes out through `ref.current.getFile(attachment)` at upload time.
  */
 export const AttachmentField = forwardRef<AttachmentFieldRef, AttachmentFieldProps>(function CampoAnexo({
   label: rotulo,
@@ -67,7 +67,7 @@ export const AttachmentField = forwardRef<AttachmentFieldRef, AttachmentFieldPro
 
   useImperativeHandle(ref, () => ({ getFile: (a) => arquivos.current.get(chaveDe(a)) ?? null }), []);
 
-  // libera as URLs de pré-visualização ao desmontar
+  // releases the preview URLs on unmount
   useEffect(() => () => urls.current.forEach((u) => URL.revokeObjectURL(u)), []);
 
   const adicionar = (lista: FileList | null) => {

@@ -14,42 +14,42 @@ import { dateFormat, type Language, interpolate } from '../../i18n/languages';
 export interface ChatItem {
   id: string | number;
   title: string;
-  /** Última atividade: define o grupo (Hoje, Ontem, Últimos 7 dias…). */
+  /** Last activity: sets the group (Today, Yesterday, Last 7 days…). */
   date: Date;
-  /** Fica no grupo "Fixadas", no topo. */
+  /** Stays in the "Fixadas" group, at the top. */
   pinned?: boolean;
 }
 
 export interface ChatListProps {
   items: ChatItem[];
-  /** Id da conversa aberta. */
+  /** Id of the open chat. */
   active?: ChatItem['id'] | null;
   onSelect: (id: ChatItem['id']) => void;
-  /** Mostra o botão "Nova conversa". */
+  /** Shows the "Nova conversa" button. */
   onNew?: () => void;
-  /** Liga o "Renomear" no menu do item (edição no próprio item: Enter salva, Esc cancela). */
+  /** Turns on "Renomear" in the item menu (inline edit: Enter saves, Esc cancels). */
   onRename?: (id: ChatItem['id'], titulo: string) => void;
-  /** Liga o "Excluir" no menu do item. A confirmação, se houver, é do app. */
+  /** Turns on "Excluir" in the item menu. Confirmation, if any, is up to the app. */
   onDelete?: (id: ChatItem['id']) => void;
-  /** Liga o "Fixar"/"Desafixar" no menu do item. */
+  /** Turns on "Fixar"/"Desafixar" in the item menu. */
   onPin?: (id: ChatItem['id'], fixada: boolean) => void;
-  /** Campo de busca pelo título (sem acento e sem diferença de maiúsculas). Padrão: `true`. */
+  /** Search field by title (accent- and case-insensitive). Default: `true`. */
   search?: boolean;
   loading?: boolean;
-  /** Sem conversas. */
+  /** No chats. */
   emptyText?: string;
-  /** Acima da lista, abaixo da busca (ex.: filtros). */
+  /** Above the list, below the search (e.g. filters). */
   extra?: ReactNode;
   label?: string;
   newLabel?: string;
-  /** "Hoje" dos grupos (para testes). Padrão: a data atual. */
+  /** The groups' "today" (for tests). Default: the current date. */
   today?: Date;
   className?: string;
 }
 
 const meiaNoite = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 
-/** Grupo de uma data: Hoje, Ontem, Últimos 7 dias, Últimos 30 dias ou o mês ("Setembro de 2026"). */
+/** Date group: Today, Yesterday, Last 7 days, Last 30 days or the month ("September 2026"). */
 function grupoDe(data: Date, hoje: Date, t: Messages, idioma: Language): string {
   const dias = Math.round((meiaNoite(hoje) - meiaNoite(data)) / 86400000);
   if (dias <= 0) return t.comum.hoje;
@@ -61,8 +61,8 @@ function grupoDe(data: Date, hoje: Date, t: Messages, idioma: Language): string 
 }
 
 /**
- * Histórico de conversas de um assistente: "Nova conversa", busca e os itens agrupados por
- * data, com renomear, fixar e excluir. O app guarda o histórico; a lista mostra e avisa.
+ * Conversation history of an assistant: "New chat", search and items grouped by
+ * date, with rename, pin and delete. The app stores the history; the list shows it and reports.
  */
 export function ChatList({
   items: itens,
@@ -101,7 +101,7 @@ export function ChatList({
       if (!mapa.has(g)) mapa.set(g, []);
       mapa.get(g)!.push(i);
     }
-    // "Fixadas" sempre no topo; os outros já vêm na ordem das datas
+    // "Pinned" always on top; the others already come in date order
     return [...mapa.entries()].sort(([a], [b]) => Number(b === FIXADAS) - Number(a === FIXADAS));
   }, [itens, termo, chaveHoje, tx, idioma, FIXADAS]);
 
@@ -159,7 +159,7 @@ interface ItemProps {
   editando: boolean;
   onSelect: () => void;
   aoComecarRenomear?: () => void;
-  /** Título novo (sem espaços nas pontas), ou `''` para cancelar. */
+  /** New title (trimmed), or `''` to cancel. */
   onRename: (titulo: string) => void;
   onDelete?: () => void;
   onPin?: () => void;

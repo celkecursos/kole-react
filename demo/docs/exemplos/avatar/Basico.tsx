@@ -6,7 +6,7 @@ export default function Exemplo() {
   return (
     <div className="demo-linha">
       <Avatar name="Ana Paula Souza" photo={foto} />
-      {/* sem foto: as iniciais do nome */}
+      {/* no photo: the name's initials */}
       <Avatar name="Carlos Lima" />
       <Avatar name="Beatriz Rocha" tone="dark" />
       <Avatar name="Loja Centro" format="square" size="3rem" />

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { PeriodNavigator, Pagination, LanguagePicker, Table, formatCurrency, periodOf, relativeTime, useLanguage } from '../../../../src';
 
 export default function Exemplo() {
-  // o idioma é o do ProvedorPreferencias: trocar aqui troca a página inteira (e a topbar)
+  // the language is PreferencesProvider's: switching here switches the whole page (and the topbar)
   const idioma = useLanguage();
   const [periodo, setPeriodo] = useState(() => periodOf('month'));
   const [pagina, setPagina] = useState(2);

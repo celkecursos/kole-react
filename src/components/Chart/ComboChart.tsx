@@ -4,24 +4,24 @@ import type { ChartDatum, ChartAxis, ChartXAxis, ChartBaseProps, ChartReference,
 export interface ComboChartProps extends ChartBaseProps {
   data: ChartDatum[];
   xAxis: ChartXAxis;
-  /** Eixo esquerdo. */
+  /** Left axis. */
   yAxis?: ChartAxis;
   rightYAxis?: ChartAxis;
-  /** Padrão: eixo esquerdo. */
+  /** Default: left axis. */
   bars?: ChartSeries[];
-  /** Padrão: eixo direito. */
+  /** Default: right axis. */
   rows?: ChartSeries[];
   references?: ChartReference[];
-  /** Marca os pontos das linhas. Padrão: sim até 60 pontos. */
+  /** Marks the line points. Default: yes up to 60 points. */
   points?: boolean;
 }
 
 /**
- * Barras e linhas no mesmo eixo X, com dois eixos Y. A legenda diz o eixo de cada
- * série ("Ticket médio (R$, eixo direito)"): sem isso, o gráfico de dois eixos engana.
+ * Bars and lines on the same X axis, with two Y axes. The legend states each series'
+ * axis ("Ticket médio (R$, eixo direito)"): without it, a dual-axis chart misleads.
  */
 export function ComboChart({ bars: barras = [], rows: linhas = [], rightYAxis: eixoYDireito, ...props }: ComboChartProps) {
-  // sem série no eixo direito (ex.: a linha marcada com `axis: 'left'`), ele não aparece
+  // with no series on the right axis (e.g. the line marked with `axis: 'left'`), it doesn't show
   const usaDireito = barras.some((s) => s.axis === 'right') || linhas.some((s) => s.axis !== 'left');
   return (
     <Cartesiano

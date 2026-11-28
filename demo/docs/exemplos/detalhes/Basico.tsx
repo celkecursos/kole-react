@@ -11,7 +11,7 @@ export default function Exemplo() {
           <Status label="Pago" severity="success" />
         </Details>
       </div>
-      {/* linha: rótulo e valor lado a lado */}
+      {/* row: label and value side by side */}
       <div className="demo-pilha-p">
         <Details label="Telefone" value="(41) 3333-4444" layout="row" />
         <Details label="E-mail" value="compras@bompreco.com.br" layout="row" />

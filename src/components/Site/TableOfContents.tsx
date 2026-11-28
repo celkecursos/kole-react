@@ -4,22 +4,22 @@ import './TableOfContents.css';
 import { useMessages } from '../../i18n/context';
 
 export interface TocItem {
-  /** `id` do título da seção na página. */
+  /** `id` of the section heading on the page. */
   id: string;
   label: string;
 }
 
 export interface TableOfContentsProps {
   items: TocItem[];
-  /** Padrão: "Nesta página". */
+  /** Default: "Nesta página". */
   title?: string;
   className?: string;
 }
 
 /**
- * Sumário de página longa (termos, política, documentação): links para as
- * seções, com a seção em leitura marcada. Rola até a seção sem trocar o
- * endereço, então funciona também em app com rotas no `#hash`.
+ * Table of contents for a long page (terms, policy, documentation): links to the
+ * sections, with the section being read marked. Scrolls to the section without changing the
+ * address, so it also works in apps with `#hash` routes.
  */
 export function TableOfContents({ items: itens, title: tituloProp, className }: TableOfContentsProps) {
   const t = useMessages();
@@ -29,8 +29,8 @@ export function TableOfContents({ items: itens, title: tituloProp, className }: 
   useEffect(() => {
     const alvos = itens.map((i) => document.getElementById(i.id)).filter((el): el is HTMLElement => !!el);
     if (!alvos.length || typeof IntersectionObserver === 'undefined') return;
-    // a seção em leitura é a última cujo título já passou do topo da janela; no fim
-    // da página, a última (seção curta no fim nunca chega ao topo)
+    // the section being read is the last one whose heading has passed the top of the window; at the end
+    // of the page, the last one (a short section at the end never reaches the top)
     const ver = () => {
       const fim = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       const passou = alvos.filter((el) => el.getBoundingClientRect().top < window.innerHeight * 0.3);
@@ -50,7 +50,7 @@ export function TableOfContents({ items: itens, title: tituloProp, className }: 
     if (!alvo) return;
     e.preventDefault();
     alvo.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    // o foco vai junto, para o teclado e o leitor de tela continuarem dali
+    // focus goes along, so keyboard and screen reader continue from there
     if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1');
     alvo.focus({ preventScroll: true });
     setAtual(id);

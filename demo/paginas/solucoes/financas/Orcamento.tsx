@@ -67,7 +67,7 @@ export function Orcamento({ navegar }: { navegar: (r: string) => void }) {
   const gasto = sumCurrency(linhas.map((l) => l.gasto));
   const passaram = linhas.filter((l) => l.limite && l.gasto > l.limite);
 
-  // o ritmo esperado: quanto do período já passou
+  // the expected pace: how much of the period has gone by
   const emAndamento = inPeriod(hoje(), periodo);
   const total = daysBetween(periodo.from, periodo.until) + 1;
   const passados = emAndamento ? daysBetween(periodo.from, dia(0)) + 1 : toDate(periodo.until) < hoje() ? total : 0;
@@ -94,7 +94,7 @@ export function Orcamento({ navegar }: { navegar: (r: string) => void }) {
         <ul className="fin-orc-tabela">
           {linhas.map(({ c, gasto: g, mensal, limite, parte }) => {
             const resta = sumCurrency([limite, -g]);
-            // contas fixas saem no começo do mês: o ritmo é só referência, a cor segue o limite
+            // fixed bills go out at the start of the month: the pace is only a reference, the color follows the limit
             const cor = parte > 1 ? 'danger' : parte >= 0.9 ? 'warning' : 'success';
             return (
               <li key={c.id} className="fin-orc-linha">

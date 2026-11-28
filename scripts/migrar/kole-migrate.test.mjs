@@ -14,7 +14,7 @@ let css;
 let blade;
 
 before(async () => {
-  // o exemplo vai para uma pasta temporária, mas com o `paths` apontando para o src do kole
+  // the example goes to a temp folder, but with `paths` pointing to kole's src
   pasta = mkdtempSync(join(AQUI, '.tmp-'));
   cpSync(join(AQUI, 'exemplo'), pasta, { recursive: true });
   const { migrar } = await import('./kole-migrate.mjs');
@@ -58,7 +58,7 @@ test('dados do app ficam como estão', () => {
   assert.match(app, /\[\{ id: 1, rotulo: 'A', valor: 10 \}\]/);
   assert.match(app, /\{pedidos\[0\]\.rotulo\}/);
   assert.match(app, /formatCurrency\(pedidos\[0\]\.valor\)/);
-  // componente do app cujas props são as do kole (BotaoProps): a prop também muda
+  // app component whose props are kole's (BotaoProps): the prop changes too
   assert.match(app, /<MeuBotao label="Outro" \{\.\.\.config\} \/>/);
 });
 

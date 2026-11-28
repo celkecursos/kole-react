@@ -1,6 +1,6 @@
 import type { Messages } from './pt-BR';
 
-/** Textos da biblioteca em espanhol (mesmo formato do pt-BR). */
+/** Library texts in Spanish (same format as pt-BR). */
 export const messagesEs: Messages = {
   idioma: {
     nome: 'Español',

@@ -10,7 +10,7 @@ const COLUNAS: Column<Pedido>[] = [
   {
     field: 'situacao',
     label: 'Situação',
-    // severidade = a célula vira selo de situação
+    // severity = the cell becomes a status badge
     severity: (p) => (p.situacao === 'Pago' ? 'success' : p.situacao === 'Cancelado' ? 'danger' : 'warning'),
   },
 ];

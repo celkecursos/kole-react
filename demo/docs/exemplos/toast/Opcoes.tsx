@@ -10,7 +10,7 @@ export default function Exemplo() {
         appearance="outline"
         onClick={() => toast.show({ severity: 'success', title: 'Backup concluído', appearance: 'solid', position: 'bottom-center' })}
       />
-      {/* duracao: 0 = só fecha no × */}
+      {/* duration: 0 = only closes with the × */}
       <Button
         label="Fixo até fechar"
         appearance="outline"

@@ -12,16 +12,16 @@ export interface AvatarPerson {
 
 export interface AvatarGroupProps {
   people: AvatarPerson[];
-  /** Quantos aparecem; o resto vira "+N" (padrão: 3). */
+  /** How many show up; the rest becomes "+N" (default: 3). */
   max?: number;
-  /** Tamanho CSS de cada avatar (padrão: `1.75rem`). */
+  /** CSS size of each avatar (default: `1.75rem`). */
   size?: string;
-  /** Começo do nome acessível (padrão: "Responsáveis"), seguido dos nomes. */
+  /** Start of the accessible name (default: "Responsáveis"), followed by the names. */
   label?: string;
   className?: string;
 }
 
-/** Avatares sobrepostos com "+N" no fim (responsáveis, membros, participantes). */
+/** Overlapping avatars with "+N" at the end (assignees, members, participants). */
 export function AvatarGroup({ people: pessoas, max = 3, size: tamanho = '1.75rem', label: rotuloProp, className }: AvatarGroupProps) {
   const t = useMessages();
   const idioma = useLanguage();

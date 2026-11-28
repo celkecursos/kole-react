@@ -30,15 +30,15 @@ interface MolduraGraficoProps extends ChartBaseProps {
   semDados: boolean;
   itensLegenda?: ItemLegenda[];
   aoAlternarSerie?: (chave: string) => void;
-  /** Montada só quando a pessoa pede a tabela. */
+  /** Mounted only when the person asks for the table. */
   table: () => TabelaGrafico;
-  /** Texto abaixo do gráfico (ex.: estatística calculada pelo app). */
+  /** Text below the chart (e.g. a statistic computed by the app). */
   rating?: ReactNode;
-  /** O gráfico em si, desenhado na largura do container. */
+  /** The chart itself, drawn at the container's width. */
   children: (largura: number) => ReactNode;
 }
 
-/** Largura do elemento, acompanhando o container (o SVG é redesenhado, não esticado). */
+/** Element width, following the container (the SVG is redrawn, not stretched). */
 export function useLargura<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [largura, setLargura] = useState(0);
@@ -54,7 +54,7 @@ export function useLargura<T extends HTMLElement>() {
   return [ref, largura] as const;
 }
 
-/** Amostra da legenda e da caixa de detalhes: traço (linha), quadrado (barra) ou círculo (ponto). */
+/** Legend and details-box swatch: stroke (line), square (bar) or circle (point). */
 export function Amostra({ color: cor, forma, dashed: tracejada }: { color: string; forma: FormaLegenda; dashed?: boolean }) {
   return (
     <svg className="kl-chart-swatch" width="16" height="10" viewBox="0 0 16 10" aria-hidden="true">
@@ -70,15 +70,15 @@ export function Amostra({ color: cor, forma, dashed: tracejada }: { color: strin
 }
 
 /**
- * Interno: os textos dos gráficos no idioma ativo. Também registra o idioma
- * para as funções puras de `escalas.ts` (números e datas dos eixos).
+ * Internal: chart texts in the active language. Also records the language
+ * for the pure functions in `scales.ts` (axis numbers and dates).
  */
 export function useTextosGrafico() {
   usarIdiomaGrafico(useLanguage());
   return useMessages().grafico;
 }
 
-/** Esqueleto comum dos gráficos: título, legenda, ver dados, carregando e vazio. */
+/** Shared chart skeleton: title, legend, view data, loading and empty. */
 export function MolduraGrafico({
   title: titulo,
   height: altura = 280,
@@ -151,7 +151,7 @@ export function MolduraGrafico({
   );
 }
 
-/** Legenda: esconde/mostra uma série, mas nunca a última visível (o gráfico ficaria em branco). */
+/** Legend: hides/shows a series, but never the last visible one (the chart would be blank). */
 export function useSeriesOcultas() {
   const [ocultas, setOcultas] = useState<ReadonlySet<string>>(new Set());
   const alternar = useCallback((chave: string, total: number) => {
@@ -165,7 +165,7 @@ export function useSeriesOcultas() {
   return [ocultas, alternar] as const;
 }
 
-/** Ponto ativo da caixa de detalhes: mouse, toque e setas do teclado andam pelos itens. */
+/** Active point of the details box: mouse, touch and keyboard arrows walk through the items. */
 export function usePontoAtivo(total: number) {
   const [ativo, setAtivo] = useState<number | null>(null);
   const aoTeclar = (e: KeyboardEvent) => {
@@ -200,7 +200,7 @@ export interface LinhaDetalhe {
   value: string;
 }
 
-/** Caixa de detalhes, ao lado da posição `x` (vira para a esquerda na metade direita). */
+/** Details box, next to position `x` (flips to the left on the right half). */
 export function CaixaDetalhes({ x, y = 8, width: largura, title: titulo, rows: linhas }: { x: number; y?: number; width: number; title: string; rows: LinhaDetalhe[] }) {
   const aDireita = x <= largura / 2;
   return (
@@ -217,15 +217,15 @@ export function CaixaDetalhes({ x, y = 8, width: largura, title: titulo, rows: l
   );
 }
 
-/** Texto da caixa de detalhes para o leitor de tela (a caixa visual fica escondida dele). */
+/** Details-box text for screen readers (the visual box is hidden from them). */
 export function textoDetalhe(titulo: string, linhas: LinhaDetalhe[]): string {
   return [titulo, ...linhas.map((l) => `${l.label}: ${l.value}`)].join('. ');
 }
 
 /**
- * Recorte que revela o desenho da esquerda para a direita, na entrada animada
- * (linhas, áreas e pontos). O retângulo cobre o SVG todo: no fim da animação,
- * não corta nada.
+ * Clip that reveals the drawing from left to right, on the animated entrance
+ * (lines, areas and points). The rectangle covers the whole SVG: at the end of the
+ * animation, it clips nothing.
  */
 export function useRevelacao(animacao: boolean | undefined, largura: number, altura: number) {
   const id = `kl-chart-rev-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -242,7 +242,7 @@ export function useRevelacao(animacao: boolean | undefined, largura: number, alt
   };
 }
 
-/** Cor padrão da série pela posição: `--chart-1`, `--chart-2`… */
+/** Default series color by position: `--chart-1`, `--chart-2`… */
 export function corDaSerie(indice: number, cor?: string): string {
   return cor ?? `var(--chart-${(indice % 6) + 1})`;
 }

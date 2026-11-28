@@ -72,7 +72,7 @@
   color: var(--primary);
   font-weight: 800;
 }
-/* faixa (ex.: a semana visível no calendário grande) */
+/* range (e.g. the week visible in the large calendar) */
 .kl-minical-day.is-faixa {
   background: var(--primary-bg);
 }
@@ -90,7 +90,7 @@
   color: var(--on-primary);
   font-weight: 700;
 }
-/* bolinha dos dias com evento */
+/* dot on days with events */
 .kl-minical-day.is-marcado::after {
   content: '';
   position: absolute;

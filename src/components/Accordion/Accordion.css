@@ -75,7 +75,7 @@
 .kl-accordion-item.is-aberto .kl-accordion-indicator {
   color: inherit;
 }
-/* a seta gira; o + vira − sem girar */
+/* the arrow rotates; the + turns into − without rotating */
 .kl-accordion-item.is-aberto .kl-accordion-indicator--arrow {
   rotate: 180deg;
 }
@@ -91,12 +91,12 @@
   }
 }
 
-/* ícone à esquerda */
+/* icon on the left */
 .kl-accordion--icon-start .kl-accordion-indicator {
   order: -1;
 }
 
-/* ---- sem borda ---- */
+/* ---- no border ---- */
 .kl-accordion--no-border {
   border: 0;
   border-radius: 0;
@@ -110,7 +110,7 @@
   padding-inline: 0.25rem;
 }
 
-/* ---- sólido: cabeçalho aberto na cor ---- */
+/* ---- solid: open header in the color ---- */
 .kl-accordion--solid .kl-accordion-item.is-aberto .kl-accordion-button {
   background: var(--ac-solid);
   color: var(--ac-tint);
@@ -122,7 +122,7 @@
   background: color-mix(in srgb, var(--ac-tint) 20%, transparent);
 }
 
-/* ---- suave: cabeçalho aberto em tom claro ---- */
+/* ---- soft: open header in a light tint ---- */
 .kl-accordion--soft .kl-accordion-item.is-aberto .kl-accordion-button {
   background: var(--ac-halo);
 }
@@ -131,7 +131,7 @@
   color: var(--ac-tint);
 }
 
-/* ---- contorno: borda na cor ---- */
+/* ---- outline: border in the color ---- */
 .kl-accordion--outline {
   border-color: var(--ac-color);
 }
@@ -167,7 +167,7 @@
 .kl-accordion--separated > .kl-accordion-item[class*='kl-accordion--'] {
   border-color: var(--ac-color);
 }
-/* item com cor própria num acordeão separado: fundo em tom claro */
+/* item with its own color in a separated accordion: light-tint background */
 .kl-accordion--separated > .kl-accordion-item[class*='kl-accordion--'] {
   background: var(--ac-halo);
 }
@@ -206,7 +206,7 @@
   --ac-halo: var(--info-bg);
   --ac-color: var(--info-fg);
 }
-/* laranja da marca: texto marinho no sólido (branco daria 2,3:1) */
+/* brand orange: navy text on solid (white would give 2.3:1) */
 .kl-accordion--accent {
   --ac-solid: var(--brand);
   --ac-tint: var(--navy);

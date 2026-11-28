@@ -8,7 +8,7 @@ const IMAGENS = [
   { image: cena('#4fb3e8', '#15803d'), alt: 'Campo verde sob céu azul' },
 ];
 
-/** Imagens claras, para a variante escura. */
+/** Light images, for the dark variant. */
 const CLARAS = (t: TradutorDemo['t']) => ([
   { image: cena('#dbeafe', '#93c5fd', '#fde68a'), alt: t('paginas.carrossel.textos.paisagemAzulClara') },
   { image: cena('#fef3c7', '#fcd34d', '#fb923c'), alt: t('paginas.carrossel.textos.paisagemAmarela') },

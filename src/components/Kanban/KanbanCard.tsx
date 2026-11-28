@@ -12,36 +12,36 @@ import { interpolate, pluralize } from '../../i18n/languages';
 
 export interface KanbanCardProps {
   title: string;
-  /** Resumo em até duas linhas. */
+  /** Summary in up to two lines. */
   description?: string;
-  /** Imagem do topo: URL ou um elemento pronto. */
+  /** Top image: a URL or a ready element. */
   cover?: string | ReactNode;
   tags?: KanbanTag[];
   priority?: Priority;
-  /** Data de vencimento (`Date` ou `AAAA-MM-DD`). */
+  /** Due date (`Date` or `AAAA-MM-DD`). */
   dueDate?: Date | string;
-  /** Concluído: o prazo fica verde, sem "Atrasado". */
+  /** Done: the deadline turns green, without "Atrasado". */
   done?: boolean;
   subtasks?: SubtaskCount;
   attachments?: number;
   comments?: number;
   assignees?: AvatarPerson[];
-  /** Faixa colorida na borda esquerda. */
+  /** Colored stripe on the left edge. */
   color?: KanbanColor;
-  /** Espaço livre abaixo do título (ex.: valor e empresa de um negócio no CRM). */
+  /** Free space below the title (e.g. a deal's value and company in a CRM). */
   extra?: ReactNode;
-  /** Botão de arrastar, recebido do `Kanban`/`DragBoard`. */
+  /** Drag button, received from `Kanban`/`DragBoard`. */
   handle?: ReactNode;
-  /** Botões no canto superior (ex.: um `DropdownMenu` de ações). */
+  /** Buttons in the top corner (e.g. a `DropdownMenu` of actions). */
   actions?: ReactNode;
-  /** Clicar no cartão (ou Enter no título) abre o detalhe. */
+  /** Clicking the card (or Enter on the title) opens the details. */
   onOpen?: () => void;
-  /** Referência de "hoje" para o prazo (padrão: agora). */
+  /** "Today" reference for the deadline (default: now). */
   now?: Date;
   className?: string;
 }
 
-/** Cartão de kanban: capa, etiquetas, título, prioridade, prazo, subtarefas, contadores e responsáveis. */
+/** Kanban card: cover, tags, title, priority, due date, subtasks, counters and assignees. */
 export function KanbanCard({
   title: titulo,
   description: descricao,
@@ -71,7 +71,7 @@ export function KanbanCard({
       className={cx('kl-kanban-card', cor && `kl-kanban-card--color kl-kanban-color--${cor}`, aoAbrir && 'kl-kanban-card--clickable', concluido && 'is-concluido', className)}
     >
       {capa && (
-        // a capa também abre o detalhe no clique (o botão acessível é o título)
+        // the cover also opens the detail on click (the accessible button is the title)
         <div className="kl-kanban-card-cover" onClick={aoAbrir}>{typeof capa === 'string' ? <img src={capa} alt="" loading="lazy" /> : capa}</div>
       )}
       <div className={cx('kl-kanban-card-body', temFerramentas && 'kl-kanban-card-body--tool')}>

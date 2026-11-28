@@ -1,7 +1,7 @@
 import { activeLanguage, interpolate, type Language } from '../i18n/languages';
 import { getMessages } from '../i18n/messages';
 
-/** Política de senha: o app declara só o que muda sobre `DEFAULT_PASSWORD_POLICY`. */
+/** Password policy: the app declares only what changes over `DEFAULT_PASSWORD_POLICY`. */
 export interface PasswordPolicy {
   min: number;
   requireLowercase?: boolean;
@@ -13,12 +13,12 @@ export interface PasswordPolicy {
 export type PasswordStrengthLevel = 'empty' | 'weak' | 'medium' | 'strong';
 
 export interface PasswordStrength {
-  /** 0 (vazia) a 4. Abaixo do mínimo fica preso em 1. */
+  /** 0 (empty) to 4. Below the minimum it's held at 1. */
   score: number;
   level: PasswordStrengthLevel;
 }
 
-/** Padrão da biblioteca: só o tamanho. */
+/** Library default: length only. */
 export const DEFAULT_PASSWORD_POLICY: PasswordPolicy = { min: 8 };
 
 const CLASSES = {
@@ -28,7 +28,7 @@ const CLASSES = {
   simbolo: /[^a-zA-Z0-9]/,
 };
 
-/** Primeira regra violada (tamanho → minúscula → maiúscula → dígito → símbolo), ou `''`. */
+/** First broken rule (length → lowercase → uppercase → digit → symbol), or `''`. */
 export function validatePassword(senha: string, politica: PasswordPolicy = DEFAULT_PASSWORD_POLICY, idioma: Language = activeLanguage()): string {
   if (!senha) return '';
   const t = getMessages(idioma).senha;
@@ -40,7 +40,7 @@ export function validatePassword(senha: string, politica: PasswordPolicy = DEFAU
   return '';
 }
 
-/** Heurística barata: +1 por classe de caractere, +1 com `min + 4` de tamanho. */
+/** Cheap heuristic: +1 per character class, +1 with a length of `min + 4`. */
 export function passwordStrength(senha: string, politica: PasswordPolicy = DEFAULT_PASSWORD_POLICY): PasswordStrength {
   if (!senha) return { score: 0, level: 'empty' };
   if (senha.length < politica.min) return { score: 1, level: 'weak' };

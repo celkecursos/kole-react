@@ -43,7 +43,7 @@ const TELA_CHEIA = (t: TradutorDemo['t']): Array<[DialogProps['fullScreenBelow']
 export function PaginaModais() {
   const { t } = useT();
   const toast = useToast();
-  // um diálogo aberto por vez, identificado por uma chave
+  // one dialog open at a time, identified by a key
   const [aberto, setAberto] = useState<string | null>(null);
   const [destinatario, setDestinatario] = useState('');
   const abrir = (chave: string) => () => setAberto(chave);
@@ -174,7 +174,7 @@ export function PaginaModais() {
         </Bloco>
       </div>
 
-      {/* ---- os diálogos ---- */}
+      {/* ---- the dialogs ---- */}
       <Dialog {...props('basico')} title={t('paginas.modais.textos.tituloDoDialogo')} footer={rodapePadrao}>
         <p className="demo-modais-texto">{PARAGRAFO(t)}</p>
       </Dialog>
@@ -251,7 +251,7 @@ export function PaginaModais() {
           fullScreenBelow={chave === 'always' ? undefined : chave}
           footer={rodapePadrao}
         >
-          {/* no tamanho full o corpo vem sem espaçamento (é feito para conteúdo de ponta a ponta) */}
+          {/* at the full size the body comes without padding (it's made for edge-to-edge content) */}
           <div className={chave === 'always' ? 'demo-modais-texto demo-modais-texto--pad' : 'demo-modais-texto'}>{texto(3)}</div>
         </Dialog>
       ))}

@@ -20,8 +20,8 @@ import { rico } from '../../i18n/rico';
 import { numeroNoIdioma } from '../../i18n/formatos';
 
 /*
- * Dados FICTÍCIOS e fixos, no mesmo tema das páginas de pedidos e tabelas: um
- * sorteio com semente fixa, para o teste visual dar sempre o mesmo resultado.
+ * FICTITIOUS, fixed data, in the same theme as the orders and tables pages: a
+ * draw with a fixed seed, so the visual test always gives the same result.
  */
 function sorteio(semente: number) {
   let s = semente >>> 0;
@@ -41,10 +41,10 @@ const CENTAVOS = numeroNoIdioma({ style: 'currency', currency: 'BRL' });
 const emReais = (v: number) => REAL.format(v);
 const emCentavos = (v: number) => CENTAVOS.format(v);
 
-/** Peso de cada mês nas vendas: novembro e dezembro puxam, fevereiro é fraco. */
+/** Weight of each month in sales: November and December pull, February is weak. */
 const SAZONAL = [0.86, 0.8, 0.95, 0.93, 1.02, 0.97, 0.99, 1.01, 0.96, 1.04, 1.22, 1.38];
 
-// 24 meses, de julho de 2024 a junho de 2026
+// 24 months, from July 2024 to June 2026
 const MESES_24 = Array.from({ length: 24 }, (_, i) => ({ ano: 2024 + Math.floor((i + 6) / 12), m: (i + 6) % 12, i }));
 const s1 = sorteio(11);
 const MENSAL = MESES_24.map(({ ano, m, i }) => {
@@ -57,7 +57,7 @@ const MEDIA_MENSAL = Math.round(MENSAL.reduce((t, d) => t + d.faturamento, 0) / 
 const DESVIO_META: ChartDatum[] = MENSAL.slice(-18).map((d) => ({ mes: d.mes, desvio: Math.round((d.faturamento - d.meta) / 1000) }));
 const COMBINADO: ChartDatum[] = MENSAL.slice(-12).map((d) => ({ mes: d.mes, pedidos: d.pedidos, ticket: d.ticket }));
 
-// pedidos por forma de pagamento (nomes da tabela Formas de pagamento), com a tendência do Pix
+// orders by payment method (names from the Payment methods table), with the Pix trend
 const nomePagamento = (prefixo: string) => TABELA_PAGAMENTOS.find((p) => p.nome.startsWith(prefixo))?.nome ?? prefixo;
 const PIX = nomePagamento('Pix');
 const CREDITO = nomePagamento('Cartão de crédito à vista');
@@ -72,7 +72,7 @@ const PAGAMENTOS = MENSAL.map((d, i) => ({
 const retaPix = linearRegression(PAGAMENTOS.map((d, i) => ({ x: i, y: d.pix })))!;
 const POR_PAGAMENTO: ChartDatum[] = PAGAMENTOS.map((d, i) => ({ ...d, tendencia: Math.round(retaPix.intercept + retaPix.slope * i) }));
 
-// pedidos por dia: 120 dias, de janeiro a abril de 2026 (domingo vende menos)
+// orders per day: 120 days, from January to April 2026 (Sunday sells less)
 const s3 = sorteio(5);
 const POR_DIA: ChartDatum[] = Array.from({ length: 120 }, (_, i) => {
   const d = new Date(2026, 0, 1 + i);
@@ -83,7 +83,7 @@ const POR_DIA: ChartDatum[] = Array.from({ length: 120 }, (_, i) => {
   };
 });
 
-// vendas por categoria (as seis ativas com mais produtos da tabela Categorias), 1º semestre de 2025 e de 2026
+// sales by category (the six active ones with the most products in the Categories table), 1st half of 2025 and 2026
 const s4 = sorteio(8);
 const POR_CATEGORIA: ChartDatum[] = (TABELA_CATEGORIAS.filter((c) => c.ativa)
   .sort((a, b) => b.produtos - a.produtos)
@@ -94,7 +94,7 @@ const POR_CATEGORIA: ChartDatum[] = (TABELA_CATEGORIAS.filter((c) => c.ativa)
     ano2026: arred(c.produtos * 0.62 * (1.02 + s4() * 0.3) + i, 1),
   })));
 
-// clientes que mais compraram: somados dos pedidos da página Pedidos
+// top customers: summed from the orders on the Orders page
 const totalPorCliente = new Map<string, number>();
 for (const p of PEDIDOS) if (p.situacao !== 'Cancelado') totalPorCliente.set(p.cliente, (totalPorCliente.get(p.cliente) ?? 0) + p.total);
 const RANKING: ChartDatum[] = [...totalPorCliente]
@@ -103,7 +103,7 @@ const RANKING: ChartDatum[] = [...totalPorCliente]
   .map(([cliente, total]) => ({ cliente, total: Math.round(total) }));
 const MEDIA_RANKING = Math.round(RANKING.reduce((t, d) => t + (d.total as number), 0) / RANKING.length);
 
-// produtos: preço × unidades vendidas no mês (quanto mais caro, menos sai)
+// products: price × units sold in the month (the pricier, the fewer sold)
 const PRODUTOS = [
   ['Arroz tipo 1 — 5 kg', 27.9],
   ['Feijão carioca — 1 kg', 8.49],
@@ -136,10 +136,10 @@ const DISPERSAO: ChartDatum[] = PRODUTOS.map(([produto, preco], i) => {
 });
 const retaPreco = linearRegression(DISPERSAO.map((d) => ({ x: d.preco as number, y: d.unidades as number })))!;
 
-// pedidos por hora e dia da semana (soma do semestre); o sistema ficou em manutenção num domingo de madrugada
+// orders by hour and weekday (semester total); the system was under maintenance one Sunday before dawn
 const DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
 const HORAS = Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, '0')}h`);
-/** Movimento por hora: quase nada de madrugada, picos no almoço e no fim da tarde. */
+/** Traffic by hour: almost nothing before dawn, peaks at lunch and late afternoon. */
 const POR_HORA = [2, 1, 1, 1, 1, 3, 8, 18, 34, 46, 52, 60, 66, 58, 50, 52, 58, 64, 70, 62, 44, 30, 16, 7];
 const s7 = sorteio(19);
 const CALOR: HeatmapCell[] = HORAS.flatMap((hora, h) =>
@@ -156,10 +156,10 @@ const variacao = (atual: number, anterior: number) => arred(((atual - anterior) 
 
 export function PaginaGraficos() {
   const { t, tc } = useT();
-  // nomes dos produtos e dias da semana no idioma (os dados ficam em pt-BR)
+  // product names and weekdays in the language (the data stays in pt-BR)
   const dispersao = useMemo(() => DISPERSAO.map((d) => ({ ...d, produto: tc(d.produto) })), [tc]);
   const calor = useMemo(() => CALOR.map((c) => ({ ...c, column: tc(c.column) })), [tc]);
-  // trocar a key monta os gráficos de novo: é assim que a entrada animada se repete
+  // changing the key remounts the charts: that's how the animated entrance repeats
   const [rodada, setRodada] = useState(0);
   return (
     <div className="demo-pilha">

@@ -1,12 +1,12 @@
-/* Contas de data usadas pelo Calendario e pelo MiniCalendario (sempre no fuso local). */
+/* Date math used by Calendar and MiniCalendar (always in local time). */
 
 import { weekdayNames, dateFormat, type Language } from '../../i18n/languages';
 import type { Messages } from '../../i18n/pt-BR';
 import { getMessages } from '../../i18n/messages';
 
-// Formatadores e textos do idioma da renderização: o Calendario e o
-// MiniCalendario chamam `usarIdiomaCalendario` antes de desenhar (há um idioma
-// por app). Em pt-BR, os nomes curtos dos dias ficam como sempre (dom, seg…).
+// Formatters and texts of the render language: Calendar and
+// MiniCalendar call `usarIdiomaCalendario` before drawing (there's one language
+// per app). In pt-BR, short day names stay as always (dom, seg…).
 const NOMES_PT = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 const CURTOS_PT = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 
@@ -20,7 +20,7 @@ export let DIA_TITULO = dateFormat('pt-BR', { weekday: 'long', day: 'numeric', m
 export let TXT: Messages['calendario'] = getMessages('pt-BR').calendario;
 let atual: Language = 'pt-BR';
 
-/** Interno: troca formatadores e textos para o idioma ativo. */
+/** Internal: switches formatters and texts to the active language. */
 export function usarIdiomaCalendario(idioma: Language): void {
   TXT = getMessages(idioma).calendario;
   if (idioma === atual) return;
@@ -37,11 +37,11 @@ export function usarIdiomaCalendario(idioma: Language): void {
 
 export const meiaNoite = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 export const somaDias = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-/** Mesmo horário, `n` dias depois (pelo calendário, não por 24 h). */
+/** Same time, `n` days later (by the calendar, not by 24 h). */
 export const somaDiasHora = (d: Date, n: number, minutos = 0) =>
   new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, d.getHours(), d.getMinutes() + minutos, d.getSeconds());
 export const mesmoDia = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-/** Dias de calendário de `a` até `b`. */
+/** Calendar days from `a` to `b`. */
 export const difDias = (b: Date, a: Date) => Math.round((meiaNoite(b).getTime() - meiaNoite(a).getTime()) / 86400000);
 export const chave = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 export const deChave = (k: string) => {
@@ -52,13 +52,13 @@ export const primeiraMaiuscula = (s: string) => s.charAt(0).toUpperCase() + s.sl
 
 export const inicioDaSemana = (d: Date, inicioSemana: 0 | 1) => somaDias(d, -((d.getDay() - inicioSemana + 7) % 7));
 
-/** As 6 semanas (42 dias) que mostram o mês de `ref`, começando no `weekStart`. */
+/** The 6 weeks (42 days) showing `ref`'s month, starting on `weekStart`. */
 export function gradeDoMes(ref: Date, inicioSemana: 0 | 1): Date[] {
   const inicio = inicioDaSemana(new Date(ref.getFullYear(), ref.getMonth(), 1), inicioSemana);
   return Array.from({ length: 42 }, (_, i) => somaDias(inicio, i));
 }
 
-/** Dia que as teclas de uma grade de mês levam (setas, Home/End, Page Up/Down), ou `null` para outra tecla. */
+/** Day the keys of a month grid lead to (arrows, Home/End, Page Up/Down), or `null` for another key. */
 export function diaPelaTecla(tecla: string, dia: Date, inicioSemana: 0 | 1): Date | null {
   const passos: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
   const pos = (dia.getDay() - inicioSemana + 7) % 7;

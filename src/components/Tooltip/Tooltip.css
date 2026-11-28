@@ -1,7 +1,7 @@
 .kl-tooltip-target {
   display: inline-flex;
 }
-/* elemento desabilitado: os eventos vão para o alvo, que abre a dica */
+/* disabled element: events go to the target, which opens the tooltip */
 .kl-tooltip-target > :disabled {
   pointer-events: none;
 }
@@ -43,7 +43,7 @@
   transform: translate(-100%, -50%);
 }
 
-/* setinha apontando para o elemento */
+/* little arrow pointing to the element */
 .kl-tooltip::after {
   content: '';
   position: absolute;
@@ -95,7 +95,7 @@
 .kl-tooltip--warning { --dc-bg: var(--warning-solid); --dc-ink: var(--ink-on-warning); }
 .kl-tooltip--danger { --dc-bg: var(--danger-solid); --dc-ink: var(--ink-on-danger); }
 .kl-tooltip--info { --dc-bg: var(--info-solid); --dc-ink: var(--ink-on-info); }
-/* laranja da marca: texto marinho no sólido (branco daria 2,3:1) */
+/* brand orange: navy text on solid (white would give 2.3:1) */
 .kl-tooltip--accent { --dc-bg: var(--brand); --dc-ink: var(--navy); }
 .kl-tooltip--light {
   --dc-bg: var(--surf-raised);

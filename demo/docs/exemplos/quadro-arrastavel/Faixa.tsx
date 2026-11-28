@@ -24,9 +24,9 @@ export default function Exemplo() {
         columnWidth="13rem"
         columns={colunas}
         onChange={setColunas}
-        // uma vez, ao soltar: o que o servidor precisa para gravar
+        // once, on drop: what the server needs to save
         onDrop={({ item, from: de, to: para }) => setLog(`${item.nome}: ${de.column} → ${para.column} (posição ${para.index + 1})`)}
-        // regra de destino: o que foi entregue não volta
+        // target rule: what was delivered doesn't come back
         canDrop={(_item, para, de) => de.column !== 'entregue' || para.column === 'entregue'}
         draggableColumns
         onColumnDrop={({ column: coluna, to: para }) => setLog(`Coluna ${coluna.title} na posição ${para + 1}`)}

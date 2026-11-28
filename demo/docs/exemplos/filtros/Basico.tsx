@@ -10,7 +10,7 @@ const SITUACOES = [
 ];
 
 export default function Exemplo() {
-  // rascunho = o que está nos campos; aplicado = o que a listagem está usando
+  // draft = what's in the fields; applied = what the listing is using
   const [rascunho, setRascunho] = useState<Filtro>(VAZIO);
   const [aplicado, setAplicado] = useState<Filtro>(VAZIO);
 

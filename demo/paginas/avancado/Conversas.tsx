@@ -71,13 +71,13 @@ const INICIAIS = (t: TradutorDemo['t']): Msg[] => ([
 
 let seq = 100;
 
-/** Fontes no idioma (os dados de exemplo ficam em pt-BR). */
+/** Sources in the language (the sample data stays in pt-BR). */
 const fontesNoIdioma = (itens: SourceItem[], tc: TradutorDemo['tc']) =>
   itens.map((r) => ({ ...r, title: tc(r.title), detail: tc(r.detail), excerpt: tc(r.excerpt) }));
 
 /**
- * Chat simulado, sem rede: a resposta chega em pedaços por `setInterval`.
- * `falhar` = a primeira resposta dá erro (para mostrar o "Tentar novamente").
+ * Simulated chat, with no network: the answer arrives in chunks via `setInterval`.
+ * `falhar` = the first answer fails (to show "Try again").
  */
 function useChatSimulado(inicial: Msg[], falhar = false) {
   const { tc } = useT();
@@ -100,7 +100,7 @@ function useChatSimulado(inicial: Msg[], falhar = false) {
     const final = tc(resposta.texto);
     const palavras = final.split(/(?<=\s)/);
     let i = 0;
-    // os três pontos aparecem um instante antes do texto
+    // the three dots show for an instant before the text
     timer.current = window.setTimeout(() => {
       timer.current = window.setInterval(() => {
         i += 1 + Math.floor(Math.random() * 3);
@@ -158,7 +158,7 @@ function useChatSimulado(inicial: Msg[], falhar = false) {
   return { mensagens, gerando, enviar, parar, tentarNovamente };
 }
 
-/** Conversa + campo ligados ao chat simulado. */
+/** Conversation + input wired to the simulated chat. */
 function ChatDemo({ inicial, falhar, larguraMaxima, vazio }: { inicial: Msg[]; falhar?: boolean; larguraMaxima?: string; vazio?: ReactNode }) {
   const { t, tc } = useT();
   const chat = useChatSimulado(inicial, falhar);

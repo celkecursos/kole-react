@@ -1,13 +1,13 @@
 import type { Plural } from './languages';
 
 /**
- * Textos da biblioteca em português do Brasil: a fonte da verdade. `en.ts` e
- * `es.ts` têm o mesmo formato (faltar chave é erro de tipo). `{name}` é
- * trocado pelo valor; os objetos com `one`/`other` são plurais.
+ * Library texts in Brazilian Portuguese: the source of truth. `en.ts` and
+ * `es.ts` have the same shape (a missing key is a type error). `{name}` is
+ * replaced by the value; objects with `one`/`other` are plurals.
  */
 export const messagesPtBR = {
   idioma: {
-    /** O nome do idioma no próprio idioma (aparece no seletor). */
+    /** The language's name in that language (shown in the picker). */
     nome: 'Português',
     seletor: 'Idioma',
     atual: 'Idioma: {nome}',
@@ -85,7 +85,7 @@ export const messagesPtBR = {
     horaInvalida: 'Hora inválida',
     dataInvalida: 'Data inválida',
     dataHoraInvalida: 'Data e hora inválidas',
-    /** Aviso do campo quando o valor não passa na regra mas é mantido. */
+    /** Field warning when the value doesn't pass the rule but is kept. */
     mantido: '{mensagem}. O valor será mantido como está.',
   },
   campos: {
@@ -392,7 +392,7 @@ export const messagesPtBR = {
     rotulo: 'Paginação',
     anterior: 'Página anterior',
     proxima: 'Próxima página',
-    /** `{faixa}` (ex.: 1–10) aparece em negrito. */
+    /** `{faixa}` (e.g. 1–10) shows in bold. */
     exibindo: 'Exibindo {faixa} de {total}',
     porPagina: 'Por página:',
   },
@@ -516,7 +516,7 @@ export const messagesPtBR = {
     ajudaEnter: ' Enter escolhe o horário.',
     escolherDia: 'Escolher dia',
     comEventos: ', com eventos',
-    /** Título da semana: "10 – 16 de novembro de 2026" ou "28 de out – 3 de nov de 2026". */
+    /** Week title: "10 – 16 de novembro de 2026" or "28 de out – 3 de nov de 2026". */
     semanaMesmoMes: '{ini} – {fim} de {mes}',
     semanaMeses: '{ini} – {fim} de {ano}',
   },
@@ -525,5 +525,5 @@ export const messagesPtBR = {
   },
 };
 
-/** Formato de todos os dicionários (o pt-BR é a fonte da verdade). */
+/** Shape of every dictionary (pt-BR is the source of truth). */
 export type Messages = typeof messagesPtBR;

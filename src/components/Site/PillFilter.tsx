@@ -10,15 +10,15 @@ export interface PillFilterProps<V extends string = string> {
   options: PillFilterOption<V>[];
   value: V;
   onChange: (valor: V) => void;
-  /** Nome do filtro para leitor de tela (ex.: "Categoria"). */
+  /** Filter name for screen readers (e.g. "Categoria"). */
   label: string;
-  /** `wrap` = várias linhas (padrão) · `scroll` = uma linha só, rolando para o lado. */
+  /** `wrap` = several lines (default) · `scroll` = a single line, scrolling sideways. */
   layout?: 'wrap' | 'scroll';
   align?: 'start' | 'center';
   className?: string;
 }
 
-/** Filtro de uma escolha só em pílulas (categorias, regiões, UFs). A escolhida fica escura. */
+/** Single-choice filter as pills (categories, regions, states). The chosen one is dark. */
 export function PillFilter<V extends string = string>({ options: opcoes, value: valor, onChange: aoMudar, label: rotulo, layout: disposicao = 'wrap', align: alinhamento = 'start', className }: PillFilterProps<V>) {
   return (
     <div className={cx('kl-pills', `kl-pills--${disposicao}`, `kl-pills--${alinhamento}`, className)} role="group" aria-label={rotulo}>

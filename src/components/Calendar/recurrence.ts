@@ -3,29 +3,29 @@ import { chave, meiaNoite, somaDias } from './calendarDates';
 
 export interface RecurrenceRule {
   frequency: 'daily' | 'weekly' | 'monthly' | 'yearly';
-  /** A cada quantos dias, semanas, meses ou anos. Padrão: `1`. */
+  /** Every how many days, weeks, months or years. Default: `1`. */
   range?: number;
-  /** Semanal: dias da semana (`0` = domingo … `6` = sábado). Padrão: o dia do `start`. */
+  /** Weekly: days of the week (`0` = Sunday … `6` = Saturday). Default: the day of `start`. */
   weekdays?: number[];
-  /** Último dia possível (inclusive). */
+  /** Last possible day (inclusive). */
   until?: Date;
-  /** Número de ocorrências, contadas desde o início da série (as `exceptions` também contam). */
+  /** Number of occurrences, counted from the start of the series (the `exceptions` also count). */
   times?: number;
-  /** Dias que a série pula (ex.: a ocorrência foi apagada ou movida sozinha). */
+  /** Days the series skips (e.g. the occurrence was deleted or moved on its own). */
   exceptions?: Date[];
 }
 
 const p2 = (n: number) => String(n).padStart(2, '0');
-/** Teto de segurança: uma série sem fim nunca passa disso dentro de um período. */
+/** Safety cap: an endless series never goes beyond this within a period. */
 const MAX_PASSOS = 20000;
 
 /**
- * Ocorrências de um evento que se repete dentro do período (fim exclusivo), prontas
- * para o `Calendar`. Cada uma ganha `id` `"<id>@aaaa-mm-dd"`, `recurrence: true` e
- * `series` com o `id` do evento base; o horário e a duração são os do evento base.
+ * Occurrences of a recurring event within the period (end exclusive), ready
+ * for `Calendar`. Each one gets `id` `"<id>@yyyy-mm-dd"`, `recurrence: true` and
+ * `series` with the base event's `id`; time and duration are the base event's.
  *
- * Mensal no dia 31 (ou anual em 29 de fevereiro) pula os meses (anos) sem esse dia.
- * Use com o `onPeriodChange` do calendário: calcule só o período visível.
+ * Monthly on day 31 (or yearly on February 29) skips the months (years) without that day.
+ * Use it with the calendar's `onPeriodChange`: compute only the visible period.
  */
 export function expandRecurrence(base: CalendarEvent, regra: RecurrenceRule, periodo: { start: Date; end: Date }): CalendarEvent[] {
   const intervalo = Math.max(1, Math.floor(regra.range ?? 1));
@@ -36,7 +36,7 @@ export function expandRecurrence(base: CalendarEvent, regra: RecurrenceRule, per
   const saida: CalendarEvent[] = [];
   let n = 0;
 
-  /** Registra o dia; `false` quando a série acabou. */
+  /** Records the day; `false` when the series is over. */
   const emitir = (dia: Date) => {
     if (regra.times != null && n >= regra.times) return false;
     if ((ate && dia > ate) || dia >= periodo.end) return false;
@@ -76,7 +76,7 @@ export function expandRecurrence(base: CalendarEvent, regra: RecurrenceRule, per
       const alvo = new Date(d0.getFullYear(), d0.getMonth() + k * meses, 1);
       const dia = new Date(alvo.getFullYear(), alvo.getMonth(), d0.getDate());
       if (dia.getMonth() !== alvo.getMonth()) {
-        // mês sem esse dia: pula, mas para se já passou do período
+        // month without that day: skip it, but stop if already past the period
         if (alvo >= periodo.end || (ate && alvo > ate)) break;
         continue;
       }

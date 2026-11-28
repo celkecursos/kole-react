@@ -14,19 +14,19 @@ type InputNativo = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'classN
 export interface TextFieldProps extends FieldBaseProps, InputNativo {
   value?: string;
   onChange?: (valor: string) => void;
-  /** Ícone à esquerda, dentro do campo. */
+  /** Icon on the left, inside the field. */
   icon?: IconProp;
-  /** Máscara de digitação (`0` dígito, `A` letra, `S` alfanumérico). */
+  /** Input mask (`0` digit, `A` letter, `S` alphanumeric). */
   mask?: Mask;
-  /** Converte o texto para CAIXA ALTA enquanto digita. */
+  /** Converts the text to UPPERCASE while typing. */
   uppercase?: boolean;
-  /** Texto fixo antes do valor (ex.: "R$"). */
+  /** Fixed text before the value (e.g. "R$"). */
   prefix?: ReactNode;
-  /** Conteúdo após o valor (ex.: botão de lupa). */
+  /** Content after the value (e.g. a magnifier button). */
   suffix?: ReactNode;
   /**
-   * Regra de formato: devolve a mensagem, ou `''` se válido. O erro aparece
-   * ao sair do campo depois de digitar (ou ao salvar o `Form`).
+   * Format rule: returns the message, or `''` if valid. The error appears when leaving the field after typing
+   * (or when the `Form` saves).
    */
   validate?: (valor: string) => string;
 }
@@ -122,17 +122,17 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function C
   );
 });
 
-/* ---------- campos prontos (máscaras e validação brasileiras) ---------- */
+/* ---------- ready-made fields (Brazilian masks and validation) ---------- */
 
 type Preset = Omit<TextFieldProps, 'mask'>;
 
-/** Monta um campo tipado a partir do descritor `FIELD_TYPES` (máscara + placeholder + regra). */
+/** Builds a typed field from the `FIELD_TYPES` descriptor (mask + placeholder + rule). */
 function campoTipado(tipo: FieldType, nome: string, extra: Partial<TextFieldProps> = {}) {
   const meta = FIELD_TYPES[tipo];
   const C = forwardRef<HTMLInputElement, Preset>((p, ref) => {
     const t = useMessages();
     const idioma = useLanguage();
-    // só os placeholders com palavras mudam com o idioma; os de formato (000.000.000-00) ficam
+    // only placeholders with words change with the language; format ones (000.000.000-00) stay
     const placeholder = tipo === 'cpfCnpj' ? t.campos.placeholderCpfCnpj : tipo === 'chassis' ? t.campos.placeholderChassi : tipo === 'email' ? t.campos.placeholderEmail : meta.placeholder;
     return (
       <TextField
@@ -152,7 +152,7 @@ function campoTipado(tipo: FieldType, nome: string, extra: Partial<TextFieldProp
 
 export const CpfField = campoTipado('cpf', 'CampoCpf', { inputMode: 'numeric' });
 export const CnpjField = campoTipado('cnpj', 'CampoCnpj', { inputMode: 'numeric' });
-/** CPF ou CNPJ: a máscara muda pelo número de dígitos. */
+/** CPF or CNPJ: the mask changes with the number of digits. */
 export const CpfCnpjField = campoTipado('cpfCnpj', 'CampoCpfCnpj', { inputMode: 'numeric' });
 export const CepField = campoTipado('cep', 'CampoCep', { inputMode: 'numeric' });
 export const LicensePlateField = campoTipado('licensePlate', 'CampoPlaca');
@@ -162,17 +162,17 @@ export const EmailField = campoTipado('email', 'CampoEmail', {
   autoComplete: 'email',
   icon: 'mail',
 });
-/** RENAVAM: 9 a 11 dígitos. */
+/** RENAVAM: 9 to 11 digits. */
 export const RenavamField = campoTipado('renavam', 'CampoRenavam', { inputMode: 'numeric' });
-/** Chassi (VIN): 17 caracteres, sem I, O e Q. */
+/** Chassis (VIN): 17 characters, without I, O and Q. */
 export const ChassisField = campoTipado('chassis', 'CampoChassi');
-/** CNH com dígitos verificadores do DENATRAN. */
+/** CNH (driver's license) with DENATRAN check digits. */
 export const CnhField = campoTipado('cnh', 'CampoCnh', { inputMode: 'numeric' });
-/** IMEI com verificação de Luhn. */
+/** IMEI with Luhn check. */
 export const ImeiField = campoTipado('imei', 'CampoImei', { inputMode: 'numeric' });
 
 export interface PhoneFieldProps extends Preset {
-  /** Restringe a fixo (10 dígitos) ou celular (11). Sem `type`, aceita os dois. */
+  /** Restricts to landline (10 digits) or mobile (11). Without `type`, accepts both. */
   type?: 'fixed' | 'mobile';
 }
 
@@ -193,7 +193,7 @@ export const PhoneField = forwardRef<HTMLInputElement, PhoneFieldProps>(({ type:
 });
 PhoneField.displayName = 'CampoTelefone';
 
-/** Data no formato ISO (`AAAA-MM-DD`), com o seletor nativo do navegador. */
+/** Date in ISO format (`YYYY-MM-DD`), with the browser's native picker. */
 export const DateField = forwardRef<HTMLInputElement, Preset>((p, ref) => (
   <TextField ref={ref} type="date" {...p} />
 ));
@@ -205,13 +205,13 @@ export const TimeField = forwardRef<HTMLInputElement, Preset>((p, ref) => (
 ));
 TimeField.displayName = 'CampoHora';
 
-/** Data e hora `AAAA-MM-DDTHH:MM`. */
+/** Date and time `YYYY-MM-DDTHH:MM`. */
 export const DateTimeField = forwardRef<HTMLInputElement, Preset>((p, ref) => (
   <TextField ref={ref} type="datetime-local" {...p} />
 ));
 DateTimeField.displayName = 'CampoDataHora';
 
-/* ---------- numéricos ---------- */
+/* ---------- numeric ---------- */
 
 type PresetNumerico = Omit<TextFieldProps, 'mask' | 'value' | 'onChange'> & {
   value?: number | null;
@@ -219,12 +219,12 @@ type PresetNumerico = Omit<TextFieldProps, 'mask' | 'value' | 'onChange'> & {
 };
 
 
-/** Valor em reais: digita-se da direita (centavos primeiro), como no caixa. */
+/** Amount in reais: typed from the right (cents first), like at a cash register. */
 export const CurrencyField = forwardRef<HTMLInputElement, PresetNumerico>(function CampoMoeda(
   { value: valor, onChange: aoMudar, ...p },
   ref,
 ) {
-  // o idioma muda o separador (1.234,50 · 1,234.50); a moeda continua o real
+  // the language changes the separator (1.234,50 · 1,234.50); the currency stays the real
   const f = numberFormat(useLanguage(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return (
     <TextField
@@ -242,7 +242,7 @@ export const CurrencyField = forwardRef<HTMLInputElement, PresetNumerico>(functi
   );
 });
 
-/** Número inteiro (só dígitos). */
+/** Integer number (digits only). */
 export const IntegerField = forwardRef<HTMLInputElement, PresetNumerico>(function CampoInteiro(
   { value: valor, onChange: aoMudar, ...p },
   ref,

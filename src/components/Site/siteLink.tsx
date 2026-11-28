@@ -4,21 +4,21 @@ import type { LinkProps } from '../AppShell/AppShell';
 export interface ContextoLinkSite {
   onNavigate?: (rota: string) => void;
   renderLink?: (props: LinkProps) => ReactNode;
-  /** Chamado depois de cada navegação (a `SiteShell` fecha o menu do celular). */
+  /** Called after each navigation (`SiteShell` closes the mobile menu). */
   aoNavegou?: () => void;
 }
 
 const LinkSiteCtx = createContext<ContextoLinkSite>({});
 export const ProvedorLinkSite = LinkSiteCtx.Provider;
 
-/** Ctrl, Shift, Alt, ⌘ ou botão do meio: o navegador abre em outra aba ou janela, sem o roteador. */
+/** Ctrl, Shift, Alt, ⌘ or middle button: the browser opens another tab or window, without the router. */
 function abreForaDaPagina(e: MouseEvent<HTMLAnchorElement>) {
   return e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
 }
 
 /**
- * Link de verdade (`<a href>`) que, dentro da `SiteShell`, navega pelo roteador
- * do app (`onNavigate` ou `renderLink`). Fora dela, é um link comum.
+ * A real link (`<a href>`) that, inside `SiteShell`, navigates through the app's
+ * router (`onNavigate` or `renderLink`). Outside it, it's a regular link.
  */
 export function useLinkSite() {
   const { onNavigate: aoNavegar, renderLink, aoNavegou } = useContext(LinkSiteCtx);

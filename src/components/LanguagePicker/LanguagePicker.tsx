@@ -9,15 +9,15 @@ import { Flag } from './Flag';
 import './LanguagePicker.css';
 
 export interface LanguagePickerProps {
-  /** Idiomas oferecidos, na ordem do menu. Padrão: pt-BR, inglês e espanhol. */
+  /** Languages offered, in menu order. Default: pt-BR, English and Spanish. */
   languages?: readonly Language[];
-  /** Idioma atual. Padrão: o do `PreferencesProvider`. */
+  /** Current language. Default: the one from `PreferencesProvider`. */
   value?: Language;
-  /** Padrão: troca o idioma do `PreferencesProvider` (que avisa o sistema em `onLanguageChange`). */
+  /** Default: changes the language of `PreferencesProvider` (which notifies the system in `onLanguageChange`). */
   onChange?: (idioma: Language) => void;
   /**
-   * `icon` = só a bandeira, num botão redondo (topo da `AppShell`) ·
-   * `button` = bandeira e nome do idioma (tela de login, preferências).
+   * `icon` = just the flag, in a round button (top of `AppShell`) · `button` = flag and language name (login
+   * screen, preferences).
    */
   appearance?: 'icon' | 'button';
   align?: MenuAlign;
@@ -25,9 +25,9 @@ export interface LanguagePickerProps {
 }
 
 /**
- * Troca o idioma dos textos da biblioteca. Cada idioma aparece com o nome no
- * próprio idioma ("Português", "English", "Español") e a bandeira; o atual
- * fica marcado.
+ * Switches the language of the library's texts. Each language shows with its name in
+ * that language ("Português", "English", "Español") and the flag; the current one
+ * is marked.
  */
 export function LanguagePicker({ languages: idiomas = BUILTIN_LANGUAGES, value: valor, onChange: aoMudar, appearance: aparencia = 'button', align: alinhamento = 'end', className }: LanguagePickerProps) {
   const t = useMessages();
@@ -56,7 +56,7 @@ export function LanguagePicker({ languages: idiomas = BUILTIN_LANGUAGES, value: 
           className={cx('kl-language-trigger', aparencia === 'icon' && 'kl-tb-icon', aberto && (aparencia === 'icon' ? 'kl-menu-open' : 'is-aberto'))}
           aria-label={rotulo}
           title={aparencia === 'icon' ? rotulo : undefined}
-          // o nome do idioma lido no próprio idioma
+          // the language name read in that language
           lang={atual}
         >
           <Flag language={atual} />

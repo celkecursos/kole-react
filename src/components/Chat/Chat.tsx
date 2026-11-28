@@ -6,27 +6,27 @@ import './Chat.css';
 import { useMessages } from '../../i18n/context';
 
 export interface ChatProps {
-  /** As mensagens (`Message`), da mais antiga para a mais nova. */
+  /** The messages (`Message`), from oldest to newest. */
   children?: ReactNode;
-  /** Mostrado quando não há mensagens. Padrão: um `EmptyState`. */
+  /** Shown when there are no messages. Default: a `EmptyState`. */
   empty?: ReactNode;
-  /** Campo de envio fixo abaixo da rolagem (normalmente um `MessageInput`). */
+  /** Send field fixed below the scroll area (usually a `MessageInput`). */
   field?: ReactNode;
-  /** Largura máxima das mensagens e do campo, centralizados (ex.: `48rem` numa página inteira). */
+  /** Maximum width of the messages and the field, centered (e.g. `48rem` on a full page). */
   maxWidth?: string;
-  /** Nome da conversa para leitores de tela. */
+  /** Chat name for screen readers. */
   label?: string;
   goToEndLabel?: string;
   className?: string;
 }
 
-/** distância do fim (px) que ainda conta como "no fim" */
+/** distance from the end (px) that still counts as "at the end" */
 const LIMIAR = 24;
 
 /**
- * Área rolável de uma conversa. Acompanha o fim quando chegam mensagens ou a
- * última cresce (streaming); se a pessoa rolar para cima, para de puxar e
- * mostra "Ir para o fim". Ocupa a altura do contêiner pai.
+ * Scrollable area of a conversation. Follows the end when messages arrive or the
+ * last one grows (streaming); if the person scrolls up, it stops pulling and
+ * shows "Go to end". Takes the parent container's height.
  */
 export function Chat({
   children,
@@ -42,13 +42,13 @@ export function Chat({
   const rotuloIrParaFim = rotuloIrParaFimProp ?? t.conversa.irFim;
   const rolagem = useRef<HTMLDivElement>(null);
   const lista = useRef<HTMLDivElement>(null);
-  // ref para a lógica (o ResizeObserver não vê estado novo); estado para o botão
+  // ref for the logic (the ResizeObserver doesn't see new state); state for the button
   const noFim = useRef(true);
   const [longe, setLonge] = useState(false);
   const filhos = Children.toArray(children);
   const semMensagens = filhos.length === 0;
   const quantas = useRef(filhos.length);
-  // a mensagem que a própria pessoa acabou de enviar sempre leva ao fim
+  // a message the person just sent always scrolls to the end
   const novaDoUsuario =
     filhos.length > quantas.current &&
     filhos.slice(quantas.current).some((f) => isValidElement<{ author?: string }>(f) && f.props.author === 'user');
@@ -61,7 +61,7 @@ export function Chat({
     setLonge(false);
   }, []);
 
-  // conteúdo ou caixa mudou de tamanho: se estava no fim, continua no fim
+  // content or box changed size: if it was at the end, it stays at the end
   useLayoutEffect(() => {
     const el = rolagem.current;
     const ls = lista.current;

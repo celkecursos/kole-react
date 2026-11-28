@@ -18,7 +18,7 @@ export default function Exemplo() {
           { value: 'mes', label: 'Mês' },
         ]}
       />
-      {/* multiplo: liga e desliga cada opção */}
+      {/* multiple: turns each option on and off */}
       <ToggleGroup
         multiple
         label="Colunas visíveis"

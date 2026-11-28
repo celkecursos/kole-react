@@ -1,4 +1,4 @@
-/** Dados de exemplo em inglês, pelo texto em pt-BR (ver ../conteudo.ts). */
+/** Sample data in English, keyed by the pt-BR text (see ../conteudo.ts). */
 export const conteudoEn: Record<string, string> = {
   'Conteúdo': 'Content',
   'Urgente': 'Urgent',

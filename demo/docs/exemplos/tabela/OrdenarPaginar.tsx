@@ -14,7 +14,7 @@ export default function Exemplo() {
   const [tamanho, setTamanho] = useState(5);
   const [selecionados, setSelecionados] = useState<Key[]>([]);
 
-  // no app, ordenar e paginar costuma ser no servidor: aqui é no navegador
+  // in the app, sorting and paging usually happen on the server: here it's in the browser
   const ordenados = useMemo(() => {
     if (!ordenacao) return PEDIDOS;
     const fator = ordenacao.direction === 'asc' ? 1 : -1;
@@ -25,7 +25,7 @@ export default function Exemplo() {
     });
   }, [ordenacao]);
 
-  // clicar no cabeçalho alterna asc → desc
+  // clicking the header toggles asc → desc
   const ordenar = (campo: string) =>
     setOrdenacao((o) => ({ field: campo, direction: o?.field === campo && o.direction === 'asc' ? 'desc' : 'asc' }));
 

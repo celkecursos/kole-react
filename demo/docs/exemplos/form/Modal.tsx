@@ -12,7 +12,7 @@ export default function Exemplo() {
     setF(VAZIO);
     setAberto(true);
   };
-  // ao salvar, todo campo obrigatório vazio acusa a pendência, mesmo sem ter sido tocado
+  // on save, every empty required field reports its issue, even without having been touched
   const salvar = () => {
     if (!f.nome || !f.email) return;
     setAberto(false);

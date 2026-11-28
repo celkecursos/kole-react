@@ -11,7 +11,7 @@
   align-items: center;
   gap: 1rem;
 }
-/* o título fica com pelo menos 12rem: sem espaço, as ações descem para a linha de baixo */
+/* the title keeps at least 12rem: without room, the actions move to the line below */
 .kl-header-titles {
   flex: 1 1 12rem;
   min-width: 0;

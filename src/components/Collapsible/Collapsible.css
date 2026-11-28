@@ -1,4 +1,4 @@
-/* grid 0fr → 1fr anima a altura (ou largura) até o tamanho real do conteúdo */
+/* grid 0fr → 1fr animates the height (or width) up to the content's real size */
 .kl-collapsible {
   display: grid;
   grid-template-rows: 0fr;

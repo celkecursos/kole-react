@@ -19,54 +19,54 @@ import { interpolate, pluralize } from '../../i18n/languages';
 
 export interface KanbanColumn<T> extends DragColumn<T> {
   title: string;
-  /** Faixa no topo e ponto ao lado do título. */
+  /** Stripe on top and a dot next to the title. */
   color?: KanbanColor;
-  /** Máximo de cartões (WIP): a coluna cheia não aceita mais nenhum e a contagem fica laranja. */
+  /** Maximum number of cards (WIP): a full column accepts no more and the count turns orange. */
   limit?: number;
 }
 
 export interface KanbanProps<T extends { id: string }, C extends KanbanColumn<T> = KanbanColumn<T>> {
-  /** Colunas com os cartões; campos a mais voltam em `onChange`. */
+  /** Columns with the cards; extra fields come back in `onChange`. */
   columns: (KanbanColumn<T> & C)[];
-  /** As colunas na ordem nova (ao soltar um cartão ou uma coluna). */
+  /** The columns in the new order (when a card or a column is dropped). */
   onChange: (colunas: C[]) => void;
-  /** De onde para onde o cartão foi: grave no servidor aqui. */
+  /** From where to where the card went: save it on the server here. */
   onDrop?: (evento: ItemDrop<T, C>) => void;
-  /** Liga o arraste das colunas pela alça do cabeçalho e avisa a ordem nova. */
+  /** Turns on column dragging by the header handle and reports the new order. */
   onColumnDrop?: (evento: ColumnDrop<C>) => void;
-  /** Regra extra de destino (o `limit` das colunas já é respeitado). */
+  /** Extra destination rule (the columns' `limit` is already respected). */
   canDrop?: (item: T, para: BoardPosition, de: BoardPosition) => boolean;
-  /** Desenha o cartão (em geral um `KanbanCard`); ponha a `handle` nele. */
+  /** Draws the card (usually a `KanbanCard`); put the `handle` on it. */
   renderCard: (item: T, alca: ReactNode) => ReactNode;
-  /** Nome do cartão para leitor de tela. */
+  /** Card name for screen readers. */
   itemName: (item: T) => string;
-  /** Busca e filtros: os cartões com `false` somem, e o arraste dos outros continua valendo. */
+  /** Search and filters: cards with `false` disappear, and dragging the others still works. */
   filter?: (item: T) => boolean;
-  /** Mostra "Adicionar cartão" no pé de cada coluna; recebe o título digitado. */
+  /** Shows "Adicionar cartão" at the foot of each column; receives the typed title. */
   onCardAdd?: (colunaId: string, titulo: string) => void;
-  /** Mostra "Adicionar coluna" no fim do quadro. */
+  /** Shows "Adicionar coluna" at the end of the board. */
   onColumnAdd?: (titulo: string) => void;
-  /** Liga "Renomear" no menu da coluna (o título vira um campo). */
+  /** Turns on "Renomear" in the column menu (the title becomes a field). */
   onColumnRename?: (colunaId: string, titulo: string) => void;
-  /** Liga "Recolher" no menu e o botão de expandir na coluna recolhida. */
+  /** Turns on "Recolher" in the menu and the expand button on the collapsed column. */
   onColumnCollapse?: (colunaId: string, recolhida: boolean) => void;
-  /** Liga "Excluir coluna" no menu. Peça confirmação no app, se quiser (`useConfirm`). */
+  /** Turns on "Excluir coluna" in the menu. Ask for confirmation in the app, if you want (`useConfirm`). */
   onColumnDelete?: (colunaId: string) => void;
-  /** Itens a mais no menu de cada coluna. */
+  /** Extra items in each column's menu. */
   columnActions?: (coluna: C) => DropdownMenuItem[];
   onColumnActionSelect?: (acao: string, coluna: C) => void;
-  /** Largura de cada coluna (padrão: `18rem`). */
+  /** Width of each column (default: `18rem`). */
   columnWidth?: string;
-  /** Altura fixa do quadro (ex.: `calc(100dvh - 14rem)`): cada coluna rola por dentro. */
+  /** Fixed board height (e.g. `calc(100dvh - 14rem)`): each column scrolls inside. */
   height?: string;
   emptyTitle?: string;
   emptyDescription?: string;
-  /** Nome acessível do quadro (padrão: "Quadro"). */
+  /** Accessible name of the board (default: "Quadro"). */
   label?: string;
   className?: string;
 }
 
-/** Campo de uma linha (ou de várias) que confirma com Enter e desiste com Esc. */
+/** Single-line (or multi-line) field that confirms with Enter and gives up with Esc. */
 function NovoTexto({
   label: rotulo,
   placeholder,
@@ -83,7 +83,7 @@ function NovoTexto({
   multilinha?: boolean;
   aoConfirmar: (texto: string) => void;
   onCancel: () => void;
-  /** Depois de confirmar, limpa e continua aberto (para cadastrar vários seguidos). */
+  /** After confirming, clears and stays open (to add several in a row). */
   manterAberto?: boolean;
   inicial?: string;
 }) {
@@ -132,10 +132,10 @@ function NovoTexto({
 }
 
 /**
- * Quadro kanban: colunas com cabeçalho (cor, contagem, limite, menu de
- * renomear, recolher e excluir), cartões que se arrastam entre colunas,
- * "Adicionar cartão", "Adicionar coluna" e rolagem horizontal. Montado
- * sobre o `DragBoard`: mouse, toque e teclado.
+ * Kanban board: columns with a header (color, count, limit, menu to
+ * rename, collapse and delete), cards that drag between columns,
+ * "Add card", "Add column" and horizontal scrolling. Built
+ * on `DragBoard`: mouse, touch and keyboard.
  */
 export function Kanban<T extends { id: string }, C extends KanbanColumn<T> = KanbanColumn<T>>({
   columns: colunas,
@@ -165,7 +165,7 @@ export function Kanban<T extends { id: string }, C extends KanbanColumn<T> = Kan
   const vazioTitulo = vazioTituloProp ?? tx.kanban.vazioTitulo;
   const vazioDescricao = vazioDescricaoProp ?? tx.kanban.vazioDescricao;
   const rotulo = rotuloProp ?? tx.kanban.quadro;
-  // a coluna com o campo "novo cartão" aberto, a que está sendo renomeada e o campo de nova coluna
+  // the column with the open "new card" field, the one being renamed and the new-column field
   const [novoCartao, setNovoCartao] = useState<string | null>(null);
   const [renomeando, setRenomeando] = useState<string | null>(null);
   const [novaColuna, setNovaColuna] = useState(false);
@@ -179,7 +179,7 @@ export function Kanban<T extends { id: string }, C extends KanbanColumn<T> = Kan
     return podeSoltar ? podeSoltar(item, para, de) : true;
   };
 
-  // devolve o foco ao botão que abriu o campo, quando ele fecha
+  // returns focus to the button that opened the field, when it closes
   const focar = (seletor: string) => window.setTimeout(() => raiz.current?.querySelector<HTMLElement>(seletor)?.focus(), 0);
 
   const menuDe = (c: C): DropdownMenuItem[] => {

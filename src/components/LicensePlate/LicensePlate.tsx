@@ -2,14 +2,14 @@ import { cx } from '../../utils/cx';
 import './LicensePlate.css';
 
 export interface LicensePlateProps {
-  /** Número da placa (ex.: `QBX-7H42`) — sempre exibido em maiúsculas. */
+  /** Plate number (e.g. `QBX-7H42`) — always shown in uppercase. */
   number: string;
-  /** UF da faixa superior (padrão: PR). */
+  /** State on the top strip (default: PR). */
   uf?: string;
   className?: string;
 }
 
-/** Arte da placa de veículo (faixa BRASIL/UF + número), só leitura. */
+/** Vehicle license plate art (BRASIL/state strip + number), read only. */
 export function LicensePlate({ number: numero, uf = 'PR', className }: LicensePlateProps) {
   const n = (numero ?? '').toUpperCase();
   const u = (uf ?? '').toUpperCase();

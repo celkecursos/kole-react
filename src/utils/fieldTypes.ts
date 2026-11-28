@@ -2,17 +2,17 @@ import { MASKS, type Mask } from './mask';
 import type { Language } from '../i18n/languages';
 import { validate, type FieldType } from './validators';
 
-/** Descritor de um tipo de campo: máscara, placeholder, validação e caixa alta. */
+/** Descriptor of a field type: mask, placeholder, validation and uppercase. */
 export interface FieldTypeMeta {
   mask?: Mask;
   placeholder?: string;
-  /** Mensagem do erro (vazia se válido), no `language` (padrão: o idioma ativo do app, `en` fora do provedor). */
+  /** Error message (empty if valid), in `language` (default: the app's active language, `en` outside the provider). */
   validate: (valor: string, idioma?: Language) => string;
-  /** `true` = sempre maiúscula (placa) · `false` = nunca (e-mail). */
+  /** `true` = always uppercase (license plate) · `false` = never (email). */
   uppercase?: boolean;
 }
 
-/** Fonte única de máscara/placeholder/validação de cada tipo de campo. */
+/** Single source of each field type's mask/placeholder/validation. */
 export const FIELD_TYPES: Record<FieldType, FieldTypeMeta> = {
   cpf: { mask: MASKS.cpf, placeholder: '000.000.000-00', validate: (v, i) => validate('cpf', v, i) },
   cnpj: { mask: MASKS.cnpj, placeholder: '00.000.000/0000-00', validate: (v, i) => validate('cnpj', v, i) },

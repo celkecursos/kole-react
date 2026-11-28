@@ -37,7 +37,7 @@ const PESSOAS = [
 
 const foto = (i: number) => retrato(PESSOAS[i].cor, PESSOAS[i].nome[0]);
 
-/** Menu "…" que se repete no canto dos widgets. */
+/** "…" menu repeated in the widgets' corner. */
 function MaisOpcoes({ rotulo }: { rotulo: string }) {
   const { t } = useT();
   return (
@@ -58,7 +58,7 @@ function MaisOpcoes({ rotulo }: { rotulo: string }) {
   );
 }
 
-/** Gráfico de barras simples em SVG (sem biblioteca de gráficos). */
+/** Simple SVG bar chart (no chart library). */
 function Barras({ dados, rotulos }: { dados: Array<[number, number]>; rotulos: string[] }) {
   const { t } = useT();
   const max = 100;
@@ -106,7 +106,7 @@ export function PaginaWidgets() {
     <div className="demo-pilha">
       <PageHeader title={t('paginas.widgets.titulo')} icon="layout-grid" breadcrumb />
 
-      {/* ---- indicadores com variação ---- */}
+      {/* ---- stats with change ---- */}
       <StatGroup className="demo-wid-linha-ind">
         <Stat label={t('paginas.widgets.textos.produtos')} value={45280} icon="package" color="var(--primary)" change={1.31} />
         <Stat label={t('paginas.widgets.textos.pedidos')} value={12088} icon="shopping-cart" color="var(--danger-solid)" change={-12.05} />
@@ -149,7 +149,7 @@ export function PaginaWidgets() {
         ).map(([id, desc, v, variacao, meta, cor]) => (
           <Card key={id} tools={<MaisOpcoes rotulo={t(`paginas.widgets.secoes.${id}`)} />} title={t(`paginas.widgets.secoes.${id}`)} subtitle={desc}>
             <div className="demo-wid-meta">
-              {/* o título já está no cabeçalho do card: o rótulo do indicador fica só para leitor de tela */}
+              {/* the title is already in the card header: the stat's label is only for screen readers */}
               <Stat label={t(`paginas.widgets.secoes.${id}`)} value={v} change={variacao} className="demo-wid-sem-borda demo-wid-sem-rotulo" />
               <Progress value={meta} color={cor as ProgressColor} height="sm" label={t('paginas.widgets.textos.metaDaMeta', { meta })} />
               <small>{t('paginas.widgets.textos.metaDaMeta', { meta })}</small>
@@ -158,7 +158,7 @@ export function PaginaWidgets() {
         ))}
       </div>
 
-      {/* ---- faixa + destaque ---- */}
+      {/* ---- band + highlight ---- */}
       <div className="demo-wid-faixa-linha">
         <Card noBodyPadding>
           <div className="demo-wid-faixa">

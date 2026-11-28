@@ -8,7 +8,7 @@ export default function Exemplo() {
       highlight="menos planilha"
       description="Pedidos, estoque e clientes num só lugar, do balcão ao celular."
     >
-      {/* children: as ações, abaixo da descrição */}
+      {/* children: the actions, below the description */}
       <div className="demo-linha">
         <Button label="Começar grátis" severity="accent" />
         <Button label="Ver planos" appearance="outline" />

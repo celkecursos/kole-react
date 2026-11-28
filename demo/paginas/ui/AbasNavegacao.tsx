@@ -20,7 +20,7 @@ function Texto({ n = 0, paragrafos = 1 }: { n?: number; paragrafos?: number }) {
   );
 }
 
-/** As 4 abas de exemplo (Início, Sobre, Serviços, Contato), cada uma com um texto. */
+/** The 4 sample tabs (Home, About, Services, Contact), each with a text. */
 function abasPadrao(icones = false, paragrafos = 1) {
   return [
     ['inicio', 'Início', 'house'],

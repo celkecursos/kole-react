@@ -45,7 +45,7 @@ const naVisao = (v: Visao) => (t: TarefaDemo) => {
   return t.idsEtiquetas.includes(v.id);
 };
 
-/** Dias até o vencimento (`null` sem data). */
+/** Days until the due date (`null` without a date). */
 const diasAte = (t: TarefaDemo) => (t.dueDate ? daysBetween(new Date(), t.dueDate) : null);
 const noPrazo = (p: Prazo) => (t: TarefaDemo) => {
   if (p === 'todas') return true;
@@ -67,7 +67,7 @@ export function PaginaTarefas() {
   const [prioridades, setPrioridades] = useState<Priority[]>([]);
   const [busca, setBusca] = useState('');
   const [nova, setNova] = useState('');
-  // tarefa aberta no painel: id, ou 'nova'
+  // task open in the panel: id, or 'nova'
   const [aberta, setAberta] = useState<string | null>(null);
 
   const daVisao = tarefas.filter(naVisao(visao));
@@ -87,7 +87,7 @@ export function PaginaTarefas() {
             ? LISTAS.find((l) => l.id === visao.id)!.rotulo
             : t('paginas.tarefas.textos.etiqueta', { nome: ETIQUETAS.find((e) => e.id === visao.id)!.label });
 
-  // a linha da lista: etiquetas e responsável saem dos ids
+  // the list row: tags and assignee come from the ids
   const linhas = tarefas.map((t) => ({
     ...t,
     done: feita(t),

@@ -8,7 +8,7 @@ export interface CheckboxFieldProps
   label?: string;
   value?: boolean;
   onChange?: (valor: boolean) => void;
-  /** `box` = checkbox · `switch` = interruptor. */
+  /** `box` = checkbox · `switch` = toggle switch. */
   appearance?: 'box' | 'switch';
   tooltip?: string;
   error?: string;

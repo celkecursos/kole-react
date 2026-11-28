@@ -18,26 +18,26 @@ import './Popover.css';
 
 export type PopoverPlacement = 'top' | 'right' | 'bottom' | 'left';
 export type PopoverColor = 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'accent' | 'dark';
-/** `default` · `header` = só o título na cor · `solid` = balão todo na cor · `soft` = fundo claro da cor. */
+/** `default` · `header` = only the title in the color · `solid` = whole popover in the color · `soft` = light tint of the color. */
 export type PopoverAppearance = 'default' | 'header' | 'solid' | 'soft';
 /**
- * `click` = abre/fecha no clique; fecha também ao clicar fora ou Esc ·
- * `focus` = fecha no próximo clique em qualquer lugar · `hover` = abre com o
- * mouse em cima ou com o foco do teclado.
+ * `click` = opens/closes on click; also closes when clicking outside or Esc ·
+ * `focus` = closes on the next click anywhere · `hover` = opens with the
+ * mouse over it or with keyboard focus.
  */
 export type PopoverTrigger = 'click' | 'focus' | 'hover';
 
 export interface PopoverProps {
-  /** O elemento que abre o balão (botão, ícone, avatar…). */
+  /** The element that opens the popover (button, icon, avatar…). */
   children: ReactNode;
   title?: ReactNode;
   content: ReactNode;
-  /** Lado preferido; vira para o oposto se não couber. */
+  /** Preferred side; flips to the opposite if it doesn't fit. */
   position?: PopoverPlacement;
   color?: PopoverColor;
   appearance?: PopoverAppearance;
   trigger?: PopoverTrigger;
-  /** Largura máxima (padrão `17rem`). */
+  /** Maximum width (default `17rem`). */
   width?: string;
   className?: string;
 }
@@ -46,7 +46,7 @@ interface Pos {
   top: number;
   left: number;
   side: PopoverPlacement;
-  /** deslocamento da seta ao longo do lado, em px */
+  /** arrow offset along the side, in px */
   seta: number;
 }
 
@@ -80,8 +80,8 @@ function posicionar(r: DOMRect, w: number, h: number, preferido: PopoverPlacemen
 }
 
 /**
- * Balão com título e conteúdo (popover), ancorado num elemento. Abre no
- * clique, no foco ou ao passar o mouse; nas 4 direções e em cores.
+ * Popover with title and content, anchored to an element. Opens on
+ * click, focus or hover; in 4 directions and in colors.
  */
 export function Popover({
   children,
@@ -105,7 +105,7 @@ export function Popover({
     const a = alvo.current;
     const b = balao.current;
     if (!a || !b) return;
-    // mede o próprio filho (o span-alvo pode ser maior que ele)
+    // measures its own child (the target span can be larger than it)
     const el = (a.firstElementChild as HTMLElement | null) ?? a;
     setPos(posicionar(el.getBoundingClientRect(), b.offsetWidth, b.offsetHeight, posicao));
   }, [posicao]);
@@ -124,13 +124,13 @@ export function Popover({
     };
   }, [aberto, medir]);
 
-  // Esc fecha; no gatilho `focus`, qualquer clique fecha
+  // Esc closes; with the `focus` trigger, any click closes
   useEffect(() => {
     if (!aberto) return;
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && setAberto(false);
     document.addEventListener('keydown', esc);
     if (gatilho !== 'focus') return () => document.removeEventListener('keydown', esc);
-    // adiado: o próprio clique que abriu não pode fechar
+    // deferred: the very click that opened it can't close it
     const t = window.setTimeout(() => document.addEventListener('pointerdown', fechar), 0);
     function fechar(e: PointerEvent) {
       if (alvo.current?.contains(e.target as Node)) return;
@@ -151,7 +151,7 @@ export function Popover({
     window.clearTimeout(timer.current);
     setAberto(true);
   };
-  // atraso ao sair: dá tempo de levar o mouse até o balão
+  // delay on leaving: gives time to move the mouse onto the popover
   const fecharDepois = () => {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setAberto(false), 120);
@@ -169,7 +169,7 @@ export function Popover({
     <span
       ref={alvo}
       className="kl-popover-target"
-      // botão desabilitado não recebe foco nem eventos: o próprio alvo assume
+      // a disabled button gets neither focus nor events: the target itself takes over
       tabIndex={filhoDesabilitado ? 0 : undefined}
       onClick={passar ? undefined : () => setAberto((a) => !a)}
       onMouseEnter={passar ? abrirLogo : undefined}
@@ -203,7 +203,7 @@ export function Popover({
             }
             onMouseEnter={passar ? abrirLogo : undefined}
             onMouseLeave={passar ? fecharDepois : undefined}
-            // o portal ainda borbulha no React: sem isto, clicar no balão o fecharia pelo alvo
+            // the portal still bubbles in React: without this, clicking the popover would close it through the target
             onClick={(e) => e.stopPropagation()}
           >
             <span className="kl-popover-arrow" aria-hidden="true" />

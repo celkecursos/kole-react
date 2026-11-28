@@ -1,7 +1,7 @@
 import { LoginScreen, isCpf, useToast, type LoginIntro } from '../../src';
 import { useT, type TradutorDemo } from '../i18n/useT';
 
-/** Ilustração do painel: evolução do faturamento (decorativa). */
+/** Panel illustration: revenue over time (decorative). */
 function GraficoFaturamento() {
   const { t } = useT();
   return (
@@ -37,7 +37,7 @@ const APRESENTACAO = (t: TradutorDemo['t']): LoginIntro => ({
   extra: <GraficoFaturamento />,
 });
 
-/** Tela de login de exemplo. Senha "123456" pede o código; código "123456" entra. */
+/** Sample login screen. Password "123456" asks for the code; code "123456" signs in. */
 export function PaginaLogin({ navegar, modelo }: { navegar: (r: string) => void; modelo: 'content' | 'form' }) {
   const { t, tc } = useT();
   const toast = useToast();

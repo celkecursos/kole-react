@@ -63,7 +63,7 @@ const ATIVIDADES = (t: TradutorDemo['t']) => ([
   { icone: 'tag', texto: t('paginas.perfil.textos.aprovouDescontoDe5'), tempo: 'ontem' },
 ]);
 
-// cada item do menu é um formulário próprio, com rota e Salvar independentes
+// each menu item is its own form, with an independent route and Save
 const FORMULARIOS = [
   { id: 'editar', rota: '/perfil/editar', rotulo: 'Editar perfil', icone: 'user-pen' },
   { id: 'senha', rota: '/perfil/senha', rotulo: 'Editar senha', icone: 'lock' },
@@ -71,7 +71,7 @@ const FORMULARIOS = [
 ] as const;
 
 type IdFormulario = (typeof FORMULARIOS)[number]['id'];
-/** O rótulo de cada formulário vem do dicionário (a lista acima guarda o id e a rota). */
+/** Each form's label comes from the dictionary (the list above keeps the id and the route). */
 const ROTULO_FORMULARIO: Record<IdFormulario, ChaveTexto> = {
   editar: 'paginas.perfil.textos.editarPerfil',
   senha: 'paginas.perfil.textos.editarSenha',
@@ -87,7 +87,7 @@ interface PaginaPerfilProps {
 
 export function PaginaPerfil(props: PaginaPerfilProps) {
   const atual = FORMULARIOS.find((f) => f.rota === props.rota)?.id;
-  // `key` reinicia o rascunho ao trocar de formulário
+  // `key` resets the draft when switching forms
   return atual ? <EditarPerfil key={atual} atual={atual} {...props} /> : <VisualizarPerfil {...props} />;
 }
 
@@ -186,7 +186,7 @@ function VisualizarPerfil({ navegar, perfil }: PaginaPerfilProps) {
   );
 }
 
-/* ---------------- editar (3 formulários com menu lateral) ---------------- */
+/* ---------------- edit (3 forms with a side menu) ---------------- */
 
 function EditarPerfil({ atual, navegar, perfil, aoSalvar }: PaginaPerfilProps & { atual: IdFormulario }) {
   const { t, tc } = useT();
@@ -199,7 +199,7 @@ function EditarPerfil({ atual, navegar, perfil, aoSalvar }: PaginaPerfilProps & 
 
   const menu: FormMenuItem[] = FORMULARIOS.map((f) => ({ id: f.id, label: t(ROTULO_FORMULARIO[f.id]), icon: f.icone, href: `#${f.rota}` }));
 
-  // pendências do formulário aberto (os campos mostram as mensagens sozinhos)
+  // issues of the open form (the fields show the messages on their own)
   const pendencias = {
     editar: [!dados.nome.trim(), !isEmail(dados.email), !isCpf(dados.cpf), !dados.apelido.trim()].filter(Boolean).length,
     senha: [!senha.atual, senha.nova.length < 8, !senha.confirmar || senha.nova !== senha.confirmar].filter(Boolean).length,

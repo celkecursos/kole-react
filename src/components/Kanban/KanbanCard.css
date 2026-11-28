@@ -47,7 +47,7 @@
   gap: 0.5rem;
   padding: 0.75rem;
 }
-/* a primeira linha deixa lugar para a alça e o menu no canto */
+/* the first line leaves room for the handle and the corner menu */
 .kl-kanban-card-body--tool > :first-child {
   padding-right: 3.75rem;
 }
@@ -91,7 +91,7 @@
 .kl-kanban-card-open:focus-visible {
   outline: none;
 }
-/* o cartão inteiro abre o detalhe; alça, menu e links ficam acima (z-index) */
+/* the whole card opens the detail; handle, menu and links sit above it (z-index) */
 .kl-kanban-card-open::after {
   content: '';
   position: absolute;

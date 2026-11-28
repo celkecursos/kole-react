@@ -1,7 +1,7 @@
-/** Severidade de situação (selo, alerta, toast). */
+/** Status severity (badge, alert, toast). */
 export type Severity = 'success' | 'info' | 'warning' | 'danger' | 'neutral';
 
-/** Opção de select/escolha. */
+/** Select/choice option. */
 export interface Option<V = string> {
   value: V;
   label: string;

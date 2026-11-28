@@ -48,7 +48,7 @@ export function Lancamentos() {
   const confirmar = useConfirm();
   const abrir = useEditorLancamento();
   const empresa = espaco === 'empresa';
-  // um filtro pedido por outra tela (fatia do gráfico, conta) vale ao abrir
+  // a filter requested by another screen (chart slice, account) applies on open
   const [f, setF] = useState<Criterios>(() => ({ ...VAZIO, ...filtroInicial }));
   const [pagina, setPagina] = useState(1);
   const [ordem, setOrdem] = useState<Sort | null>({ field: 'data', direction: 'desc' });
@@ -56,7 +56,7 @@ export function Lancamentos() {
   useEffect(() => {
     if (filtroInicial) acoes.pedirFiltro(null);
   }, [filtroInicial]);
-  // trocar de espaço zera os filtros (as contas e categorias são outras)
+  // switching space resets the filters (accounts and categories are different)
   const [espacoDoFiltro, setEspacoDoFiltro] = useState(espaco);
   if (espacoDoFiltro !== espaco) {
     setEspacoDoFiltro(espaco);

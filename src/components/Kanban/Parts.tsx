@@ -9,12 +9,12 @@ import { dateFormat, interpolate } from '../../i18n/languages';
 
 export interface PriorityBadgeProps {
   priority: Priority;
-  /** Só a bandeira colorida (o nome fica para o leitor de tela e a dica). */
+  /** Just the colored flag (the name is left for screen readers and the tooltip). */
   compact?: boolean;
   className?: string;
 }
 
-/** Bandeira com o nível de prioridade: baixa, média, alta ou crítica. */
+/** Flag with the priority level: low, medium, high or critical. */
 export function PriorityBadge({ priority: prioridade, compact: compacto = false, className }: PriorityBadgeProps) {
   const t = useMessages();
   const p = { ...PRIORITIES[prioridade], rotulo: t.kanban[CHAVE_PRIORIDADE[prioridade]] };
@@ -37,25 +37,25 @@ export function PriorityBadge({ priority: prioridade, compact: compacto = false,
 }
 
 export interface DueBadgeProps {
-  /** Data de vencimento (`Date` ou `AAAA-MM-DD`). */
+  /** Due date (`Date` or `AAAA-MM-DD`). */
   dueDate: Date | string;
-  /** Concluído: mostra a data em verde, sem "Atrasado". */
+  /** Done: shows the date in green, without "Atrasado". */
   done?: boolean;
-  /** Dias antes do vencimento em que vira "em breve" (padrão: 2). */
+  /** Days before the due date when it becomes "em breve" (default: 2). */
   soonDays?: number;
-  /** Referência de "hoje" (padrão: agora). */
+  /** "Today" reference (default: now). */
   now?: Date;
   className?: string;
 }
 
 const COR_PRAZO: Record<string, BadgeColor> = { overdue: 'danger', today: 'warning', soon: 'warning', 'on-time': 'neutral' };
 
-/** Vencimento com cor pela situação: atrasado, hoje, em breve ou no prazo. */
+/** Due date colored by its status: overdue, today, soon or on time. */
 export function DueBadge({ dueDate: vencimento, done: concluido = false, soonDays: emBreve, now: agora = new Date(), className }: DueBadgeProps) {
   const t = useMessages();
   const idioma = useLanguage();
   const p = dueStatus(vencimento, agora, emBreve, idioma);
-  // concluído: o atraso não importa mais, fica só a data
+  // done: being late no longer matters, only the date stays
   const rotulo = concluido ? shortDate(vencimento, agora, idioma) : p.label;
   const descricao = concluido ? interpolate(t.tempo.concluido, { data: dateFormat(idioma, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(toDate(vencimento)) }) : p.description;
   return (
@@ -70,12 +70,12 @@ export function DueBadge({ dueDate: vencimento, done: concluido = false, soonDay
 
 export interface TagProps {
   label: string;
-  /** Cor do ponto e do fundo (padrão: `neutral`). */
+  /** Color of the dot and the background (default: `neutral`). */
   color?: KanbanColor;
   className?: string;
 }
 
-/** Etiqueta colorida de cartão e tarefa ("Design", "Urgente"…). */
+/** Colored tag for cards and tasks ("Design", "Urgent"…). */
 export function Tag({ label: rotulo, color: cor = 'neutral', className }: TagProps) {
   return (
     <span className={cx('kl-tag', `kl-kanban-color--${cor}`, className)}>

@@ -1,4 +1,4 @@
-/* moldura com o mesmo traço e foco dos campos (.kl-input / .kl-ctl-frame) */
+/* frame with the same stroke and focus as the fields (.kl-input / .kl-ctl-frame) */
 .kl-message-input {
   display: flex;
   flex-direction: column;
@@ -73,7 +73,7 @@
   color: var(--danger-fg);
   font-weight: 700;
 }
-/* o botão (ou o alvo da dica que o envolve) fica sempre à direita */
+/* the button (or the tooltip target wrapping it) always stays on the right */
 .kl-message-input-bar > :last-child {
   margin-inline-start: auto;
 }

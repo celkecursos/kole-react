@@ -16,7 +16,7 @@ export default function Exemplo() {
               { title: 'Resumir as vendas do mês', description: 'Faturamento por região', icon: 'chart-line' },
               { title: 'Listar pedidos atrasados', description: 'Com dias de atraso', icon: 'truck' },
             ]}
-            // aqui o app envia a pergunta (ou só põe o texto no campo)
+            // here the app sends the question (or just puts the text in the field)
             onSelect={(s) => setTexto(s.text ?? s.title)}
           />
         }

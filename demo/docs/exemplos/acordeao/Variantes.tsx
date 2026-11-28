@@ -3,7 +3,7 @@ import { Accordion, AccordionItem } from '../../../../src';
 export default function Exemplo() {
   return (
     <div className="demo-grade-2">
-      {/* multiplo: vários abertos ao mesmo tempo */}
+      {/* multiple: several open at the same time */}
       <Accordion multiple variant="soft" color="primary" separated icon="more">
         <AccordionItem value="a" title="Dados gerais">Nome, CNPJ e contato.</AccordionItem>
         <AccordionItem value="b" title="Endereço">Rua, número e cidade.</AccordionItem>

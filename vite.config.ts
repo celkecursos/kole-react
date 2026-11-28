@@ -8,9 +8,9 @@ const SRC = resolve(import.meta.dirname, 'src').replace(/\\/g, '/') + '/';
 const TOKENS = resolve(import.meta.dirname, 'src/styles/tokens.css');
 
 /**
- * CSS de `src/` na camada `@layer kole` e com o tema "sistema" no tokens.css.
- * Vale no dev, na demo e no build: a demo vê a mesma cascata que o app que
- * instala o pacote (o demo.css fica fora da camada, como o CSS de um app).
+ * CSS from `src/` in the `@layer kole` layer and with the "system" theme in tokens.css.
+ * Applies in dev, in the demo and in the build: the demo sees the same cascade as the app that
+ * installs the package (demo.css stays outside the layer, like an app's CSS).
  */
 function cssKole(): Plugin {
   return {
@@ -25,9 +25,9 @@ function cssKole(): Plugin {
   };
 }
 
-// `vite`            → servidor da demo (index.html → demo/main.tsx)
-// `vite build`      → biblioteca em dist/ (index.js + styles.css + tokens.css + tailwind.css)
-// `vite build --mode demo` → demo estática em dist-demo/
+// `vite`            → demo server (index.html → demo/main.tsx)
+// `vite build`      → library in dist/ (index.js + styles.css + tokens.css + tailwind.css)
+// `vite build --mode demo` → static demo in dist-demo/
 export default defineConfig(({ mode }) => {
   if (mode === 'demo') {
     return {
@@ -36,7 +36,7 @@ export default defineConfig(({ mode }) => {
         cssKole(),
         {
           name: 'conferir-tokens-demo',
-          // a demo estática já saiu sem os tokens de cor (o CSS usava var(--brand) sem definir)
+          // the static demo once shipped without the color tokens (the CSS used var(--brand) undefined)
           generateBundle(_, bundle) {
             const css = Object.values(bundle)
               .filter((a) => a.type === 'asset' && a.fileName.endsWith('.css'))
@@ -62,7 +62,7 @@ export default defineConfig(({ mode }) => {
             throw new Error(`build: dist/styles.css saiu sem @layer ${CAMADA}`);
           }
           writeFileSync(dist('tokens.css'), naCamada(comTemaSistema(readFileSync(TOKENS, 'utf8'))));
-          // diretivas do Tailwind: quem processa é o Tailwind do app, então vai sem camada
+          // Tailwind directives: the app's Tailwind processes them, so they go without a layer
           copyFileSync(resolve(import.meta.dirname, 'src/tailwind.css'), dist('tailwind.css'));
         },
       },
@@ -75,13 +75,13 @@ export default defineConfig(({ mode }) => {
         cssFileName: 'styles',
       },
       rollupOptions: {
-        // dependências e peers ficam fora do bundle, inclusive subcaminhos (react/jsx-runtime, react-dom/client…)
+        // dependencies and peers stay out of the bundle, including subpaths (react/jsx-runtime, react-dom/client…)
         external: [/^react(\/|$)/, /^react-dom(\/|$)/, /^lucide-react(\/|$)/],
-        // componentes usam hooks: no Next.js (App Router) o pacote precisa ser client component
+        // components use hooks: in Next.js (App Router) the package must be a client component
         output: { banner: "'use client';" },
       },
       sourcemap: true,
-      // public/ (favicon) é só da demo; não entra no pacote da biblioteca
+      // public/ (favicon) is demo-only; it doesn't go into the library package
       copyPublicDir: false,
     },
   };

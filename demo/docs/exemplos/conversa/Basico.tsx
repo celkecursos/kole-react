@@ -22,7 +22,7 @@ export default function Exemplo() {
     setMensagens((m) => [...m, { id: proximo.current++, autor: 'user', texto: t }]);
     setTexto('');
     setGerando(true);
-    // no app: a resposta do serviço
+    // in the app: the service's answer
     setTimeout(() => {
       setMensagens((m) => [...m, { id: proximo.current++, autor: 'assistant', texto: 'Recebido! Vou verificar e já respondo.' }]);
       setGerando(false);

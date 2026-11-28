@@ -11,14 +11,14 @@ export interface City {
 }
 
 export interface CityFieldProps extends FieldBaseProps {
-  /** UF que filtra os municípios (`''` = nenhuma). Trocar de UF limpa a cidade. */
+  /** State that filters the cities (`''` = none). Changing the state clears the city. */
   uf: string;
   /**
-   * Municípios da UF. Sem esta função o campo vira texto livre
-   * (continua utilizável, só não sugere).
+   * The state's cities. Without this function the field becomes free text (still usable, it just doesn't
+   * suggest).
    */
   searchByState?: (uf: string) => Promise<City[]>;
-  /** O município escolhido — ou o texto digitado, no modo texto livre. */
+  /** The chosen city — or the typed text, in free-text mode. */
   value?: City | string | null;
   onChange?: (valor: City | string | null) => void;
   placeholder?: string;
@@ -27,8 +27,8 @@ export interface CityFieldProps extends FieldBaseProps {
 }
 
 /**
- * Município filtrado pela UF, com a cascata UF → cidade embutida: quando a
- * UF muda, a cidade da UF anterior é limpa pelo próprio campo.
+ * City filtered by state, with the state → city cascade built in: when the
+ * state changes, the field itself clears the previous state's city.
  */
 export function CityField({ uf, searchByState: buscarPorUf, value: valor = null, onChange: aoMudar, placeholder: placeholderProp, disabled, ...p }: CityFieldProps) {
   const t = useMessages();
@@ -52,7 +52,7 @@ export function CityField({ uf, searchByState: buscarPorUf, value: valor = null,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uf, !!buscarPorUf]);
 
-  // cascata: a cidade escolhida sob outra UF deixa de valer
+  // cascade: the city chosen under another state no longer applies
   useEffect(() => {
     if (ufAnterior.current !== uf) {
       ufAnterior.current = uf;

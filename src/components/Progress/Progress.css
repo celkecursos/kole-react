@@ -18,7 +18,7 @@
 .kl-progress--lg { --pg-h: 0.75rem; }
 .kl-progress--xl { --pg-h: 1rem; }
 
-/* ---- trilha e barra ---- */
+/* ---- track and bar ---- */
 .kl-progress-breadcrumb {
   position: relative;
   display: flex;
@@ -42,7 +42,7 @@
   color: var(--pg-tint);
   transition: width 0.4s ease;
 }
-/* várias barras: só as pontas da trilha arredondam */
+/* several bars: only the ends of the track are rounded */
 .kl-progress-bar + .kl-progress-bar {
   border-start-start-radius: 0;
   border-end-start-radius: 0;
@@ -100,7 +100,7 @@
   }
 }
 
-/* ---- valor no fim e etiqueta ---- */
+/* ---- value at the end and label ---- */
 .kl-progress-value {
   flex: none;
   min-width: 2.25rem;
@@ -121,7 +121,7 @@
   text-transform: uppercase;
 }
 
-/* ---- marcador, marcos, balão e pílula na ponta ---- */
+/* ---- marker, milestones, popover and pill at the tip ---- */
 .kl-progress-marker,
 .kl-progress-milestone,
 .kl-progress-popover,
@@ -220,7 +220,7 @@
   --pg-halo: var(--info-bg);
   --pg-color: var(--info-fg);
 }
-/* laranja da marca: texto marinho no sólido (branco daria 2,3:1) */
+/* brand orange: navy text on solid (white would give 2.3:1) */
 .kl-progress--accent {
   --pg-background: var(--brand);
   --pg-tint: var(--navy);

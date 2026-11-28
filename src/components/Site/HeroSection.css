@@ -81,7 +81,7 @@
   min-width: 0;
 }
 
-/* claro: fundo da superfície, texto centralizado, imagem larga embaixo */
+/* light: surface background, centered text, wide image below */
 .kl-hero--light {
   background: var(--surface);
   color: var(--ink);
@@ -140,7 +140,7 @@
   border-radius: 1.5rem 1.5rem 0 0;
 }
 
-/* sobre o marinho, o botão de contorno e a trilha clareiam */
+/* on navy, the outline button and the breadcrumb lighten */
 .kl-hero:not(.kl-hero--light) .kl-btn--outline {
   --btn-border: var(--site-dark-border);
   --btn-tint: var(--site-dark-ink);

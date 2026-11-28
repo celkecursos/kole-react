@@ -1,6 +1,6 @@
 import { Button, useToast } from '../../src';
 
-/** Bloco de código com botão de copiar. */
+/** Code block with a copy button. */
 export function Codigo({ codigo, linguagem = 'tsx' }: { codigo: string; linguagem?: string }) {
   const toast = useToast();
   const copiar = async () => {
@@ -24,7 +24,7 @@ export function Codigo({ codigo, linguagem = 'tsx' }: { codigo: string; linguage
   );
 }
 
-/** Código inline (nome de prop, valor). */
+/** Inline code (prop name, value). */
 export function C({ children }: { children: string }) {
   return <code className="doc-c">{children}</code>;
 }

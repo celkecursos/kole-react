@@ -3,8 +3,8 @@ import { Button, MessageInput, ChatWidget, Chat, ChatWelcome, Message, type Mess
 import { useT, type TradutorDemo } from '../../i18n/useT';
 
 /*
- * Chat de atendimento do site modelo: respostas prontas para as perguntas frequentes
- * (num site de verdade, viriam de um assistente ou de uma pessoa da equipe).
+ * Support chat of the template site: canned answers to frequent questions
+ * (on a real site, they'd come from an assistant or a team member).
  */
 
 interface MsgSite {

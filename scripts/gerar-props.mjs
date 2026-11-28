@@ -1,12 +1,12 @@
-// Gera demo/docs/props.gerado.json: as props de cada componente, lidas dos tipos TypeScript.
+// Generates demo/docs/props.gerado.json: each component's props, read from the TypeScript types.
 //
-// Para cada interface exportada por src/index.ts (`XxxProps` vira a chave `Xxx`), registra nome, tipo,
-// se é obrigatória, valor padrão (lido da desestruturação no componente `Xxx`),
-// descrição (JSDoc) e de qual interface veio. Props herdadas de tipos do React
-// (atributos nativos do HTML) não entram: viram só uma nota em `externos`.
+// For each interface exported by src/index.ts (`XxxProps` becomes the key `Xxx`), records name, type,
+// whether it's required, default value (read from the destructuring in the `Xxx` component),
+// description (JSDoc) and which interface it came from. Props inherited from React types
+// (native HTML attributes) don't go in: they only become a note in `externos`.
 //
-// Uso: node scripts/gerar-props.mjs          → reescreve o JSON
-//      node scripts/gerar-props.mjs --conferir → falha se o JSON estiver desatualizado
+// Usage: node scripts/gerar-props.mjs          → rewrites the JSON
+//      node scripts/gerar-props.mjs --conferir → fails if the JSON is outdated
 import { readFileSync, writeFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import ts from 'typescript';
@@ -24,8 +24,8 @@ const checker = programa.getTypeChecker();
 const indice = programa.getSourceFile(resolve(SRC, 'index.ts'));
 
 /**
- * Opções de uma união de literais, na ordem em que estão escritas, abrindo
- * aliases do src (`SeveridadeBotao`, `Severidade | 'pri'`). `null` se não for.
+ * Options of a union of literals, in the order they're written, opening
+ * src aliases (`ButtonSeverity`, `Severity | 'primary'`). `null` if it isn't one.
  */
 function opcoesLiterais(no) {
   if (ts.isParenthesizedTypeNode(no)) return opcoesLiterais(no.type);
@@ -43,7 +43,7 @@ function opcoesLiterais(no) {
   return null;
 }
 
-/** Texto do tipo: união de literais vira `'a' | 'b'`; o resto, como está escrito no código. */
+/** Type text: a union of literals becomes `'a' | 'b'`; the rest, as written in the code. */
 function textoDoTipo(prop, decl) {
   if (decl.type) {
     const opcoes = opcoesLiterais(decl.type);
@@ -53,7 +53,7 @@ function textoDoTipo(prop, decl) {
   return checker.typeToString(checker.getNonNullableType(checker.getTypeOfSymbolAtLocation(prop, decl)));
 }
 
-/** Texto de uma base do `extends`, abrindo alias local (`InputNativo` → `Omit<InputHTMLAttributes…>`). */
+/** Text of an `extends` base, opening a local alias (`InputNativo` → `Omit<InputHTMLAttributes…>`). */
 function textoDaBase(t) {
   let s = checker.getSymbolAtLocation(t.expression);
   if (s && s.flags & ts.SymbolFlags.Alias) s = checker.getAliasedSymbol(s);
@@ -63,7 +63,7 @@ function textoDaBase(t) {
   return texto.replace(/\s+/g, ' ');
 }
 
-// Textos padrão que vêm do dicionário: o pt-BR, lido do próprio fonte.
+// Default texts that come from the dictionary: the pt-BR one, read from the source itself.
 const PT_BR = (() => {
   const fonte = readFileSync(resolve(SRC, 'i18n/pt-BR.ts'), 'utf8');
   const js = ts.transpileModule(fonte, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
@@ -71,12 +71,12 @@ const PT_BR = (() => {
   new Function('module', 'exports', 'require', js)(modulo, modulo.exports, () => ({}));
   return modulo.exports.textosPtBR;
 })();
-// apelidos usados nos componentes para uma seção inteira do dicionário
+// aliases used in the components for a whole dictionary section
 const SECAO_DO_APELIDO = { TXT: 'calendario', tg: 'grafico', tq: 'quadro', tp: 'periodo' };
 
 /**
  * `t.tabela.rotulo`, `tx.kanban.quadro`, `TXT.vazioMes`… → `'Tabela de dados'`
- * (o texto em pt-BR, entre aspas, como um padrão escrito no código); `null` se não for do dicionário.
+ * (the pt-BR text, quoted, like a default written in the code); `null` if it's not from the dictionary.
  */
 function textoDoDicionario(expr) {
   const m = /^(\w+)((?:\.\w+)+)$/.exec(expr.trim());
@@ -87,7 +87,7 @@ function textoDoDicionario(expr) {
   return typeof v === 'string' ? `'${v}'` : null;
 }
 
-/** `{ nome: 'padrão' }` lido de `function Xxx({ nome = 'padrão' })` ou `forwardRef(function Xxx({ … }))`. */
+/** `{ nome: 'padrão' }` read from `function Xxx({ nome = 'padrão' })` or `forwardRef(function Xxx({ … }))`. */
 function padroesDoComponente(arquivo, nome) {
   const padroes = {};
   let achou = false;
@@ -99,7 +99,7 @@ function padroesDoComponente(arquivo, nome) {
     for (const el of p.elements) {
       const chave = (el.propertyName ?? el.name).getText();
       if (!el.initializer) {
-        // texto do idioma: `rotulo: rotuloProp` + `const rotulo = rotuloProp ?? t.tabela.rotulo`
+        // language text: `label: rotuloProp` + `const rotulo = rotuloProp ?? t.tabela.rotulo`
         if (!el.propertyName) continue;
         const local = el.name.getText();
         const m = new RegExp(`const \\w+ = ${local} \\?\\? ([\\w.]+);`).exec(corpo);
@@ -131,7 +131,7 @@ for (let simbolo of checker.getExportsOfModule(modulo)) {
   const decl = simbolo.declarations?.find(ts.isInterfaceDeclaration);
   if (!decl) continue;
 
-  // XxxProps → chave "Xxx" (o componente); outras interfaces (OpcoesToast, Coluna…) → o próprio nome
+  // XxxProps → key "Xxx" (the component); other interfaces (ToastOptions, Column…) → their own name
   const interfaceNome = decl.name.text;
   const ehProps = interfaceNome.endsWith('Props');
   const componente = ehProps ? interfaceNome.slice(0, -'Props'.length) : interfaceNome;
@@ -139,7 +139,7 @@ for (let simbolo of checker.getExportsOfModule(modulo)) {
   const arquivo = decl.getSourceFile();
   const padroes = padroesDoComponente(arquivo, componente);
 
-  // bases de fora do src (atributos do React/HTML): só a nota
+  // bases from outside src (React/HTML attributes): just the note
   const externos = (decl.heritageClauses ?? [])
     .flatMap((h) => h.types)
     .filter((t) => {
@@ -170,9 +170,9 @@ for (let simbolo of checker.getExportsOfModule(modulo)) {
 const ordenado = Object.fromEntries(Object.entries(resultado).sort(([a], [b]) => a.localeCompare(b)));
 const json = JSON.stringify(ordenado, null, 2) + '\n';
 
-// Traduções das descrições (demo/docs/props.<idioma>.json): a chave é o texto pt-BR do JSDoc.
-// JSDoc novo ou alterado fica sem tradução (aparece em pt-BR na documentação) até alguém traduzir.
-const IDIOMAS_TRADUCAO = ['en', 'es'];
+// Description translations (demo/docs/props.<language>.json): the key is the English JSDoc text.
+// A new or changed JSDoc has no translation (shows in English in the docs) until someone translates it.
+const IDIOMAS_TRADUCAO = ['pt-BR', 'es'];
 const arquivoTraducao = (idioma) => resolve(RAIZ, `demo/docs/props.${idioma}.json`);
 const descricoes = [...new Set(Object.values(ordenado).flatMap((e) => e.props.map((p) => p.descricao).filter(Boolean)))];
 function situacaoTraducoes() {
@@ -197,7 +197,7 @@ const amostra = (lista) => lista.slice(0, 5).map((s) => `    · ${s.slice(0, 90)
 if (process.argv.includes('--conferir')) {
   let atual = '';
   try {
-    // CRLF do checkout no Windows não conta como diferença
+    // CRLF from the Windows checkout doesn't count as a difference
     atual = readFileSync(SAIDA, 'utf8').replace(/\r\n/g, '\n');
   } catch {
     /* ainda não existe */
@@ -218,17 +218,17 @@ if (process.argv.includes('--conferir')) {
     }
   }
   if (falhou) process.exit(1);
-  console.log(`props.gerado.json em dia (${Object.keys(ordenado).length} componentes); traduções en e es completas (${descricoes.length} descrições).`);
+  console.log(`props.gerado.json em dia (${Object.keys(ordenado).length} componentes); traduções pt-BR e es completas (${descricoes.length} descrições).`);
 } else {
   writeFileSync(SAIDA, json);
   console.log(`props.gerado.json: ${Object.keys(ordenado).length} componentes.`);
-  // limpa as traduções de textos que saíram do JSDoc e avisa o que falta traduzir
+  // cleans up translations of texts that left the JSDoc and reports what's left to translate
   for (const { idioma, dic, faltando, sobrando } of situacaoTraducoes()) {
     if (sobrando.length) {
       const limpo = Object.fromEntries(descricoes.filter((pt) => dic[pt]).map((pt) => [pt, dic[pt]]));
       writeFileSync(arquivoTraducao(idioma), JSON.stringify(limpo, null, 2) + '\n');
       console.log(`props.${idioma}.json: ${sobrando.length} tradução(ões) antiga(s) removida(s).`);
     }
-    if (faltando.length) console.log(`props.${idioma}.json: ${faltando.length} descrição(ões) sem tradução (saem em pt-BR):\n${amostra(faltando)}`);
+    if (faltando.length) console.log(`props.${idioma}.json: ${faltando.length} descrição(ões) sem tradução (saem em inglês):\n${amostra(faltando)}`);
   }
 }

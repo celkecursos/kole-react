@@ -5,27 +5,27 @@ import type { Brand } from '../AppShell/AppShell';
 import './ErrorScreen.css';
 
 export interface ErrorScreenProps {
-  /** Código grande em destaque (ex.: 404). */
+  /** Large highlighted code (e.g. 404). */
   code: string | number;
-  /** Frase principal (vira o `h1` da página). */
+  /** Main sentence (becomes the page's `h1`). */
   title: string;
   description?: ReactNode;
-  /** Ícone no selo acima do código. */
+  /** Icon in the badge above the code. */
   icon?: IconProp;
-  /** Cor do código: `primary` (padrão) · `warning` · `danger`. */
+  /** Code color: `primary` (default) · `warning` · `danger`. */
   color?: 'primary' | 'warning' | 'danger';
-  /** Botões (voltar, tentar de novo, entrar…). */
+  /** Buttons (go back, try again, sign in…). */
   actions?: ReactNode;
-  /** Informação técnica miúda (ex.: código do incidente para o suporte). */
+  /** Small technical information (e.g. the incident code for support). */
   detail?: ReactNode;
-  /** Marca no topo, como na tela de login. */
+  /** Brand at the top, as on the login screen. */
   brand?: Brand;
-  /** `full` (padrão) ocupa a janela; `contained` cabe dentro da moldura do sistema. */
+  /** `full` (default) fills the window; `contained` fits inside the system frame. */
   fullScreen?: 'full' | 'contained';
   className?: string;
 }
 
-/** Página de erro (401, 404, 500…) com código em destaque e caminhos de saída. */
+/** Error page (401, 404, 500…) with a prominent code and ways out. */
 export function ErrorScreen({ code: codigo, title: titulo, description: descricao, icon: icone, color: cor = 'primary', actions: acoes, detail: detalhe, brand: marca, fullScreen: tela = 'full', className }: ErrorScreenProps) {
   return (
     <div className={cx('kl-error-screen', `kl-error-screen--${tela}`, cor !== 'primary' && `kl-error-screen--${cor}`, className)}>

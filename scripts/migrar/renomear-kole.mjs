@@ -1,6 +1,6 @@
-// Renomeia a própria biblioteca para a 1.0 (Etapa 4), a partir da tabela migracao-1.0.json.
-// Fase "ts": renomeia declarações e todos os usos (src, demo, testes) pelo renomear do TypeScript
-// (o mesmo do F2 do editor): exports, campos de tipos e valores literais.
+// Renames the library itself for 1.0 (Step 4), from the migracao-1.0.json table.
+// "ts" phase: renames declarations and all uses (src, demo, tests) via TypeScript's rename
+// (the same as the editor's F2): exports, type fields and literal values.
 //   node scripts/migrar/renomear-kole.mjs ts [--aplicar]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -44,9 +44,9 @@ function faseTs() {
   const { ls, arquivos } = servico();
   const programa = ls.getProgram();
   const tc = programa.getTypeChecker();
-  const alvos = []; // { arquivo, pos, novo, de, tipo }
+  const alvos = []; // { file, pos, new, from, kind }
 
-  // a) exports (o nome na declaração, no src)
+  // a) exports (the name in the declaration, in src)
   const indice = programa.getSourceFile(norm(join(RAIZ, 'src/index.ts')));
   for (const s of tc.getExportsOfModule(tc.getSymbolAtLocation(indice))) {
     const novo = T.exports[s.name];
@@ -59,8 +59,8 @@ function faseTs() {
       break;
     }
   }
-  // b) campos de interfaces e tipos do src; c) valores literais nos tipos do src
-  const SO_LITERAIS = resto.includes('--demo'); // na demo, só os valores (os tipos da demo que copiam valores do kole)
+  // b) fields of src interfaces and types; c) literal values in src types
+  const SO_LITERAIS = resto.includes('--demo'); // in the demo, only the values (the demo's types that copy kole values)
   for (const sf of programa.getSourceFiles()) {
     const arq = norm(sf.fileName);
     if (SO_LITERAIS ? !(arq.includes('/demo/') && !arq.includes('/node_modules/')) : !arq.startsWith(SRC)) continue;
@@ -86,8 +86,8 @@ function faseTs() {
   }
   console.log('alvos:', alvos.length, Object.entries(alvos.reduce((a, x) => ((a[x.tipo] = (a[x.tipo] ?? 0) + 1), a), {})));
 
-  // locais de cada renomeação (prefixo/sufixo: `{ rotulo }` → `{ label: rotulo }`)
-  const edicoes = new Map(); // arquivo -> Map(start -> {len, texto, de})
+  // locations of each rename (prefix/suffix: `{ rotulo }` → `{ label: rotulo }`)
+  const edicoes = new Map(); // file -> Map(start -> {len, text, from})
   const conflitos = [];
   let feitos = 0;
   for (const a of alvos) {
@@ -122,8 +122,8 @@ function faseTs() {
   if (conflitos.length) console.log(`conflitos (${conflitos.length}):\n  ` + conflitos.slice(0, 80).join('\n  '));
 }
 
-// Fase "usos": valores e chaves que o renomear não alcança (`tamanho="pequeno"`, `{ pequeno: … }`
-// num Record, `Pick<X, 'nome'>`). Guia: o tipo esperado ali já tem o nome novo e não tem o antigo.
+// "usos" phase: values and keys the rename doesn't reach (`tamanho="pequeno"`, `{ pequeno: … }`
+// in a Record, `Pick<X, 'nome'>`). Guide: the type expected there already has the new name and lacks the old one.
 function faseUsos() {
   const ARQS_ALVO = (f) => !f.includes('/node_modules/') && (f.startsWith(SRC) || f.includes('/demo/') || f.includes('/tests/'));
   for (let volta = 1; volta <= 8; volta++) {
@@ -146,7 +146,7 @@ function faseUsos() {
       const s = t && (t.aliasSymbol ?? t.symbol);
       return !!s?.declarations?.some((d) => norm(d.getSourceFile().fileName).startsWith(SRC));
     };
-    // o tipo do kole que espera este valor, seguindo array, `.map(...)`, parênteses e variável sem tipo
+    // the kole type that expects this value, following array, `.map(...)`, parentheses and untyped variable
     function destino(no, visto = new Set()) {
       if (!no || visto.has(no)) return undefined;
       visto.add(no);
@@ -187,7 +187,7 @@ function faseUsos() {
       if (!ARQS_ALVO(arq)) continue;
       const ed = [];
       (function visitar(n) {
-        // objeto literal cujo tipo só aparece adiante (variável, array, .map): chaves e valores
+        // object literal whose type only shows up later (variable, array, .map): keys and values
         if (ts.isObjectLiteralExpression(n)) {
           const ctx = tc.getContextualType(n);
           const dest = destino(n);
@@ -218,7 +218,7 @@ function faseUsos() {
             }
           }
         }
-        // `'grupo' in entrada`: o objeto já tem a propriedade nova
+        // `'grupo' in entrada`: the object already has the new property
         if ((ts.isStringLiteral(n)) && ts.isBinaryExpression(n.parent) && n.parent.left === n && n.parent.operatorToken.kind === ts.SyntaxKind.InKeyword) {
           const novo = T.campos[n.text] ?? T.literais[n.text];
           const t = tc.getTypeAtLocation(n.parent.right);
@@ -227,7 +227,7 @@ function faseUsos() {
             ed.push({ ini: n.getStart(sf), fim: n.getEnd(), novo: aspas + novo + aspas });
           }
         }
-        // comparação e case: o outro lado já é do tipo novo
+        // comparison and case: the other side is already of the new type
         if ((ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) && T.literais[n.text] && T.literais[n.text] !== n.text) {
           const p = n.parent;
           let outro;
@@ -243,7 +243,7 @@ function faseUsos() {
             }
           }
         }
-        // valor: o tipo esperado aceita o novo e não o antigo
+        // value: the expected type accepts the new one and not the old one
         if ((ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) && !ts.isLiteralTypeNode(n.parent) && !ts.isImportDeclaration(n.parent) && !ts.isExportDeclaration(n.parent)
           && !(ts.isPropertyAssignment(n.parent) && n.parent.name === n)) {
           const novo = T.literais[n.text];
@@ -255,7 +255,7 @@ function faseUsos() {
             }
           }
         }
-        // chave de objeto: o tipo esperado tem a propriedade nova e não a antiga
+        // object key: the expected type has the new property and not the old one
         if ((ts.isPropertyAssignment(n) || ts.isShorthandPropertyAssignment(n) || ts.isMethodDeclaration(n)) && ts.isObjectLiteralExpression(n.parent)
           && n.name && (ts.isIdentifier(n.name) || ts.isStringLiteral(n.name))) {
           const nome = n.name.text;
@@ -268,7 +268,7 @@ function faseUsos() {
             }
           }
         }
-        // chave em tipo: Pick<X, 'nome'>, X['nome'], Omit<…>
+        // key in a type: Pick<X, 'nome'>, X['nome'], Omit<…>
         if (ts.isLiteralTypeNode(n) && ts.isStringLiteral(n.literal)) {
           const v = n.literal.text;
           const novo = T.campos[v];
@@ -299,8 +299,8 @@ function faseUsos() {
   }
 }
 
-// Fase "caminhos": renomeações pontuais por caminho, lidas de migracao/1.0/caminhos.tsv
-// (`arquivo<TAB>Declaracao.campo.subcampo<TAB>novo`), pelo renomear do TypeScript.
+// "caminhos" phase: one-off renames by path, read from migracao/1.0/caminhos.tsv
+// (`file<TAB>Declaration.field.subfield<TAB>new`), via TypeScript's rename.
 function faseCaminhos() {
   const { ls } = servico();
   const programa = ls.getProgram();
@@ -356,9 +356,9 @@ function faseCaminhos() {
   console.log(`caminhos: ${alvos.length} alvo(s), ${total} edição(ões)${APLICAR ? ' (gravadas)' : ''}`);
 }
 
-// Fase "apelidos": o renomear com prefixo/sufixo deixa `Novo as Antigo` em imports e exports
-// (index.ts exportando `UiProvider as ProvedorUi`). Aqui o nome antigo some de vez: renomeia o
-// apelido para o nome novo, com todos os usos, e limpa o `X as X`.
+// "apelidos" phase: the rename with prefix/suffix leaves `New as Old` in imports and exports
+// (index.ts exporting `UiProvider as ProvedorUi`). Here the old name goes away for good: renames the
+// alias to the new name, with all uses, and cleans up `X as X`.
 function faseApelidos() {
   const reverso = new Map(Object.entries(T.exports).map(([pt, en]) => [pt, en]));
   for (let volta = 1; volta <= 5; volta++) {
@@ -375,7 +375,7 @@ function faseApelidos() {
       })(sf);
     }
     if (!alvos.length) break;
-    // um por arquivo de cada vez (as posições mudam depois de cada renomeação)
+    // one per file at a time (positions change after each rename)
     const porArquivo = new Map();
     for (const a of alvos) if (!porArquivo.has(a.arquivo)) porArquivo.set(a.arquivo, a);
     const edicoes = new Map();
@@ -400,15 +400,15 @@ function faseApelidos() {
   }
 }
 
-// Fase "erros" (só demo e testes): os erros de tipo apontam o que falta. Valores antigos citados na
-// mensagem (`'pri' | 'destaque'` não cabe em AlertColor) e chaves antigas (falta `value`/`label` num
-// objeto com `valor`/`rotulo`) são trocados no arquivo do erro; as chaves pelo renomear (leva os acessos).
+// "erros" phase (demo and tests only): type errors point to what's missing. Old values quoted in the
+// message (`'pri' | 'destaque'` doesn't fit AlertColor) and old keys (`value`/`label` missing in an
+// object with `valor`/`rotulo`) are replaced in the error's file; keys via rename (takes the accesses along).
 function faseErros() {
   const NOVO_DE_CHAVE = (k) => T.campos[k] ?? T.literais[k];
   for (let volta = 1; volta <= 6; volta++) {
     const { ls } = servico();
     const programa = ls.getProgram();
-    const lits = new Map(); // arquivo -> Set(valor antigo)
+    const lits = new Map(); // file -> Set(old value)
     const chaves = new Map(); // arquivo -> Set(chave antiga)
     const add = (m, f, v) => { if (!m.has(f)) m.set(f, new Set()); m.get(f).add(v); };
     let erros = 0;
@@ -418,10 +418,10 @@ function faseErros() {
       if (!(arq.includes('/demo/') || arq.includes('/tests/')) || arq.includes('/node_modules/')) continue;
       erros++;
       const msg = ts.flattenDiagnosticMessageText(d.messageText, '\n');
-      // valores: o lado esquerdo da mensagem (o tipo que não cabe)
+      // values: the left side of the message (the type that doesn't fit)
       for (const m of msg.matchAll(/(?:Type|types) '([^']*(?:'[^']*)*?)' (?:is not assignable|and)/g))
         for (const v of m[1].matchAll(/"([^"]+)"/g)) if (T.literais[v[1]] && T.literais[v[1]] !== v[1]) add(lits, arq, v[1]);
-      // chaves: as que faltam (novas) × as do objeto (antigas)
+      // keys: the missing ones (new) × the object's (old)
       const faltam = new Set();
       for (const m of msg.matchAll(/missing the following properties from type '[^']*': ([^\n]+)/g)) m[1].split(/,\s*|\s+and\s+/).forEach((x) => faltam.add(x.replace(/\.$/, '').trim()));
       for (const m of msg.matchAll(/Property '([^']+)' is missing in type/g)) faltam.add(m[1]);
@@ -457,7 +457,7 @@ function faseErros() {
     for (const a of alvosRenomear)
       for (const l of ls.findRenameLocations(a.arquivo, a.pos, false, false, { providePrefixAndSuffixTextForRename: true }) ?? []) {
         const f = norm(l.fileName);
-        if (f.includes('/node_modules/') || f.startsWith(SRC)) continue; // o src já está certo
+        if (f.includes('/node_modules/') || f.startsWith(SRC)) continue; // src is already right
         if (!edicoes.has(f)) edicoes.set(f, new Map());
         edicoes.get(f).set(l.textSpan.start, { len: l.textSpan.length, texto: (l.prefixText ?? '') + a.novo + (l.suffixText ?? '') });
       }
@@ -482,20 +482,20 @@ function faseErros() {
   }
 }
 
-// Fase "arquivos": renomeia pastas e arquivos do src pela tabela (git mv) e corrige os imports
-// relativos de todo o projeto (src, demo, tests, scripts e configs).
+// "arquivos" phase: renames src folders and files by the table (git mv) and fixes the imports
+// imports across the whole project (src, demo, tests, scripts and configs).
 function faseArquivos() {
   const { execFileSync } = createRequire(import.meta.url)('node:child_process');
   const { existsSync, readdirSync, statSync, mkdirSync, rmdirSync } = createRequire(import.meta.url)('node:fs');
   const { dirname, relative, extname } = createRequire(import.meta.url)('node:path');
-  // arquivo antigo (absoluto) → novo (absoluto); só arquivos (as pastas vêm junto)
+  // old file (absolute) → new (absolute); files only (folders come along)
   const mapa = new Map();
   for (const [de, para] of Object.entries(T.arquivos)) {
     if (de.endsWith('/')) continue;
     mapa.set(norm(join(RAIZ, de)), norm(join(RAIZ, para)));
   }
   const novo = (abs) => mapa.get(abs) ?? abs;
-  // arquivos que importam algo (relativo)
+  // files that import something (relative)
   const fontes = [];
   (function ler(d) {
     for (const f of readdirSync(d)) {
@@ -520,7 +520,7 @@ function faseArquivos() {
       if (!r) return inteiro;
       const alvoNovo = novo(r.abs);
       if (alvoNovo === r.abs && destinoDoArquivo === f) return inteiro;
-      // tira a extensão/index que o import original não escrevia
+      // drops the extension/index the original import didn't write
       let caminho = relative(dirname(destinoDoArquivo), alvoNovo).replace(/\\/g, '/');
       if (r.ext) caminho = caminho.slice(0, caminho.length - r.ext.length);
       if (!caminho.startsWith('.')) caminho = './' + caminho;
@@ -537,7 +537,7 @@ function faseArquivos() {
   for (const [de, para] of mapa) {
     if (!existsSync(de) || de === para) continue;
     mkdirSync(dirname(para), { recursive: true });
-    // no Windows, troca só de maiúsculas precisa de um nome intermediário
+    // on Windows, a case-only rename needs an intermediate name
     if (de.toLowerCase() === para.toLowerCase()) {
       execFileSync('git', ['mv', de, de + '.tmp'], { cwd: RAIZ });
       execFileSync('git', ['mv', de + '.tmp', para], { cwd: RAIZ });
@@ -550,19 +550,19 @@ function faseArquivos() {
   console.log('arquivos movidos');
 }
 
-// Fase "docs": nomes antigos citados em documentação. Só dentro de crases e de blocos de código
-// (README, JSDoc e comentários do src, textos da demo, traduções das props).
+// "docs" phase: old names quoted in documentation. Only inside backticks and code blocks
+// (README, src JSDoc and comments, demo texts, prop translations).
 export function trocarEmCodigo(trecho) {
   let s = trecho;
-  // valores entre aspas que são valores de prop conhecidos: severity="secundario" → "secondary"
+  // quoted values that are known prop values: severity="secundario" → "secondary"
   s = s.replace(/(['"])([a-zA-Z][\w-]*)\1/g, (inteiro, q, v) => (T.literais[v] && T.literais[v] !== v ? `${q}${T.literais[v]}${q}` : inteiro));
-  // identificadores: exports, campos; arquivos de estilo
+  // identifiers: exports, fields; style files
   s = s.replace(/(?<![\w$.'"-])([A-Za-z_$][\w$]*)(?![\w$])/g, (nome) => T.exports[nome] ?? (T.campos[nome] && T.campos[nome] !== nome ? T.campos[nome] : nome));
   s = s.replace(/\.([A-Za-z_$][\w$]*)(?![\w$])/g, (inteiro, nome) => (T.campos[nome] && T.campos[nome] !== nome ? `.${T.campos[nome]}` : T.exports[nome] ? `.${T.exports[nome]}` : inteiro));
   s = s.replace(/estilos\.css/g, 'styles.css').replace(/(?<![\w-])lp-/g, 'kl-');
   return s;
 }
-// só o que está entre crases (`…`) e nos blocos ```…```
+// only what's inside backticks (`…`) and in ```…``` blocks
 export const trocarDocs = (texto) =>
   texto.replace(/```[\s\S]*?```|`[^`\n]+`/g, (bloco) => (bloco.startsWith('```') ? bloco.replace(/^(```\w*\n)([\s\S]*)(```)$/, (_, a, b, c) => a + trocarEmCodigo(b) + c) : '`' + trocarEmCodigo(bloco.slice(1, -1)) + '`'));
 
@@ -581,16 +581,16 @@ function faseDocs() {
     let s2;
     if (f.endsWith('.md')) s2 = trocarDocs(s);
     else if (f.includes('/demo/i18n/') || f.includes('\\demo\\i18n\\')) {
-      // textos da demo: dentro das strings, só o que está entre crases
+      // demo texts: inside strings, only what's inside backticks
       s2 = s.replace(/'((?:[^'\\\n]|\\.)*)'/g, (inteiro, conteudo) => (conteudo.includes('`') ? `'${trocarDocs(conteudo)}'` : inteiro));
     } else {
-      // src: só comentários
+      // src: comments only
       s2 = s.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, (c) => trocarDocs(c));
     }
     if (s2 !== s) { total++; if (APLICAR) writeFileSync(f, s2); }
   }
-  // traduções das props: chave (texto pt do JSDoc) e valor passam pela mesma troca
-  for (const arq of ['demo/docs/props.en.json', 'demo/docs/props.es.json']) {
+  // prop translations: key (JSDoc text) and value go through the same replacement
+  for (const arq of ['demo/docs/props.pt-BR.json', 'demo/docs/props.es.json']) {
     const p = join(RAIZ, arq);
     const bruto = readFileSync(p, 'utf8');
     const nl = bruto.includes('\r\n') ? '\r\n' : '\n';
@@ -601,8 +601,8 @@ function faseDocs() {
   console.log(`docs: ${total} arquivo(s) com nomes antigos citados${APLICAR ? ' (gravados)' : ''}`);
 }
 
-// Fase "codigo-docs": trechos de código guardados como texto nas páginas da documentação
-// (`codigo={`<Estrutura …>`}`): o que o usuário lê e copia tem que estar com os nomes novos.
+// "codigo-docs" phase: code snippets stored as text in the documentation pages
+// (`codigo={`<Estrutura …>`}`): what the user reads and copies must have the new names.
 function faseCodigoDocs() {
   const { readdirSync, statSync } = createRequire(import.meta.url)('node:fs');
   const arquivos = [];

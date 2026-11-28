@@ -36,7 +36,7 @@
   flex-wrap: wrap;
   gap: 0.625rem;
 }
-/* botão de contorno na cor do texto da faixa */
+/* outline button in the strip's text color */
 .kl-cta-banner .kl-btn--outline {
   --btn-border: currentColor;
   --btn-tint: currentColor;

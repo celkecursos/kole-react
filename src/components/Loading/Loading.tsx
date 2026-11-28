@@ -6,14 +6,14 @@ import { useMessages } from '../../i18n/context';
 
 export interface LoadingProps {
   message?: string;
-  /** Imagem da marca (ex.: logo) no lugar do anel. */
+  /** Brand image (e.g. logo) in place of the ring. */
   logo?: string;
-  /** Cobre a página inteira com máscara e bloqueia interação. */
+  /** Covers the whole page with an overlay and blocks interaction. */
   blocking?: boolean;
   className?: string;
 }
 
-/** Indicador de espera de seção/página. Para listas, prefira Skeleton. */
+/** Waiting indicator for a section/page. For lists, prefer Skeleton. */
 export function Loading({ message: mensagemProp, logo, blocking: bloqueante = false, className }: LoadingProps) {
   const t = useMessages();
   const mensagem = mensagemProp ?? t.comum.carregando;

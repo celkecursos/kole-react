@@ -8,7 +8,7 @@ type TextareaNativo = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'value' 
 export interface TextareaFieldProps extends Omit<FieldBaseProps, 'variant'>, TextareaNativo {
   value?: string;
   onChange?: (valor: string) => void;
-  /** Com `maxLength`, mostra o contador `n/máx` no canto. */
+  /** With `maxLength`, shows the `n/máx` counter in the corner. */
   counter?: boolean;
 }
 

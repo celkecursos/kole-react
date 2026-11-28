@@ -32,7 +32,7 @@ import { acoes, categoriasDo, contasDo, useFinancas } from './estado';
 import { useT, type TradutorDemo } from '../../../i18n/useT';
 import { dataNoIdioma, localeAtivo } from '../../../i18n/formatos';
 
-// ícones das categorias: o app registra os que a biblioteca não traz
+// category icons: the app registers the ones the library doesn't ship
 registerIcons({
   car: Car,
   'gamepad-2': Gamepad2,
@@ -50,7 +50,7 @@ export const DATA = dataNoIdioma({ day: '2-digit', month: '2-digit', year: 'nume
 export const DIA_SEMANA = dataNoIdioma({ weekday: 'long', day: 'numeric', month: 'long' });
 export const dataBr = (iso: string) => DATA.format(toDate(iso));
 
-/** `formatarMoeda` que respeita o "ocultar valores" (para textos fora do `Valor`: indicadores, eixos). */
+/** `formatCurrency` that respects "hide amounts" (for texts outside `Money`: stats, axes). */
 export function useMoeda() {
   const { ocultos } = useHiddenAmounts();
   const idioma = useLanguage();
@@ -68,7 +68,7 @@ export function IconeConta({ conta }: { conta: Conta }) {
   );
 }
 
-/** Quadrado colorido com o ícone da categoria (ou da transferência). */
+/** Colored square with the category's (or transfer's) icon. */
 export function IconeCategoria({ categoria, transferencia, tamanho }: { categoria?: Categoria; transferencia?: boolean; tamanho?: 'small' }) {
   const cor = transferencia ? 'var(--t3)' : categoria?.cor ?? 'var(--t4)';
   return (
@@ -78,7 +78,7 @@ export function IconeCategoria({ categoria, transferencia, tamanho }: { categori
   );
 }
 
-/** O seletor Pessoal × Empresa, no topo da `Estrutura`. */
+/** The Personal × Company switcher, at the top of `AppShell`. */
 export function SeletorEspaco({ aoMudar }: { aoMudar?: (espaco: Espaco) => void }) {
   const { t } = useT();
   const { espaco } = useFinancas();
@@ -97,7 +97,7 @@ export function SeletorEspaco({ aoMudar }: { aoMudar?: (espaco: Espaco) => void 
   );
 }
 
-// ---------- editor de lançamento (um só, aberto de qualquer tela) ----------
+// ---------- transaction editor (a single one, opened from any screen) ----------
 
 type AbrirEditor = (inicial: Lancamento | TipoLancamento, extra?: Partial<Lancamento>) => void;
 const EditorCtx = createContext<AbrirEditor>(() => {});
@@ -177,7 +177,7 @@ function DialogoLancamento({ inicial, novo, aoFechar }: { inicial: Lancamento; n
         id: i === 0 ? base.id : novoId(),
         value,
         data: isoDate(new Date(d0.getFullYear(), d0.getMonth() + i, Math.min(d0.getDate(), new Date(d0.getFullYear(), d0.getMonth() + i + 1, 0).getDate()))),
-        // só a primeira pode já estar paga
+        // only the first one can already be paid
         pago: i === 0 ? base.pago : false,
         parcela: repetir === 'parcelado' ? { numero: i + 1, total: n } : undefined,
         recorrente: repetir === 'fixed' || undefined,
@@ -321,7 +321,7 @@ function DialogoLancamento({ inicial, novo, aoFechar }: { inicial: Lancamento; n
   );
 }
 
-// ---------- cabeçalho comum ----------
+// ---------- shared header ----------
 
 export function BotaoNovoLancamento({ tamanho }: { tamanho?: 'small' }) {
   const { t } = useT();

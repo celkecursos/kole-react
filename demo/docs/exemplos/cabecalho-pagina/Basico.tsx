@@ -6,7 +6,7 @@ export default function Exemplo() {
       title="Pedidos"
       icon="shopping-cart"
       category="Vendas"
-      // trilha: o caminho vem do menu da Estrutura; a lista acrescenta passos no fim
+      // breadcrumb: the path comes from the AppShell menu; the list adds steps at the end
       breadcrumb={[{ label: 'PED-2026-0042' }]}
       actions={
         <>

@@ -26,7 +26,7 @@ export function FluxoCaixa() {
   const [horizonte, setHorizonte] = useState<Horizonte>('60');
   const futuro = Number(horizonte);
   const todos = doEspaco(lancamentos, espaco);
-  // caixa = contas com liquidez (sem investimentos nem cartões: a fatura entra quando é paga)
+  // cash = liquid accounts (no investments nor cards: the statement counts when paid)
   const caixa = contasDo(espaco).filter((c) => c.tipo !== 'card' && c.tipo !== 'investimento');
   const ids = new Set(caixa.map((c) => c.id));
   const mexe = (l: Lancamento) => sumCurrency(caixa.map((c) => efeito(l, c.id)));
@@ -34,7 +34,7 @@ export function FluxoCaixa() {
   const hoje = dia(0);
 
   const saldoHoje = sumCurrency(caixa.map((c) => saldoConta(c, todos)));
-  // previstos: tudo o que está pendente; o atrasado conta como se saísse hoje
+  // forecast: everything pending; overdue counts as if it went out today
   const previstos = todos.filter((l) => !l.pago && toca(l) && l.data <= dia(futuro));
   const previstoNo = (d: string) => previstos.filter((l) => (l.data < hoje ? hoje : l.data) === d);
 
@@ -46,7 +46,7 @@ export function FluxoCaixa() {
     const d = dia(i);
     acumulado = sumCurrency([acumulado, ...previstoNo(d).map(mexe)]);
     projecao.push({ dia: d, saldo: acumulado });
-    // hoje aparece nas duas linhas: uma continua a outra
+    // today shows on both lines: one continues the other
     pontos.push({ dia: d, realizado: i === 0 ? saldoHoje : null, projetado: acumulado });
   }
   const entradas = sumCurrency(previstos.map(mexe).filter((v) => v > 0));

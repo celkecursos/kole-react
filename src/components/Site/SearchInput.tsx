@@ -7,18 +7,18 @@ import { useMessages } from '../../i18n/context';
 export interface SearchInputProps {
   value: string;
   onChange: (valor: string) => void;
-  /** Enter ou o botão. Recebe o termo sem espaços nas pontas. */
+  /** Enter or the button. Receives the term trimmed. */
   onSearch?: (termo: string) => void;
   placeholder?: string;
-  /** Nome do campo para leitor de tela. Padrão: o `placeholder`. */
+  /** Field name for screen readers. Default: the `placeholder`. */
   label?: string;
   buttonLabel?: string;
-  /** `default` = pílula clara · `featured` = pílula branca grande com botão laranja, para a faixa marinha. */
+  /** `default` = light pill · `featured` = large white pill with an orange button, for the navy strip. */
   appearance?: 'default' | 'accent';
   className?: string;
 }
 
-/** Busca em pílula com botão (`role="search"`), como nas faixas e listagens do site. */
+/** Pill search with a button (`role="search"`), as in the site's strips and listings. */
 export function SearchInput({ value: valor, onChange: aoMudar, onSearch: aoPesquisar, placeholder: placeholderProp, label: rotulo, buttonLabel: rotuloBotaoProp, appearance: aparencia = 'default', className }: SearchInputProps) {
   const t = useMessages();
   const placeholder = placeholderProp ?? t.site.pesquisar;

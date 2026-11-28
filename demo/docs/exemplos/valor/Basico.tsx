@@ -2,7 +2,7 @@ import { HideAmountsButton, AmountsProvider, Money } from '../../../../src';
 
 export default function Exemplo() {
   return (
-    // tudo dentro do provedor obedece ao olho
+    // everything inside the provider obeys the eye
     <AmountsProvider>
       <div className="demo-pilha">
         <div className="demo-linha">

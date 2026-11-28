@@ -41,7 +41,7 @@
   pointer-events: none;
 }
 
-/* esmaecer: slides empilhados, só o atual visível */
+/* fade: stacked slides, only the current one visible */
 .kl-carousel--fade .kl-carousel-track {
   display: grid;
 }
@@ -80,7 +80,7 @@
   opacity: 0.9;
 }
 
-/* ---- setas, indicadores e pausa ---- */
+/* ---- arrows, indicators and pause ---- */
 .kl-carousel-arrow,
 .kl-carousel-pause {
   position: absolute;
@@ -149,7 +149,7 @@
   width: 2rem;
   opacity: 1;
 }
-/* com indicadores, a legenda sobe para não ficar atrás deles */
+/* with indicators, the caption moves up so it isn't behind them */
 .kl-carousel:has(.kl-carousel-indicators) .kl-carousel-legend {
   padding-bottom: 2.25rem;
 }

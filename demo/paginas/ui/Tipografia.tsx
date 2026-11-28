@@ -3,7 +3,7 @@ import { Bloco } from '../Bloco';
 import { useT, type TradutorDemo } from '../../i18n/useT';
 import { rico } from '../../i18n/rico';
 
-/** A escala tipográfica do projeto (tokens.css), do maior para o menor. */
+/** The project's type scale (tokens.css), from largest to smallest. */
 const ESCALA = (t: TradutorDemo['t']) => ([
   ['--fs-display-2', '34px', t('paginas.tipografia.textos.heroSaudacaoDoLogin')],
   ['--fs-display', '24px', t('paginas.tipografia.textos.numerosEDestaquesDe')],

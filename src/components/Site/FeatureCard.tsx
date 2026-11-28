@@ -5,24 +5,24 @@ import './FeatureCard.css';
 
 export interface FeatureCardProps {
   title: ReactNode;
-  /** Texto de apoio. */
+  /** Supporting text. */
   children?: ReactNode;
-  /** Ícone num quadrado azul-claro. */
+  /** Icon in a light blue square. */
   icon?: IconProp;
-  /** No lugar do ícone, um número em laranja (ex.: "01" nos valores da empresa). */
+  /** Instead of the icon, an orange number (e.g. "01" in the company's values). */
   number?: string;
-  /** Texto miúdo acima do título (ex.: "Telefone" no cartão de contato). */
+  /** Small text above the title (e.g. "Telefone" on the contact card). */
   eyebrow?: string;
-  /** Abaixo do texto (ex.: um link "Saiba mais →"). */
+  /** Below the text (e.g. a "Saiba mais →" link). */
   action?: ReactNode;
-  /** `vertical` = ícone em cima · `horizontal` = ícone à esquerda. */
+  /** `vertical` = icon on top · `horizontal` = icon on the left. */
   format?: 'vertical' | 'horizontal';
-  /** Nível do título. Padrão: `3`. */
+  /** Heading level. Default: `3`. */
   level?: 2 | 3 | 4;
   className?: string;
 }
 
-/** Cartão de diferencial, serviço, valor ou canal de contato: ícone (ou número), título e texto. */
+/** Card for a differentiator, service, value or contact channel: icon (or number), title and text. */
 export function FeatureCard({ title: titulo, children, icon: icone, number: numero, eyebrow: sobretitulo, action: acao, format: formato = 'vertical', level: nivel = 3, className }: FeatureCardProps) {
   const Titulo = `h${nivel}` as 'h2' | 'h3' | 'h4';
   return (

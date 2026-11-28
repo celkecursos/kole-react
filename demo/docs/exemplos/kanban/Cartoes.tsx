@@ -1,6 +1,6 @@
 import { KanbanCard, DropdownMenu, Progress, useToast } from '../../../../src';
 
-// datas a partir de hoje, no formato AAAA-MM-DD
+// dates from today on, in YYYY-MM-DD format
 const dia = (n: number) => {
   const d = new Date();
   d.setDate(d.getDate() + n);
@@ -55,7 +55,7 @@ export default function Exemplo() {
         color="info"
       />
       <KanbanCard title="Identidade visual" dueDate={dia(-6)} done assignees={[{ name: 'Elisa Prado' }]} />
-      {/* versão CRM: o espaço `extra` recebe o que o seu negócio precisar */}
+      {/* CRM version: the `extra` slot takes whatever your business needs */}
       <KanbanCard
         title="Integração com o ERP"
         priority="high"

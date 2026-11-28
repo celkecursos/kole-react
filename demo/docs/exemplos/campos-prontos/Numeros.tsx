@@ -10,10 +10,10 @@ export default function Exemplo() {
 
   return (
     <div className="demo-grade-2">
-      {/* moeda e inteiro trabalham com number, não com texto */}
+      {/* currency and integer work with number, not text */}
       <CurrencyField label="Preço" value={preco} onChange={setPreco} tooltip={`valor: ${preco ?? 'null'}`} />
       <IntegerField label="Estoque" value={estoque} onChange={setEstoque} />
-      {/* datas em ISO: AAAA-MM-DD, HH:MM, AAAA-MM-DDTHH:MM */}
+      {/* ISO dates: YYYY-MM-DD, HH:MM, YYYY-MM-DDTHH:MM */}
       <DateField label="Entrega" value={data} onChange={setData} />
       <TimeField label="Horário" value={hora} onChange={setHora} />
       <DateTimeField label="Agendamento" value={agenda} onChange={setAgenda} />

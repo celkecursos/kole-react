@@ -2,9 +2,9 @@ import type { Language } from '../../i18n/languages';
 import { Icon } from '../../utils/Icon';
 
 /**
- * Bandeira do idioma em SVG próprio (emoji de bandeira não aparece no Windows).
- * Desenho simplificado, para 1em; decorativa (o nome do idioma vai em texto).
- * Idioma sem bandeira própria mostra o globo.
+ * Language flag in our own SVG (flag emoji doesn't show on Windows).
+ * Simplified drawing, for 1em; decorative (the language name goes as text).
+ * A language without its own flag shows the globe.
  */
 export function Flag({ language: idioma, className }: { language: Language; className?: string }) {
   const comum = { className: ['kl-flag', className].filter(Boolean).join(' '), viewBox: '0 0 30 20', width: '1.35em', height: '0.9em', 'aria-hidden': true, focusable: false } as const;

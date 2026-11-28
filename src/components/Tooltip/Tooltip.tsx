@@ -7,12 +7,12 @@ export type TooltipPlacement = 'top' | 'right' | 'bottom' | 'left';
 export type TooltipColor = 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'accent' | 'light';
 
 export interface TooltipProps {
-  /** Texto do balão (aceita conteúdo formatado). Vazio = sem dica (o filho é renderizado puro). */
+  /** Bubble text (accepts formatted content). Empty = no tooltip (the child renders as is). */
   text?: ReactNode;
   children: ReactNode;
-  /** Atraso para abrir no hover, em ms. */
+  /** Delay before opening on hover, in ms. */
   delay?: number;
-  /** Lado preferido; vira para o oposto se não couber. Padrão: `top`. */
+  /** Preferred side; flips to the opposite if it doesn't fit. Default: `top`. */
   position?: TooltipPlacement;
   color?: TooltipColor;
 }
@@ -23,7 +23,7 @@ interface Pos {
   side: TooltipPlacement;
 }
 
-/** Espaço mínimo (px) para a dica caber de um lado antes de virar para o outro. */
+/** Minimum space (px) for the tooltip to fit on a side before flipping to the other. */
 const FOLGA_V = 48;
 const FOLGA_H = 160;
 const DISTANCIA = 6;
@@ -42,7 +42,7 @@ function posicionar(r: DOMRect, preferido: TooltipPlacement): Pos {
   return { top: cy, left: r.left - DISTANCIA, side: lado };
 }
 
-/** Balão de dica (tooltip) no hover/foco do elemento envolvido. */
+/** Tooltip on hover/focus of the wrapped element. */
 export function Tooltip({ text: texto, children, delay: atraso = 350, position: posicao = 'top', color: cor = 'default' }: TooltipProps) {
   const alvo = useRef<HTMLSpanElement>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -54,7 +54,7 @@ export function Tooltip({ text: texto, children, delay: atraso = 350, position: 
       () => {
         const el = alvo.current;
         if (!el) return;
-        // mede o próprio filho (o span-alvo pode ser maior que ele)
+        // measures its own child (the target span can be larger than it)
         const medido = (el.firstElementChild as HTMLElement | null) ?? el;
         setPos(posicionar(medido.getBoundingClientRect(), posicao));
       },
@@ -81,7 +81,7 @@ export function Tooltip({ text: texto, children, delay: atraso = 350, position: 
 
   if (!texto) return <>{children}</>;
 
-  // elemento desabilitado não recebe foco nem eventos: o próprio alvo assume
+  // a disabled element gets neither focus nor events: the target itself takes over
   const filhoDesabilitado = isValidElement<{ disabled?: boolean }>(children) && !!children.props.disabled;
 
   return (

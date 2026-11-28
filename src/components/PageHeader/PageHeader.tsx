@@ -7,17 +7,16 @@ import './PageHeader.css';
 export interface PageHeaderProps {
   title: string;
   icon?: IconProp;
-  /** Linha pequena em caixa alta acima do título. */
+  /** Small uppercase line above the title. */
   category?: string;
   /**
-   * Trilha de navegação logo abaixo do título. `true` = caminho automático do
-   * menu (via `AppShell`); lista = automático + estes passos no fim (ex.: o
-   * registro aberto).
+   * Breadcrumb right below the title. `true` = automatic path from the menu (via `AppShell`); a list =
+   * automatic + these steps at the end (e.g. the open record).
    */
   breadcrumb?: boolean | BreadcrumbItem[];
-  /** Botões à direita do título. */
+  /** Buttons to the right of the title. */
   actions?: ReactNode;
-  /** Texto descritivo abaixo. */
+  /** Descriptive text below. */
   children?: ReactNode;
   className?: string;
 }

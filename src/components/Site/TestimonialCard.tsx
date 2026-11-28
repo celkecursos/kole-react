@@ -5,19 +5,19 @@ import { useMessages } from '../../i18n/context';
 import { interpolate } from '../../i18n/languages';
 
 export interface TestimonialCardProps {
-  /** O depoimento, sem aspas (o cartão põe). */
+  /** The testimonial, without quotes (the card adds them). */
   text: string;
   name: string;
-  /** Linha abaixo do nome (ex.: "Cargo · Empresa"). */
+  /** Line below the name (e.g. "Cargo · Empresa"). */
   role?: string;
-  /** URL da foto. Sem ela, as iniciais do `name`. */
+  /** Photo URL. Without it, the `name` initials. */
   photo?: string;
-  /** De 0 a 5 estrelas. Padrão: `5`; `0` esconde. */
+  /** From 0 to 5 stars. Default: `5`; `0` hides it. */
   rating?: number;
   className?: string;
 }
 
-/** Depoimento de cliente: estrelas, citação e quem disse. */
+/** Customer testimonial: stars, quote and who said it. */
 export function TestimonialCard({ text: texto, name: nome, role: cargo, photo: foto, rating: nota = 5, className }: TestimonialCardProps) {
   const t = useMessages();
   const estrelas = Math.max(0, Math.min(5, Math.round(nota)));

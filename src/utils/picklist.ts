@@ -1,6 +1,6 @@
 import { normalize } from './text';
 
-/** Valor do picklist: o par disponíveis (`source`) × escolhidos (`target`). */
+/** Picklist value: the available (`source`) × chosen (`target`) pair. */
 export interface PicklistValue<T> {
   source: T[];
   target: T[];
@@ -12,7 +12,7 @@ export function normalizePicklistValue<T>(v: PicklistValue<T> | null | undefined
   return { source: [...(v?.source ?? [])], target: [...(v?.target ?? [])] };
 }
 
-/** Move `items` para o fim do destino, na ordem de ORIGEM. */
+/** Moves `items` to the end of the target, in SOURCE order. */
 function mover<T>(de: readonly T[], para: readonly T[], itens: readonly T[]) {
   const s = new Set(itens);
   return { de: de.filter((i) => !s.has(i)), para: [...para, ...de.filter((i) => s.has(i))] };
@@ -36,7 +36,7 @@ export function moveAllToSource<T>(v: PicklistValue<T>, apenas?: readonly T[]): 
   return moveToSource(v, apenas ?? v.target);
 }
 
-/** Move o item de `from` para `to` (índices limitados; nunca lança). */
+/** Moves the item from `from` to `to` (clamped indices; never throws). */
 export function reorderList<T>(lista: readonly T[], de: number, para: number): T[] {
   const l = [...lista];
   if (!l.length) return l;
@@ -47,7 +47,7 @@ export function reorderList<T>(lista: readonly T[], de: number, para: number): T
   return l;
 }
 
-/** Filtro sem acento/caixa; termo vazio devolve tudo (cópia). */
+/** Accent- and case-insensitive filter; an empty term returns everything (a copy). */
 export function filterItems<T>(itens: readonly T[], termo: string, texto: (item: T) => string): T[] {
   const t = normalize(termo.trim());
   return t ? itens.filter((i) => normalize(texto(i)).includes(t)) : [...itens];

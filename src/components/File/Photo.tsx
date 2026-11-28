@@ -11,23 +11,23 @@ import { interpolate } from '../../i18n/languages';
 export type PhotoInput = string | Attachment | readonly (string | Attachment)[] | null | undefined;
 
 export interface PhotoProps {
-  /** A foto ou a coleção: URL, `Attachment` ou lista misturando os dois. */
+  /** The photo or the collection: URL, `Attachment` or a list mixing both. */
   photos?: PhotoInput;
-  /** De quem é a foto: vira o `alt` e as iniciais do avatar sem foto. */
+  /** Whose photo it is: becomes the `alt` and the initials of the avatar without a photo. */
   name: string;
   size?: 'sm' | 'md' | 'lg';
-  /** Válvulas de escape da escala (ex.: `13rem`). */
+  /** Escape hatches from the scale (e.g. `13rem`). */
   height?: string;
   width?: string;
-  /** Clique abre a galeria em tela cheia. Não use dentro de outro alvo clicável. */
+  /** Click opens the full-screen gallery. Don't use it inside another clickable target. */
   zoomable?: boolean;
-  /** Qual foto da coleção (padrão: 0). */
+  /** Which photo of the collection (default: 0). */
   index?: number;
   onIndexChange?: (indice: number) => void;
   onZoom?: (indice: number) => void;
-  /** Substitui o avatar padrão quando não há foto (ex.: "Foto indisponível"). */
+  /** Replaces the default avatar when there's no photo (e.g. "Foto indisponível"). */
   noPhoto?: ReactNode;
-  /** Conteúdo sobre a imagem (selo, marca d'água). */
+  /** Content over the image (badge, watermark). */
   overlay?: ReactNode;
   className?: string;
 }
@@ -40,8 +40,8 @@ const normalizarFotos = (f: PhotoInput): Attachment[] =>
     .filter((x): x is Attachment => !!x?.url?.trim());
 
 /**
- * Moldura de foto em tamanho de leitura: fundo desfocado da própria foto,
- * sombra e anel. Entre o `Avatar` (miniatura) e o `FileDialog` (tela cheia).
+ * Photo frame at reading size: blurred background of the photo itself,
+ * shadow and ring. Between `Avatar` (thumbnail) and `FileDialog` (full screen).
  */
 export function Photo({
   photos: fotos,
@@ -81,7 +81,7 @@ export function Photo({
   const exibida = atual.thumbnail ?? atual.url!;
   return (
     <div className={cx('kl-photo', `kl-photo--${tamanho}`, className)} style={estilo}>
-      {/* fundo: a menor versão disponível, já que vai desfocada */}
+      {/* background: the smallest available version, since it gets blurred */}
       <div className="kl-photo-background" style={{ backgroundImage: `url("${exibida}")` }} aria-hidden="true" />
       <img className="kl-photo-img" src={exibida} alt={nome ? interpolate(t.anexo.fotoDe, { nome }) : t.anexo.foto} />
       {ampliavel && (

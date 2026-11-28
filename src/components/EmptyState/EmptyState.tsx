@@ -7,12 +7,12 @@ export interface EmptyStateProps {
   title: string;
   description?: string;
   icon?: IconProp;
-  /** Botões de ação abaixo do texto. */
+  /** Action buttons below the text. */
   children?: ReactNode;
   className?: string;
 }
 
-/** Estado vazio (lista sem registros, busca sem resultado…). */
+/** Empty state (list without records, search without results…). */
 export function EmptyState({ title: titulo, description: descricao, icon: icone = 'inbox', children, className }: EmptyStateProps) {
   return (
     <div className={cx('kl-empty', className)}>

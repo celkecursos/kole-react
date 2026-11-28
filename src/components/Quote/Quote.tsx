@@ -7,22 +7,22 @@ import { useMessages } from '../../i18n/context';
 export type QuoteColor = 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'accent' | 'dark';
 
 export interface QuoteProps {
-  /** O texto citado. */
+  /** The quoted text. */
   children: ReactNode;
-  /** Quem disse. */
+  /** Who said it. */
   author?: ReactNode;
-  /** De onde veio (livro, discurso…), em itálico depois do autor. */
+  /** Where it came from (book, speech…), in italics after the author. */
   source?: ReactNode;
   color?: QuoteColor;
-  /** `simple` = filete na lateral · `card` = fundo claro da cor, ícone e aspas. */
+  /** `simple` = side stripe · `card` = light background of the color, icon and quotes. */
   appearance?: 'simple' | 'card';
   align?: 'start' | 'center' | 'end';
-  /** Ícone no canto do cartão (só na aparência `card`). */
+  /** Icon in the card's corner (only with the `card` appearance). */
   icon?: IconProp;
   className?: string;
 }
 
-/** Citação (blockquote) com autor e fonte. */
+/** Quote (blockquote) with author and source. */
 export function Quote({ children, author: autor, source: fonte, color: cor = 'primary', appearance: aparencia = 'simple', align: alinhamento = 'start', icon: icone = 'info', className }: QuoteProps) {
   const t = useMessages();
   return (

@@ -10,15 +10,15 @@ import { useMessages } from '../../i18n/context';
 import { interpolate } from '../../i18n/languages';
 
 export interface DropdownMenuItem {
-  /** Devolvido em `onSelect` (sem id, vai o rótulo). */
+  /** Returned in `onSelect` (without an id, the label goes). */
   id?: string;
-  /** `item` (padrão) · `title` = cabeçalho de seção · `divider` · `text` = linha não clicável. */
+  /** `item` (default) · `title` = section header · `divider` · `text` = non-clickable line. */
   type?: 'item' | 'title' | 'divider' | 'text';
   label?: string;
   icon?: IconProp;
-  /** Texto miúdo à direita (atalho, contagem). */
+  /** Small text on the right (shortcut, count). */
   extra?: string;
-  /** Vira link (`<a href>`) em vez de botão. */
+  /** Becomes a link (`<a href>`) instead of a button. */
   href?: string;
   active?: boolean;
   disabled?: boolean;
@@ -28,13 +28,13 @@ export interface DropdownMenuItem {
 export type MenuDirection = 'bottom' | 'top' | 'right' | 'left';
 export type MenuAlign = 'start' | 'center' | 'end';
 /**
- * Quando o menu fecha sozinho: `always` (escolher item ou clicar fora) ·
- * `inside` (só ao escolher item) · `outside` (só ao clicar fora) · `manual`
- * (só pelo próprio botão ou Esc).
+ * When the menu closes on its own: `always` (picking an item or clicking outside) ·
+ * `inside` (only when picking an item) · `outside` (only when clicking outside) · `manual`
+ * (only via its own button or Esc).
  */
 export type MenuCloseOn = 'always' | 'inside' | 'outside' | 'manual';
 
-/** Props que um gatilho próprio (`trigger`) deve espalhar no seu botão. */
+/** Props a custom trigger (`trigger`) must spread on its button. */
 export interface MenuTriggerProps {
   ref: RefObject<HTMLButtonElement | null>;
   'aria-haspopup': 'menu' | 'dialog';
@@ -48,37 +48,37 @@ export interface MenuTriggerProps {
 export interface DropdownMenuProps extends ButtonDefaults {
   label?: string;
   icon?: IconProp;
-  /** Balão de dica — use em gatilhos só com ícone. */
+  /** Tooltip bubble — use it on icon-only triggers. */
   tooltip?: string;
   'aria-label'?: string;
   items?: DropdownMenuItem[];
   onSelect?: (id: string) => void;
-  /** Conteúdo livre no painel (texto, formulário). A função recebe `close`. */
+  /** Free content in the panel (text, form). The function receives `close`. */
   children?: ReactNode | ((fechar: () => void) => ReactNode);
-  /** Botão dividido: ação principal + seta que abre o menu. */
+  /** Split button: main action + an arrow that opens the menu. */
   split?: boolean;
   onMainClick?: () => void;
-  /** Para onde o painel abre; vira para o lado oposto se não couber. */
+  /** Where the panel opens; flips to the opposite side if it doesn't fit. */
   direction?: MenuDirection;
   align?: MenuAlign;
-  /** Alinhamento a partir de 64rem (o anterior vale abaixo disso). */
+  /** Alignment from 64rem up (the previous one applies below that). */
   largeScreenAlign?: MenuAlign;
   closeOn?: MenuCloseOn;
-  /** `[ao longo, afastando]` em px (ex.: `[10, 20]`). */
+  /** `[along, away]` in px (e.g. `[10, 20]`). */
   offset?: [number, number];
-  /** No dividido, `parent` ancora o painel no grupo inteiro em vez de só na seta. */
+  /** In the split button, `parent` anchors the panel to the whole group instead of just the arrow. */
   reference?: 'trigger' | 'parent';
-  /** Painel escuro. */
+  /** Dark panel. */
   dark?: boolean;
-  /** Cor do item em foco/ativo (painel colorido). */
+  /** Color of the focused/active item (colored panel). */
   color?: ButtonSeverity;
   shadow?: ButtonProps['shadow'];
-  /** Esconde a seta do gatilho. */
+  /** Hides the trigger's arrow. */
   noArrow?: boolean;
-  /** Largura mínima do painel (ex.: `'16rem'`). */
+  /** Minimum width of the panel (e.g. `'16rem'`). */
   menuWidth?: string;
   disabled?: boolean;
-  /** Gatilho próprio no lugar do `Button` (ex.: uma aba). Espalhe as props no `<button>`. */
+  /** Custom trigger in place of `Button` (e.g. a tab). Spread the props on the `<button>`. */
   trigger?: (props: MenuTriggerProps, aberto: boolean) => ReactNode;
   className?: string;
 }
@@ -104,7 +104,7 @@ function posicionar(r: DOMRect, w: number, h: number, direcao: MenuDirection, al
   const vh = window.innerHeight;
   const gap = 4 + afasta;
   let dir = direcao;
-  // vira para o lado oposto quando não cabe e do outro lado cabe
+  // flips to the opposite side when it doesn't fit and fits on the other side
   if (dir === 'bottom' && r.bottom + gap + h > vh && r.top - gap - h >= 0) dir = 'top';
   else if (dir === 'top' && r.top - gap - h < 0 && r.bottom + gap + h <= vh) dir = 'bottom';
   else if (dir === 'right' && r.right + gap + w > vw && r.left - gap - w >= 0) dir = 'left';
@@ -121,16 +121,16 @@ function posicionar(r: DOMRect, w: number, h: number, direcao: MenuDirection, al
     top = alinh === 'end' ? r.bottom - h : alinh === 'center' ? r.top + r.height / 2 - h / 2 : r.top;
     top += ao;
   }
-  // nunca sai da janela
+  // never leaves the window
   left = Math.max(MARGEM, Math.min(left, vw - w - MARGEM));
   top = Math.max(MARGEM, Math.min(top, vh - h - MARGEM));
   return { top, left, direction: dir };
 }
 
 /**
- * Menu suspenso (dropdown): botão que abre uma lista de ações, ou um painel
- * livre (texto, formulário). Dividido, em 4 direções, alinhável, com
- * fechamento configurável e navegação por setas.
+ * Dropdown menu: a button that opens a list of actions, or a free-form
+ * panel (text, form). Split, in 4 directions, alignable, with
+ * configurable closing and arrow navigation.
  */
 export function DropdownMenu({
   label: rotulo,
@@ -168,7 +168,7 @@ export function DropdownMenu({
   const painel = useRef<HTMLDivElement>(null);
   const [aberto, setAberto] = useState(false);
   const [pos, setPos] = useState<Pos | null>(null);
-  // foco ao abrir: primeiro ou último item (seta para cima no gatilho)
+  // focus on open: first or last item (up arrow on the trigger)
   const focoInicial = useRef<'primeiro' | 'ultimo'>('primeiro');
   const ehMenu = !!itens?.length;
   const [ao, afasta] = deslocamento;
@@ -200,7 +200,7 @@ export function DropdownMenu({
     };
   }, [aberto, medir]);
 
-  // depois de posicionado, leva o foco para dentro do painel
+  // once positioned, moves focus into the panel
   const posicionado = !!pos;
   useEffect(() => {
     if (!posicionado || !painel.current) return;
@@ -211,7 +211,7 @@ export function DropdownMenu({
 
   useCliqueFora([raiz, painel], aberto && (fechamento === 'always' || fechamento === 'outside'), () => fechar(false));
 
-  // Esc fecha mesmo com o foco fora do painel (ex.: fechamento manual)
+  // Esc closes even with focus outside the panel (e.g. manual closing)
   useEffect(() => {
     if (!aberto) return;
     const esc = (e: globalThis.KeyboardEvent) => e.key === 'Escape' && fechar();
@@ -240,7 +240,7 @@ export function DropdownMenu({
     const el = painel.current;
     if (!el) return;
     if (e.key === 'Tab') {
-      // sair do painel com Tab fecha e devolve o foco à ordem normal da página
+      // leaving the panel with Tab closes it and returns focus to the page's normal order
       const focaveis = Array.from(el.querySelectorAll<HTMLElement>(ehMenu ? SELETOR_ITEM : SELETOR_FOCAVEL));
       const atual = document.activeElement;
       if (ehMenu || !focaveis.length || (e.shiftKey ? atual === focaveis[0] : atual === focaveis[focaveis.length - 1])) {

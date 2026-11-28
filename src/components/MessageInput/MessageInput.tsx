@@ -8,45 +8,45 @@ import './MessageInput.css';
 import { useMessages } from '../../i18n/context';
 import { interpolate } from '../../i18n/languages';
 
-/** Arquivo anexado à mensagem, mostrado em chip acima do texto. */
+/** File attached to the message, shown as a chip above the text. */
 export interface MessageAttachment {
   id: string | number;
   name: string;
-  /** Em bytes. */
+  /** In bytes. */
   size?: number;
-  /** Tipo MIME (define o ícone). */
+  /** MIME type (sets the icon). */
   type?: string;
-  /** Envio em andamento, de 0 a 100: a barra aparece e o Enviar espera. */
+  /** Upload in progress, from 0 to 100: the bar appears and Send waits. */
   progress?: number;
-  /** O envio falhou: o chip fica vermelho com este texto. */
+  /** The upload failed: the chip turns red with this text. */
   error?: string;
 }
 
 export interface MessageInputProps {
   value: string;
   onChange: (valor: string) => void;
-  /** Recebe o texto sem espaços nas pontas; só vem vazio quando há anexos. */
+  /** Receives the text trimmed; only comes empty when there are attachments. */
   onSend: (texto: string) => void;
-  /** Uma resposta está chegando: o Enviar vira Parar. */
+  /** An answer is arriving: Send becomes Stop. */
   generating?: boolean;
-  /** Chamado pelo botão Parar (sem ele, o Parar fica desabilitado). */
+  /** Called by the Stop button (without it, Stop is disabled). */
   onStop?: () => void;
   disabled?: boolean;
   placeholder?: string;
-  /** Limite de caracteres; o contador aparece perto do limite. */
+  /** Character limit; the counter appears near the limit. */
   maxChars?: number;
-  /** Até quantas linhas o campo cresce antes de rolar. */
+  /** How many lines the field grows to before scrolling. */
   maxRows?: number;
   autoFocus?: boolean;
-  /** Botões próprios do app à esquerda do Enviar (anexar, escolher documentos…). */
+  /** The app's own buttons to the left of Send (attach, pick documents…). */
   extraActions?: ReactNode;
-  /** Chips dos arquivos anexados, acima do texto. Com anexos, dá para enviar sem texto. */
+  /** Chips of the attached files, above the text. With attachments, it can be sent without text. */
   attachments?: MessageAttachment[];
-  /** Mostra o "×" em cada chip. */
+  /** Shows the "×" on each chip. */
   onAttachmentRemove?: (id: MessageAttachment['id']) => void;
-  /** Arquivos soltos sobre o campo ou colados nele (Ctrl+V de uma imagem): o app valida e envia. */
+  /** Files dropped on the field or pasted into it (Ctrl+V of an image): the app validates and uploads. */
   onFilesAdd?: (arquivos: File[]) => void;
-  /** Rótulo do campo para leitores de tela. */
+  /** Field label for screen readers. */
   label?: string;
   sendLabel?: string;
   stopLabel?: string;
@@ -54,12 +54,12 @@ export interface MessageInputProps {
   className?: string;
 }
 
-/** a partir de que fração do limite o contador aparece */
+/** from which fraction of the limit the counter appears */
 const AVISO_CONTADOR = 0.8;
 
 /**
- * Campo de envio de mensagem: Enter envia, Shift+Enter quebra a linha. Cresce
- * com o texto até `maxRows` e depois rola.
+ * Message input: Enter sends, Shift+Enter breaks the line. Grows
+ * with the text up to `maxRows` and then scrolls.
  */
 export const MessageInput = forwardRef<HTMLTextAreaElement, MessageInputProps>(function CampoMensagem(
   {
@@ -102,7 +102,7 @@ export const MessageInput = forwardRef<HTMLTextAreaElement, MessageInputProps>(f
   const [soltando, setSoltando] = useState(false);
   const pct = maxCaracteres ? valor.length / maxCaracteres : 0;
 
-  // altura = conteúdo, até o limite de linhas; daí em diante, rola
+  // height = content, up to the row limit; from there on, it scrolls
   const ajustarAltura = useCallback(() => {
     const el = campo.current;
     if (!el) return;
@@ -116,7 +116,7 @@ export const MessageInput = forwardRef<HTMLTextAreaElement, MessageInputProps>(f
 
   useLayoutEffect(ajustarAltura, [valor, ajustarAltura]);
 
-  // largura mudou (janela, painel): as linhas quebram em outro ponto
+  // width changed (window, panel): lines wrap at another point
   useLayoutEffect(() => {
     const el = campo.current;
     if (!el) return;
@@ -135,7 +135,7 @@ export const MessageInput = forwardRef<HTMLTextAreaElement, MessageInputProps>(f
     aoEnviar(texto);
   };
 
-  // arrastar arquivos para o campo, ou colar uma imagem
+  // dragging files onto the field, or pasting an image
   const temArquivos = (e: DragEvent) => Array.from(e.dataTransfer.types).includes('Files');
   const arrasto = aoAdicionarArquivos
     ? {
@@ -171,7 +171,7 @@ export const MessageInput = forwardRef<HTMLTextAreaElement, MessageInputProps>(f
 
   const aoTeclar = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key !== 'Enter' || e.shiftKey) return;
-    // Enter que confirma a composição do IME (japonês, chinês…) não envia
+    // an Enter that confirms the IME composition (Japanese, Chinese…) doesn't send
     if (e.nativeEvent.isComposing || e.keyCode === 229) return;
     e.preventDefault();
     enviar();

@@ -3,16 +3,16 @@ import { cx } from '../../utils/cx';
 import './Spinner.css';
 import { useMessages } from '../../i18n/context';
 
-/** `current` = cor do texto em volta (para usar dentro de botões). */
+/** `current` = color of the surrounding text (for use inside buttons). */
 export type SpinnerColor = 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'accent' | 'dark' | 'current';
 
 export interface SpinnerProps {
-  /** `ring` = gira · `pulse` = cresce e some · `points` = três pontos piscando. */
+  /** `ring` = spins · `pulse` = grows and fades · `points` = three blinking dots. */
   type?: 'ring' | 'pulse' | 'dots';
   color?: SpinnerColor;
-  /** Escala pronta, ou qualquer medida CSS (ex.: `'3rem'`). */
+  /** Ready scale, or any CSS measure (e.g. `'3rem'`). */
   size?: 'small' | 'medium' | 'large' | (string & {});
-  /** Texto para leitor de tela (e visível com `showLabel`). */
+  /** Text for screen readers (and visible with `showLabel`). */
   label?: string;
   showLabel?: boolean;
   className?: string;
@@ -20,7 +20,7 @@ export interface SpinnerProps {
 
 const ESCALA: Record<string, string> = { small: '1rem', medium: '1.75rem', large: '2.75rem' };
 
-/** Indicador de atividade em linha (spinner). Para espera de seção inteira, use `Loading`. */
+/** Inline activity indicator (spinner). To wait on a whole section, use `Loading`. */
 export function Spinner({ type: tipo = 'ring', color: cor = 'primary', size: tamanho = 'medium', label: rotuloProp, showLabel: mostrarRotulo = false, className }: SpinnerProps) {
   const t = useMessages();
   const rotulo = rotuloProp ?? t.comum.carregandoReticencias;

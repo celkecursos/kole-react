@@ -5,47 +5,47 @@ import type { Severity } from '../../utils/types';
 import './Card.css';
 import { useMessages } from '../../i18n/context';
 
-/** Mesmas cores do `Alert`/`Badge`. */
+/** Same colors as `Alert`/`Badge`. */
 export type CardColor = Severity | 'primary' | 'accent';
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick' | 'title'> {
-  /** Capa que sangra até a borda (imagem, mapa…). */
+  /** Cover that bleeds to the edge (image, map…). */
   media?: ReactNode;
   /**
-   * Onde fica a mídia: `top` (padrão) · `base` · `left`/`right`
-   * (card horizontal) · `background` (texto sobre a imagem, com véu escuro).
+   * Where the media goes: `top` (default) · `base` · `left`/`right` (horizontal card) · `background` (text
+   * over the image, with a dark overlay).
    */
   mediaPosition?: 'top' | 'base' | 'left' | 'right' | 'background';
-  /** Título do cabeçalho (com linha embaixo). */
+  /** Header title (with a line below). */
   title?: ReactNode;
   subtitle?: ReactNode;
-  /** Conteúdo à direita do título (botões, badge). */
+  /** Content to the right of the title (buttons, badge). */
   tools?: ReactNode;
-  /** Botão de recolher/expandir o corpo no cabeçalho. */
+  /** Button in the header to collapse/expand the body. */
   collapsible?: boolean;
-  /** Começa recolhido (com `collapsible`). */
+  /** Starts collapsed (with `collapsible`). */
   defaultCollapsed?: boolean;
-  /** Botão de fechar no cabeçalho: o card sai da tela. */
+  /** Close button in the header: the card leaves the screen. */
   dismissible?: boolean;
   onClose?: () => void;
-  /** Botão que abre o card em tela cheia (Esc volta). */
+  /** Button that opens the card full screen (Esc goes back). */
   fullScreen?: boolean;
-  /** Ações flutuantes no canto superior direito (aparecem no hover). */
+  /** Floating actions in the top right corner (appear on hover). */
   actions?: ReactNode;
   footer?: ReactNode;
-  /** Fundo na cor (texto claro/escuro conforme o contraste). */
+  /** Background in the color (light/dark text depending on contrast). */
   color?: CardColor;
-  /** Borda na cor, fundo normal. */
+  /** Border in the color, normal background. */
   border?: CardColor;
   align?: 'left' | 'center' | 'right';
-  /** Corpo sem espaçamento interno (listas, tabelas, imagem inteira). */
+  /** Body with no inner padding (lists, tables, full image). */
   noBodyPadding?: boolean;
   /**
-   * Painel de leitura que COBRE o card ao passar o mouse ou focar (ex.: algumas
-   * linhas de `<Details>`). Enriquecimento rápido, não substitui a ficha.
+   * Read panel that COVERS the card on hover or focus (e.g. a few lines of `<Details>`). A quick enrichment,
+   * it doesn't replace the record sheet.
    */
   details?: ReactNode;
-  /** Torna o card inteiro clicável (role=button + Enter/Espaço). */
+  /** Makes the whole card clickable (role=button + Enter/Space). */
   onClick?: () => void;
   children?: ReactNode;
 }
@@ -79,7 +79,7 @@ export function Card({
   const [cheio, setCheio] = useState(false);
   const corpoId = useId();
 
-  // tela cheia: Esc volta e a página atrás não rola
+  // full screen: Esc goes back and the page behind doesn't scroll
   useEffect(() => {
     if (!cheio) return;
     const h = (e: globalThis.KeyboardEvent) => e.key === 'Escape' && setCheio(false);
@@ -190,7 +190,7 @@ export function Card({
   );
 }
 
-/** Cards colados lado a lado, com a mesma altura (vira coluna em tela estreita). */
+/** Cards joined side by side, with the same height (becomes a column on narrow screens). */
 export function CardGroup({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cx('kl-group-cards', className)}>{children}</div>;
 }

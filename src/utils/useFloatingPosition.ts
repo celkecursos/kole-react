@@ -4,13 +4,13 @@ export interface PosicaoFlutuante {
   top: number;
   left: number;
   width: number;
-  /** true quando abriu para CIMA por falta de espaço embaixo */
+  /** true when it opened UPWARD for lack of space below */
   acima: boolean;
 }
 
 /**
- * Posição `fixed` de um painel flutuante ancorado num elemento (select,
- * dica). Recalcula em scroll (de qualquer container) e resize.
+ * `fixed` position of a floating panel anchored to an element (select,
+ * tooltip). Recomputes on scroll (of any container) and resize.
  */
 export function usePosicaoFlutuante(
   ancora: RefObject<HTMLElement | null>,

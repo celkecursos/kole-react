@@ -10,7 +10,7 @@ export default function Exemplo() {
     <div className="demo-pilha-p">
       <CheckboxField label="Li e aceito os termos de uso" required value={termos} onChange={setTermos} />
       <CheckboxField label="Receber avisos por e-mail" tooltip="Pedidos, pagamentos e entregas." value={avisos} onChange={setAvisos} />
-      {/* chave: liga/desliga com efeito imediato */}
+      {/* switch: on/off with immediate effect */}
       <CheckboxField label="Produto ativo no catálogo" appearance="switch" value={ativo} onChange={setAtivo} />
       <CheckboxField label="Desabilitado" value disabled />
     </div>

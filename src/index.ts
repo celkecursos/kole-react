@@ -1,8 +1,8 @@
-// Ordem importa: tokens → base → componentes (cada componente importa o próprio CSS).
+// Order matters: tokens → base → components (each component imports its own CSS).
 import './styles/tokens.css';
 import './styles/base.css';
 
-// Utilitários
+// Utilities
 export { cx } from './utils/cx';
 export { Icon, registerIcons, type IconProp, type IconProps, type IconName } from './utils/Icon';
 export { applyMask, unmask, MASKS, type Mask } from './utils/mask';
@@ -157,7 +157,7 @@ export {
   type AccordionVariant,
 } from './components/Accordion/Accordion';
 
-// Ações
+// Actions
 export { Button, type ButtonProps, type ButtonSeverity, type ButtonAppearance, type ButtonDefaults } from './components/Button/Button';
 export { RowAction, type RowActionProps } from './components/RowAction/RowAction';
 export {
@@ -188,7 +188,7 @@ export {
   type MenuTriggerProps,
 } from './components/DropdownMenu/DropdownMenu';
 
-// Formulário
+// Form
 export { Form, FormSection, type FormProps, type FormSectionProps, type FormMenuItem } from './components/Form/Form';
 export {
   Field,
@@ -289,7 +289,7 @@ export { Loading, type LoadingProps } from './components/Loading/Loading';
 export { Spinner, type SpinnerProps, type SpinnerColor } from './components/Spinner/Spinner';
 export { Progress, type ProgressProps, type ProgressColor, type ProgressSegment } from './components/Progress/Progress';
 
-// Site público
+// Public website
 export {
   SiteShell,
   SiteFooter,
@@ -315,7 +315,7 @@ export { ArticleContent, type ArticleContentProps } from './components/Site/Arti
 export { Newsletter, type NewsletterProps } from './components/Site/Newsletter';
 export { TableOfContents, type TableOfContentsProps, type TocItem } from './components/Site/TableOfContents';
 
-// Calendário
+// Calendar
 export {
   Calendar,
   type CalendarProps,
@@ -330,7 +330,7 @@ export {
 export { MiniCalendar, type MiniCalendarProps } from './components/Calendar/MiniCalendar';
 export { expandRecurrence, type RecurrenceRule } from './components/Calendar/recurrence';
 
-// Gráficos
+// Charts
 export { LineChart, type LineChartProps } from './components/Chart/LineChart';
 export { BarChart, type BarChartProps } from './components/Chart/BarChart';
 export { ComboChart, type ComboChartProps } from './components/Chart/ComboChart';

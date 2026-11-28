@@ -1,16 +1,16 @@
 /* ============================================================
-   Celke Kole — ponte com o Tailwind 4 (opcional).
-   Importe no CSS do app, DEPOIS do Tailwind:
+   Celke Kole — Tailwind 4 bridge (optional).
+   Import it in the app's CSS, AFTER Tailwind:
 
      @layer theme, base, kole, components, utilities;
      @import 'tailwindcss';
      @import '@celke/kole-react/tailwind.css';
 
-   - `dark:` passa a seguir o tema do kole (<html data-theme>), não o do
-     sistema — com `data-theme="system"`, segue o sistema.
-   - Os tokens viram utilitários com o MESMO nome: --primary → bg-pri,
+   - `dark:` follows the kole theme (<html data-theme>), not the
+     system's — with `data-theme="system"`, it follows the system.
+   - Tokens become utilities with the SAME name: --primary → bg-primary,
      --ink → text-ink, --border → border-border, --r-card → rounded-card.
-     São `var(--token)`, então trocam de tema junto com o kole.
+     They're `var(--token)`, so they switch theme together with kole.
    ============================================================ */
 
 @custom-variant dark {
@@ -25,7 +25,7 @@
 }
 
 @theme inline {
-  /* superfícies e texto */
+  /* surfaces and text */
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surf-2: var(--surf-2);
@@ -40,7 +40,7 @@
   --color-t5: var(--t5);
   --color-tdis: var(--tdis);
 
-  /* marca e ação */
+  /* brand and action */
   --color-primary: var(--primary);
   --color-primary-bg: var(--primary-bg);
   --color-primary-bd: var(--primary-bd);
@@ -76,8 +76,8 @@
   --radius-dialog: var(--r-dialog);
   --radius-pill: var(--r-pill);
 
-  /* site público: max-w-site, rounded-site, shadow-site, text-site-hero,
-     text-site-escuro-t3 (texto sobre o marinho)… */
+  /* public website: max-w-site, rounded-site, shadow-site, text-site-hero,
+     text-site-dark-t3 (text on navy)… */
   --container-site: var(--site-width);
   --radius-site: var(--r-site);
   --radius-site-2: var(--r-site-2);
@@ -90,7 +90,7 @@
   --color-site-dark-t3: var(--site-dark-t3);
   --color-site-dark-t4: var(--site-dark-t4);
 
-  /* fontes: o font-sans/font-mono do Tailwind viram as do kole */
+  /* fonts: Tailwind's font-sans/font-mono become kole's */
   --font-sans: var(--font-ui);
   --font-mono: var(--kl-font-mono);
 }

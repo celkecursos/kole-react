@@ -5,16 +5,16 @@ import './CtaBanner.css';
 export interface CtaBannerProps {
   title: string;
   description?: ReactNode;
-  /** Botões à direita. */
+  /** Buttons on the right. */
   actions?: ReactNode;
-  /** `primary` = azul da marca (padrão) · `dark` = marinho. */
+  /** `primary` = brand blue (default) · `dark` = navy. */
   color?: 'primary' | 'dark';
-  /** Nível do título. Padrão: `2`. */
+  /** Heading level. Default: `2`. */
   level?: 2 | 3;
   className?: string;
 }
 
-/** Faixa de chamada para ação ("Pronto para começar?"), com botões. */
+/** Call-to-action strip ("Ready to start?"), with buttons. */
 export function CtaBanner({ title: titulo, description: descricao, actions: acoes, color: cor = 'primary', level: nivel = 2, className }: CtaBannerProps) {
   const Titulo = `h${nivel}` as 'h2' | 'h3';
   return (

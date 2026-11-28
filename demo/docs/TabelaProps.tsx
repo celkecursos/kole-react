@@ -1,7 +1,7 @@
 import { Alert, Table } from '../../src';
 import { C } from './Codigo';
 import PROPS from './props.gerado.json';
-import PROPS_EN from './props.en.json';
+import PROPS_PT from './props.pt-BR.json';
 import PROPS_ES from './props.es.json';
 import { useT } from '../i18n/useT';
 import { rico } from '../i18n/rico';
@@ -11,13 +11,12 @@ type Entrada = { interface: string; arquivo: string; externos: string[]; props: 
 const TODAS = PROPS as Record<string, Entrada>;
 
 /**
- * Descrições traduzidas (scripts/gerar-props.mjs confere): a chave é o texto
- * pt-BR do JSDoc, então JSDoc alterado fica sem tradução e sai em pt-BR até
- * alguém traduzir de novo.
+ * Translated descriptions (checked by scripts/gerar-props.mjs): the key is the English JSDoc text,
+ * so a changed JSDoc has no translation and shows in English until someone translates it again.
  */
-const TRADUCOES: Record<string, Record<string, string>> = { en: PROPS_EN, es: PROPS_ES };
+const TRADUCOES: Record<string, Record<string, string>> = { 'pt-BR': PROPS_PT, es: PROPS_ES };
 
-/** Descrição com `código` entre crases. */
+/** Description with `code` in backticks. */
 function Texto({ texto }: { texto: string }) {
   return (
     <>
@@ -26,7 +25,7 @@ function Texto({ texto }: { texto: string }) {
   );
 }
 
-/** Nota dos atributos nativos aceitos (`Omit<ButtonHTMLAttributes<…>, 'children'>` → `<button>`). */
+/** Note about the accepted native attributes (`Omit<ButtonHTMLAttributes<…>, 'children'>` → `<button>`). */
 function nativo(externo: string) {
   const elemento = /HTML(\w+)Element/.exec(externo)?.[1]?.toLowerCase();
   const nomes: Record<string, string> = { button: 'button', input: 'input', div: 'div', textarea: 'textarea', anchor: 'a', select: 'select' };
@@ -36,13 +35,13 @@ function nativo(externo: string) {
 }
 
 /**
- * Tabela de props de um componente, lida de props.gerado.json (gerado dos
- * tipos TypeScript por scripts/gerar-props.mjs). `padroes` completa o padrão
- * que não sai da desestruturação (ex.: vem de um contexto).
+ * Props table of a component, read from props.gerado.json (generated from the
+ * TypeScript types by scripts/gerar-props.mjs). `padroes` fills in the default
+ * that doesn't come out of the destructuring (e.g. it comes from a context).
  */
 export function TabelaProps({ componente, padroes = {} }: { componente: string; padroes?: Record<string, string> }) {
   const { t, idioma } = useT();
-  const descricao = (pt: string) => TRADUCOES[idioma]?.[pt] ?? pt;
+  const descricao = (en: string) => TRADUCOES[idioma]?.[en] ?? en;
   const entrada = TODAS[componente];
   if (!entrada) return <Alert severity="danger" message={t('docs.comum.textos.semPropsGeradasPara', { componente })} />;
   if (!entrada.props.length)

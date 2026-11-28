@@ -1,4 +1,4 @@
-/* Telas de aplicativo da demo: quadros Kanban e Tarefas. */
+/* Demo app screens: Kanban and Tasks boards. */
 
 .demo-apps-barra {
   max-width: 22rem;
@@ -78,7 +78,7 @@
   color: var(--t4);
   font-size: var(--fs-body-2);
 }
-/* "Excluir" à esquerda do rodapé do diálogo */
+/* "Delete" on the left of the dialog footer */
 .demo-apps-rodape-esq {
   margin-right: auto;
 }
@@ -88,7 +88,7 @@
   fill: currentColor;
 }
 
-/* ---- listagem de quadros ---- */
+/* ---- board listing ---- */
 .demo-quadro {
   border-top: 0.1875rem solid var(--kanban-color);
 }
@@ -111,7 +111,7 @@
   color: var(--t4);
 }
 
-/* ---- cartão do funil de vendas ---- */
+/* ---- sales pipeline card ---- */
 .demo-negocio {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -129,7 +129,7 @@
   color: var(--t4);
 }
 
-/* ---- detalhe do cartão ---- */
+/* ---- card detail ---- */
 .demo-cartao-detalhe {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 16rem;

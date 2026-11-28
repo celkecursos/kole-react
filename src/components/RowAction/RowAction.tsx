@@ -6,14 +6,14 @@ import './RowAction.css';
 
 export interface RowActionProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   icon: IconProp;
-  /** Nome da ação: vira dica e aria-label. */
+  /** Name of the action: becomes the tooltip and aria-label. */
   label: string;
-  /** `primary` = azul · `featured` = laranja · `danger` = vermelho. */
+  /** `primary` = blue · `featured` = orange · `danger` = red. */
   severity?: 'neutral' | 'primary' | 'accent' | 'danger';
   loading?: boolean;
 }
 
-/** Botão-ícone compacto para ações de linha de tabela/card. */
+/** Compact icon button for table/card row actions. */
 export function RowAction({
   icon: icone,
   label: rotulo,

@@ -6,7 +6,7 @@ const MUNICIPIOS: Record<string, string[]> = {
   SC: ['Florianópolis', 'Joinville', 'Blumenau', 'Chapecó'],
 };
 
-// no app: a API de municípios do IBGE ou a do próprio sistema
+// in the app: IBGE's city API or the system's own
 const buscarPorUf = (uf: string) =>
   Promise.resolve<City[]>((MUNICIPIOS[uf] ?? []).map((nome, i) => ({ id: `${uf}-${i}`, name: nome })));
 

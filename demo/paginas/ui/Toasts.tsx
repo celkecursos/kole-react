@@ -27,7 +27,7 @@ const CORES = (t: TradutorDemo['t']): Array<{ cor: ToastColor; rotulo: string }>
 export function PaginaToasts() {
   const { t, tc } = useT();
   const toast = useToast();
-  // toasts fixos da página que podem ser fechados
+  // fixed toasts on the page that can be closed
   const [fechados, setFechados] = useState<string[]>([]);
   const fechar = (id: string) => () => setFechados((f) => [...f, id]);
   const aberto = (id: string) => !fechados.includes(id);

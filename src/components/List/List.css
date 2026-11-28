@@ -23,7 +23,7 @@
   border-top: var(--hairline) solid var(--border);
 }
 
-/* ---- corpo do item (div, link, botão ou label) ---- */
+/* ---- item body (div, link, button or label) ---- */
 .kl-list-body {
   appearance: none;
   display: flex;
@@ -117,7 +117,7 @@
   pointer-events: none;
 }
 
-/* ---- cores: fundo claro da cor; `solid` = fundo cheio ---- */
+/* ---- colors: light tint of the color; `solid` = full background ---- */
 .kl-list-item[class*='kl-list-item--']:not(.is-ativo) {
   background: var(--li-halo);
   color: var(--li-color);
@@ -171,7 +171,7 @@
   --li-halo: var(--info-bg);
   --li-color: var(--info-fg);
 }
-/* laranja da marca: texto marinho no sólido (branco daria 2,3:1) */
+/* brand orange: navy text on solid (white would give 2.3:1) */
 .kl-list-item--accent {
   --li-background: var(--brand);
   --li-tint: var(--navy);
@@ -185,7 +185,7 @@
   --li-color: var(--ink);
 }
 
-/* ---- sem borda (dentro de card) ---- */
+/* ---- no border (inside a card) ---- */
 .kl-list--no-border {
   border: 0;
   border-radius: 0;

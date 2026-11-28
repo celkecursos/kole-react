@@ -4,15 +4,15 @@ import './Details.css';
 
 export interface DetailsProps {
   label: string;
-  /** Valor em texto; `children` substitui. Vazio mostra travessão. */
+  /** Value as text; `children` replaces it. Empty shows a dash. */
   value?: ReactNode;
-  /** `column` = rótulo em cima · `row` = rótulo à esquerda, valor à direita. */
+  /** `column` = label on top · `row` = label on the left, value on the right. */
   layout?: 'column' | 'row';
   children?: ReactNode;
   className?: string;
 }
 
-/** Par rótulo/valor para telas de visualização. */
+/** Label/value pair for view screens. */
 export function Details({ label: rotulo, value: valor, layout: disposicao = 'column', children, className }: DetailsProps) {
   const conteudo = children ?? (valor === undefined || valor === null || valor === '' ? '—' : valor);
   return (

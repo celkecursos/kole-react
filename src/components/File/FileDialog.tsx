@@ -10,16 +10,16 @@ import { interpolate } from '../../i18n/languages';
 export interface FileDialogProps {
   open: boolean;
   onClose: () => void;
-  /** A lista INTEIRA; aponte o item clicado com `index`. */
+  /** The WHOLE list; point to the clicked item with `index`. */
   files: readonly Attachment[];
   index: number;
   onIndexChange: (indice: number) => void;
 }
 
-// setas pertencem ao controle quando o foco está num destes
+// arrows belong to the control when focus is on one of these
 const CONTROLES = 'video, audio, input, textarea, select, [contenteditable=""], [contenteditable="true"]';
 
-/** Visualizador em tela cheia que folheia uma lista de anexos (botões ou ← →). */
+/** Full-screen viewer that pages through a list of attachments (buttons or ← →). */
 export function FileDialog({ open: aberto, onClose: aoFechar, files: arquivos, index: indice, onIndexChange: aoMudarIndice }: FileDialogProps) {
   const t = useMessages();
   const total = arquivos.length;

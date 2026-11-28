@@ -13,21 +13,21 @@ export interface ConfirmOptions {
   acceptLabel?: string;
   rejectLabel?: string;
   acceptIcon?: string;
-  /** Só o botão de OK (aviso). */
+  /** Only the OK button (notice). */
   okOnly?: boolean;
 }
 
-/** Remoção: sempre vermelha e com lixeira (não dá para trocar). */
+/** Removal: always red and with a trash can (can't be changed). */
 export type RemoveOptions = Omit<Partial<ConfirmOptions>, 'severity' | 'acceptIcon' | 'okOnly'>;
 
-/** Aviso: um botão só, para ciência. */
+/** Notice: a single button, just to acknowledge. */
 export type NoticeOptions = Omit<ConfirmOptions, 'okOnly' | 'rejectLabel'>;
 
 export interface ConfirmFn {
   (opcoes: ConfirmOptions): Promise<boolean>;
-  /** Atalho institucional de exclusão de dado salvo (irreversível). */
+  /** The standard shortcut for deleting saved data (irreversible). */
   remove: (opcoes?: RemoveOptions) => Promise<boolean>;
-  /** Só ciência — "alertar" é `notify({ severity: 'danger' })`. */
+  /** Acknowledgment only — "alert" is `notify({ severity: 'danger' })`. */
   notify: (opcoes: NoticeOptions) => Promise<void>;
 }
 
@@ -40,7 +40,7 @@ const ICONE_PADRAO: Record<string, string> = {
   err: 'trash-2',
 };
 
-/** Fornece `useConfirm()` para a árvore. Já incluso no `UiProvider`. */
+/** Provides `useConfirm()` to the tree. Already included in `UiProvider`. */
 export function ConfirmProvider({ children }: { children: ReactNode }) {
   const t = useMessages();
   const [atual, setAtual] = useState<ConfirmOptions | null>(null);
@@ -128,10 +128,10 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
 }
 
 /**
- * `const confirmar = useConfirm();`
- * `if (await confirmar({ title: 'Excluir?', severity: 'danger' })) …`
- * `if (await confirmar.remove({ message: '"TJ-PR 2026" será removido.' })) …`
- * `await confirmar.notify({ title: 'Prazo encerrado', severity: 'warning' })`
+ * `const confirm = useConfirm();`
+ * `if (await confirm({ title: 'Delete?', severity: 'danger' })) …`
+ * `if (await confirm.remove({ message: '"TJ-PR 2026" will be removed.' })) …`
+ * `await confirm.notify({ title: 'Deadline passed', severity: 'warning' })`
  */
 export function useConfirm(): ConfirmFn {
   const ctx = useContext(Ctx);

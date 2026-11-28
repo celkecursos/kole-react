@@ -4,7 +4,7 @@ import { PeriodNavigator, inPeriod, periodOf, periodLabel } from '../../../../sr
 const VENDAS = ['2026-09-12', '2026-10-03', '2026-10-28', '2026-11-05', '2026-11-13'];
 
 export default function Exemplo() {
-  // começa no mês corrente
+  // starts at the current month
   const [periodo, setPeriodo] = useState(() => periodOf('month'));
   const noIntervalo = VENDAS.filter((d) => inPeriod(d, periodo)).length;
   return (

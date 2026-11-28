@@ -11,7 +11,7 @@
 }
 .kl-message-avatar {
   flex: none;
-  /* alinha o avatar com a bolha, não com o nome acima dela */
+  /* aligns the avatar with the bubble, not with the name above it */
   padding-top: 0.125rem;
 }
 .kl-message-column {
@@ -57,7 +57,7 @@
 .kl-message-content--text {
   white-space: pre-wrap;
 }
-/* conteúdo rico (Markdown do app): nada estoura a largura da bolha */
+/* rich content (the app's Markdown): nothing overflows the bubble's width */
 .kl-message-content :is(img, video, svg) {
   max-width: 100%;
   height: auto;
@@ -83,7 +83,7 @@
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
-/* Markdown renderizado pelo app: parágrafos, títulos, listas, tabelas e citações */
+/* Markdown rendered by the app: paragraphs, headings, lists, tables and quotes */
 .kl-message-content :is(p, ul, ol, blockquote, table, hr) {
   margin: 0.625rem 0;
 }
@@ -119,7 +119,7 @@
   border: 0;
   border-top: var(--hairline) solid var(--border);
 }
-/* tabela larga rola dentro da bolha */
+/* a wide table scrolls inside the bubble */
 .kl-message-content table {
   display: block;
   max-width: 100%;
@@ -146,7 +146,7 @@
   margin-top: var(--d-row);
 }
 
-/* ---- usuário: à direita, na cor de ação ---- */
+/* ---- user: on the right, in the action color ---- */
 .kl-message--user {
   --msg-bg: var(--primary);
   --msg-ink: var(--on-primary);
@@ -164,7 +164,7 @@
   background: color-mix(in srgb, var(--on-primary) 14%, transparent);
 }
 
-/* ---- sistema: aviso centralizado e discreto ---- */
+/* ---- system: centered, discreet notice ---- */
 .kl-message--system {
   justify-content: center;
   text-align: center;
@@ -220,7 +220,7 @@
   gap: 0.125rem;
 }
 
-/* ---- gerando: três pontos (sem conteúdo) ou cursor no fim do texto ---- */
+/* ---- generating: three dots (no content) or a cursor at the end of the text ---- */
 .kl-message-typing {
   display: inline-flex;
   align-items: center;
@@ -278,7 +278,7 @@
   }
 }
 
-/* conversa estreita (celular, painel lateral): a bolha usa quase toda a largura */
+/* narrow conversation (mobile, side panel): the bubble uses almost the full width */
 @container kl-chat (max-width: 36rem) {
   .kl-message-column {
     max-width: 92%;

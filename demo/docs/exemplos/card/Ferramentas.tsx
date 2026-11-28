@@ -6,7 +6,7 @@ export default function Exemplo() {
 
   return (
     <div className="demo-grade-2">
-      {/* recolhivel e telaCheia: botões no cabeçalho */}
+      {/* collapsible and fullScreen: buttons in the header */}
       <Card title="Vendas por vendedor" collapsible fullScreen>
         Ana: R$ 12,4 mil · Carlos: R$ 9,8 mil · Beatriz: R$ 7,1 mil
       </Card>

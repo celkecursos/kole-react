@@ -7,14 +7,14 @@ import { ROTAS } from './rotas';
 import { useT } from '../../../i18n/useT';
 import { rico } from '../../../i18n/rico';
 
-/** Próxima data com o dia `d` (hoje conta). */
+/** Next date with day `d` (today counts). */
 function proximoDia(d: number): string {
   const h = hoje();
   const neste = new Date(h.getFullYear(), h.getMonth(), d);
   return dia(Math.round(((neste >= h ? neste : new Date(h.getFullYear(), h.getMonth() + 1, d)).getTime() - h.getTime()) / 86_400_000));
 }
 
-/** O cartão desenhado: banco, final do número e titular. Decorativo (as informações estão ao lado, em texto). */
+/** The drawn card: bank, last digits and holder. Decorative (the information is next to it, as text). */
 function CartaoCredito({ conta, titular }: { conta: Conta; titular: string }) {
   const { tc } = useT();
   return (
@@ -76,7 +76,7 @@ export function Contas({ navegar }: { navegar: (r: string) => void }) {
       <h2 className="fin-titulo-secao">{t('paginas.finContas.textos.contas')}</h2>
       <div className="fin-grade fin-grade--contas">
         {bancarias.map((c) => {
-          // saldo de cada um dos últimos 30 dias: a forma da tendência
+          // balance of each of the last 30 days: the shape of the trend
           const serie = Array.from({ length: 30 }, (_, i) => saldoConta(c, todos, dia(i - 29)));
           const saldo = saldos.get(c.id)!;
           const mes = serie[0] ? ((saldo - serie[0]) / Math.abs(serie[0])) * 100 : 0;

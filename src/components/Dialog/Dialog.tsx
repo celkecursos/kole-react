@@ -7,7 +7,7 @@ import { useMessages } from '../../i18n/context';
 
 export type DialogSize = 'small' | 'medium' | 'large' | 'xlarge' | 'full';
 
-/** Efeito de entrada do diálogo central. */
+/** Entrance effect of the centered dialog. */
 export type DialogAnimation =
   | 'default'
   | 'scale'
@@ -29,26 +29,26 @@ export interface DialogProps {
   subtitle?: string;
   icon?: IconProp;
   size?: DialogSize;
-  /** Tela cheia só abaixo desta largura (`sm` 36rem · `md` 48rem · `lg` 64rem · `xl` 75rem · `xxl` 87.5rem). */
+  /** Full screen only below this width (`sm` 36rem · `md` 48rem · `lg` 64rem · `xl` 75rem · `xxl` 87.5rem). */
   fullScreenBelow?: 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
   /**
-   * `central` (padrão) · `aside` = painel encostado à direita, altura
-   * total (gaveta). No lateral, `full` cai para `large`.
+   * `central` (default) · `aside` = panel docked to the right, full height (drawer). In lateral, `full` falls
+   * back to `large`.
    */
   appearance?: 'central' | 'side';
-  /** Onde o diálogo central fica: `center` (padrão) ou `top`. */
+  /** Where the central dialog sits: `center` (default) or `top`. */
   position?: 'center' | 'top';
   /**
-   * Conteúdo longo: `body` (padrão) rola só o miolo, com cabeçalho e rodapé
-   * fixos · `page` deixa o diálogo crescer e rola a máscara inteira.
+   * Long content: `body` (default) scrolls only the middle, with fixed header and footer · `page` lets the
+   * dialog grow and scrolls the whole overlay.
    */
   scroll?: 'body' | 'page';
   animation?: DialogAnimation;
-  /** `dark` = cabeçalho na cor da marca. */
+  /** `dark` = header in the brand color. */
   tone?: 'light' | 'dark';
-  /** Esc / clique fora fecham (padrão: sim). */
+  /** Esc / outside click close it (default: yes). */
   dismissible?: boolean;
-  /** Botões do rodapé. */
+  /** Footer buttons. */
   footer?: ReactNode;
   children?: ReactNode;
   className?: string;

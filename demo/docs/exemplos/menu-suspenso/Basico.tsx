@@ -16,7 +16,7 @@ export default function Exemplo() {
     <div className="demo-linha">
       <DropdownMenu label="Ações" items={ITENS} onSelect={escolher} />
       <DropdownMenu label="Opções" appearance="outline" severity="secondary" items={ITENS} onSelect={escolher} />
-      {/* só ícone: dê nome com aria-label */}
+      {/* icon only: give it a name with aria-label */}
       <DropdownMenu icon="ellipsis-vertical" aria-label="Mais ações" appearance="text" noArrow items={ITENS} onSelect={escolher} />
     </div>
   );

@@ -1,4 +1,4 @@
-// Dados de exemplo das tabelas e listas da documentação.
+// Sample data for the documentation's tables and lists.
 export interface Pedido {
   id: number;
   numero: string;

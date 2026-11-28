@@ -20,15 +20,15 @@ export interface PicklistProps<T> extends Omit<FieldBaseProps, 'variant'> {
   onChange?: (valor: PicklistValue<T>) => void;
   sourceLabel?: string;
   targetLabel?: string;
-  /** Texto do item (linha, filtro e anúncios). Obrigatório para objetos. */
+  /** Item text (row, filter and announcements). Required for objects. */
   toLabel?: (item: T) => string;
-  /** Linha customizada; padrão = `toLabel(item)`. */
+  /** Custom row; default = `toLabel(item)`. */
   renderItem?: (item: T) => ReactNode;
-  /** Campo de busca no topo de cada lista. */
+  /** Search field at the top of each list. */
   filter?: boolean;
-  /** Arrastar e soltar como caminho ADICIONAL (o teclado sempre funciona). */
+  /** Drag and drop as an ADDITIONAL path (the keyboard always works). */
   dragdrop?: boolean;
-  /** Reordenar dentro da lista (Alt + setas, ou arrastando). */
+  /** Reorder within the list (Alt + arrows, or by dragging). */
   reorder?: boolean;
   listHeight?: string;
   disabled?: boolean;
@@ -38,9 +38,9 @@ export interface PicklistProps<T> extends Omit<FieldBaseProps, 'variant'> {
 type Lado = 'source' | 'target';
 
 /**
- * Transferência entre duas listas (disponíveis × selecionados). Teclado:
- * setas movem o foco, Espaço marca, Enter transfere, Alt+setas reordena;
- * duplo clique também transfere.
+ * Transfer between two lists (available × selected). Keyboard:
+ * arrows move focus, Space marks, Enter transfers, Alt+arrows reorder;
+ * double click also transfers.
  */
 export function Picklist<T>({
   label: rotulo,
@@ -118,7 +118,7 @@ export function Picklist<T>({
     const focar = (n: number) => setFoco((f) => ({ ...f, [lado]: Math.max(0, Math.min(lista.length - 1, n)) }));
     if (e.altKey && reordenar && item && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
       e.preventDefault();
-      if (termo[lado]) return; // reordenar com filtro ativo embaralharia a posição real
+      if (termo[lado]) return; // reordering with an active filter would scramble the real position
       const passo = e.key === 'ArrowUp' ? -1 : 1;
       reordenarItem(lado, item, passo);
       focar(i + passo);

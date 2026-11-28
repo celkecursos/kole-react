@@ -8,21 +8,21 @@ import { pluralize } from '../../i18n/languages';
 
 export interface SourceItem {
   id: string;
-  /** Nome da fonte (documento, página, artigo…). */
+  /** Name of the source (document, page, article…). */
   title: ReactNode;
-  /** Linha curta ao lado do título (ex.: "Página 3"). */
+  /** Short line next to the title (e.g. "Página 3"). */
   detail?: ReactNode;
-  /** Trecho citado; aparece truncado, com opção de expandir. */
+  /** Quoted excerpt; shows truncated, with an option to expand. */
   excerpt?: ReactNode;
-  /** Torna o título um link (abre em nova aba). */
+  /** Makes the title a link (opens in a new tab). */
   href?: string;
 }
 
 export interface SourcesProps {
   items: SourceItem[];
-  /** Começa aberta. */
+  /** Starts open. */
   defaultOpen?: boolean;
-  /** Texto do botão que abre a lista. Padrão: "3 fontes". */
+  /** Text of the button that opens the list. Default: "3 fontes". */
   label?: (quantidade: number) => ReactNode;
   showMoreLabel?: string;
   showLessLabel?: string;
@@ -34,7 +34,7 @@ function Trecho({ children, mais, menos }: { children: ReactNode; mais: string; 
   const [aberto, setAberto] = useState(false);
   const [cortado, setCortado] = useState(false);
 
-  // só oferece "mostrar mais" se o trecho passar das linhas visíveis
+  // only offers "show more" if the excerpt goes past the visible lines
   useLayoutEffect(() => {
     const t = el.current;
     if (!t) return;
@@ -59,7 +59,7 @@ function Trecho({ children, mais, menos }: { children: ReactNode; mais: string; 
   );
 }
 
-/** Lista recolhível de fontes/citações de uma mensagem (vai no `footer` da `Message`). */
+/** Collapsible list of a message's sources/citations (goes in `Message`'s `footer`). */
 export function Sources({
   items: itens,
   defaultOpen: abertoInicial = false,

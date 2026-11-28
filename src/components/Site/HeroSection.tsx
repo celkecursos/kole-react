@@ -3,26 +3,26 @@ import { cx } from '../../utils/cx';
 import './HeroSection.css';
 
 export interface HeroSectionProps {
-  /** Título principal (vira o `<h1>` da página). */
+  /** Main title (becomes the page's `<h1>`). */
   title: string;
-  /** Trecho do título pintado em laranja (ex.: "melhor preço"). */
+  /** Part of the title painted orange (e.g. "melhor preço"). */
   highlight?: string;
-  /** Acima de tudo (ex.: uma `Breadcrumb` nas páginas internas). */
+  /** Above everything (e.g. a `Breadcrumb` on inner pages). */
   top?: ReactNode;
-  /** Selo acima do título (ex.: "Atualizado hoje"). */
+  /** Badge above the title (e.g. "Atualizado hoje"). */
   eyebrowBadge?: ReactNode;
-  /** Texto curto acima do título, em maiúsculas (alternativa ao selo). */
+  /** Short uppercase text above the title (an alternative to the badge). */
   eyebrow?: string;
   description?: ReactNode;
-  /** Abaixo do texto: normalmente um `SearchInput appearance="accent"` ou botões. */
+  /** Below the text: usually a `SearchInput appearance="accent"` or buttons. */
   children?: ReactNode;
-  /** `dark` (padrão) = faixa marinha com coluna à direita · `light` = fundo claro, texto centralizado e `media` embaixo. */
+  /** `dark` (default) = navy strip with a column on the right · `light` = light background, centered text and `media` below. */
   appearance?: 'dark' | 'light';
-  /** Coluna da direita, no `dark` (ex.: imagem do produto). */
+  /** Right column, in `dark` (e.g. product image). */
   aside?: ReactNode;
-  /** Imagem larga abaixo do texto, no `light` (cantos de cima arredondados, encostada na borda de baixo). */
+  /** Wide image below the text, in `light` (top corners rounded, touching the bottom edge). */
   media?: ReactNode;
-  /** Nível do título. Padrão: `1`. */
+  /** Heading level. Default: `1`. */
   level?: 1 | 2;
   className?: string;
 }
@@ -39,7 +39,7 @@ function comRealce(titulo: string, realce?: string): ReactNode {
   );
 }
 
-/** Faixa marinha de abertura (hero): selo, título com realce, texto, busca e uma coluna livre. */
+/** Navy opening strip (hero): badge, title with highlight, text, search and a free column. */
 export function HeroSection({ top: topo, title: titulo, highlight: realce, eyebrowBadge: selo, eyebrow: sobretitulo, description: descricao, children, appearance: aparencia = 'dark', aside: lateral, media: midia, level: nivel = 1, className }: HeroSectionProps) {
   const Titulo = nivel === 1 ? 'h1' : 'h2';
   const claro = aparencia === 'light';

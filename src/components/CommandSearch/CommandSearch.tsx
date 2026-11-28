@@ -11,32 +11,32 @@ export interface SearchItem {
   label: string;
   route: string;
   icon?: IconProp;
-  /** Caminho no menu (ex.: "Cadastros › Pessoas"). */
+  /** Path in the menu (e.g. "Cadastros › Pessoas"). */
   breadcrumb?: string;
-  /** Página fora da navegação SPA (ex.: tela Blade num app Inertia): abre com recarga completa, sem `onNavigate`. */
+  /** Page outside SPA navigation (e.g. a Blade screen in an Inertia app): opens with a full reload, without `onNavigate`. */
   reload?: boolean;
 }
 
 export interface CommandSearchProps {
   placeholder?: string;
-  /** Mostra spinner no lugar da lupa. */
+  /** Shows a spinner in place of the magnifier. */
   busy?: boolean;
-  /** Itens de menu filtrados pelo termo (seção "Menu" do painel). */
+  /** Menu items filtered by the term (the panel's "Menu" section). */
   menuItems?: SearchItem[];
   onNavigate?: (rota: string) => void;
-  /** Enter sem item de menu ativo. */
+  /** Enter with no active menu item. */
   onSearch?: (termo: string) => void;
   onTermChange?: (termo: string) => void;
-  /** Ctrl+K / ⌘K foca a busca (padrão: sim). */
+  /** Ctrl+K / ⌘K focuses the search (default: yes). */
   shortcut?: boolean;
-  /** Resultados do app no painel; marque opções navegáveis com `date-busca-opcao`. */
+  /** App results in the panel; mark navigable options with `date-busca-opcao`. */
   children?: ReactNode;
   className?: string;
 }
 
 const MAX_MENU = 8;
 
-/** Busca global da topbar: filtra o menu e hospeda resultados do app. */
+/** Global topbar search: filters the menu and hosts the app's results. */
 export function CommandSearch({
   placeholder: placeholderProp,
   busy: ocupado,
@@ -76,7 +76,7 @@ export function CommandSearch({
   const menu = casam.slice(0, MAX_MENU);
   const excedente = casam.length - menu.length;
 
-  // opções navegáveis: itens de menu + opções do app (data-busca-opcao)
+  // navigable options: menu items + app options (data-busca-opcao)
   const opcoes = (): HTMLElement[] =>
     raiz.current ? [...raiz.current.querySelectorAll<HTMLElement>('.kl-cmd-palette-item, [data-search-option]')] : [];
 

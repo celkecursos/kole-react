@@ -5,26 +5,26 @@ const FOCAVEIS =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 let abertos = 0;
-// pilha das sobreposições abertas: o Esc é da que está no topo
+// stack of open overlays: Esc belongs to the topmost
 const pilha: symbol[] = [];
 
 export interface SobreposicaoProps {
   aoDispensar?: () => void;
-  /** Esc e clique na máscara fecham. */
+  /** Esc and a click on the backdrop close it. */
   dismissible?: boolean;
   rotuloId?: string;
   descricaoId?: string;
-  /** Elemento que recebe o foco ao abrir (seletor CSS dentro do painel). */
+  /** Element that gets focus on open (CSS selector inside the panel). */
   focoInicial?: string;
   className?: string;
-  /** Classe extra na máscara (ex.: alinhamento do painel lateral). */
+  /** Extra class on the backdrop (e.g. side panel alignment). */
   classeMascara?: string;
   children: ReactNode;
 }
 
 /**
- * Máscara + painel modal: portal no <body>, trava o scroll, prende o foco
- * (Tab circula dentro) e devolve o foco a quem abriu ao fechar.
+ * Backdrop + modal panel: portal into <body>, locks scrolling, traps focus
+ * (Tab cycles inside) and returns focus to the opener on close.
  */
 export function Sobreposicao({
   aoDispensar,
@@ -37,20 +37,20 @@ export function Sobreposicao({
   children,
 }: SobreposicaoProps) {
   const painel = useRef<HTMLDivElement>(null);
-  // quem tinha o foco ao abrir: lido na primeira renderização, antes que o `autoFocus`
-  // de um campo do diálogo leve o foco para dentro dele
+  // who had focus on open: read on the first render, before the `autoFocus`
+  // of a dialog field moves focus into it
   const [anterior] = useState(() => (typeof document === 'undefined' ? null : (document.activeElement as HTMLElement | null)));
   const dispensar = useRef({ aoDispensar, dispensavel });
   dispensar.current = { aoDispensar, dispensavel };
 
-  // Esc no documento: vale mesmo quando o foco caiu no <body> (ex.: o
-  // elemento focado saiu da tela ao trocar o conteúdo do diálogo)
+  // Esc on the document: works even when focus fell to <body> (e.g. the
+  // focused element left the screen when the dialog content changed)
   useEffect(() => {
     const eu = Symbol('sobreposicao');
     pilha.push(eu);
     const h = (e: globalThis.KeyboardEvent) => {
       if (e.key !== 'Escape' || pilha[pilha.length - 1] !== eu || e.defaultPrevented) return;
-      if (painel.current?.contains(document.activeElement)) return; // o onKeyDown do painel cuida
+      if (painel.current?.contains(document.activeElement)) return; // the panel's onKeyDown handles it
       if (dispensar.current.dispensavel) dispensar.current.aoDispensar?.();
     };
     document.addEventListener('keydown', h);
@@ -109,7 +109,7 @@ export function Sobreposicao({
         if (e.target !== e.currentTarget) return;
         if (dispensavel) aoDispensar?.();
         else {
-          // não fecha por fora: um tremidinho avisa que é preciso usar os botões
+          // doesn't close from outside: a little shake signals the buttons must be used
           const el = painel.current;
           el?.classList.remove('kl-overlay-reject');
           void el?.offsetWidth;

@@ -112,7 +112,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---- diálogo de arquivo ---- */
+/* ---- file dialog ---- */
 .kl-dialog-file .kl-dialog-body {
   background: var(--surf-3);
 }

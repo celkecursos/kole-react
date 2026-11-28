@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { splitInstallments, formatCurrency, formatPercent, sumCurrency, percentChange } from '../../../../src';
 
-// dentro do componente: os utilitários usam o idioma do provedor, que só existe ao desenhar
+// inside the component: the utilities use the provider's language, which only exists while rendering
 const linhas = (): [string, string][] => [
   ["formatarMoeda(1234.5)", formatCurrency(1234.5)],
   ["formatarMoeda(-80)", formatCurrency(-80)],

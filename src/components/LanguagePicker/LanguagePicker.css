@@ -3,7 +3,7 @@
   display: inline-block;
   vertical-align: middle;
   border-radius: 0.15em;
-  /* contorno fino: a bandeira não some no fundo branco nem no escuro */
+  /* thin outline: the flag doesn't vanish on a white or dark background */
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent);
 }
 .kl-language-trigger:not(.kl-tb-icon) {

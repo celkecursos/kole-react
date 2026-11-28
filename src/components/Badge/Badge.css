@@ -1,4 +1,4 @@
-/* cores: [data-color] em base.css (--tone-fg/-bg/-bd/-solid/-ink) */
+/* colors: [data-color] in base.css (--tone-fg/-bg/-bd/-solid/-ink) */
 .kl-badge {
   display: inline-flex;
   align-items: center;
@@ -23,7 +23,7 @@
   padding: 0.25rem 0.625rem;
   font-size: var(--fs-caption);
 }
-/* acompanha o texto em volta (ex.: dentro de um h1) */
+/* follows the surrounding text (e.g. inside an h1) */
 .kl-badge--inherit {
   padding: 0.12em 0.4em;
   font-size: 0.75em;
@@ -62,7 +62,7 @@
   color: var(--tone-fg);
 }
 
-/* ---- ComBadge: marca no canto de outro elemento ---- */
+/* ---- WithBadge: mark in the corner of another element ---- */
 .kl-with-badge {
   position: relative;
   display: inline-flex;

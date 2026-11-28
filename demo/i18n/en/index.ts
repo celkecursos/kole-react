@@ -1,4 +1,4 @@
-/** Textos da demo em inglês. Parcial: o que faltar sai em pt-BR. */
+/** Demo texts in English. Partial: whatever's missing comes out in pt-BR. */
 import type { TextosDemoParciais } from '../tipos';
 import { menu } from './menu';
 import { paginasGeral } from './paginas/geral';

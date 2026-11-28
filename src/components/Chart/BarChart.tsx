@@ -5,18 +5,18 @@ export interface BarChartProps extends ChartBaseProps {
   data: ChartDatum[];
   xAxis: ChartXAxis;
   yAxis?: ChartAxis;
-  /** Mais de uma série = barras agrupadas lado a lado. */
+  /** More than one series = grouped bars side by side. */
   series: ChartSeries[];
-  /** `horizontal` serve para rankings: os rótulos longos ficam inteiros, sem girar. */
+  /** `horizontal` works for rankings: long labels stay whole, without rotating. */
   orientation?: 'vertical' | 'horizontal';
-  /** `--chart-pos` acima de zero e `--chart-neg` abaixo, com a linha do zero destacada. */
+  /** `--chart-pos` above zero and `--chart-neg` below, with the zero line highlighted. */
   diverging?: boolean;
-  /** Valor escrito na ponta de cada barra (some se não couber). */
+  /** Value written at the tip of each bar (disappears if it doesn't fit). */
   labelsOnBars?: boolean;
   references?: ChartReference[];
 }
 
-/** Barras verticais ou horizontais, agrupadas ou divergentes. */
+/** Vertical or horizontal bars, grouped or diverging. */
 export function BarChart({ series, ...props }: BarChartProps) {
   return <Cartesiano {...props} series={series.map((s) => ({ ...s, type: 'bar' as const, axis: undefined }))} />;
 }

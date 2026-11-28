@@ -6,32 +6,32 @@ import { useMessages } from '../../i18n/context';
 
 export interface ChatSuggestion {
   id?: string;
-  /** Texto do cartão (e, sem `text`, o que vai para o campo). */
+  /** Card text (and, without `text`, what goes into the field). */
   title: string;
-  /** Linha miúda abaixo do título. */
+  /** Small line below the title. */
   description?: string;
   icon?: IconProp;
-  /** O que mandar ao escolher, se for diferente do título. */
+  /** What to send on pick, if different from the title. */
   text?: string;
 }
 
 export interface ChatWelcomeProps {
-  /** Saudação (ex.: "Boa tarde, Ana. Como posso ajudar?"). */
+  /** Greeting (e.g. "Boa tarde, Ana. Como posso ajudar?"). */
   title: ReactNode;
   description?: ReactNode;
-  /** Ícone ou imagem acima da saudação. */
+  /** Icon or image above the greeting. */
   icon?: IconProp;
   suggestions?: ChatSuggestion[];
-  /** A pessoa escolheu uma sugestão: o app envia ou coloca o texto no campo. */
+  /** The person picked a suggestion: the app sends it or puts the text in the field. */
   onSelect?: (sugestao: ChatSuggestion) => void;
-  /** `cards` (padrão): grade de cartões · `pills`: botões em linha, para painéis estreitos (ex.: `ChatWidget`). */
+  /** `cards` (default): card grid · `pills`: buttons in a row, for narrow panels (e.g. `ChatWidget`). */
   appearance?: 'cards' | 'pills';
-  /** Abaixo das sugestões (ex.: um aviso sobre o uso dos dados). */
+  /** Below the suggestions (e.g. a notice about data use). */
   children?: ReactNode;
   className?: string;
 }
 
-/** Tela inicial de uma conversa: saudação e sugestões clicáveis. Vai no `empty` da `Chat`. */
+/** Start screen of a conversation: greeting and clickable suggestions. Goes in `Chat`'s `empty`. */
 export function ChatWelcome({ title: titulo, description: descricao, icon: icone, suggestions: sugestoes = [], onSelect: aoEscolher, appearance: aparencia = 'cards', children, className }: ChatWelcomeProps) {
   const t = useMessages();
   return (

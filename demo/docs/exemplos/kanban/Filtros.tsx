@@ -22,7 +22,7 @@ const INICIAL: KanbanColumn<Chamado>[] = [
     ],
   },
   { id: 'atendimento', title: 'Em atendimento', items: [{ id: '5', titulo: 'Importar planilha de clientes', etiqueta: DUVIDA }] },
-  // só aceita bugs (regra de podeSoltar)
+  // only accepts bugs (canDrop rule)
   { id: 'dev', title: 'Com o desenvolvimento', color: 'danger', items: [] },
   { id: 'resolvidos', title: 'Resolvidos', color: 'success', items: [] },
 ];
@@ -53,11 +53,11 @@ export default function Exemplo() {
         columns={colunas}
         onChange={setColunas}
         itemName={(c) => c.titulo}
-        // os escondidos continuam no lugar: arrastar os visíveis não bagunça a ordem deles
+        // hidden ones stay in place: dragging the visible ones doesn't mess up their order
         filter={filtrando ? (c) => (!termo || normalize(c.titulo).includes(termo)) && (tipo === 'todos' || c.etiqueta.label === tipo) : undefined}
         canDrop={(c, para) => para.column !== 'dev' || c.etiqueta === BUG}
         columnWidth="15rem"
-        // altura fixa: cada coluna rola por dentro e a tela rola sozinha ao arrastar perto da borda
+        // fixed height: each column scrolls inside and the screen scrolls on its own when dragging near the edge
         height="20rem"
         renderCard={(c, alca) => <KanbanCard title={c.titulo} tags={[c.etiqueta]} handle={alca} />}
       />

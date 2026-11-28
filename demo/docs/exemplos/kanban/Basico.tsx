@@ -33,9 +33,9 @@ export default function Exemplo() {
   return (
     <Kanban
       columns={colunas}
-      // durante o arraste o quadro mostra a prévia; aoMudar chega uma vez, ao soltar
+      // while dragging, the board shows the preview; onChange arrives once, on drop
       onChange={setColunas}
-      // grave no servidor aqui: o cartão, de onde saiu e para onde foi
+      // save to the server here: the card, where it came from and where it went
       onDrop={({ item, to: para }) => toast.info(`${item.titulo} → ${para.column}, posição ${para.index + 1}`)}
       onColumnDrop={({ column: coluna, to: para }) => toast.info(`Coluna ${coluna.title} na posição ${para + 1}`)}
       itemName={(c) => c.titulo}

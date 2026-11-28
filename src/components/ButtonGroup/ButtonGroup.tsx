@@ -7,14 +7,14 @@ import './ButtonGroup.css';
 export interface ButtonGroupProps extends ButtonDefaults {
   children: ReactNode;
   orientation?: 'horizontal' | 'vertical';
-  /** Nome do grupo para leitor de tela (ex.: "Controles do player"). */
+  /** Group name for screen readers (e.g. "Controles do player"). */
   label?: string;
   className?: string;
 }
 
 /**
- * Botões colados num bloco só. `severity`, `appearance`, `format` e
- * `size` viram o padrão dos botões de dentro (cada um pode sobrescrever).
+ * Buttons joined in a single block. `severity`, `appearance`, `format` and
+ * `size` become the default of the buttons inside (each one can override).
  */
 export function ButtonGroup({ children, orientation: orientacao = 'horizontal', label: rotulo, className, ...padroes }: ButtonGroupProps) {
   return (
@@ -30,14 +30,14 @@ export interface ToggleOption<V> {
   value: V;
   label?: string;
   icon?: IconProp;
-  /** Obrigatória quando a opção é só ícone. */
+  /** Required when the option is icon-only. */
   tooltip?: string;
   disabled?: boolean;
 }
 
 interface BaseAlternancia<V> extends Omit<ButtonGroupProps, 'children'> {
   options: ToggleOption<V>[];
-  /** Aparência das opções desmarcadas (as marcadas ficam sólidas). Padrão: `outline`. */
+  /** Appearance of unselected options (selected ones are solid). Default: `outline`. */
   appearance?: ButtonProps['appearance'];
 }
 
@@ -56,8 +56,8 @@ export interface GrupoAlternanciaMultiploProps<V> extends BaseAlternancia<V> {
 export type ToggleGroupProps<V> = GrupoAlternanciaUnicoProps<V> | GrupoAlternanciaMultiploProps<V>;
 
 /**
- * Grupo de botões de seleção: única (como rádio) ou múltipla (como caixas de
- * marcação). Cada opção é um botão de alternância (`aria-pressed`).
+ * Group of selection buttons: single (like radio) or multiple (like
+ * checkboxes). Each option is a toggle button (`aria-pressed`).
  */
 export function ToggleGroup<V = string>(props: GrupoAlternanciaMultiploProps<V>): JSX.Element;
 export function ToggleGroup<V = string>(props: GrupoAlternanciaUnicoProps<V>): JSX.Element;
@@ -93,14 +93,14 @@ export function ToggleGroup<V = string>(props: ToggleGroupProps<V>): JSX.Element
 
 export interface ButtonToolbarProps {
   children: ReactNode;
-  /** Nome da barra para leitor de tela. */
+  /** Name of the bar for screen readers. */
   label?: string;
-  /** `start` (padrão) · `between` = espalha os grupos de ponta a ponta. */
+  /** `start` (default) · `between` = spreads the groups from end to end. */
   distribution?: 'start' | 'between';
   className?: string;
 }
 
-/** Barra de ferramentas: vários grupos (e campos) lado a lado. */
+/** Toolbar: several groups (and fields) side by side. */
 export function ButtonToolbar({ children, label: rotulo, distribution: distribuicao = 'start', className }: ButtonToolbarProps) {
   return (
     <div role="toolbar" aria-label={rotulo} className={cx('kl-toolbar-btn', distribuicao === 'between' && 'kl-toolbar-btn--between', className)}>

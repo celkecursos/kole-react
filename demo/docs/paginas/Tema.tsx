@@ -107,7 +107,7 @@ export function DocTema() {
       <Secao id="experimente" titulo={t('docs.tema.secoes.experimente')}>
         <p className="doc-p">{t('docs.tema.textos.asAmostrasAbaixoLeem')}</p>
         <div className="demo-linha">
-          {/* o teste visual compara o tema "sistema" com a referência do escuro: o botão marcado é a única diferença */}
+          {/* the visual test compares the "system" theme with the dark reference: the checked button is the only difference */}
           <span data-visual-ignorar>
             <ButtonGroup label={t('docs.tema.textos.tema')} appearance="outline" size="small">
               {TEMAS(t).map((t) => (

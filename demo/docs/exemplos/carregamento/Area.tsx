@@ -11,12 +11,12 @@ export default function Exemplo() {
 
   return (
     <div className="demo-pilha-p">
-      {/* numa área: quando o conteúdo não tem um formato conhecido */}
+      {/* in an area: when the content doesn't have a known shape */}
       <Loading message="Carregando o painel" />
       <div className="demo-linha">
         <Button label="Gerar relatório (2 s)" icon="file-text" onClick={gerar} />
       </div>
-      {/* bloqueante: cobre a tela e segura o foco; só quando nada pode ser usado */}
+      {/* blocking: covers the screen and holds focus; only when nothing can be used */}
       {gerando && <Loading message="Gerando relatório" blocking />}
     </div>
   );

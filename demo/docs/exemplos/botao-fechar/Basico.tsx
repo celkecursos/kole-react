@@ -6,7 +6,7 @@ export default function Exemplo() {
       <CloseButton onClick={() => undefined} />
       <CloseButton size="small" label="Fechar aviso" />
       <CloseButton disabled />
-      {/* claro: sobre fundo escuro (cabeçalho na cor da marca, imagem) */}
+      {/* light: on a dark background (header in the brand color, image) */}
       <span style={{ background: 'var(--navy)', padding: 8, borderRadius: 8, display: 'inline-flex' }}>
         <CloseButton variant="light" />
       </span>

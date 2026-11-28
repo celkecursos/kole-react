@@ -3,9 +3,9 @@ import type { SecaoNavDemo } from './i18n/menu';
 import { ROTAS as FIN } from './paginas/solucoes/financas/rotas';
 
 /**
- * Menu da demo. Também é a lista de páginas do teste visual (tests/visual/demo.spec.ts).
- * `rotulo` é o texto em pt-BR; `chave` aponta para o dicionário (demo/i18n), e a
- * `Estrutura` recebe o menu já traduzido (`traduzirNav`, em demo/main.tsx).
+ * Demo menu. It's also the list of pages for the visual test (tests/visual/demo.spec.ts).
+ * `label` is the pt-BR text; `chave` points to the dictionary (demo/i18n), and
+ * `AppShell` gets the already translated menu (`traduzirNav`, in demo/main.tsx).
  */
 export const NAV: SecaoNavDemo[] = [
   {

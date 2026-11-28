@@ -6,30 +6,30 @@ import './ContentCard.css';
 export interface ContentCardProps {
   title: string;
   /**
-   * `vertical` = mídia 16:9 no topo (grade de posts) · `featured` = mídia no topo e título grande ·
-   * `horizontal` = mídia à esquerda (post em destaque) · `compact` = miniatura quadrada à esquerda ·
-   * `row` = item de listagem, com um quadro à direita (`aside`).
+   * `vertical` = 16:9 media on top (post grid) · `featured` = media on top and a large title · `horizontal` =
+   * media on the left (featured post) · `compact` = square thumbnail on the left · `row` = listing item, with
+   * a box on the right (`aside`).
    */
   format?: 'vertical' | 'accent' | 'horizontal' | 'compact' | 'row';
   summary?: ReactNode;
-  /** Linha acima do título: `Badge`s, categoria, data. */
+  /** Line above the title: `Badge`s, category, date. */
   tags?: ReactNode;
-  /** Imagem (ou qualquer nó) do cartão. */
+  /** The card's image (or any node). */
   media?: ReactNode;
-  /** Linha miúda no fim (ex.: "Autor · 05/11/2026 · 6 min de leitura"). */
+  /** Small line at the end (e.g. "Autor · 05/11/2026 · 6 min de leitura"). */
   footer?: ReactNode;
-  /** `row`: quadro à direita (ex.: preço, quantidade). */
+  /** `row`: box on the right (e.g. price, quantity). */
   aside?: ReactNode;
-  /** O cartão inteiro vira um link (o do título, esticado: o leitor de tela lê só o título). */
+  /** The whole card becomes a link (the title's, stretched: the screen reader reads only the title). */
   href?: string;
-  /** Sem `href`: o cartão inteiro vira um botão. */
+  /** Without `href`: the whole card becomes a button. */
   onClick?: () => void;
-  /** Nível do título. Padrão: `3`. */
+  /** Heading level. Default: `3`. */
   level?: 2 | 3 | 4;
   className?: string;
 }
 
-/** Cartão de post, notícia, produto ou pessoa do site, em cinco formatos. */
+/** Site card for a post, news item, product or person, in five formats. */
 export function ContentCard({ title: titulo, format: formato = 'vertical', summary: resumo, tags: etiquetas, media: midia, footer: rodape, aside: lateral, href, onClick: aoClicar, level: nivel = 3, className }: ContentCardProps) {
   const link = useLinkSite();
   const Titulo = `h${nivel}` as 'h2' | 'h3' | 'h4';

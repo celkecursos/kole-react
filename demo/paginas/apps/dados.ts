@@ -3,16 +3,16 @@ import { cena, retrato } from '../Bloco';
 import { localeAtivo } from '../../i18n/formatos';
 
 /*
- * Dados fictícios das telas de Kanban e Tarefas. As datas saem de "hoje" (o
- * teste visual fixa o relógio, então as telas saem sempre iguais).
+ * Fictitious data for the Kanban and Tasks screens. Dates come from "today" (the
+ * visual test freezes the clock, so the screens always come out the same).
  */
 
-/** `AAAA-MM-DD` daqui a `dias` dias (negativo = no passado). */
+/** `YYYY-MM-DD` `dias` days from now (negative = in the past). */
 export function dia(dias: number, base = new Date()) {
   const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + dias);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
-/** Instante de `horas` horas atrás. */
+/** The instant `horas` hours ago. */
 export const haHoras = (horas: number) => new Date(Date.now() - horas * 3_600_000);
 
 export interface Pessoa extends AvatarPerson {
@@ -70,7 +70,7 @@ export interface CartaoDemo {
   subtarefas: Subtarefa[];
   anexos?: number;
   comentarios: Comentario[];
-  /** Negócio do funil de vendas (CRM): aparece no espaço `extra` do cartão. */
+  /** Sales pipeline deal (CRM): shows in the card's `extra` slot. */
   negocio?: { empresa: string; valor: number; chance: number };
 }
 
@@ -84,7 +84,7 @@ export interface QuadroDemo {
   favorito: boolean;
   atualizado: Date;
   membros: string[];
-  /** Coluna em que o cartão conta como concluído (prazo verde, progresso do quadro). */
+  /** Column where the card counts as done (green due date, board progress). */
   colunaConcluida?: string;
   colunas: ColunaDemo[];
 }
@@ -324,11 +324,11 @@ export const formatarMoeda = (v: number) => v.toLocaleString(localeAtivo(), { st
 export interface TarefaDemo extends TaskItem {
   status: TaskStatus;
   descricao?: string;
-  /** Id da lista (ou nenhuma). */
+  /** List id (or none). */
   lista?: string;
-  /** Está no "Meu dia". */
+  /** It's in "My day". */
   meuDia?: boolean;
-  /** Ids das etiquetas (as `etiquetas` da linha saem delas). */
+  /** Tag ids (the row's `etiquetas` come from them). */
   idsEtiquetas: string[];
   idResponsavel?: string;
   criadaEm: Date;

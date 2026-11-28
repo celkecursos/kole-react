@@ -1,4 +1,4 @@
-/* ocupa a altura do pai: o topo fica parado e só a lista rola */
+/* takes the parent's height: the top stays put and only the list scrolls */
 .kl-chat-list {
   display: flex;
   flex-direction: column;
@@ -104,7 +104,7 @@
   font-size: 0.8125rem;
   color: var(--t4);
 }
-/* o "…" aparece ao passar o mouse, no item aberto e ao focar; no toque, sempre */
+/* the "…" shows on hover, on the open item and on focus; on touch, always */
 .kl-chat-list-menu {
   flex: none;
   margin-inline-end: 0.125rem;

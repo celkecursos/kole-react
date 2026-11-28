@@ -72,7 +72,7 @@
   }
 }
 
-/* painel de detalhes: cobre a face do card no hover/foco */
+/* details panel: covers the card's face on hover/focus */
 .kl-card-details {
   position: absolute;
   inset: 0;
@@ -96,7 +96,7 @@
 .kl-card-details:focus-visible {
   box-shadow: inset 0 0 0 0.125rem var(--primary);
 }
-/* as ações continuam acima do painel */
+/* the actions stay above the panel */
 .kl-card-actions {
   z-index: 2;
 }
@@ -107,7 +107,7 @@
   }
 }
 
-/* ---- cabeçalho ---- */
+/* ---- header ---- */
 .kl-card-head {
   display: flex;
   align-items: center;
@@ -173,7 +173,7 @@
   text-align: right;
 }
 
-/* ---- mídia: base, horizontal, fundo ---- */
+/* ---- media: bottom, horizontal, background ---- */
 .kl-card-media > img,
 .kl-card-media > svg {
   display: block;
@@ -233,7 +233,7 @@
   border-color: rgb(255 255 255 / 0.2);
 }
 
-/* ---- cor de fundo e borda (variáveis --cor-* em base.css) ---- */
+/* ---- background and border color (--cor-* variables in base.css) ---- */
 .kl-card--color {
   background: var(--tone-solid);
   border-color: var(--tone-solid);
@@ -261,7 +261,7 @@
   box-shadow: 0 0 0 100vmax var(--backdrop);
 }
 
-/* ---- grupo de cards ---- */
+/* ---- card group ---- */
 .kl-group-cards {
   display: flex;
   border: var(--hairline) solid var(--border);
