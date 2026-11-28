@@ -2,12 +2,23 @@
 // kole-migrate: moves an app from @celke/kole-react 0.x (Portuguese API) to
 // 1.0 (English API), using the name table (migracao-1.0.json).
 //
-//   npx kole-migrate [paths…] [--write] [--report report.json] [--table file.json]
-//
-// Without --write it only lists what would change. Run it BEFORE upgrading the
-// package: it reads the 0.x types to know what really comes from kole (a prop
+// Run it in the app's root folder (where its package.json is), with 0.7 still
+// installed: it reads the 0.x types to know what really comes from kole (a prop
 // `rotulo` on a kole component becomes `label`; a `rotulo` field in the app's
-// own data stays as it is).
+// own data stays as it is). `-p` fetches 1.0 only to run the script, without
+// installing it in the app:
+//
+//   npx -p @celke/kole-react@1 kole-migrate                          # dry run: lists what would change
+//   npx -p @celke/kole-react@1 kole-migrate --write                  # applies the changes
+//   npx -p @celke/kole-react@1 kole-migrate --report report.json     # also saves a JSON report
+//
+// Options: [paths…] (default: the current folder), --write, --report <file>,
+// --table <migracao-1.0.json>, --quiet.
+//
+// Order: 1) a clean branch with the app working on 0.7; 2) dry run, then
+// --write; 3) fix what is listed under "To check by hand"; 4) only then
+// `npm install @celke/kole-react@1`; 5) typecheck and build (TypeScript points
+// out what the script can't see, like a value kept in a loose variable).
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';

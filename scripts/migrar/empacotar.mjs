@@ -1,5 +1,5 @@
 // Leva o kole-migrate e a tabela de nomes para dist/migrate (roda no fim do `npm run build`).
-// No pacote publicado: `npx kole-migrate` (bin do package.json).
+// No pacote publicado (bin do package.json), no app ainda na 0.7: `npx -p @celke/kole-react@1 kole-migrate`.
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
