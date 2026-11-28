@@ -3,7 +3,7 @@ import CHANGELOG from '../../../CHANGELOG.md?raw';
 import CHANGELOG_EN from '../../../CHANGELOG.en.md?raw';
 import CHANGELOG_ES from '../../../CHANGELOG.es.md?raw';
 import { useT } from '../../i18n/useT';
-import { C } from '../Codigo';
+import { C, Codigo } from '../Codigo';
 import { PaginaGuia } from '../PaginaDoc';
 
 /** Text with `code` and **bold**. */
@@ -19,7 +19,7 @@ function Inline({ texto }: { texto: string }) {
   );
 }
 
-/** CHANGELOG.md Markdown: headings, paragraphs and lists (what the file uses). */
+/** CHANGELOG.md Markdown: headings, paragraphs, lists and fenced code blocks (what the file uses). */
 function renderizar(md: string): ReactNode[] {
   const blocos: ReactNode[] = [];
   let lista: string[] = [];
@@ -32,7 +32,23 @@ function renderizar(md: string): ReactNode[] {
     if (paragrafo.length) blocos.push(<p key={blocos.length}><Inline texto={paragrafo.join(' ')} /></p>);
     paragrafo = [];
   };
+  // fenced code block in progress: its language and lines
+  let codigo: { linguagem: string; linhas: string[] } | null = null;
   for (const linha of md.split('\n')) {
+    const cerca = /^```(\w*)\s*$/.exec(linha);
+    if (codigo) {
+      if (cerca) {
+        blocos.push(<Codigo key={blocos.length} codigo={codigo.linhas.join('\n')} linguagem={codigo.linguagem || 'text'} />);
+        codigo = null;
+      } else codigo.linhas.push(linha.replace(/\r$/, ''));
+      continue;
+    }
+    if (cerca) {
+      fecharLista();
+      fecharParagrafo();
+      codigo = { linguagem: cerca[1], linhas: [] };
+      continue;
+    }
     if (/^#\s/.test(linha)) continue; // "# Changelog" is already the page title
     const titulo = /^(#{2,3})\s+(.*)/.exec(linha);
     const item = /^[-*]\s+(.*)/.exec(linha);

@@ -1,5 +1,90 @@
 # Changelog
 
+## 1.0.0
+
+The API moves to English: components, props, prop values, CSS classes,
+tokens, files and the key saved in the browser. Behavior and visuals don't
+change (the visual test compares the same screens as 0.7). The texts the
+library shows remain in three languages, and the default is still `en`.
+
+**How to migrate:** with the app working on 0.7, on a clean branch, run in the
+app's root (it reads the 0.7 types to know what belongs to kole):
+
+```sh
+npx -p @celke/kole-react@1 kole-migrate                 # dry run: lists what would change
+npx -p @celke/kole-react@1 kole-migrate --write         # applies it
+npm install @celke/kole-react@1                         # only afterwards
+```
+
+Then fix what the script lists under "To check by hand" and run the typecheck
+and the build: TypeScript points out what the script can't see. Options:
+`--report file.json` (report), `--table` (another table), `--quiet`.
+
+Changes that may affect those already using the library:
+
+- English names, from the `migracao/1.0/migracao-1.0.json` table (the same one
+  `kole-migrate` uses): 494 exports (`Botao` → `Button`, `Estrutura` →
+  `AppShell`, `CampoTexto` → `TextField`, `ProvedorUi` → `UiProvider`,
+  `useTextos` → `useMessages`, `formatarMoeda` → `formatCurrency`…), 511 props
+  and fields (`rotulo` → `label`, `aoMudar` → `onChange`, `idiomaInicial` →
+  `defaultLanguage`, `textos` → `messages`…) and 206 prop values
+  (`severity="secundario"` → `"secondary"`, `tamanho="pequeno"` →
+  `size="small"`…).
+- CSS: the class prefix changed from `lp-` to `kl-` (1,379 classes, with
+  English names: `lp-campo` → `kl-field`), tokens are now English
+  (`--pri` → `--primary`, `--graf-1` → `--chart-1`, `--site-escuro-ink` →
+  `--site-dark-ink`; 175 in total) and so are the `data-*` attributes
+  (`data-cor` → `data-color`, `data-estado` → `data-state`, with English
+  values). App CSS targeting kole classes or tokens needs the same change
+  (`kole-migrate` does it in `.css`, `className`, `style` and selectors).
+- The package CSS is `@celke/kole-react/styles.css`. `estilos.css` remains
+  as an alias in 1.x.
+- Theme, density and language are stored in `kl-preferences` (it was
+  `lp-preferencias`), with English values (`{ theme: 'dark', density:
+  'compact', language }`); the collapsed sidebar, in `kl-sidebar-expanded`.
+  Nobody loses their choice: 1.0 converts `lp-preferencias` (and deletes the
+  old key) and reads `lp-sidebar-expandida` while the new one doesn't exist.
+  The `<head>` script must be generated again with `initialThemeScript()`.
+- `TextField`, `TextareaField` and `CheckboxField`: `onChange` receives the
+  value (it was `aoMudar`) and the element's native `onChange` is no longer
+  accepted. With react-hook-form, use `Controller` instead of `register`.
+  `prefix`/`suffix` belong to the field (the native `prefix` attribute is
+  gone). `CheckboxField` uses `appearance="box" | "switch"`.
+- React's `key` is no longer used as a prop name: `Table` uses `getRowKey`,
+  `SearchField` and `CardList` use `getKey`, and `AmountsProvider` uses
+  `storageKey`.
+- Period (`Period`): `{ type, from, until }` (it was `{ tipo, de, ate }`).
+- Field types (`FieldType`, `FIELD_TYPES`, `validate`): `phone`,
+  `licensePlate`, `chassis`, `time`, `date`, `dateTime` (they were `telefone`,
+  `placa`, `chassi`, `hora`, `data`, `dataHora`). `MASKS.telefone` →
+  `MASKS.phone`, `MASKS.placa` → `MASKS.licensePlate`.
+- Severities (`SEVERITIES`, `severityColor`): `primary`, `success`,
+  `warning`, `danger`, `info`, `neutral`. Breadcrumb separators: `bar`,
+  `double`, `arrow`, `tilde`, `dot`. `ContextSwitcher` colors: `primary`,
+  `success`… and `chart-1` to `chart-6`.
+- Files and folders in `src/` in English (`components/Button/Button.tsx`).
+  Only affects those importing the package's internal paths.
+- The keys of the text dictionaries (`messages`, type `Messages`) stay the
+  same as in 0.7 (`messages.kanban`, `t.tabela.rotulo`…): whoever passes
+  `messages` to `PreferencesProvider` doesn't need to change them.
+
+What `kole-migrate` doesn't solve on its own (check by hand):
+
+- A native `onChange` together with `aoMudar` on a `CampoTexto`/`CampoTextarea`:
+  after the change, both become `onChange`. Keep only one.
+- `dataset` accesses (`el.dataset.cor`) and classes built at runtime
+  (`'lp-btn--' + cor`): the script warns, but the value depends on the app.
+- Values kept in a loose variable, without a kole type: the 1.0 typecheck
+  points them out.
+
+New:
+
+- `kole-migrate` in the package (`bin`), with a dry run, a JSON report and a
+  list of what to check by hand.
+- Code comments and JSDoc in English. The documentation's props tables read
+  the English JSDoc and offer pt-BR and Spanish (`demo/docs/props.pt-BR.json`
+  and `props.es.json`, keyed by the English text; `props.en.json` is gone).
+
 ## 0.7.0
 
 Changes that may affect those already using the library:

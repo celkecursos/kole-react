@@ -46,3 +46,6 @@ function SoRotuloUso({ v }: { v: SoRotulo }) {
 }
 
 localStorage.removeItem('lp-preferencias');
+
+// reading a kole data-* attribute through dataset: only reported
+export const corDoBadge = (el: HTMLElement) => el.dataset.cor ?? el.dataset['buscaOpcao'];

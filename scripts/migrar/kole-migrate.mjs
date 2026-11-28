@@ -337,6 +337,16 @@ function migrarTs(arquivosTs, raizProjeto) {
           }
         }
       }
+      // `el.dataset.cor` / `el.dataset['cor']`: the attribute may be the app's own, so only warn
+      if ((ts.isPropertyAccessExpression(n) || ts.isElementAccessExpression(n)) && ts.isPropertyAccessExpression(n.expression) && n.expression.name.text === 'dataset') {
+        const chave = ts.isPropertyAccessExpression(n) ? n.name.text : ts.isStringLiteralLike(n.argumentExpression) ? n.argumentExpression.text : null;
+        const attr = chave && `data-${chave.replace(/[A-Z]/g, (l) => `-${l.toLowerCase()}`)}`;
+        const novo = attr && TAB.dataAttr.get(attr);
+        if (novo) {
+          const camelo = novo.slice(5).replace(/-([a-z])/g, (_, l) => l.toUpperCase());
+          pendente(arq, linha(n), `dataset key of a kole attribute: ${attr} became ${novo} (dataset.${camelo}) if the element is kole's`, n.getText(sf));
+        }
+      }
       // JSX with a kebab name (`data-cor`) and quoted properties
       if (ts.isJsxAttribute(n) && n.name.getText(sf).startsWith('data-')) {
         const nome = n.name.getText(sf);

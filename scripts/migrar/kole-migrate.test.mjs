@@ -70,6 +70,12 @@ test('classes, tokens e chave do navegador', () => {
   assert.match(pendentes(), /class built at runtime: rename the base and check the values: lp-btn--/);
 });
 
+test('dataset só é avisado', () => {
+  assert.match(app, /el\.dataset\.cor \?\? el\.dataset\['buscaOpcao'\]/);
+  assert.match(pendentes(), /data-cor became data-color \(dataset\.color\).*: el\.dataset\.cor/);
+  assert.match(pendentes(), /data-busca-opcao became data-search-option \(dataset\.searchOption\).*: el\.dataset\['buscaOpcao'\]/);
+});
+
 test('CSS', () => {
   assert.match(css, /color: var\(--brand\);\s+border-color: var\(--chart-3\);\s+--minha-cor: red;/);
   assert.match(css, /\.kl-card \.kl-btn--secondary,\s+\.kl-kanban-card\[data-color='azul'\]/);
