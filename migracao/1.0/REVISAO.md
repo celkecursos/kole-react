@@ -35,11 +35,11 @@ corrija nos `.tsv` desta pasta e gere de novo. A tabela final, que o script de m
 | Tipo | Nomes que mudam |
 |---|---|
 | exports | 494 |
-| campos | 520 |
-| literais | 206 |
-| classes | 1379 |
+| campos | 537 |
+| literais | 207 |
+| classes | 1398 |
 | tokens | 175 |
-| dataAttr | 11 |
+| dataAttr | 65 |
 | arquivos | 269 |
 
 Conflitos (dois nomes antigos virando o mesmo novo): exports 0, campos no mesmo tipo 0, classes 0, tokens 0.
@@ -1031,6 +1031,7 @@ Conflitos (dois nomes antigos virando o mesmo novo): exports 0, campos no mesmo 
 | `mostrarRotulo` | `showLabel` | GiradorProps |
 | `mostrarUnico` | `showSingle` | TrilhaProps |
 | `mostrarValor` | `showValue` | ProgressoProps |
+| `msgId` | `messageId` | CampoProps |
 | `multiplo` | `multiple` | AcordeaoProps, GrupoAlternanciaProps |
 | `naoLida` | `unread` | Notificacao |
 | `naoLidas` | `unread` | ChatFlutuanteProps |
@@ -1221,6 +1222,22 @@ Conflitos (dois nomes antigos virando o mesmo novo): exports 0, campos no mesmo 
 | `setTermo` | `setTerm` |  |
 | `resultados` | `results` |  |
 | `curto` | `short` |  |
+| `metodo` | `method` |  |
+| `confirmar` | `confirm` |  |
+| `valorMarcado` | `checkedValue` |  |
+| `desmarcado` | `uncheckedValue` |  |
+| `acaoBusca` | `searchAction` |  |
+| `nomeBusca` | `searchName` |  |
+| `preferencias` | `preferences` |  |
+| `voltar` | `back` |  |
+| `porPagina` | `perPage` |  |
+| `parametroPorPagina` | `perPageParam` |  |
+| `parametro` | `param` |  |
+| `parametroDirecao` | `directionParam` |  |
+| `paginador` | `paginator` |  |
+| `nomeUsuario` | `identifierName` |  |
+| `nomeSenha` | `passwordName` |  |
+| `lembrar` | `remember` |  |
 
 ### Valores de prop
 
@@ -1258,7 +1275,7 @@ Conflitos (dois nomes antigos virando o mesmo novo): exports 0, campos no mesmo 
 | `celular` | `mobile` |
 | `centro` | `center` |
 | `chassi` | `chassis` |
-| `chave` | `key` |
+| `chave` | `switch` |
 | `cheia` | `full` |
 | `cima` | `top` |
 | `circulo` | `circle` |
@@ -1432,6 +1449,7 @@ Conflitos (dois nomes antigos virando o mesmo novo): exports 0, campos no mesmo 
 | `duplo` | `double` |
 | `til` | `tilde` |
 | `ponto` | `dot` |
+| `linhas` | `striped` |
 
 ### Blocos de classe CSS
 
@@ -1585,6 +1603,7 @@ Cada classe é `kl-` + bloco + o resto traduzido palavra a palavra (a lista das 
 | `lp-visu` | `kl-viewer` |  |
 | `lp-voltar` | `kl-back` |  |
 | `lp-vp` | `kl-vp` |  |
+| `lp-marc--chave` | `kl-check--switch` |  |
 
 ### Tokens CSS
 

@@ -1,0 +1,20 @@
+# classes só do kole-laravel (blade.css e views) e a chave da sidebar no navegador: 0.x → 1.0
+lp-colunas-1	kl-columns-1
+lp-colunas-2	kl-columns-2
+lp-colunas-3	kl-columns-3
+lp-colunas-4	kl-columns-4
+lp-colunas-5	kl-columns-5
+lp-colunas-6	kl-columns-6
+lp-confirmacao	kl-confirm
+lp-confirmacao-msg	kl-confirm-msg
+lp-confirmacao-titulo	kl-confirm-title
+lp-conteudo	kl-content
+lp-form-inline	kl-form-inline
+lp-ic-tema-claro	kl-icon-theme-light
+lp-ic-tema-escuro	kl-icon-theme-dark
+lp-nao-movel	kl-desktop-only
+lp-nav-ch--abaixo	kl-nav-ch--below
+lp-nav-ch--lado	kl-nav-ch--side
+lp-sel-nativo	kl-native-select
+lp-so-movel	kl-mobile-only
+lp-sidebar-expandida	kl-sidebar-expanded

@@ -64,3 +64,5 @@ livre	custom	tipo de período
 duplo	double
 til	tilde
 ponto	dot
+chave	switch	aparência do CampoMarcacao (caixa | chave)
+linhas	striped	aparência da tabela do kole-laravel (linhas | grade)

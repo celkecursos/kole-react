@@ -120,7 +120,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .kl-form-section .kl-form-section-grid.has-columns {
-  grid-template-columns: repeat(var(--kl-colunas), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--kl-columns), minmax(0, 1fr));
 }
 .kl-form-section-grid > * {
   min-width: 0;
