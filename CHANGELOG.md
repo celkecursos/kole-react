@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.0.1
+
+Correções da 1.0.0 e a tabela do `kole-migrate` com os nomes do
+`kole-laravel` 1.0.
+
+- `CheckboxField`: a classe da aparência `switch` é `kl-check--switch` (a
+  1.0.0 saiu com `kl-check--key`, e a tabela trocava `chave` por `key`).
+  `aparencia="chave"` migra para `appearance="switch"`.
+- `Form`: a variável CSS do número de colunas é `--kl-columns` (tinha ficado
+  `--kl-colunas`).
+- `kole-migrate` em views Blade, para apps com o `kole-laravel`:
+  - a tabela traz os componentes, as props e os slots que só existem no
+    Laravel (`pagina` → `page`, `tabela-ordenar` → `table-sort`,
+    `metodo` → `method`, `voltar` → `back`, `<x-slot:acoes>` →
+    `<x-slot:actions>`…), os atributos `data-lp-*` → `data-kl-*` e as
+    classes só do Blade (`lp-so-movel` → `kl-mobile-only`, `lp-colunas-N`
+    → `kl-columns-N`…);
+  - troca os valores e as chaves de array em props ligadas
+    (`:severidade="$ativo ? 'ok' : 'neutra'"`,
+    `:ambiente="['rotulo' => 'Homologação']"`), as classes de estado dentro
+    de um componente do kole (`is-destaque` → `is-featured`) e o
+    `</x-slot:…>` de fechamento;
+  - lê atributos com `>` dentro das aspas (`:itens="['a' => 1]"`);
+  - não acusa mais os componentes que não mudam de nome (`avatar`, `card`,
+    `badge`, `status`, `form`, `toasts`) nem avisa que não achou o
+    `@celke/kole-react` em app que só tem Blade;
+  - classes do kole dentro de expressões regulares também são trocadas.
+- Os guias de migração explicam como migrar um app com Inertia e Blade junto
+  com o `kole-laravel` 1.0.
+
 ## 1.0.0
 
 A API passa para o inglês: componentes, props, valores de prop, classes CSS,

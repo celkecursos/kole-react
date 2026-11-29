@@ -23,11 +23,14 @@ what it lists to check by hand, depending on the app's size.
 - A branch just for the migration, with no pending changes: the script rewrites
   files in place, and `git diff` is the review.
 - Node 18 or newer.
-- **An app that also uses `kole-laravel`** (Inertia + Blade): wait for the
-  `kole-laravel` release with the same renaming. It still uses the `lp-` classes
-  and the `lp-preferencias` key; the migration changes the classes in the
-  `.blade.php` files too and 1.0 deletes the old key, so the Blade screens
-  would lose their styling and the chosen theme.
+- **An app that also uses `kole-laravel`** (Inertia + Blade): migrate both
+  together, with kole-react 1.0.1 or later (the first one with the
+  `kole-laravel` names in the table) and `kole-laravel` 1.0. The same
+  `kole-migrate` run changes React and the Blade views; then update both
+  packages. kole-laravel 0.x still uses the `lp-` classes and the
+  `lp-preferencias` key: with it, the Blade screens would lose their styling
+  and the chosen theme. What changes on the Blade side is in the
+  `kole-laravel` CHANGELOG.
 - The script uses the app's own TypeScript. In a JavaScript-only app, add
   TypeScript to `npx`: `npx -p @celke/kole-react@1 -p typescript kole-migrate`.
 
@@ -106,7 +109,7 @@ starting with a dot.
 | `the app's type X changed` | (`--types`) An app type (`type Tone = 'ok' \| 'err'`) now uses kole's values. Confirm these values don't come from a backend or database; if they do, undo it and convert where the value reaches kole. |
 | `value typed outside a named union of the app` | (`--types`) A value whose type is written on the field itself or comes from outside, maybe from the backend (a `'concluida'` status used as a `Message` `state`). Convert it in the app: `state: m.state === 'erro' ? 'error' : 'done'`. |
 | `type error left` | (`--types`) A type error the second pass didn't solve. |
-| `Blade component not in the table` | Laravel apps only: the component comes from `kole-laravel`, which migrates in its own release. |
+| `Blade component not in the table: check the kole-laravel 1.0 name` | Laravel apps only: an `<x-kole::…>` that doesn't exist in `kole-laravel` (a typo or an app component with the `kole` prefix). Check the name in the `kole-laravel` README. |
 
 Cases the script doesn't flag, but the typecheck or usage reveals:
 

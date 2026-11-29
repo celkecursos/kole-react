@@ -23,11 +23,14 @@ que lista para revisar a mano, según el tamaño de la app.
 - Una rama solo para la migración, sin cambios pendientes: el script reescribe
   los archivos en su lugar, y el `git diff` es la revisión.
 - Node 18 o más reciente.
-- **App que también usa `kole-laravel`** (Inertia + Blade): espere la versión
-  de `kole-laravel` con el mismo cambio de nombres. Sigue con las clases `lp-` y
-  la clave `lp-preferencias`; la migración cambia las clases también en los
-  `.blade.php` y la 1.0 borra la clave antigua, así que las pantallas Blade
-  perderían el estilo y el tema elegido.
+- **App que también usa `kole-laravel`** (Inertia + Blade): migre los dos
+  juntos, con kole-react 1.0.1 o más nueva (la primera con los nombres de
+  `kole-laravel` en la tabla) y `kole-laravel` 1.0. La misma ejecución de
+  `kole-migrate` cambia React y las vistas Blade; después, actualice los dos
+  paquetes. kole-laravel 0.x sigue con las clases `lp-` y la clave
+  `lp-preferencias`: con él, las pantallas Blade perderían el estilo y el
+  tema elegido. Lo que cambia en el lado Blade está en el CHANGELOG de
+  `kole-laravel`.
 - El script usa el TypeScript de la propia app. En una app solo con
   JavaScript, incluya TypeScript en el `npx`:
   `npx -p @celke/kole-react@1 -p typescript kole-migrate`.
@@ -108,7 +111,7 @@ carpetas que empiezan con punto.
 | `the app's type X changed` | (`--types`) Un tipo de la app (`type Tono = 'ok' \| 'err'`) pasó a usar los valores de kole. Confirme que esos valores no vienen de un backend o base de datos; si vienen, deshaga y convierta donde el valor llega a kole. |
 | `value typed outside a named union of the app` | (`--types`) Un valor con el tipo escrito en el propio campo o que viene de fuera, quizás del backend (un estado `'concluida'` usado como `state` del `Message`). Conviértalo en la app: `state: m.state === 'erro' ? 'error' : 'done'`. |
 | `type error left` | (`--types`) Error de tipo que la segunda pasada no resolvió. |
-| `Blade component not in the table` | Solo en apps Laravel: el componente viene de `kole-laravel`, que migra en una versión propia. |
+| `Blade component not in the table: check the kole-laravel 1.0 name` | Solo en apps Laravel: un `<x-kole::…>` que no existe en `kole-laravel` (error de escritura o componente de la propia app con el prefijo `kole`). Revise el nombre en el README de `kole-laravel`. |
 
 Casos que el script no señala, pero que el typecheck o el uso revelan:
 
