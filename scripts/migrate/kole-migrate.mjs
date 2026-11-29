@@ -45,6 +45,10 @@ export function loadTable(t) {
   const kebab = (n) => n.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').toLowerCase();
   const exports = new Map(Object.entries(t.exports));
   const blade = new Map([...exports].filter(([pt]) => /^[A-Z]/.test(pt)).map(([pt, en]) => [kebab(pt), kebab(en)]));
+  // kole-laravel components with no React export (<x-kole::pagina>…)
+  for (const [pt, en] of Object.entries(t.blade ?? {})) blade.set(pt, en);
+  // names that are already the 1.0 ones (unchanged, or the new names themselves): nothing to check
+  const bladeKnown = new Set([...(t.bladeIguais ?? []), ...blade.values()]);
   return {
     exports,
     campos: new Map(Object.entries(t.campos)),
@@ -58,6 +62,7 @@ export function loadTable(t) {
     pacote: new Map(Object.entries(t.pacote ?? {})),
     armazenamento: t.prefixo?.armazenamento ?? { de: 'lp-preferencias', para: 'kl-preferences' },
     blade,
+    bladeKnown,
     kebab,
   };
 }
@@ -178,13 +183,90 @@ function cssMigrate(arq, text) {
 }
 
 // ---------------------------------------------------------------- Blade and HTML
+/** Props that take kole values (severity, appearance…): their bound expressions get the values renamed too. */
+/** Props that take arrays of kole data (environment, items…): their keys are renamed too. */
+const ARRAY_PROPS = new Set(['environment', 'brand', 'items', 'extras', 'options', 'intro', 'menu', 'user', 'userMenu', 'notifications', 'devMenu', 'nav']);
+const VALUE_PROPS = new Set(['severity', 'appearance', 'format', 'size', 'shadow', 'align', 'position', 'variant', 'tone', 'color', 'iconPosition', 'actionsPosition', 'closeButton', 'separator', 'icons', 'theme', 'density', 'direction']);
+
+/** Renames the named slots that belong to a kole component (the nearest open `<x-…>` is a `<x-kole::…>`). */
+function renameSlots(s, arq, original) {
+  const slots = new Map(Object.entries(T.bladeSlots ?? {}));
+  if (!slots.size) return s;
+  const out = [];
+  const stack = []; // open <x-…> components: true when it's kole's
+  let last = 0;
+  const re = /<(\/?)x-(kole::[a-z0-9-]+|slot(?::([a-zA-Z][\w-]*))?|[a-z0-9.:-]+)((?:"[^"]*"|'[^']*'|[^>"'\/]|\/(?!>))*)(\/?)>/g;
+  for (let m; (m = re.exec(s)); ) {
+    const [whole, closing, tag, slotName, attrs, selfClosing] = m;
+    if (tag.startsWith('slot')) {
+      if (closing) {
+        const en = slotName && slots.get(slotName);
+        if (en && stack[stack.length - 1]) { out.push(s.slice(last, m.index), whole.replace(`x-slot:${slotName}`, `x-slot:${en}`)); last = m.index + whole.length; }
+        continue;
+      }
+      if (selfClosing) continue;
+      const name = slotName ?? /\sname="([^"]+)"/.exec(attrs)?.[1];
+      const en = name && slots.get(name.replace(/-([a-z])/g, (_, l) => l.toUpperCase()));
+      if (en && stack[stack.length - 1]) {
+        const next = slotName ? whole.replace(`x-slot:${slotName}`, `x-slot:${en}`) : whole.replace(`name="${name}"`, `name="${en}"`);
+        out.push(s.slice(last, m.index), next);
+        last = m.index + whole.length;
+        annotate(arq, rowOf(original, m.index), `x-slot:${name}`, `x-slot:${en}`, 'blade slot');
+      }
+      continue;
+    }
+    if (selfClosing) continue;
+    if (closing) stack.pop();
+    else stack.push(tag.startsWith('kole::'));
+  }
+  out.push(s.slice(last));
+  return out.join('');
+}
+
+/**
+ * State classes inside a kole component (<td class="is-destaque"> in a <x-kole::tabela>) or next to a
+ * kole class: renamed like in kole's own markup.
+ */
+function renameStatesInsideKole(s, arq, original) {
+  if (!TAB.estados.size) return s;
+  // ranges of the text inside an open <x-kole::…>
+  const ranges = [];
+  const stack = [];
+  const re = /<(\/?)x-([a-z0-9.:-]+)((?:"[^"]*"|'[^']*'|[^>"'\/]|\/(?!>))*)(\/?)>/g;
+  for (let m; (m = re.exec(s)); ) {
+    const [whole, closing, tag, , selfClosing] = m;
+    if (tag.startsWith('slot')) continue;
+    if (selfClosing) continue;
+    if (!closing) stack.push({ kole: tag.startsWith('kole::'), start: m.index + whole.length });
+    else {
+      const open = stack.pop();
+      if (open?.kole) ranges.push([open.start, m.index]);
+    }
+  }
+  const inside = (pos) => ranges.some(([a, b]) => pos >= a && pos < b);
+  return s.replace(/(\sclass=")([^"]*)(")/g, (whole, pre, value, q, pos) => {
+    const tokens = value.split(/(\s+)/);
+    const koleClass = tokens.some((c) => /^(lp|kl)-/.test(c));
+    if (!koleClass && !inside(pos)) return whole;
+    let changed = false;
+    const next = tokens.map((c) => {
+      const en = TAB.estados.get(c);
+      if (!en) return c;
+      changed = true;
+      annotate(arq, rowOf(original, pos), c, en, 'state class');
+      return en;
+    }).join('');
+    return changed ? pre + next + q : whole;
+  });
+}
+
 function migrarBlade(arq, text) {
   const base = { texto: text, pos: 0 };
   // <x-kole::botao rotulo="…" :severidade="…"> → <x-kole::button label="…" :severity="…">
-  let s = text.replace(/<(\/?)x-kole::([a-z0-9-]+)([^>]*)>/g, (whole, closeGroup, name, attrs, pos) => {
+  let s = text.replace(/<(\/?)x-kole::([a-z0-9-]+)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g, (whole, closeGroup, name, attrs, pos) => {
     const nameNew = TAB.blade.get(name) ?? name;
     if (nameNew !== name) annotate(arq, rowOf(text, pos), `x-kole::${name}`, `x-kole::${nameNew}`, 'blade component');
-    else if (!closeGroup) pendente(arq, rowOf(text, pos), 'Blade component not in the table: check the kole-laravel 1.0 name', `x-kole::${name}`);
+    else if (!closeGroup && !TAB.bladeKnown.has(name)) pendente(arq, rowOf(text, pos), 'Blade component not in the table: check the kole-laravel 1.0 name', `x-kole::${name}`);
     const novosAttrs = attrs.replace(/(\s)(:?)([a-zA-Z][\w-]*)(=("[^"]*"|'[^']*'))?/g, (a, esp, two, nomeAttr, rest = '', value) => {
       const camel = nomeAttr.replace(/-([a-z])/g, (_, l) => l.toUpperCase());
       const en = TAB.campos.get(camel);
@@ -200,10 +282,33 @@ function migrarBlade(arq, text) {
         if (lit && en) { annotate(arq, rowOf(text, pos), v, lit, 'value'); value = value[0] + lit + value[0]; }
         return `${esp}${two}${result}=${value}`;
       }
+      // arrays handed to kole props: :ambiente="['rotulo' => 'Homologação']" → ['label' => …]
+      if (two && value && ARRAY_PROPS.has(TAB.campos.get(camel) ?? camel)) {
+        value = value.replace(/'([a-zA-Z]\w*)'(\s*=>)/g, (q, k, arrow) => {
+          const key = k === 'rota' ? 'route' : TAB.campos.get(k);
+          if (!key) return q;
+          annotate(arq, rowOf(text, pos), k, key, 'array key');
+          return `'${key}'${arrow}`;
+        });
+      }
+      // bound value of a prop that takes kole values: :severidade="$ativo ? 'ok' : 'neutral'"
+      if (two && value && VALUE_PROPS.has(TAB.campos.get(camel) ?? camel)) {
+        const next = value.replace(/'([a-z][a-z0-9-]*)'/g, (q, v) => {
+          const lit = TAB.literais.get(v);
+          if (!lit) return q;
+          annotate(arq, rowOf(text, pos), v, lit, 'value');
+          return `'${lit}'`;
+        });
+        return `${esp}${two}${result}=${next}`;
+      }
+      if (two && value) return `${esp}${two}${result}=${value}`;
       return `${esp}${two}${result}${rest}`;
     });
     return `<${closeGroup}x-kole::${nameNew}${novosAttrs}>`;
   });
+  // named slots of a kole component: <x-slot:acoes> / <x-slot name="acoes"> → actions
+  s = renameSlots(s, arq, text);
+  s = renameStatesInsideKole(s, arq, text);
   s = swapPackage(s, arq, base);
   s = trocarClasses(s, arq, base);
   s = swapTokens(s, arq, base);
@@ -239,7 +344,9 @@ function tsMigrate(tsFiles, projectRoot) {
   // where kole's declarations are (the package's dist, or src via `paths`)
   const resolved = ts.resolveModuleName(PACKAGE, tsFiles[0], options, ts.sys).resolvedModule;
   const raizKole = resolved ? dirname(resolve(resolved.resolvedFileName)) : null;
-  if (!raizKole) pendente('(project)', 0, `could not resolve ${PACKAGE}: run kole-migrate with the 0.x package installed (only classes, tokens and imports were migrated)`, projectRoot);
+  // only when the app uses kole-react (a Blade-only app, with kole-laravel, has nothing to resolve)
+  const usesKole = tsFiles.some((f) => readFileSync(f, 'utf8').includes(PACKAGE));
+  if (!raizKole && usesKole) pendente('(project)', 0, `could not resolve ${PACKAGE}: run kole-migrate with the 0.x package installed (only classes, tokens and imports were migrated)`, projectRoot);
   const ehKole = (decl) => !!decl && !!raizKole && resolve(decl.getSourceFile().fileName).startsWith(raizKole);
   const doKole = (sim) => !!sim?.declarations?.some(ehKole);
   const target = (sim) => (sim && sim.flags & ts.SymbolFlags.Alias ? tc.getAliasedSymbol(sim) : sim);
@@ -424,6 +531,14 @@ function tsMigrate(tsFiles, projectRoot) {
         const name = n.name.getText(sf);
         const next = TAB.dataAttr.get(name);
         if (next) swap(n.name, next, name, 'data-attribute');
+      }
+      // classes and data-* inside a regex (tests: `toHaveClass(/lp-sidebar-expandida/)`)
+      if (n.kind === ts.SyntaxKind.RegularExpressionLiteral && /(?<![\w-])lp-|data-lp-/.test(n.text)) {
+        const start = n.getStart(sf);
+        const base = { texto: text, pos: start };
+        let s = trocarClasses(n.text, arq, base);
+        s = trocarDataAttr(s, arq, base);
+        if (s !== n.text) ed.push({ ini: start, fim: n.getEnd(), novo: s });
       }
       if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) {
         const p = n.parent;

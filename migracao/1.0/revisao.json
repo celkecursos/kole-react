@@ -1,11 +1,11 @@
 {
   "totais": {
     "exports": 494,
-    "campos": 520,
-    "literais": 206,
-    "classes": 1379,
+    "campos": 537,
+    "literais": 207,
+    "classes": 1398,
     "tokens": 175,
-    "dataAttr": 11,
+    "dataAttr": 65,
     "arquivos": 269
   },
   "colisoes": {

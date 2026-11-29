@@ -188,7 +188,16 @@ const table = {
   placeholders: Object.fromEntries(lerTsv(join(FOLDER, 'placeholders.tsv')).map(([pt, en]) => [pt, en])),
   // state classes kole adds next to its own (is-aberto → is-open)
   estados: Object.fromEntries(lerTsv(join(FOLDER, 'estados.tsv')).map(([pt, en]) => [pt, en])),
+  // kole-laravel: Blade components with no React export (the others come from `exports`)
+  blade: Object.fromEntries(lerTsv(join(FOLDER, 'blade.tsv')).map(([pt, en]) => [pt, en])),
+  // named slots of the kole-laravel components (<x-slot:acoes> → <x-slot:actions>)
+  bladeSlots: Object.fromEntries(lerTsv(join(FOLDER, 'slots.tsv')).map(([pt, en]) => [pt, en])),
+  // Blade components whose name doesn't change in 1.0 (<x-kole::avatar>, card, badge…)
+  bladeIguais: [...new Set([...exportsLista.filter((e) => e.pt === e.en && /^[A-Z]/.test(e.pt) && !/Props$/.test(e.pt)).map((e) => e.pt.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()), 'toasts'])].sort(),
 };
+// kole-laravel: data-* attributes of the views and kole.js, and the Blade-only classes
+Object.assign(table.dataAttr, Object.fromEntries(lerTsv(join(FOLDER, 'data-attr.tsv')).map(([pt, en]) => [pt, en])));
+Object.assign(table.classes, Object.fromEntries(lerTsv(join(FOLDER, 'classes-blade.tsv')).map(([pt, en]) => [pt, en])));
 writeFileSync(join(FOLDER, 'migracao-1.0.json'), JSON.stringify(table, null, 2) + '\n');
 
 const report = {

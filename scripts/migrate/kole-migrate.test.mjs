@@ -104,3 +104,29 @@ test('Blade', () => {
   assert.match(blade, /<div class="kl-card minha-classe">/);
   assert.match(pending(), /Blade component not in the table.*componente-inventado/);
 });
+
+test('class inside a regex', () => {
+  assert.ok(app.includes('export const comClasseEmRegex = /kl-btn--secondary/;'));
+});
+
+test('Blade: kole-laravel names (unchanged components, Blade-only ones, data-* and classes)', () => {
+  assert.match(blade, /<x-kole::avatar name="Ana" \/>/);
+  assert.match(blade, /<x-kole::page title="Painel">/);
+  assert.match(blade, /<\/x-kole::page>/);
+  assert.match(blade, /<form data-kl-confirm="Remover\?" class="kl-desktop-only"><\/form>/);
+  assert.match(blade, /<x-kole::pagination :paginator="\$users" :per-page="\[10, 20\]" \/>/);
+  assert.match(blade, /<x-kole::checkbox-field appearance="switch" required \/>/);
+  // named slots of a kole component, and kole values inside a bound expression
+  assert.ok(blade.includes('<x-slot:tools><button>x</button></x-slot>'));
+  assert.ok(blade.includes('<x-slot name="footer">pé</x-slot>'));
+  assert.ok(blade.includes(`:severity="$ativo ? 'success' : 'neutral'" label="Situação"`));
+  // a `>` inside an attribute (=>), array keys of a kole prop and the closing slot tag
+  assert.ok(blade.includes("<x-kole::app-shell :environment=\"['label' => 'Homologação']\" version=\"v1\"><x-slot:footer>pé</x-slot:footer></x-kole::app-shell>"));
+  // a state class inside a kole component is renamed; outside, with no kole class, it stays
+  assert.ok(blade.includes('<x-kole::table><tr><td class="is-featured">Ana</td></tr></x-kole::table>'));
+  assert.ok(blade.includes('<div class="is-destaque minha">fica</div>'));
+  // the app's own component keeps its slot names
+  assert.ok(blade.includes('<x-minha-caixa><x-slot:acoes>fica</x-slot></x-minha-caixa>'));
+  // a component whose name doesn't change isn't listed to check by hand
+  assert.doesNotMatch(pending(), /x-kole::(avatar|page)\b/);
+});

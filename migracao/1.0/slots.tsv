@@ -1,0 +1,9 @@
+# slots com nome dos componentes do kole-laravel (<x-slot:acoes>): 0.x → 1.0
+acoes	actions
+rodape	footer
+rodapeSidebar	sidebarFooter
+sufixo	suffix
+ferramentas	tools
+complementosTopbar	topbarExtras
+cabecalho	header
+depois	after

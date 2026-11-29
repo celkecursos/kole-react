@@ -1,0 +1,5 @@
+# componentes Blade só do kole-laravel (os outros saem dos exports): nome 0.x → 1.0
+pagina	page
+tabela-ordenar	table-sort
+tema-inicial	initial-theme
+confirmacao	confirm

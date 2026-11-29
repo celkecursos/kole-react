@@ -49,3 +49,5 @@ localStorage.removeItem('lp-preferencias');
 
 // reading a kole data-* attribute through dataset: only reported
 export const corDoBadge = (el: HTMLElement) => el.dataset.cor ?? el.dataset['buscaOpcao'];
+// a class inside a regex (as in a test): /lp-btn--secundario/
+export const comClasseEmRegex = /lp-btn--secundario/;
