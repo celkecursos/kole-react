@@ -1,0 +1,63 @@
+.kl-header {
+  display: block;
+  background: var(--surface);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  padding: 1.5rem;
+}
+.kl-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+/* the title keeps at least 12rem: without room, the actions move to the line below */
+.kl-header-titles {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.kl-header-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--r-field);
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-size: var(--fs-title);
+}
+.kl-header-tile .kl-ic {
+  font-size: var(--fs-title);
+}
+.kl-header-category {
+  margin: 0;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--t4);
+}
+.kl-header-breadcrumb {
+  margin-top: 0.1875rem;
+}
+.kl-header-title {
+  margin: 0;
+  font-size: var(--fs-title);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.kl-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.kl-header-description {
+  margin-top: 1rem;
+  font-size: var(--fs-body);
+  line-height: 1.625;
+  color: var(--t2);
+}

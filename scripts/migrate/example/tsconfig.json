@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "paths": { "@celke/kole-react": ["./../../../node_modules/kole-react-0x/dist/index.d.ts"] }
+  },
+  "include": ["src"]
+}

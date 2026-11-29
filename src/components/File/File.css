@@ -1,0 +1,316 @@
+/* ---- visualizador ---- */
+.kl-viewer {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 16rem;
+  background: var(--surf-3);
+}
+.kl-viewer > * {
+  flex: 1;
+  min-width: 0;
+}
+.kl-viewer-unavailable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.kl-viewer-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: var(--d-h);
+  padding: 0 var(--d-bpx);
+  border-radius: var(--r-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  font-size: var(--d-fs);
+  text-decoration: none;
+}
+.kl-viewer-download:hover {
+  background: var(--primary-ink);
+}
+.kl-viewer-pdf {
+  width: 100%;
+  min-height: 70vh;
+  border: none;
+  background: var(--surface);
+}
+.kl-viewer-video {
+  width: 100%;
+  max-height: 80vh;
+  background: #000;
+}
+.kl-viewer-audio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+}
+.kl-viewer-audio > .kl-ic {
+  font-size: 2.5rem;
+  color: var(--t4);
+}
+.kl-viewer-audio-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+.kl-viewer-img {
+  position: relative;
+  display: flex;
+}
+.kl-viewer-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 16rem;
+  outline: none;
+  touch-action: none;
+}
+.kl-viewer-stage:focus-visible {
+  box-shadow: inset 0 0 0 0.125rem var(--primary);
+}
+.kl-viewer-stage.is-zoomed {
+  cursor: grab;
+}
+.kl-viewer-stage.is-zoomed:active {
+  cursor: grabbing;
+}
+.kl-viewer-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  user-select: none;
+  transition: transform 0.15s ease;
+}
+.kl-viewer-bar {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.25rem 0.375rem;
+  border-radius: var(--r-pill);
+  background: var(--surf-raised);
+  border: var(--hairline) solid var(--border);
+  box-shadow: 0 0.25rem 0.75rem var(--overlay-shadow);
+}
+.kl-viewer-zoom {
+  min-width: 3rem;
+  text-align: center;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--t2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- file dialog ---- */
+.kl-dialog-file .kl-dialog-body {
+  background: var(--surf-3);
+}
+.kl-dialog-file-pos {
+  margin-right: auto;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--t3);
+}
+
+/* ---- campo anexo ---- */
+.kl-attachment-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 1.25rem 1rem;
+  border: 0.09375rem dashed var(--border-2);
+  border-radius: var(--r-card);
+  background: var(--surf-2);
+  color: var(--t3);
+  font-size: var(--d-fs);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.kl-attachment-zone > .kl-ic {
+  font-size: 1.5rem;
+  color: var(--primary);
+}
+.kl-attachment-zone:hover,
+.kl-attachment-zone.is-over {
+  border-color: var(--primary);
+  background: var(--primary-bg);
+}
+.kl-attachment-zone:focus-within {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.125rem;
+}
+.kl-attachment-zone.is-invalid {
+  border-color: var(--danger-solid);
+}
+.kl-attachment-zone.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.kl-attachment-zone strong {
+  color: var(--primary);
+}
+.kl-attachment-zone small {
+  font-size: var(--fs-caption);
+  color: var(--t4);
+}
+.kl-attachment-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.kl-attachment-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.375rem 0.375rem 0.375rem 0.5rem;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-field);
+  background: var(--surface);
+}
+.kl-attachment-open {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.kl-attachment-thumb {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--r-field);
+  background: var(--surf-3);
+  color: var(--t3);
+  overflow: hidden;
+}
+.kl-attachment-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.kl-attachment-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.kl-attachment-name {
+  font-size: var(--fs-body-2);
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.kl-attachment-size {
+  font-size: var(--fs-caption);
+  color: var(--t4);
+}
+
+/* ---- foto ---- */
+.kl-photo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--surf-3);
+  box-shadow: inset 0 0 0 var(--hairline) var(--border);
+  isolation: isolate;
+  flex: none;
+}
+.kl-photo--sm {
+  height: 6rem;
+  width: 4.5rem;
+}
+.kl-photo--md {
+  height: 10rem;
+  width: 7.5rem;
+}
+.kl-photo--lg {
+  height: 15rem;
+  width: 11.25rem;
+}
+.kl-photo-background {
+  position: absolute;
+  inset: -1rem;
+  background-size: cover;
+  background-position: center;
+  filter: blur(1rem) saturate(1.1);
+  opacity: 0.7;
+  z-index: -1;
+}
+.kl-photo-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0.25rem 0.5rem rgb(0 0 0 / 0.3));
+}
+.kl-photo-zoom {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0.375rem;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+}
+.kl-photo-magnifier {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--r-pill);
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.kl-photo-zoom:hover .kl-photo-magnifier,
+.kl-photo-zoom:focus-visible .kl-photo-magnifier {
+  opacity: 1;
+}
+.kl-photo-zoom:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: -0.125rem;
+  border-radius: var(--r-card);
+}
+.kl-photo-overlapping {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.kl-photo-overlapping > * {
+  pointer-events: auto;
+}

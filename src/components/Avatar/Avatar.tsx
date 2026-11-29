@@ -3,35 +3,35 @@ import { cx } from '../../utils/cx';
 import './Avatar.css';
 
 export interface AvatarProps {
-  foto?: string;
-  /** Nome completo — gera as iniciais quando não há foto. */
-  nome?: string;
-  iniciais?: string;
-  tom?: 'claro' | 'escuro';
-  formato?: 'circulo' | 'quadrado';
-  /** Tamanho CSS (ex.: `2rem`). */
-  tamanho?: string;
+  photo?: string;
+  /** Full name — generates the initials when there's no photo. */
+  name?: string;
+  initials?: string;
+  tone?: 'light' | 'dark';
+  format?: 'circle' | 'square';
+  /** CSS size (e.g. `2rem`). */
+  size?: string;
   className?: string;
 }
 
-function iniciaisDe(nome = '') {
-  const partes = nome.trim().split(/\s+/).filter(Boolean);
-  if (!partes.length) return '';
-  const primeira = partes[0][0];
-  const ultima = partes.length > 1 ? partes[partes.length - 1][0] : '';
-  return (primeira + ultima).toUpperCase();
+function initialsOf(name = '') {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return '';
+  const first = parts[0][0];
+  const last = parts.length > 1 ? parts[parts.length - 1][0] : '';
+  return (first + last).toUpperCase();
 }
 
-export function Avatar({ foto, nome, iniciais, tom = 'claro', formato = 'circulo', tamanho, className }: AvatarProps) {
-  const [falhou, setFalhou] = useState(false);
-  const estilo = tamanho ? ({ '--av-size': tamanho } as CSSProperties) : undefined;
+export function Avatar({ photo, name, initials, tone = 'light', format = 'circle', size, className }: AvatarProps) {
+  const [failed, setFailed] = useState(false);
+  const style = size ? ({ '--av-size': size } as CSSProperties) : undefined;
   return (
-    <span className={cx('lp-av', `lp-av--${formato}`, `lp-av--${tom}`, className)} style={estilo} title={nome}>
-      {foto && !falhou ? (
-        <img src={foto} alt="" loading="lazy" onError={() => setFalhou(true)} />
+    <span className={cx('kl-avatar', `kl-avatar--${format}`, `kl-avatar--${tone}`, className)} style={style} title={name}>
+      {photo && !failed ? (
+        <img src={photo} alt="" loading="lazy" onError={() => setFailed(true)} />
       ) : (
-        <span className="lp-av-ini" aria-hidden="true">
-          {iniciais ?? iniciaisDe(nome)}
+        <span className="kl-avatar-initials" aria-hidden="true">
+          {initials ?? initialsOf(name)}
         </span>
       )}
     </span>

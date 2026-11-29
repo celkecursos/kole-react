@@ -1,0 +1,22 @@
+.kl-card-list-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.kl-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--kl-cards-min, 16rem), 100%), 1fr));
+  gap: 0.75rem;
+}
+.kl-card-list.is-refreshing {
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+.kl-card-list-cell {
+  display: flex;
+  min-width: 0;
+}
+.kl-card-list-cell > * {
+  flex: 1;
+  min-width: 0;
+}

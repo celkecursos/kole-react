@@ -1,59 +1,59 @@
 /**
- * Menu da demo com chave de tradução. `demo/nav.ts` e `demo/docs/nav.ts`
- * guardam o rótulo pt-BR (o teste visual lê esses arquivos no Node) e a chave
- * `menu.*`; `traduzirNav` troca o rótulo pelo do idioma ativo.
+ * Demo menu with a translation key. `demo/nav.ts` and `demo/docs/nav.ts`
+ * keep the pt-BR label (the visual test reads these files in Node) and the
+ * `menu.*` key; `translateNav` swaps the label for the active language's.
  */
-import type { ItemNav, SecaoNav } from '../../src';
-import type { Idioma } from '../../src/i18n/idiomas';
-import { traduzir } from './traduzir';
-import type { ChaveTexto } from './tipos';
+import type { NavItem, NavSection } from '../../src';
+import type { Language } from '../../src/i18n/languages';
+import { translate } from './translate';
+import type { TextKey } from './types';
 
-/** Só as chaves do grupo `menu.*`. */
-export type ChaveMenu = Extract<ChaveTexto, `menu.${string}`>;
+/** Only the keys of the `menu.*` group. */
+export type MenuKey = Extract<TextKey, `menu.${string}`>;
 
-export interface ItemNavDemo extends Omit<ItemNav, 'filhos'> {
-  /** Chave do rótulo no dicionário (o `rotulo` fica como o texto em pt-BR). */
-  chave: ChaveMenu;
-  filhos?: ItemNavDemo[];
+export interface ItemNavDemo extends Omit<NavItem, 'children'> {
+  /** Label key in the dictionary (`label` stays as the pt-BR text). */
+  key: MenuKey;
+  childList?: ItemNavDemo[];
 }
 
-export interface SecaoNavDemo extends Omit<SecaoNav, 'itens'> {
-  /** Chave do rótulo da seção (só quando ela tem `rotulo`). */
-  chave?: ChaveMenu;
-  itens: ItemNavDemo[];
+export interface DemoNavSection extends Omit<NavSection, 'items'> {
+  /** Section label key (only when it has a `label`). */
+  key?: MenuKey;
+  items: ItemNavDemo[];
 }
 
-function traduzirItem(item: ItemNavDemo, idioma: Idioma): ItemNav {
-  const { chave, filhos, ...resto } = item;
-  return { ...resto, rotulo: traduzir(idioma, chave), ...(filhos && { filhos: filhos.map((f) => traduzirItem(f, idioma)) }) };
+function translateItem(item: ItemNavDemo, language: Language): NavItem {
+  const { key, childList, ...rest } = item;
+  return { ...rest, label: translate(language, key), ...(childList && { children: childList.map((f) => translateItem(f, language)) }) };
 }
 
-/** O menu no idioma (a `Estrutura` deriva dele a trilha e a busca Ctrl K). */
-export function traduzirNav(nav: SecaoNavDemo[], idioma: Idioma): SecaoNav[] {
-  return nav.map(({ chave, itens, ...resto }) => ({
-    ...resto,
-    ...(chave && { rotulo: traduzir(idioma, chave) }),
-    itens: itens.map((i) => traduzirItem(i, idioma)),
+/** The menu in the language (`AppShell` derives the breadcrumb and the Ctrl K search from it). */
+export function translateNav(nav: DemoNavSection[], language: Language): NavSection[] {
+  return nav.map(({ key, items, ...rest }) => ({
+    ...rest,
+    ...(key && { label: translate(language, key) }),
+    items: items.map((i) => translateItem(i, language)),
   }));
 }
 
 /**
- * Pares rótulo pt-BR do arquivo × texto pt-BR do dicionário que não batem:
- * os dois têm que ser iguais para o português da demo não mudar.
+ * Pairs of the file's pt-BR label × the dictionary's pt-BR text that don't match:
+ * the two must be equal so the demo's Portuguese doesn't change.
  */
-export function divergenciasPtBR(nav: SecaoNavDemo[]): string[] {
-  const erros: string[] = [];
-  const conferir = (rotulo: string | undefined, chave: ChaveMenu | undefined) => {
-    if (chave && rotulo !== traduzir('pt-BR', chave)) erros.push(`${chave}: "${rotulo}" ≠ "${traduzir('pt-BR', chave)}"`);
+export function ptBRMismatches(nav: DemoNavSection[]): string[] {
+  const errors: string[] = [];
+  const check = (label: string | undefined, key: MenuKey | undefined) => {
+    if (key && label !== translate('pt-BR', key)) errors.push(`${key}: "${label}" ≠ "${translate('pt-BR', key)}"`);
   };
-  const percorrer = (itens: ItemNavDemo[]) =>
-    itens.forEach((i) => {
-      conferir(i.rotulo, i.chave);
-      percorrer(i.filhos ?? []);
+  const walk = (items: ItemNavDemo[]) =>
+    items.forEach((i) => {
+      check(i.label, i.key);
+      walk(i.childList ?? []);
     });
   nav.forEach((s) => {
-    conferir(s.rotulo, s.chave);
-    percorrer(s.itens);
+    check(s.label, s.key);
+    walk(s.items);
   });
-  return erros;
+  return errors;
 }

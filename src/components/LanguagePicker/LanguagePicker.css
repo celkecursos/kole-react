@@ -1,0 +1,34 @@
+.kl-flag {
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 0.15em;
+  /* thin outline: the flag doesn't vanish on a white or dark background */
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.kl-language-trigger:not(.kl-tb-icon) {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.625rem;
+  border-radius: var(--r-field);
+  border: var(--hairline, 1px) solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-body-2);
+  cursor: pointer;
+}
+.kl-language-trigger:not(.kl-tb-icon):hover,
+.kl-language-trigger.is-open {
+  background: var(--surf-2);
+}
+.kl-language-trigger:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.125rem;
+}
+.kl-language-arrow {
+  color: var(--t3);
+  font-size: 0.875rem;
+}

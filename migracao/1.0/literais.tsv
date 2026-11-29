@@ -1,0 +1,66 @@
+# valores de prop/tipo com nome à mão. `?` na nota = pede decisão.
+base-centro	bottom-center	posição do toast
+base-direita	bottom-right
+base-esquerda	bottom-left
+baixo	bottom	posição/direção (balão, dica, menu, animação)
+cima	top
+deslizar-baixo	slide-up	animação do diálogo: entra de baixo
+girar-baixo	flip-up	? animação do diálogo
+em-breve	soon	situação do prazo
+no-prazo	on-time	situação do prazo
+atrasado	overdue
+andamento	in-progress	situação da tarefa
+concluida	done
+pt-BR	pt-BR	código de idioma: fica
+en	en
+es	es
+F	F	tipo de pessoa (dado): fica
+J	J	tipo de pessoa (dado): fica
+cpfCnpj	cpfCnpj	tipo de campo
+dataHora	dateTime	tipo de campo
+data	date	tipo de campo
+hora	time	tipo de campo
+telefone	phone	tipo de campo
+placa	licensePlate	tipo de campo
+chassi	chassis	tipo de campo
+heart	heart
+star	star
+pri	primary	severidade
+destaque	accent	severidade (laranja)
+err	danger	? severidade de erro: `err` → `danger` (ou manter `error`)
+warn	warning	? severidade de atenção
+ok	success	? severidade de sucesso
+info	info
+neutral	neutral
+secundario	secondary
+lado	side
+leitura	view	? modo da Entidade: leitura → view
+editar	edit
+novo	create	? modo da Entidade: novo → create
+passar	hover	gatilho do balão
+clique	click
+foco	focus
+manual	manual
+fora	outside	fechamento do menu
+dentro	inside
+sempre	always
+reto	square	cantos da imagem
+quadrado	square	avatar
+circulo	circle
+super-escala	super-scale
+jornal	newspaper
+queda	fall	animação do diálogo
+pulso	pulse	girador
+anel	ring
+pontos	dots	girador
+pequena	small
+media	medium
+grande	large
+pequeno	small
+medio	medium
+extragrande	xlarge
+cheia	full
+livre	custom	tipo de período
+duplo	double
+til	tilde
+ponto	dot

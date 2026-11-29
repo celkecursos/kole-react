@@ -1,0 +1,263 @@
+.kl-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--backdrop);
+  animation: kl-overlay-enter 0.14s ease;
+}
+@keyframes kl-overlay-enter {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kl-overlay {
+    animation: none;
+  }
+}
+
+.kl-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 90vh;
+  background: var(--surf-raised);
+  border-radius: var(--r-dialog);
+  border: var(--hairline) solid var(--overlay-edge);
+  background-clip: padding-box;
+  overflow: hidden;
+  outline: none;
+  box-shadow: 0 1.25rem 1.5625rem -0.3125rem var(--overlay-shadow), 0 0.5rem 0.625rem -0.375rem var(--overlay-shadow);
+}
+.kl-dialog--small {
+  max-width: 28rem;
+}
+.kl-dialog--medium {
+  max-width: 42rem;
+}
+.kl-dialog--large {
+  max-width: 60rem;
+}
+.kl-dialog--full {
+  max-width: 96vw;
+  height: 90vh;
+}
+.kl-dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex: none;
+  padding: 0.9375rem 1.125rem;
+  border-bottom: var(--hairline) solid var(--border);
+}
+.kl-dialog-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--r-card);
+  background: var(--primary-bg);
+  color: var(--primary);
+  flex: none;
+}
+.kl-dialog-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+  min-width: 0;
+}
+.kl-dialog-title {
+  font-size: var(--fs-title-section);
+  font-weight: 800;
+  color: var(--ink);
+}
+.kl-dialog-sub {
+  font-size: var(--fs-caption);
+  color: var(--t3);
+  font-weight: 500;
+}
+.kl-dialog-close {
+  margin-left: auto;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--t4);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.kl-dialog-close:hover {
+  background: var(--surf-3);
+  color: var(--ink);
+}
+.kl-dialog-close:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.125rem;
+}
+.kl-dialog--dark .kl-dialog-head {
+  background: var(--navy);
+  border-bottom-color: var(--overlay-edge);
+}
+.kl-dialog--dark .kl-dialog-icon {
+  background: transparent;
+  color: var(--ink-on-solid);
+}
+.kl-dialog--dark .kl-dialog-title {
+  color: var(--ink-on-solid);
+}
+.kl-dialog--dark .kl-dialog-sub {
+  color: color-mix(in srgb, var(--ink-on-solid) 72%, transparent);
+}
+.kl-dialog--dark .kl-dialog-close {
+  color: color-mix(in srgb, var(--ink-on-solid) 78%, transparent);
+}
+.kl-dialog--dark .kl-dialog-close:hover {
+  background: color-mix(in srgb, var(--ink-on-solid) 12%, transparent);
+  color: var(--ink-on-solid);
+}
+.kl-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 1rem 1.125rem;
+}
+.kl-dialog-body:has(.kl-form-section--modal) {
+  background: var(--dlg-canvas);
+}
+.kl-dialog--full .kl-dialog-body {
+  display: flex;
+  padding: 0;
+}
+.kl-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex: none;
+  padding: 0.8125rem 1.125rem;
+  background: var(--surf-raised-2);
+  border-top: var(--hairline) solid var(--border);
+}
+
+.kl-dialog--xlarge {
+  max-width: 75rem;
+}
+
+/* ---- position and scrolling ---- */
+.kl-overlay--top {
+  align-items: flex-start;
+  padding-top: 2rem;
+}
+/* page scrolling: the dialog grows and the backdrop scrolls */
+.kl-overlay--scroll {
+  align-items: flex-start;
+  overflow-y: auto;
+  padding-block: 2rem;
+}
+.kl-dialog--scroll-page {
+  max-height: none;
+  overflow: visible;
+}
+.kl-dialog--scroll-page .kl-dialog-body {
+  overflow: visible;
+}
+
+/* ---- full screen below a width ---- */
+@media (max-width: 35.98rem) {
+  .kl-overlay--full-sm { padding: 0; }
+  .kl-dialog--full-sm { max-width: none; max-height: none; height: 100%; border-radius: 0; }
+}
+@media (max-width: 47.98rem) {
+  .kl-overlay--full-md { padding: 0; }
+  .kl-dialog--full-md { max-width: none; max-height: none; height: 100%; border-radius: 0; }
+}
+@media (max-width: 63.98rem) {
+  .kl-overlay--full-lg { padding: 0; }
+  .kl-dialog--full-lg { max-width: none; max-height: none; height: 100%; border-radius: 0; }
+}
+@media (max-width: 74.98rem) {
+  .kl-overlay--full-xl { padding: 0; }
+  .kl-dialog--full-xl { max-width: none; max-height: none; height: 100%; border-radius: 0; }
+}
+@media (max-width: 87.48rem) {
+  .kl-overlay--full-xxl { padding: 0; }
+  .kl-dialog--full-xxl { max-width: none; max-height: none; height: 100%; border-radius: 0; }
+}
+
+/* ---- static backdrop: a little shake when clicking outside ---- */
+.kl-overlay > .kl-overlay-reject {
+  animation: kl-overlay-reject 0.3s ease;
+}
+@keyframes kl-overlay-reject {
+  50% {
+    scale: 1.02;
+  }
+}
+
+/* ---- entrance effects ---- */
+.kl-overlay:has(.kl-dialog[class*='kl-dlg--anim-']) {
+  perspective: 75rem;
+}
+.kl-dialog--anim-scale { animation: kl-dialog-scale 0.3s ease; }
+.kl-dialog--anim-slide-right { animation: kl-dialog-slide-right 0.3s cubic-bezier(0.25, 0.5, 0.5, 0.9); }
+.kl-dialog--anim-slide-bottom { animation: kl-dialog-slide-down 0.3s ease; }
+.kl-dialog--anim-newspaper { animation: kl-dialog-newspaper 0.5s ease; }
+.kl-dialog--anim-fall { animation: kl-dialog-drop 0.3s ease-in; }
+.kl-dialog--anim-rotate-horizontal { animation: kl-dialog-rotate-h 0.4s ease; }
+.kl-dialog--anim-rotate-vertical { animation: kl-dialog-rotate-v 0.4s ease; }
+.kl-dialog--anim-super-scale { animation: kl-dialog-super 0.3s ease; }
+.kl-dialog--anim-licensePlate { animation: kl-dialog-plate 0.4s ease; transform-origin: top; }
+.kl-dialog--anim-rotate-bottom { animation: kl-dialog-rotate-down 0.4s ease; }
+.kl-dialog--anim-rotate-left { animation: kl-dialog-rotate-left 0.4s ease; }
+@keyframes kl-dialog-scale { from { opacity: 0; transform: scale(0.7); } }
+@keyframes kl-dialog-slide-right { from { opacity: 0; transform: translateX(20%); } }
+@keyframes kl-dialog-slide-down { from { opacity: 0; transform: translateY(20%); } }
+@keyframes kl-dialog-newspaper { from { opacity: 0; transform: scale(0) rotate(720deg); } }
+@keyframes kl-dialog-drop { from { opacity: 0; transform: translateZ(37rem) rotateX(20deg); } }
+@keyframes kl-dialog-rotate-h { from { opacity: 0; transform: rotateY(-70deg); } }
+@keyframes kl-dialog-rotate-v { from { opacity: 0; transform: rotateX(-70deg); } }
+@keyframes kl-dialog-super { from { opacity: 0; transform: scale(2); } }
+@keyframes kl-dialog-plate { from { opacity: 0; transform: rotateX(-60deg); } }
+@keyframes kl-dialog-rotate-down { from { opacity: 0; transform: translateY(100%) rotate(-45deg); } }
+@keyframes kl-dialog-rotate-left { from { opacity: 0; transform: translateZ(6rem) translateX(-30%) rotateY(90deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .kl-dialog[class*='kl-dlg--anim-'],
+  .kl-overlay > .kl-overlay-reject {
+    animation: none;
+  }
+}
+
+/* ---- side (drawer on the right) ---- */
+.kl-overlay--side {
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0;
+}
+.kl-dialog--side {
+  height: 100%;
+  max-height: none;
+  border-radius: var(--r-dialog) 0 0 var(--r-dialog);
+  animation: kl-dialog-side-enter 0.2s ease;
+}
+@keyframes kl-dialog-side-enter {
+  from {
+    transform: translateX(2rem);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kl-dialog--side {
+    animation: none;
+  }
+}

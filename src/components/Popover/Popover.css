@@ -1,0 +1,169 @@
+.kl-popover-target {
+  display: inline-flex;
+  vertical-align: middle;
+}
+/* disabled button: events go to the target, which opens the popover */
+.kl-popover-target > :disabled {
+  pointer-events: none;
+}
+.kl-popover-target[tabindex]:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.125rem;
+  border-radius: var(--r-btn);
+}
+
+.kl-popover {
+  --bl-background: var(--primary);
+  --bl-tint: var(--on-primary);
+  --bl-halo: var(--primary-bg);
+  --bl-color: var(--primary);
+  /* colors of the popover itself (they change with the appearances) */
+  --bl-bg: var(--surf-raised);
+  --bl-border: var(--overlay-edge, var(--border));
+  --bl-text: var(--t2);
+  --bl-arrow: var(--bl-bg);
+  position: fixed;
+  z-index: 1000;
+  max-width: 17rem;
+  font-family: var(--font-ui);
+  font-size: var(--fs-body-2);
+  line-height: 1.45;
+  color: var(--bl-text);
+  background: var(--bl-bg);
+  border: var(--hairline) solid var(--bl-border);
+  border-radius: var(--r-card);
+  box-shadow: 0 0.75rem 2rem var(--overlay-shadow);
+  animation: kl-popover-enter 0.12s ease;
+}
+@keyframes kl-popover-enter {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kl-popover {
+    animation: none;
+  }
+}
+.kl-popover-title {
+  padding: 0.5rem 0.875rem;
+  border-bottom: var(--hairline) solid var(--bl-border);
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+.kl-popover-body {
+  padding: 0.625rem 0.875rem;
+}
+
+/* ---- arrow: rotated square, with the border only on the two outer sides ---- */
+.kl-popover-arrow {
+  position: absolute;
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--bl-arrow);
+  border: var(--hairline) solid var(--bl-border);
+  rotate: 45deg;
+}
+.kl-popover--top .kl-popover-arrow {
+  top: 100%;
+  left: var(--balao-seta);
+  translate: -50% -50%;
+  border-top-color: transparent;
+  border-left-color: transparent;
+}
+.kl-popover--bottom .kl-popover-arrow {
+  bottom: 100%;
+  left: var(--balao-seta);
+  translate: -50% 50%;
+  border-bottom-color: transparent;
+  border-right-color: transparent;
+}
+.kl-popover--right .kl-popover-arrow {
+  right: 100%;
+  top: var(--balao-seta);
+  translate: 50% -50%;
+  border-top-color: transparent;
+  border-right-color: transparent;
+}
+.kl-popover--left .kl-popover-arrow {
+  left: 100%;
+  top: var(--balao-seta);
+  translate: -50% -50%;
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+}
+
+/* ---- appearances ---- */
+.kl-popover--header .kl-popover-title {
+  background: var(--bl-background);
+  border-bottom-color: var(--bl-background);
+  color: var(--bl-tint);
+}
+/* opening downward, the arrow touches the header: it takes its color */
+.kl-popover--header.kl-popover--bottom:has(.kl-popover-title) {
+  --bl-arrow: var(--bl-background);
+}
+.kl-popover--solid {
+  --bl-bg: var(--bl-background);
+  --bl-border: var(--bl-background);
+  --bl-text: var(--bl-tint);
+}
+.kl-popover--solid .kl-popover-title {
+  color: inherit;
+  border-bottom-color: color-mix(in srgb, var(--bl-tint) 22%, transparent);
+}
+.kl-popover--soft {
+  --bl-bg: var(--bl-halo);
+  --bl-border: color-mix(in srgb, var(--bl-color) 30%, transparent);
+  --bl-text: var(--bl-color);
+}
+.kl-popover--soft .kl-popover-title {
+  color: inherit;
+}
+
+/* ---- cores ---- */
+.kl-popover--secondary {
+  --bl-background: var(--t3);
+  --bl-tint: var(--surface);
+  --bl-halo: var(--surf-3);
+  --bl-color: var(--t2);
+}
+.kl-popover--success {
+  --bl-background: var(--success-solid);
+  --bl-tint: var(--ink-on-success);
+  --bl-halo: var(--success-bg);
+  --bl-color: var(--success-fg);
+}
+.kl-popover--warning {
+  --bl-background: var(--warning-solid);
+  --bl-tint: var(--ink-on-warning);
+  --bl-halo: var(--warning-bg);
+  --bl-color: var(--warning-fg);
+}
+.kl-popover--danger {
+  --bl-background: var(--danger-solid);
+  --bl-tint: var(--ink-on-danger);
+  --bl-halo: var(--danger-bg);
+  --bl-color: var(--danger-fg);
+}
+.kl-popover--info {
+  --bl-background: var(--info-solid);
+  --bl-tint: var(--ink-on-info);
+  --bl-halo: var(--info-bg);
+  --bl-color: var(--info-fg);
+}
+/* brand orange: navy text on solid (white would give 2.3:1) */
+.kl-popover--accent {
+  --bl-background: var(--brand);
+  --bl-tint: var(--navy);
+  --bl-halo: color-mix(in srgb, var(--brand) 12%, var(--surface));
+  --bl-color: var(--accent-fg);
+}
+.kl-popover--dark {
+  --bl-background: var(--ink);
+  --bl-tint: var(--surface);
+  --bl-halo: var(--surf-3);
+  --bl-color: var(--ink);
+}

@@ -1,0 +1,44 @@
+.kl-cta-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2.75rem 2.25rem;
+  border-radius: 1.5rem;
+}
+.kl-cta-banner--primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.kl-cta-banner--dark {
+  background: var(--navy);
+  color: var(--site-dark-ink);
+}
+.kl-cta-banner-text {
+  max-width: 38.75rem;
+}
+.kl-cta-banner-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.kl-cta-banner-desc {
+  margin: 0.625rem 0 0;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+.kl-cta-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+/* outline button in the strip's text color */
+.kl-cta-banner .kl-btn--outline {
+  --btn-border: currentColor;
+  --btn-tint: currentColor;
+  --btn-halo: color-mix(in srgb, currentColor 12%, transparent);
+}

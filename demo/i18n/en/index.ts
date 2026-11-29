@@ -1,24 +1,24 @@
-/** Textos da demo em inglês. Parcial: o que faltar sai em pt-BR. */
-import type { TextosDemoParciais } from '../tipos';
+/** Demo texts in English. Partial: whatever's missing comes out in pt-BR. */
+import type { PartialDemoTexts } from '../types';
 import { menu } from './menu';
-import { paginasGeral } from './paginas/geral';
-import { paginasTabelas } from './paginas/tabelas';
-import { paginasUi } from './paginas/ui';
-import { paginasAvancado } from './paginas/avancado';
-import { paginasApps } from './paginas/apps';
-import { paginasFinancas } from './paginas/financas';
-import { paginasSite } from './paginas/site';
-import { paginasErro } from './paginas/erro';
-import { docsGuias } from './docs/guias';
-import { docsAcoes } from './docs/acoes';
-import { docsFormularios } from './docs/formularios';
-import { docsDados } from './docs/dados';
-import { docsFeedback } from './docs/feedback';
-import { docsNavegacao } from './docs/navegacao';
-import { docsTelas } from './docs/telas';
+import { generalPages } from './pages/general';
+import { tablesPages } from './pages/tables';
+import { uiPages } from './pages/ui';
+import { advancedPages } from './pages/advanced';
+import { appsPages } from './pages/apps';
+import { financePages } from './pages/finance';
+import { sitePages } from './pages/site';
+import { errorPages } from './pages/error';
+import { guidesDocs } from './docs/guides';
+import { actionsDocs } from './docs/actions';
+import { formsDocs } from './docs/forms';
+import { dataDocs } from './docs/data';
+import { feedbackDocs } from './docs/feedback';
+import { navigationDocs } from './docs/navigation';
+import { screensDocs } from './docs/screens';
 
-export const textosDemoEn: TextosDemoParciais = {
+export const demoTextsEn: PartialDemoTexts = {
   menu,
-  paginas: { ...paginasGeral, ...paginasTabelas, ...paginasUi, ...paginasAvancado, ...paginasApps, ...paginasFinancas, ...paginasSite, ...paginasErro },
-  docs: { ...docsGuias, ...docsAcoes, ...docsFormularios, ...docsDados, ...docsFeedback, ...docsNavegacao, ...docsTelas },
+  pages: { ...generalPages, ...tablesPages, ...uiPages, ...advancedPages, ...appsPages, ...financePages, ...sitePages, ...errorPages },
+  docs: { ...guidesDocs, ...actionsDocs, ...formsDocs, ...dataDocs, ...feedbackDocs, ...navigationDocs, ...screensDocs },
 };

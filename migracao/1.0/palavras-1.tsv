@@ -1,0 +1,700 @@
+aba	tab
+abaixo	below
+abas	tabs
+aberta	open
+aberto	open
+abertos	open
+abrir	open
+ac	ac	abreviação interna (accordion)
+acao	action
+accept	=
+aceitar	accept
+acento	brand	cor da marca (laranja); destaque = accent
+acesso	access
+acima	above
+acionavel	actionable
+acoes	actions
+acord	accordion
+acordeao	accordion
+active	=
+adicionar	add
+agora	now
+alca	handle
+alerta	alert
+alinha	align
+alinhamento	align	? prop `alinhamento` → `align`
+alt	=
+alta	high	? `caixaAlta` → uppercase
+alterado	changed
+alterar	change
+alternancia	toggle
+alternar	toggle
+altura	height
+alvo	target
+amb	env
+ambiente	environment
+amostra	swatch
+ampliar	zoom
+ampliavel	zoomable
+amplo	wide
+andamento	inProgress	? valor de situação `andamento` → `in-progress`
+anel	ring
+anexo	attachment
+anexos	attachments
+anim	anim
+animacao	animation
+animado	animated
+ano	year
+ant	prev
+antes	before
+anual	yearly
+ao	on	prefixo de evento: aoMudar → onChange
+aparencia	appearance	? prop `aparencia` → `appearance` (ou `variant`)
+api	=
+aplicado	applied
+aplicados	applied
+aplicar	apply
+apres	intro
+apresentacao	intro
+area	area
+aria	=
+arq	file
+arquivo	file
+arquivos	files
+arranjo	layout	? prop `arranjo` do Form → `layout`
+arrastar	drag
+arrastaveis	draggable
+arrastavel	draggable
+arraste	drag
+arredondado	rounded
+artigo	article
+asc	=
+aside	=
+assincrona	async
+assistente	assistant
+atalho	shortcut
+atalhos	shortcuts
+ate	until
+ativa	active
+ativo	active
+atrasado	overdue
+atraso	delay	? BUSCA_ATRASO_MS → SEARCH_DELAY_MS; em prazo: `atrasado` → `overdue`
+atual	current
+atualizando	refreshing
+audio	=
+auto	=
+automatico	autoplay	? Carrossel.automatico → `autoplay`
+autor	author
+av	avatar
+aval	rating
+avaliacao	rating
+avatar	=
+avatares	avatars
+avisar	notify
+aviso	warning	? `aviso` (toast) → `warning`; OpcoesAviso → NoticeOptions
+avisos	warnings
+backdrop	=
+badge	=
+baixa	low
+baixar	download
+baixo	down	? direção: `baixo` → `bottom`/`down`
+balao	popover
+banda	band
+bandeira	flag
+bar	=
+bare	=
+barra	bar
+barras	bars	? GraficoBarras → BarChart
+base	=
+bd	bd	abreviação de border, já em inglês
+bell	=
+bg	=
+bl	bl	abreviação interna (block)
+bloco	block
+blocos	blocks
+bloqueada	locked
+bloqueante	blocking
+boa	good
+boas	welcome	BoasVindas → Welcome
+bolha	bubble
+borda	border
+border	=
+botao	button
+botoes	buttons
+bpx	=
+br	br	? funções *Br (formatDataBr) → formatDateBr: o formato brasileiro continua
+brand	=
+breve	soon
+brilho	glow
+bt	btn
+btn	=
+busca	search
+buscar	search
+bv	welcome
+bytes	=
+c	=
+cab	head
+cabecalho	header
+caixa	box
+cal	=
+calendario	calendar
+calor	heat	MapaCalor → Heatmap
+caminho	path
+campo	field
+campos	fields
+cancelar	cancel
+canto	corner
+cantos	corners	? CantosImagem / prop `cantos` → `corners` (ou `radius`)
+canvas	=
+capa	cover
+caption	=
+caracteres	chars
+caret	=
+card	=
+cards	=
+cargo	role
+carr	carousel
+carregando	loading
+carrossel	carousel
+cartao	card	? cartão do Kanban → `card` (já existe Card: KanbanCard)
+cartoes	cards
+casas	decimals
+cat	cat	abreviação de category
+categoria	category
+cc	content-card	CardConteudo
+cel	cell
+celula	cell
+celular	mobile
+centavos	cents
+central	central
+centro	center
+cep	cep	sigla brasileira (código postal): fica
+ch	ch	abreviação interna (chevron)
+chamada	cta	FaixaChamada → CtaBanner
+chassi	chassis	? número do chassi (VIN brasileiro)
+chat	=
+chatf	chat-widget
+chave	key
+check	=
+cheia	full
+cheio	full
+children	=
+chip	=
+chips	=
+cidade	city
+cima	up	? direção: `cima` → `top`
+circulo	circle
+citacao	quote
+claro	light
+class	=
+classe	class
+classica	classic
+clicar	click
+clicavel	clickable
+click	=
+clique	click
+cm	cm	abreviação interna (command menu)
+cnh	cnh	sigla brasileira (habilitação): fica
+cnpj	cnpj	sigla brasileira: fica
+codigo	code
+col	=
+color	=
+colorida	colored
+colorido	colored
+colorir	colorize
+coluna	column
+colunas	columns
+com	with	ComBadge → WithBadge
+combinado	combo	GraficoCombinado → ComboChart
+comentarios	comments
+compact	=
+compacta	compact
+compacto	compact
+complementos	extras
+complete	=
+completa	full
+completo	full
+comum	common
+concluida	done
+concluido	done
+concluir	complete
+conf	confirm
+confiar	trust
+confirmacao	confirm	? ProvedorConfirmacao → ConfirmProvider, useConfirmacao → useConfirm
+confirmar	confirm
+confortavel	comfortable
+consultando	searching
+consultar	search	? Filtros.aoConsultar → onSearch (ou onSubmit)
+cont	cont	abreviação interna (content)
+contador	counter
+contagem	count
+container	=
+content	=
+conteudo	content
+contexto	context
+contida	contained
+contorno	outline
+controle	control
+controles	controls
+controls	=
+conv	chat
+conversa	chat	? Conversa → Chat (ou Conversation)
+conversas	chats
+copia	copy
+copiar	copy
+copiavel	copyable
+copyright	=
+cor	color
+coracao	heart
+cores	colors
+corpo	body
+count	=
+cpf	cpf	sigla brasileira: fica
+cr	cr	abreviação interna (radio/checkbox)
+credenciais	credentials
+critica	critical
+ct	ct	abreviação interna (citation)
+cta	=
+ctl	=
+ctx	=
+current	=
+cursor	=
+curta	short
+curto	short
+cx	=
+d	=
+da	of
+dado	data	? DadoGrafico → ChartDatum
+dados	data
+danger	=
+data	date	? `data` português = date (não confundir com dados = data)
+datas	dates
+dc	dc	abreviação interna
+de	of
+decodificar	decode
+definida	defined
+definir	set	definirTema → setTheme
+dentro	inside
+densidade	density
+depo	testimonial
+depoimento	testimonial
+depois	after
+desabilitada	disabled
+desabilitado	disabled
+desc	desc
+descricao	description
+desenvolvimento	dev	? menuDesenvolvimento → devMenu
+desliza	slide
+deslizar	slide
+deslocamento	offset
+despesa	expense
+destacado	highlighted
+destaque	accent	? `destaque` = accent (cor/severidade) e highlight (DestaqueSite → HeroSection)
+destaques	highlights
+destrutivo	destructive
+det	detail
+detalhe	detail
+detalhes	details
+dia	day
+dialog	=
+dialogo	dialog
+diaria	daily
+dias	days
+dica	tooltip
+dicionarios	dictionaries
+digitando	typing
+digito	digit
+dir	right
+direcao	direction
+direita	right
+direito	right
+disabled	=
+disp	scatter
+dispensavel	dismissible
+dispersao	scatter	GraficoDispersao → ScatterChart
+display	=
+disposicao	layout	? Detalhes.disposicao → `layout`
+dispositivo	device
+distribuicao	distribution
+divergente	diverging
+divider	=
+dividido	split
+dividir	split
+divisor	divider
+divline	=
+dlg	=
+do	of
+dot	=
+down	=
+dragdrop	=
+duracao	duration
+edge	=
+editar	edit
+eh	is	ehSeveridade → isSeverity
+eixo	axis
+elevado	raised
+em	in
+email	=
+embutida	embedded
+empty	=
+en	=
+entidade	entity
+entrada	income	? valor de entrada (dinheiro) → income; EntradaFoto → PhotoInput
+entrar	login
+entre	between
+enviando	sending
+enviar	send
+er	er	abreviação interna (error screen)
+err	danger	? severidade de erro (classes, tokens e props juntos)
+erro	error
+es	=
+esc	choice
+escala	scale
+escolha	choice	? Escolha (radios/checkbox em lista) → ChoiceGroup
+escolher	select	? aoEscolher → onSelect
+escudo	shield
+escuro	dark
+esmaecer	fade
+esp	spacer
+espaco	spacing	? corpoSemEspaco → noBodyPadding
+espacosa	spacious
+espessura	thickness
+esqueleto	skeleton
+esquerda	left
+esquerdo	left
+estado	state
+estados	states	ESTADOS (UFs) → BR_STATES
+estat	stats
+esticar	resize
+estreita	narrow
+estrela	star
+estrelas	stars
+estrutura	layout	? Estrutura (moldura do app) → AppShell (ou Layout)
+etiqueta	tag	Etiqueta → Tag (rótulo é label)
+etiquetas	tags	
+ev	ev	abreviação de event
+evento	event
+eventos	events
+excecoes	exceptions
+excluir	delete
+exibicao	display
+exibindo	showing
+exigir	require
+expanded	=
+expandir	expand
+expiracao	expiration
+expirado	expired
+extenso	words	? listaPorExtenso → joinList; numeroPorExtenso → numberToWords (pt)
+extra	=
+extragrande	xlarge
+extras	=
+f	=
+faixa	band	? FaixaGrafico → ChartBand; FaixaChamada → CtaBanner; FaixaNumeros → StatsBar
+faixas	bands
+falha	error
+falhar	fail
+fantasma	ghost
+fatia	slice
+fatias	slices
+fb	filter-bar
+fechamento	closing	? FechamentoMenu / prop `fechamento` → `closeOn`
+fechar	close
+feitas	done
+ferr	tool	botão de ferramenta do card
+ferramentas	tools
+few	=
+ff	fieldset
+fg	=
+field	=
+figura	figure
+filete	stripe
+filhos	children
+filtrar	filter
+filtro	filter
+filtros	filters
+fim	end
+fixada	pinned
+fixar	pin
+fixo	fixed
+flutuante	floating
+flyout	=
+focavel	focusable
+foco	focus
+focus	=
+font	=
+fonte	source
+foot	=
+for	=
+fora	outside
+forca	strength
+form	=
+forma	shape
+format	=
+formatar	format
+formato	format
+formulario	form
+forte	strong
+foto	photo
+fotos	photos
+fraca	weak
+fracao	fraction
+frame	=
+frequencia	frequency
+fs	=
+fsec	form-section
+full	=
+fundo	background
+gap	=
+gatilho	trigger
+gaveta	drawer
+gerando	generating
+gir	spinner
+gira	rotate
+girador	spinner
+girar	rotate
+grade	grid
+gradiente	gradient
+graf	chart	? tokens --graf-1.. → --chart-1..
+grafico	chart
+grande	large
+group	=
+grp	group
+grupo	group
+guide	=
+h	=
+hairline	=
+halo	=
+ham	=
+has	=
+haspopup	=
+head	=
+heart	=
+herdar	inherit
+hero	=
+hint	=
+hoje	today
+hora	time	? CampoHora → TimeField; horaInicio → startTime
+horario	time	? aoClicarHorario → onTimeClick; IntervaloHorario → TimeRange
+horas	hours
+horizontal	=
+hover	=
+href	=
+html	=
+ic	icon
+icon	=
+icone	icon
+icones	icons
+id	=
+ident	ident
+identidade	identity
+identificador	identifier
+idioma	language	? Idioma → Language (ou Locale)
+idiomas	languages
+ids	=
+iguais	equal
+imagem	image
+imei	=
+img	=
+in	=
+inclinacao	slope
+ind	indicator
+indicador	indicator	? Indicador (KPI) → Stat (ou Metric)
+indicadores	indicators
+indice	index
+indisponivel	unavailable
+inds	indicators
+inferior	bottom
+info	=
+ini	initials
+iniciais	initials
+inicial	initial	? `abertoInicial` → defaultOpen; `idiomaInicial` → defaultLanguage
+inicio	start	? InicioConversa → ChatStart (ou ChatWelcome); horaInicio → startTime
+ink	=
+inline	=
+inner	=
+input	=
+inscrever	subscribe
+instrucao	instruction
+inteiro	whole	? diaInteiro → allDay; CampoInteiro → IntegerField
+interativo	interactive
+intercepto	intercept
+interno	inner
+interpolar	interpolate
+intervalo	range	? em repetirEvento: `intervalo` → interval
+inverso	inverse
+ir	go
+is	=
+iso	=
+it	item
+item	=
+items	=
+itens	items
+j	=
+janela	viewport
+jornal	newspaper
+justificado	justified
+jwt	=
+kanban	=
+kb	kanban
+kbd	=
+key	=
+label	=
+lado	side
+larga	wide
+largura	width
+lateral	side
+layout	=
+lconv	chat-list
+leg	legend
+legenda	legend	? Form `legenda` → `legend`; Grafico `legenda` → `legend`
+leitura	read	somenteLeitura → readOnly
+ler	read
+letra	letter
+lg	=
+li	li	abreviação interna (list item)
+lida	read
+lidas	read
+limite	limit
+limpar	clear
+limpavel	clearable
+lin	row
+line	=
+linear	=
+ling	lang
+linguagem	language	BlocoCodigo.linguagem → language
+linha	row	? AcaoLinha → RowAction; GraficoLinha → LineChart (linha = row ou line)
+linhas	rows	? em texto: quebrarLinhas → wrapLines
+link	=
+links	=
+lista	list
+listrada	striped
+listrado	striped
+livre	custom	? período livre → custom range
+ln	=
+lnum	numbered-list
+locale	=
+login	=
+logo	=
+lp	kl	prefixo da biblioteca: lp- vira kl-
+lupa	magnifier
+main	=
+mais	more
+maiuscula	uppercase
+mancha	blob
+manual	=
+many	=
+mapa	map
+marc	checkbox
+marca	brand
+marcacao	check	? CampoMarcacao (checkbox/switch) → CheckboxField
+marcado	checked
+marcador	marker
+marcados	checked
+marcar	check
+marco	milestone
+marcos	milestones
+margem	margin
+mascara	mask
+mascaras	masks
+max	=
+maxima	max
+maximas	max
+maximo	max
+md	=
+media	medium	? sombra `media` → medium (media = média, não mídia)
+medio	medium
+meio	middle
+menos	minus	? MENOS (sinal) → MINUS_SIGN
+mensagem	message
+mensagens	messages
+mensal	monthly
+menu	=
+mes	month
+meses	months
+meta	meta	? em Indicador/Progresso: `meta` = target (alvo); na tarefa: meta = metadata
+micro	=
+midia	media
+min	=
+mini	=
+miniatura	thumbnail
+minical	minical
+minigrafico	sparkline	Minigrafico → Sparkline
+minimo	min
+minuscula	lowercase
+mira	crosshair
+mn	mn	abreviação interna (menu)
+mobile	=
+modal	=
+modelo	template	? ModeloTrilha → BreadcrumbStyle
+modo	mode
+moeda	currency
+monetario	money
+mono	=
+mostrar	show
+mover	move
+ms	=
+msg	=
+mudanca	change
+mudar	change
+multipla	multiple
+multiple	=
+multiplo	multi	CampoSelectMultiplo → MultiSelectField
+municipio	municipality	? Municipio (IBGE) → City
+muted	=
+n	=
+nada	none
+name	=
+nao	not	naoLida → unread
+narrow	=
+nas	on
+nav	=
+navegador	navigator	NavegadorPeriodo → PeriodNavigator
+navegar	navigate
+navy	=
+neg	=
+nenhum	none
+netos	grandchildren
+neutra	neutral
+neutral	=
+neutro	neutral
+news	=
+newsletter	=
+nivel	level
+no	in
+nome	name
+normal	=
+normalizar	normalize
+nota	note	? CardDepoimento `nota` = rating (estrelas)
+notif	=
+notificacao	notification
+notificacoes	notifications
+nova	new
+novamente	again
+novo	new
+num	=
+numerada	numbered
+numero	number
+numeros	numbers	? FaixaNumeros → StatsBar
+obj	=
+obrigatorio	required
+ocultar	hide
+oculto	hidden
+ocultos	hidden
+ocupado	busy
+ok	success	? severidade de sucesso
+on	=
+one	=
+op	option
+opcao	option
+opcional	optional
+opcoes	options
+open	=
+ordenacao	sort
+ordenar	sort
+ordenavel	sortable
+orientacao	orientation
+other	=
+otp	=
+outro	other
+outros	others
+overlay	=

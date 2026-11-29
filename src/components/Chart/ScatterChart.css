@@ -1,0 +1,10 @@
+/* outline in the background color: the statistic and the line stay readable over the points */
+.kl-chart-stats {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.kl-chart-regression {
+  stroke-width: 1.75;
+}

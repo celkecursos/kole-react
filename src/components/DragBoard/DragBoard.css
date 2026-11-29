@@ -1,0 +1,136 @@
+.kl-board {
+  gap: var(--d-gap);
+  align-items: start;
+}
+/* grade: as colunas dividem a largura e quebram linha */
+.kl-board--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--qd-coluna, 16rem), 1fr));
+}
+/* band: fixed columns side by side, scrolling horizontally (kanban) */
+.kl-board--band {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  /* slack so the dashed outline and the columns' shadow aren't clipped */
+  padding: 0.375rem 0.375rem 0.75rem;
+  margin: -0.375rem -0.375rem 0;
+}
+.kl-board--band > .kl-board-column,
+.kl-board--band > .kl-board-end {
+  flex: 0 0 var(--qd-coluna, 18rem);
+  width: var(--qd-coluna, 18rem);
+}
+.kl-board--band > .kl-board-column.is-collapsed {
+  flex-basis: auto;
+  width: auto;
+}
+.kl-board.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.kl-board-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--d-gap);
+  min-width: 0;
+  border-radius: var(--r-card);
+}
+.kl-board-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--d-gap);
+  min-height: 6rem;
+  border-radius: var(--r-card);
+}
+.kl-board-column-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  color: var(--t2);
+}
+.kl-board.is-dragging-item .kl-board-items {
+  outline: var(--hairline) dashed var(--border-2);
+  outline-offset: 0.25rem;
+}
+.kl-board.is-dragging-item .kl-board-column.is-target .kl-board-items {
+  outline-color: var(--primary);
+}
+/* destino recusado por `canDrop` */
+.kl-board.is-dragging-item .kl-board-column.is-locked {
+  cursor: no-drop;
+}
+.kl-board.is-dragging-item .kl-board-column.is-locked .kl-board-items,
+.kl-board.is-dragging-item .kl-board-column.is-locked.is-collapsed {
+  outline: 0.125rem dashed var(--danger-solid);
+  outline-offset: 0.25rem;
+}
+
+.kl-board-item {
+  position: relative;
+  min-width: 0;
+}
+/* the spot of the item (or column) being dragged */
+.kl-board-item.is-empty,
+.kl-board-column.is-empty {
+  border-radius: var(--r-card);
+  outline: 0.125rem dashed var(--primary);
+  outline-offset: -0.125rem;
+}
+.kl-board-item.is-empty > *,
+.kl-board-column.is-empty > * {
+  visibility: hidden;
+}
+/* picked up by keyboard */
+.kl-board-item.is-grabbed > *,
+.kl-board-column.is-grabbed {
+  box-shadow: 0 0 0 0.1875rem var(--primary), 0 0.75rem 1.5rem var(--overlay-shadow);
+}
+
+.kl-board-handle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-field);
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  font-size: 1rem;
+  cursor: grab;
+  touch-action: none;
+}
+.kl-board-handle:hover {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.kl-board-handle:focus-visible {
+  opacity: 1;
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.0625rem;
+}
+.kl-board-handle.is-grabbed {
+  opacity: 1;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* copy that follows the pointer */
+.kl-board-ghost {
+  position: fixed;
+  z-index: var(--z-toast);
+  pointer-events: none;
+  rotate: 1.5deg;
+  opacity: 0.92;
+  filter: drop-shadow(0 1rem 1.5rem var(--overlay-shadow));
+}
+.kl-board-ghost--column {
+  max-height: 70vh;
+  overflow: hidden;
+}

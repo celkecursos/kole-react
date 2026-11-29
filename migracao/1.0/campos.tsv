@@ -1,0 +1,114 @@
+# campos com nome à mão (o resto sai do dicionário). `?` na nota = pede decisão.
+chat	chatWidget	textos do ChatFlutuante (ChatWidget)
+conversa	chat	textos da Conversa (Chat)
+estrutura	shell	textos da Estrutura (AppShell)
+acoesExtras	extraActions
+aoTentarNovamente	onRetry
+arquivoDe	getFile	? CampoAnexoRef: devolve o arquivo de um anexo
+autoComplete	autoComplete	já em inglês
+autoFocus	autoFocus	já em inglês
+htmlFor	htmlFor	já em inglês
+avisoLateral	sidebarNotice
+boasVindas	welcome
+buscarPorUf	searchByState
+caixaAlta	uppercase
+corpoSemEspaco	noBodyPadding
+dataInicial	defaultDate
+diaInteiro	allDay
+diasSemana	weekdays
+divisorAntes	dividerBefore
+emBreve	soonDays	SeloPrazo: dias para “em breve”
+iconeAcima	iconOnTop
+iconeDestacado	highlightedIcon
+listaTarefas	taskList
+menuTitulo	menuTitle
+msgId	msgId
+naoLida	unread
+naoLidas	unread
+padraoAbertos	defaultOpenItems
+para	to	SoltarItem/SoltarColuna/ReordenarTarefa: destino
+de	from	SoltarItem/Periodo/FaixaGrafico: origem / início
+paraDetalhe	toDetail	? CampoBusca: item → texto de detalhe
+paraRotulo	toLabel	? CampoBusca/Picklist: item → rótulo
+quebrarLinhas	wrapLines
+renderCartao	renderCard
+rotuloIrParaFim	goToEndLabel
+rotuloMostrarMais	showMoreLabel
+rotuloMostrarMenos	showLessLabel
+rotulosNasBarras	labelsOnBars
+rotuloTentarNovamente	retryLabel
+somenteLeitura	readOnly
+somenteOk	okOnly
+telaCheia	fullScreen
+telaCheiaAbaixo	fullScreenBelow
+trilhaColorida	coloredTrack	Progresso: trilha = track
+vazioAcoes	emptyActions
+vazioDescricao	emptyDescription
+vazioIcone	emptyIcon
+vazioTexto	emptyText
+vazioTitulo	emptyTitle
+variacaoBoa	goodChange	? Indicador: variação positiva é boa
+leitura	readOnly	Entidade: modo leitura
+marcacao	checkbox	? ItemLista: marcação (checkbox) no item
+sigla	initials	BoasVindas: sigla do avatar
+nota	rating	? CardDepoimento.nota (estrelas); GraficoDispersao.nota = note (decidir separado)
+tela	fullScreen	? TelaErro.tela: ocupa a tela inteira (boolean)
+lado	side
+lateral	aside	? CardConteudo/DestaqueSite: conteúdo lateral
+arranjo	layout
+disposicao	layout
+chamada	tagline	? ApresentacaoLogin: frase de chamada
+destaque	featured	? CardPlano.destaque (plano em destaque); Coluna.destaque (coluna principal)
+entrada	animateIn	? Progresso.entrada: barra anima ao aparecer
+fechamento	closeOn	MenuSuspenso: quando fecha
+tom	tone
+selo	eyebrowBadge	? DestaqueSite.selo (selo acima do título)
+multiplo	multiple
+modelo	variant	? TelaLogin.modelo / Toast.modelo (modelo visual)
+casas	decimals
+controles	controls
+identidade	brand	? Abas/Form: identidade visual (ícone e título)
+avisar	notify
+apresentacao	intro
+bloco	block	Botao.bloco = largura total (block)
+numerada	numbered
+vencimento	dueDate
+realce	highlight
+repete	recurrence	? EventoCalendario.repete (rótulo da série)
+ponto	dot
+separado	separated
+dividido	split
+inicio	start
+fim	end
+registros	rows	Tabela.registros = linhas de dados
+textos	messages	ProvedorPreferencias.textos
+marca	brand
+cargo	role
+alvo	target
+fonte	source
+sobreposto	overlay
+fracao	fraction
+sinal	sign
+mostrarUnico	showSingle
+cabecalhoColuna	columnHeader
+ocultosInicial	defaultHidden
+ultimoAcesso	lastAccess
+verDados	viewData
+podeSoltar	canDrop
+recolhidoInicial	defaultCollapsed
+pendencias	pendingCount	? Form: número de pendências
+pendentes	pendingCount	? Aba: número de pendências
+ariaLabel	ariaLabel	já em inglês
+renderItem	renderItem	padrão do React: render…
+renderLink	renderLink	padrão do React: render…
+telefone	phone	chave de MASKS
+placa	licensePlate	chave de MASKS
+ocultos	hidden	retorno de useHiddenAmounts
+alternar	toggle	retorno de useHiddenAmounts
+definir	set	retorno de useHiddenAmounts
+aoInteragir	onInteract	retorno de useFieldValidation
+aoSair	onLeave	retorno de useFieldValidation
+termo	term	retorno de useAsyncSearch
+setTermo	setTerm	retorno de useAsyncSearch
+resultados	results	retorno de useAsyncSearch
+curto	short	opção de periodLabel

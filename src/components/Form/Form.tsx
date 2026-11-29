@@ -1,256 +1,262 @@
 import { createContext, useContext, useEffect, useId, useState, type CSSProperties, type FormEvent, type MouseEvent, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
-import { Icone, type IconeProp } from '../../utils/Icone';
-import { tituloDeEntidade, type Entidade, type Modo } from '../../utils/entidade';
-import { Botao } from '../Botao/Botao';
-import { Trilha, type ItemTrilha } from '../Trilha/Trilha';
-import { RevelarCamposCtx } from '../Campo/Campo';
-import { Dialogo, type TamanhoDialogo } from '../Dialogo/Dialogo';
+import { Icon, type IconProp } from '../../utils/Icon';
+import { entityTitle, type Entity, type Mode } from '../../utils/entity';
+import { Button } from '../Button/Button';
+import { Breadcrumb, type BreadcrumbItem } from '../Breadcrumb/Breadcrumb';
+import { RevealFieldsCtx } from '../Field/Field';
+import { Dialog, type DialogSize } from '../Dialog/Dialog';
+import '../PageHeader/PageHeader.css';
 import './Form.css';
-import { useIdioma, useTextos } from '../../i18n/contexto';
-import { pluralizar } from '../../i18n/idiomas';
+import { useLanguage, useMessages } from '../../i18n/context';
+import { pluralize } from '../../i18n/languages';
 
 interface CtxForm {
-  arranjo: 'pagina' | 'modal';
+  layout: 'page' | 'modal';
 }
 
-const FormCtx = createContext<CtxForm>({ arranjo: 'pagina' });
+const FormCtx = createContext<CtxForm>({ layout: 'page' });
 
-/** Item do menu lateral: cada um leva a um formulário do mesmo cadastro. */
-export interface ItemMenuForm {
+/** Side menu item: each one leads to a form of the same record. */
+export interface FormMenuItem {
   id: string;
-  rotulo: string;
-  icone?: IconeProp;
-  /** Com `href` o item vira link (ex.: `#/pedidos/novo/itens`). */
+  label: string;
+  icon?: IconProp;
+  /** With `href` the item becomes a link (e.g. `#/orders/new/items`). */
   href?: string;
-  /** Chip de pendências ao lado do rótulo. */
-  pendencias?: number;
-  desabilitado?: boolean;
+  /** Pending-items chip next to the label. */
+  pendingCount?: number;
+  disabled?: boolean;
 }
 
 export interface FormProps {
-  /** `pagina` = tela cheia com menu lateral opcional · `modal` = dentro de diálogo. */
-  arranjo?: 'pagina' | 'modal';
+  /** `page` = full screen with an optional side menu · `modal` = inside a dialog. */
+  layout?: 'page' | 'modal';
   /**
-   * Título do cabeçalho. Com `entidade`, pode ser omitido: vira
-   * "Cadastrar/Editar/Visualizar <entidade>" conforme o `modo`.
+   * Header title. With `entity`, it can be omitted: it becomes "Cadastrar/Editar/Visualizar <entidade>"
+   * according to `mode`.
    */
-  titulo?: string;
-  /** Entidade do cadastro (`'veículo'` ou `{ nome, novo: 'Firmar contrato' }`). */
-  entidade?: string | Entidade;
-  /** Fase do registro na tela (padrão: `novo`). Em `leitura` some o Salvar. */
-  modo?: Modo;
+  title?: string;
+  /** The record's entity (`'veículo'` or `{ name, new: 'Firmar contrato' }`). */
+  entity?: string | Entity;
+  /** The record's phase on screen (default: `new`). In `readOnly`, Save disappears. */
+  mode?: Mode;
   /**
-   * Página: trilha de navegação abaixo do título. `true` = caminho automático
-   * do menu; lista = automático + estes passos no fim.
+   * Page: breadcrumb below the title. `true` = automatic path from the menu; a list = automatic + these steps
+   * at the end.
    */
-  trilha?: boolean | ItemTrilha[];
-  /** Identificação do registro (ex.: "Protocolo 2026/0012"). */
-  identidade?: string;
-  icone?: IconeProp;
-  /** Modal: controla a abertura. */
-  aberto?: boolean;
-  tamanho?: TamanhoDialogo;
-  aoSalvar?: () => void;
-  aoCancelar?: () => void;
-  salvando?: boolean;
-  /** Quantos campos faltam corrigir — mostrado no rodapé. */
-  pendencias?: number;
-  /** Página: menu lateral com os formulários do cadastro. */
-  menu?: ItemMenuForm[];
-  /** Título do card do menu (padrão: "Formulários"). */
-  menuTitulo?: string;
-  /** `id` do item do menu que corresponde a este formulário. */
-  menuAtivo?: string;
-  /** Clique num item do menu; num item com `href`, chame `preventDefault` para navegar por conta própria. */
-  aoEscolherMenu?: (id: string, evento: MouseEvent) => void;
-  /** Botões extras no rodapé, antes de Cancelar/Salvar. */
-  acoes?: ReactNode;
-  /** Cancelar + Salvar no rodapé (padrão: sim). */
-  acoesPadrao?: boolean;
+  breadcrumb?: boolean | BreadcrumbItem[];
+  /** Record identification (e.g. "Protocolo 2026/0012"). */
+  brand?: string;
+  icon?: IconProp;
+  /** Modal: controls whether it's open. */
+  open?: boolean;
+  size?: DialogSize;
+  onSave?: () => void;
+  onCancel?: () => void;
+  saving?: boolean;
+  /** How many fields still need fixing — shown in the footer. */
+  pendingCount?: number;
+  /** Page: side menu with the registration's forms. */
+  menu?: FormMenuItem[];
+  /** Title of the menu card (default: "Formulários"). */
+  menuTitle?: string;
+  /** `id` of the menu item that corresponds to this form. */
+  activeMenu?: string;
+  /** Click on a menu item; on an item with `href`, call `preventDefault` to navigate on your own. */
+  onMenuSelect?: (id: string, event: MouseEvent) => void;
+  /** Extra buttons in the footer, before Cancel/Save. */
+  actions?: ReactNode;
+  /** Cancel + Save in the footer (default: yes). */
+  defaultActions?: boolean;
   /**
-   * Página: onde ficam os botões. `secao` (padrão) = card logo abaixo das
-   * seções · `fixo` = barra presa ao pé da tela.
+   * Page: where the buttons go. `section` (default) = card right below the sections · `fixed` = bar pinned to
+   * the bottom of the screen.
    */
-  posicaoAcoes?: 'secao' | 'fixo';
-  rotuloSalvar?: string;
+  actionsPosition?: 'section' | 'fixed';
+  saveLabel?: string;
   children: ReactNode;
   className?: string;
 }
 
 /**
- * Formulário de cadastro. Agrupe os campos em `<FormSecao>`; a grade de
- * colunas, o menu lateral e o rodapé com Salvar/Cancelar vêm prontos.
+ * Record form. Group the fields in `<FormSection>`; the column grid,
+ * the side menu and the footer with Save/Cancel come ready.
  */
 export function Form({
-  arranjo = 'pagina',
-  titulo: tituloProp,
-  entidade,
-  modo = 'novo',
-  trilha,
-  identidade,
-  icone,
-  aberto = true,
-  tamanho = 'grande',
-  aoSalvar,
-  aoCancelar,
-  salvando = false,
-  pendencias,
+  layout = 'page',
+  title: titleProp,
+  entity,
+  mode = 'create',
+  breadcrumb,
+  brand: identity,
+  icon,
+  open = true,
+  size = 'large',
+  onSave,
+  onCancel,
+  saving = false,
+  pendingCount: pending,
   menu,
-  menuTitulo: menuTituloProp,
-  menuAtivo,
-  aoEscolherMenu,
-  acoes,
-  acoesPadrao = true,
-  posicaoAcoes = 'secao',
-  rotuloSalvar: rotuloSalvarProp,
+  menuTitle: menuTitleProp,
+  activeMenu,
+  onMenuSelect,
+  actions,
+  defaultActions = true,
+  actionsPosition = 'section',
+  saveLabel: saveLabelProp,
   children,
   className,
 }: FormProps) {
-  const t = useTextos();
-  const idioma = useIdioma();
-  const menuTitulo = menuTituloProp ?? t.form.formularios;
-  const rotuloSalvar = rotuloSalvarProp ?? t.comum.salvar;
-  const formId = `lp-form-${useId().replace(/:/g, '')}`;
-  const titulo = tituloProp ?? (entidade ? tituloDeEntidade(entidade, modo) : '');
-  const leitura = modo === 'leitura';
-  // cada envio revela as pendências de todos os campos; reabrir zera
-  const [tentativas, setTentativas] = useState(0);
+  const t = useMessages();
+  const language = useLanguage();
+  const menuTitle = menuTitleProp ?? t.form.forms;
+  const saveLabel = saveLabelProp ?? t.common.save;
+  const formId = `kl-form-${useId().replace(/:/g, '')}`;
+  const title = titleProp ?? (entity ? entityTitle(entity, mode) : '');
+  const read = mode === 'view';
+  // each submit reveals the issues of every field; reopening resets
+  const [attempts, setAttempts] = useState(0);
   useEffect(() => {
-    if (aberto) setTentativas(0);
-  }, [aberto]);
+    if (open) setAttempts(0);
+  }, [open]);
 
-  const aoSubmeter = (e: FormEvent) => {
+  const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    setTentativas((n) => n + 1);
-    if (!salvando) aoSalvar?.();
+    setAttempts((n) => n + 1);
+    if (!saving) onSave?.();
   };
 
-  const rodape = (
-    <div className="lp-form-rodape">
-      {pendencias !== undefined && (
-        <span className={cx('lp-form-pend', pendencias ? 'is-warn' : 'is-ok')} role="status">
-          <Icone icone={pendencias ? 'circle-alert' : 'circle-check'} />
-          {pendencias ? pluralizar(idioma, pendencias, t.form.pendencias) : t.form.pronto}
+  const footerNode = (
+    <div className="kl-form-footer">
+      {pending !== undefined && (
+        <span className={cx('kl-form-pending', pending ? 'is-warning' : 'is-success')} role="status">
+          <Icon icon={pending ? 'circle-alert' : 'circle-check'} />
+          {pending ? pluralize(language, pending, t.form.pendingCount) : t.form.ready}
         </span>
       )}
-      <span className="lp-form-rodape-esp" />
-      {acoes}
-      {acoesPadrao && (
+      <span className="kl-form-footer-spacer" />
+      {actions}
+      {defaultActions && (
         <>
-          <Botao rotulo={leitura ? t.comum.fechar : t.comum.cancelar} severidade="secundario" disabled={salvando} onClick={aoCancelar} />
-          {!leitura && <Botao type="submit" form={formId} rotulo={rotuloSalvar} icone="save" carregando={salvando} />}
+          <Button label={read ? t.common.close : t.common.cancel} severity="secondary" disabled={saving} onClick={onCancel} />
+          {!read && <Button type="submit" form={formId} label={saveLabel} icon="save" loading={saving} />}
         </>
       )}
     </div>
   );
 
-  const corpo = (
-    <form id={formId} className="lp-form-secoes" onSubmit={aoSubmeter} noValidate>
-      <RevelarCamposCtx.Provider value={tentativas}>
-        {leitura ? (
-          <fieldset className="lp-form-leitura" disabled>
+  const body = (
+    <form id={formId} className="kl-form-sections" onSubmit={onSubmit} noValidate>
+      <RevealFieldsCtx.Provider value={attempts}>
+        {read ? (
+          <fieldset className="kl-form-read" disabled>
             {children}
           </fieldset>
         ) : (
           children
         )}
-      </RevelarCamposCtx.Provider>
+      </RevealFieldsCtx.Provider>
     </form>
   );
 
-  const ctx: CtxForm = { arranjo };
+  const ctx: CtxForm = { layout };
 
-  if (arranjo === 'modal') {
+  if (layout === 'modal') {
     return (
       <FormCtx.Provider value={ctx}>
-        <Dialogo
-          aberto={aberto}
-          aoFechar={() => aoCancelar?.()}
-          titulo={titulo}
-          subtitulo={identidade}
-          icone={icone}
-          tamanho={tamanho}
-          dispensavel={!salvando}
-          rodape={acoesPadrao || acoes ? rodape : undefined}
+        <Dialog
+          open={open}
+          onClose={() => onCancel?.()}
+          title={title}
+          subtitle={identity}
+          icon={icon}
+          size={size}
+          dismissible={!saving}
+          footer={defaultActions || actions ? footerNode : undefined}
           className={className}
         >
-          {corpo}
-        </Dialogo>
+          {body}
+        </Dialog>
       </FormCtx.Provider>
     );
   }
 
-  if (!aberto) return null;
-  const comMenu = !!menu?.length;
-  const temAcoes = acoesPadrao || !!acoes;
+  if (!open) return null;
+  const withMenu = !!menu?.length;
+  const hasActions = defaultActions || !!actions;
 
   return (
     <FormCtx.Provider value={ctx}>
-      <div className={cx('lp-form-pagina', className)}>
-        <header className="lp-form-cab">
-          {aoCancelar && (
-            <button type="button" className="lp-voltar" aria-label={t.comum.voltar} title={t.comum.voltar} onClick={aoCancelar}>
-              <Icone icone="arrow-left" />
-            </button>
-          )}
-          {icone && (
-            <span className="lp-form-cab-ic">
-              <Icone icone={icone} />
-            </span>
-          )}
-          <div className="lp-form-titulos-col">
-            <div className="lp-form-titulos">
-              <h2 className="lp-form-titulo">{titulo}</h2>
-              {identidade && <span className="lp-form-ident">{identidade}</span>}
-            </div>
-            {trilha && <Trilha extras={Array.isArray(trilha) ? trilha : undefined} className="lp-form-trilha" />}
-          </div>
-        </header>
-
-        <div className={cx('lp-form-corpo', !comMenu && 'sem-menu')}>
-          {comMenu && (
-            <aside className="lp-form-menu">
-              <div className="lp-form-menu-cab">
-                <h3 className="lp-form-menu-titulo">{menuTitulo}</h3>
+      <div className={cx('kl-form-page', className)}>
+        {/* same card as PageHeader (listing pages), so every page opens with the same header */}
+        <div className="kl-form-head">
+          <header className="kl-header">
+            <div className="kl-header-top">
+              {onCancel && (
+                <button type="button" className="kl-back" aria-label={t.common.back} title={t.common.back} onClick={onCancel}>
+                  <Icon icon="arrow-left" />
+                </button>
+              )}
+              {icon && (
+                <span className="kl-header-tile">
+                  <Icon icon={icon} />
+                </span>
+              )}
+              <div className="kl-header-titles">
+                <div className="kl-form-titles">
+                  <h1 className="kl-header-title">{title}</h1>
+                  {identity && <span className="kl-form-ident">{identity}</span>}
+                </div>
+                {breadcrumb && <Breadcrumb extras={Array.isArray(breadcrumb) ? breadcrumb : undefined} className="kl-header-breadcrumb" />}
               </div>
-              <nav className="lp-form-menu-nav" aria-label={menuTitulo}>
+            </div>
+          </header>
+        </div>
+
+        <div className={cx('kl-form-body', !withMenu && 'no-menu')}>
+          {withMenu && (
+            <aside className="kl-form-menu">
+              <div className="kl-form-menu-head">
+                <h3 className="kl-form-menu-title">{menuTitle}</h3>
+              </div>
+              <nav className="kl-form-menu-nav" aria-label={menuTitle}>
                 {menu.map((item) => {
-                  const on = item.id === menuAtivo;
-                  const conteudo = (
+                  const on = item.id === activeMenu;
+                  const content = (
                     <>
-                      <Icone icone={item.icone} />
-                      <span className="lp-form-menu-rot">{item.rotulo}</span>
-                      {!!item.pendencias && <span className="lp-form-pendchip">{item.pendencias}</span>}
+                      <Icon icon={item.icon} />
+                      <span className="kl-form-menu-label">{item.label}</span>
+                      {!!item.pendingCount && <span className="kl-form-pending-chip">{item.pendingCount}</span>}
                     </>
                   );
                   const props = {
-                    className: cx('lp-form-menu-item', on && 'is-on'),
+                    className: cx('kl-form-menu-item', on && 'is-on'),
                     'aria-current': on ? ('page' as const) : undefined,
-                    onClick: (e: MouseEvent) => aoEscolherMenu?.(item.id, e),
+                    onClick: (e: MouseEvent) => onMenuSelect?.(item.id, e),
                   };
-                  return item.href && !item.desabilitado ? (
+                  return item.href && !item.disabled ? (
                     <a key={item.id} href={item.href} {...props}>
-                      {conteudo}
+                      {content}
                     </a>
                   ) : (
-                    <button key={item.id} type="button" disabled={item.desabilitado} {...props}>
-                      {conteudo}
+                    <button key={item.id} type="button" disabled={item.disabled} {...props}>
+                      {content}
                     </button>
                   );
                 })}
               </nav>
             </aside>
           )}
-          <div className="lp-form-col">
-            {corpo}
-            {temAcoes && posicaoAcoes === 'secao' && <div className="lp-fsec lp-form-acoes">{rodape}</div>}
+          <div className="kl-form-col">
+            {body}
+            {hasActions && actionsPosition === 'section' && <div className="kl-form-section kl-form-actions">{footerNode}</div>}
           </div>
         </div>
 
-        {temAcoes && posicaoAcoes === 'fixo' && (
-          <footer className="lp-form-pe">
-            <div className="lp-form-pe-col">{rodape}</div>
+        {hasActions && actionsPosition === 'fixed' && (
+          <footer className="kl-form-foot">
+            <div className="kl-form-foot-col">{footerNode}</div>
           </footer>
         )}
       </div>
@@ -258,55 +264,55 @@ export function Form({
   );
 }
 
-export interface FormSecaoProps {
-  legenda: string;
-  icone?: IconeProp;
-  /** Botões no cabeçalho da seção. */
-  acoes?: ReactNode;
-  /** Colunas da grade (padrão: 4 na página, 3 no modal). */
-  colunas?: number;
+export interface FormSectionProps {
+  legend: string;
+  icon?: IconProp;
+  /** Buttons in the section header. */
+  actions?: ReactNode;
+  /** Grid columns (default: 4 on a page, 3 in a modal). */
+  columns?: number;
   children: ReactNode;
   className?: string;
 }
 
 /**
- * Seção de formulário: card com título e grade de campos.
- * Larguras: `className="lp-col-2"`, `lp-col-3` ou `lp-col-full` no campo.
+ * Form section: card with a title and a grid of fields.
+ * Widths: `className="kl-col-2"`, `kl-col-3` or `kl-col-full` on the field.
  */
-export function FormSecao({ legenda, icone, acoes, colunas, children, className }: FormSecaoProps) {
-  const { arranjo } = useContext(FormCtx);
-  const id = `lp-sec-${useId().replace(/:/g, '')}`;
+export function FormSection({ legend: legendNode, icon, actions, columns, children, className }: FormSectionProps) {
+  const { layout } = useContext(FormCtx);
+  const id = `kl-section-${useId().replace(/:/g, '')}`;
 
-  const estilo = colunas ? ({ '--lp-colunas': colunas } as CSSProperties) : undefined;
-  const grade = (
-    <div className={cx('lp-fsec-grade', !!colunas && 'tem-colunas')} style={estilo}>
+  const style = columns ? ({ '--kl-colunas': columns } as CSSProperties) : undefined;
+  const grid = (
+    <div className={cx('kl-form-section-grid', !!columns && 'has-columns')} style={style}>
       {children}
     </div>
   );
 
-  if (arranjo === 'modal') {
+  if (layout === 'modal') {
     return (
-      <fieldset id={id} className={cx('lp-fsec lp-fsec--modal', !!acoes && 'tem-acoes', className)}>
-        <legend className="lp-fsec-legenda-up">
-          <Icone icone={icone} />
-          {legenda}
+      <fieldset id={id} className={cx('kl-form-section kl-form-section--modal', !!actions && 'has-actions', className)}>
+        <legend className="kl-form-section-legend-up">
+          <Icon icon={icon} />
+          {legendNode}
         </legend>
-        {acoes && <div className="lp-fsec-acoes lp-fsec-acoes--borda">{acoes}</div>}
-        {grade}
+        {actions && <div className="kl-form-section-actions kl-form-section-actions--border">{actions}</div>}
+        {grid}
       </fieldset>
     );
   }
 
   return (
-    <section id={id} className={cx('lp-fsec lp-fsec--pagina', className)} aria-labelledby={`${id}-t`}>
-      <div className="lp-fsec-legenda">
-        <Icone icone={icone} />
-        <span className="lp-fsec-legenda-txt" id={`${id}-t`}>
-          {legenda}
+    <section id={id} className={cx('kl-form-section kl-form-section--page', className)} aria-labelledby={`${id}-t`}>
+      <div className="kl-form-section-legend">
+        <Icon icon={icon} />
+        <span className="kl-form-section-legend-text" id={`${id}-t`}>
+          {legendNode}
         </span>
-        {acoes && <span className="lp-fsec-acoes">{acoes}</span>}
+        {actions && <span className="kl-form-section-actions">{actions}</span>}
       </div>
-      {grade}
+      {grid}
     </section>
   );
 }

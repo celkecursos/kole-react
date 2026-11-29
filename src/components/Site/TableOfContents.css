@@ -1,0 +1,43 @@
+.kl-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.kl-toc-title {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t4);
+}
+.kl-toc-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: var(--hairline) solid var(--border);
+}
+.kl-toc-link {
+  display: block;
+  margin-left: -0.0625rem;
+  padding: 0.4375rem 0 0.4375rem 0.875rem;
+  border-left: 0.125rem solid transparent;
+  font-size: var(--fs-body-2);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--t3);
+  text-decoration: none;
+}
+.kl-toc-link:hover {
+  color: var(--ink);
+}
+.kl-toc-link.is-current {
+  border-left-color: var(--brand);
+  color: var(--primary-ink);
+}
+.kl-toc-link:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.125rem;
+  border-radius: 0.25rem;
+}

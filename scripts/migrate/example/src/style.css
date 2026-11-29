@@ -1,0 +1,20 @@
+@import '@celke/kole-react/estilos.css';
+
+.minha-caixa {
+  color: var(--acento);
+  border-color: var(--graf-3);
+  --minha-cor: red;
+}
+
+.lp-card .lp-btn--secundario,
+.lp-cartao[data-cor='azul'] {
+  margin: 0;
+}
+
+.lp-classe-que-nao-existe {
+  color: red;
+}
+
+/* state classes: next to a kole class they change; alone they are the app's own */
+.lp-cartao.is-aberto { color: red; }
+.minha-lista .is-aberto { color: blue; }

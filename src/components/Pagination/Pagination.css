@@ -1,0 +1,106 @@
+.kl-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5625rem 0.8125rem;
+  background: var(--surf-2);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-btn);
+}
+.kl-pagination--embedded {
+  border: none;
+  border-top: var(--hairline) solid var(--border);
+  border-radius: 0;
+}
+.kl-pagination-showing {
+  font-size: var(--fs-caption);
+  color: var(--t3);
+}
+.kl-pagination-showing strong {
+  color: var(--t2);
+}
+.kl-pagination-right {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+}
+.kl-pagination-per {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--fs-caption);
+  color: var(--t4);
+}
+.kl-pagination-select {
+  height: max(1.75rem, calc(var(--d-h) - 0.5rem));
+  padding: 0 0.375rem;
+  border: var(--hairline) solid var(--border-2);
+  border-radius: var(--r-field);
+  background: var(--surface);
+  color: var(--t2);
+  font-size: var(--fs-caption);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  cursor: pointer;
+}
+.kl-pagination-pages {
+  display: flex;
+  gap: 0.1875rem;
+  flex-wrap: wrap;
+}
+.kl-pagination-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: max(1.75rem, calc(var(--d-h) - 0.5rem));
+  height: max(1.75rem, calc(var(--d-h) - 0.5rem));
+  padding: 0 0.25rem;
+  border-radius: var(--r-pill);
+  border: var(--hairline) solid var(--border-2);
+  background: transparent;
+  color: var(--t2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+.kl-pagination-btn:hover:not(:disabled):not(.is-on):not(.kl-pagination-gap) {
+  background: var(--surface);
+  border-color: var(--t4);
+}
+.kl-pagination-btn .kl-ic {
+  font-size: 0.8125rem;
+}
+.kl-pagination-btn:focus-visible {
+  box-shadow: 0 0 0 0.1875rem var(--primary-bg);
+  border-color: var(--primary);
+}
+.kl-pagination-btn.is-on {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+.kl-pagination-btn:disabled {
+  color: var(--t5);
+  cursor: default;
+}
+.kl-pagination-gap {
+  border-color: transparent;
+  background: transparent;
+  color: var(--t5);
+  cursor: default;
+}
+@media (max-width: 40rem) {
+  .kl-pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .kl-pagination-pages {
+    margin-inline-start: auto;
+  }
+}

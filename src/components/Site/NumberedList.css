@@ -1,0 +1,66 @@
+.kl-numbered-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kl-numbered-list-item {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.875rem 0;
+  border-top: var(--hairline) solid var(--border);
+}
+.kl-numbered-list-n {
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+.kl-numbered-list-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.kl-numbered-list-title {
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  text-decoration: none;
+}
+.kl-numbered-list-title--link:hover {
+  color: var(--primary-ink);
+  text-decoration: underline;
+}
+.kl-numbered-list-title--link:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.125rem;
+  border-radius: 0.25rem;
+}
+.kl-numbered-list-detail {
+  font-size: var(--fs-caption);
+  color: var(--t4);
+}
+.kl-numbered-list--compact .kl-numbered-list-item {
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0.625rem;
+  padding: 0.75rem 0;
+}
+.kl-numbered-list--compact .kl-numbered-list-n {
+  font-size: var(--fs-body);
+}
+.kl-numbered-list--compact .kl-numbered-list-title {
+  font-size: var(--fs-body);
+}
+.kl-numbered-list-desc {
+  line-height: 1.55;
+  color: var(--t3);
+}
+.kl-numbered-list-item:has(.kl-numbered-list-desc) .kl-numbered-list-title {
+  font-size: 1rem;
+  font-weight: 700;
+}

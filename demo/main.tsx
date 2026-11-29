@@ -2,205 +2,205 @@ import { StrictMode, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/inter';
 import './demo.css';
-// tokens e base direto, como o app importa o estilos.css: o `sideEffects` do package.json deixa o
-// bundler pular o src/index.ts (e os imports de CSS dele) no build da demo
+// tokens and base directly, as the app imports styles.css: package.json's `sideEffects` lets the
+// bundler skip src/index.ts (and its CSS imports) in the demo build
 import '../src/styles/tokens.css';
 import '../src/styles/base.css';
-import { Estrutura, ProvedorUi, useToast } from '../src';
-import { PaginaCadastro } from './paginas/Cadastro';
-import { PaginaListagem } from './paginas/Listagem';
-import { PaginaPainel } from './paginas/Painel';
-import { PaginaTabelas } from './paginas/Tabelas';
-import { PaginaTabelaBotoes } from './paginas/TabelaBotoes';
-import { PaginaCampos } from './paginas/Campos';
-import { PaginaLogin } from './paginas/Login';
-import { PERFIL_INICIAL, PaginaPerfil, type DadosPerfil } from './paginas/Perfil';
-import { PaginaUtilitarios } from './paginas/Utilitarios';
-import { PaginaAlertas } from './paginas/ui/Alertas';
-import { PaginaBadges } from './paginas/ui/Badges';
-import { MODELOS_TRILHA, PaginaTrilhas } from './paginas/ui/Trilhas';
-import { PaginaBotoes } from './paginas/ui/Botoes';
-import { PaginaGrupoBotoes } from './paginas/ui/GrupoBotoes';
-import { PaginaCards } from './paginas/ui/Cards';
-import { PaginaMenusSuspensos } from './paginas/ui/MenusSuspensos';
-import { PaginaImagens } from './paginas/ui/Imagens';
-import { PaginaListas } from './paginas/ui/Listas';
-import { PaginaAbasNavegacao } from './paginas/ui/AbasNavegacao';
-import { PaginaBaloes } from './paginas/ui/Baloes';
-import { PaginaProgressos } from './paginas/ui/Progressos';
-import { PaginaGiradores } from './paginas/ui/Giradores';
-import { PaginaDialogos } from './paginas/ui/Dialogos';
-import { PaginaNotificacoes } from './paginas/ui/Notificacoes';
-import { PaginaPaginacoes } from './paginas/ui/Paginacoes';
-import { PaginaToasts } from './paginas/ui/Toasts';
-import { PaginaDicas } from './paginas/ui/Dicas';
-import { PaginaTipografia } from './paginas/ui/Tipografia';
-import { PaginaAcordeoes } from './paginas/avancado/Acordeoes';
-import { PaginaCarrosseis } from './paginas/avancado/Carrosseis';
-import { PaginaCardsArrastaveis } from './paginas/avancado/CardsArrastaveis';
-import { PaginaModais } from './paginas/avancado/Modais';
-import { PaginaAvaliacoes } from './paginas/avancado/Avaliacoes';
-import { PaginaWidgets } from './paginas/avancado/Widgets';
-import { PaginaConversas } from './paginas/avancado/Conversas';
-import { PaginaAssistente } from './paginas/avancado/Assistente';
-import { PaginaGraficos } from './paginas/avancado/Graficos';
-import { PaginaCalendario } from './paginas/avancado/CalendarioDemo';
-import { PaginaKanban } from './paginas/apps/Kanban';
-import { PaginaTarefas } from './paginas/apps/Tarefas';
-import { PaginaFinancas, SeletorEspaco, ehFinancas } from './paginas/solucoes/financas/Financas';
-import { PaginaErro } from './paginas/Erro';
-import { PaginaSite } from './paginas/site/Site';
+import { AppShell, UiProvider, useToast } from '../src';
+import { FormPage } from './pages/OrderForm';
+import { ListingPage } from './pages/Listing';
+import { PanelPage } from './pages/Panel';
+import { TablesPage } from './pages/Tables';
+import { ButtonsTablePage } from './pages/ButtonsTable';
+import { FieldsPage } from './pages/Fields';
+import { LoginPage } from './pages/Login';
+import { INITIAL_PROFILE, ProfilePage, type ProfileData } from './pages/Profile';
+import { UtilitiesPage } from './pages/Utilities';
+import { AlertsPage } from './pages/ui/Alerts';
+import { BadgesPage } from './pages/ui/Badges';
+import { BREADCRUMB_TEMPLATES, BreadcrumbsPage } from './pages/ui/Breadcrumbs';
+import { ButtonsPage } from './pages/ui/Buttons';
+import { ButtonsGroupPage } from './pages/ui/ButtonGroups';
+import { CardsPage } from './pages/ui/Cards';
+import { DropdownsMenusPage } from './pages/ui/DropdownMenus';
+import { ImagesPage } from './pages/ui/Images';
+import { ListsPage } from './pages/ui/Lists';
+import { NavigationTabsPage } from './pages/ui/NavigationTabs';
+import { PopoversPage } from './pages/ui/Popovers';
+import { ProgressPage } from './pages/ui/Progress';
+import { SpinnersPage } from './pages/ui/Spinners';
+import { DialogsPage } from './pages/ui/Dialogs';
+import { NotificationsPage } from './pages/ui/Notifications';
+import { PaginationsPage } from './pages/ui/Paginations';
+import { ToastsPage } from './pages/ui/Toasts';
+import { TooltipsPage } from './pages/ui/Tooltips';
+import { TypographyPage } from './pages/ui/Typography';
+import { AccordionsPage } from './pages/advanced/Accordions';
+import { CarouselsPage } from './pages/advanced/Carousels';
+import { DraggableCardsPage } from './pages/advanced/DraggableCards';
+import { ModalsPage } from './pages/advanced/Modals';
+import { RatingsPage } from './pages/advanced/Ratings';
+import { WidgetsPage } from './pages/advanced/Widgets';
+import { ChatsPage } from './pages/advanced/Chats';
+import { AssistantPage } from './pages/advanced/Assistant';
+import { ChartsPage } from './pages/advanced/Charts';
+import { CalendarPage } from './pages/advanced/CalendarDemo';
+import { KanbanPage } from './pages/apps/Kanban';
+import { TasksPage } from './pages/apps/Tasks';
+import { FinancePage, SeletorEspaco, ehFinancas } from './pages/solutions/finance/Finance';
+import { ErrorPage } from './pages/Error';
+import { SitePage } from './pages/site/Site';
 import { version } from '../package.json';
 import { NAV } from './nav';
-import { traduzirNav } from './i18n/menu';
+import { translateNav } from './i18n/menu';
 import { useT } from './i18n/useT';
-import { paginaDocs } from './docs/rotas';
-import { rico } from './i18n/rico';
+import { docsPage } from './docs/routes';
+import { rich } from './i18n/rich';
 
-function rotaDoHash() {
+function routeFromHash() {
   return window.location.hash.replace(/^#/, '') || '/';
 }
 
 function App() {
   const { t } = useT();
   const { t: tx } = useT();
-  const [rota, setRota] = useState(rotaDoHash);
-  const [perfil, setPerfil] = useState<DadosPerfil>(PERFIL_INICIAL);
-  // modelo de trilha escolhido na página "Trilha de navegação" (lembrado no navegador)
-  const [modeloTrilha, setModeloTrilha] = useState(() => {
+  const [route, setRoute] = useState(routeFromHash);
+  const [profile, setProfile] = useState<ProfileData>(INITIAL_PROFILE);
+  // breadcrumb style chosen on the "Breadcrumb" page (remembered in the browser)
+  const [breadcrumbTemplate, setBreadcrumbTemplate] = useState(() => {
     try {
-      return localStorage.getItem('demo-modelo-trilha') ?? 'padrao';
+      return localStorage.getItem('demo-template-breadcrumb') ?? 'padrao';
     } catch {
       return 'padrao';
     }
   });
-  const mudarModeloTrilha = (id: string) => {
-    setModeloTrilha(id);
+  const changeBreadcrumbTemplate = (id: string) => {
+    setBreadcrumbTemplate(id);
     try {
-      localStorage.setItem('demo-modelo-trilha', id);
+      localStorage.setItem('demo-template-breadcrumb', id);
     } catch {
       /* navegação privada: vale só nesta sessão */
     }
   };
   const toast = useToast();
-  // o menu no idioma do seletor da topbar: a trilha e a busca Ctrl K saem dele
-  const { idioma, tc } = useT();
-  const nav = useMemo(() => traduzirNav(NAV, idioma), [idioma]);
+  // the menu in the topbar picker's language: the breadcrumb and the Ctrl K search come from it
+  const { language, tc } = useT();
+  const nav = useMemo(() => translateNav(NAV, language), [language]);
 
   useEffect(() => {
-    const h = () => setRota(rotaDoHash());
+    const h = () => setRoute(routeFromHash());
     window.addEventListener('hashchange', h);
     return () => window.removeEventListener('hashchange', h);
   }, []);
 
-  const navegar = (r: string) => {
+  const navigate = (r: string) => {
     window.location.hash = r;
   };
 
-  let pagina;
-  if (rota === '/docs' || rota.startsWith('/docs/')) pagina = paginaDocs(rota) ?? <PaginaPainel navegar={navegar} />;
-  else if (rota === '/') pagina = <PaginaPainel navegar={navegar} />;
-  else if (rota === '/pedidos') pagina = <PaginaListagem navegar={navegar} />;
-  else if (rota === '/pedidos/novo' || rota.startsWith('/pedidos/novo/')) pagina = <PaginaCadastro rota={rota} navegar={navegar} />;
-  else if (rota === '/campos') pagina = <PaginaCampos />;
-  else if (rota === '/utilitarios') pagina = <PaginaUtilitarios />;
-  else if (rota === '/ui/alertas') pagina = <PaginaAlertas />;
-  else if (rota === '/ui/badges') pagina = <PaginaBadges />;
-  else if (rota === '/ui/botoes') pagina = <PaginaBotoes />;
-  else if (rota === '/ui/grupo-botoes') pagina = <PaginaGrupoBotoes />;
-  else if (rota === '/ui/cards') pagina = <PaginaCards />;
-  else if (rota === '/ui/menus') pagina = <PaginaMenusSuspensos />;
-  else if (rota === '/ui/imagens') pagina = <PaginaImagens />;
-  else if (rota === '/ui/listas') pagina = <PaginaListas />;
-  else if (rota === '/ui/abas') pagina = <PaginaAbasNavegacao />;
-  else if (rota === '/ui/baloes') pagina = <PaginaBaloes />;
-  else if (rota === '/ui/progresso') pagina = <PaginaProgressos />;
-  else if (rota === '/ui/giradores') pagina = <PaginaGiradores />;
-  else if (rota === '/ui/dialogos') pagina = <PaginaDialogos />;
-  else if (rota === '/ui/notificacoes') pagina = <PaginaNotificacoes />;
-  else if (rota === '/ui/paginacao') pagina = <PaginaPaginacoes />;
-  else if (rota === '/ui/toasts') pagina = <PaginaToasts />;
-  else if (rota === '/ui/dicas') pagina = <PaginaDicas />;
-  else if (rota === '/ui/tipografia') pagina = <PaginaTipografia />;
-  else if (rota === '/avancado/acordeoes') pagina = <PaginaAcordeoes />;
-  else if (rota === '/avancado/carrossel') pagina = <PaginaCarrosseis />;
-  else if (rota === '/avancado/cards-arrastaveis') pagina = <PaginaCardsArrastaveis />;
-  else if (rota === '/avancado/modais') pagina = <PaginaModais />;
-  else if (rota === '/avancado/avaliacoes') pagina = <PaginaAvaliacoes />;
-  else if (rota === '/avancado/widgets') pagina = <PaginaWidgets />;
-  else if (rota === '/avancado/conversas') pagina = <PaginaConversas />;
-  else if (rota === '/avancado/assistente') pagina = <PaginaAssistente />;
-  else if (rota === '/avancado/graficos') pagina = <PaginaGraficos />;
-  else if (rota === '/avancado/calendario') pagina = <PaginaCalendario />;
-  else if (rota === '/apps/kanban' || rota.startsWith('/apps/kanban/')) pagina = <PaginaKanban rota={rota} navegar={navegar} />;
-  else if (rota === '/apps/tarefas') pagina = <PaginaTarefas />;
-  else if (ehFinancas(rota)) pagina = <PaginaFinancas rota={rota} navegar={navegar} />;
-  else if (rota === '/ui/trilha') pagina = <PaginaTrilhas modeloAtual={modeloTrilha} aoMudarModelo={mudarModeloTrilha} navegar={navegar} />;
-  else if (rota === '/perfil' || rota.startsWith('/perfil/'))
-    pagina = <PaginaPerfil rota={rota} navegar={navegar} perfil={perfil} aoSalvar={setPerfil} />;
-  else if (rota === '/tabelas/botoes') pagina = <PaginaTabelaBotoes />;
-  else if (rota.startsWith('/tabelas/')) pagina = <PaginaTabelas tabela={rota.slice('/tabelas/'.length)} />;
-  else pagina = <PaginaPainel navegar={navegar} />;
+  let page;
+  if (route === '/docs' || route.startsWith('/docs/')) page = docsPage(route) ?? <PanelPage navigate={navigate} />;
+  else if (route === '/') page = <PanelPage navigate={navigate} />;
+  else if (route === '/orders') page = <ListingPage navigate={navigate} />;
+  else if (route === '/orders/new' || route.startsWith('/orders/new/')) page = <FormPage route={route} navigate={navigate} />;
+  else if (route === '/fields') page = <FieldsPage />;
+  else if (route === '/utilities') page = <UtilitiesPage />;
+  else if (route === '/ui/alerts') page = <AlertsPage />;
+  else if (route === '/ui/badges') page = <BadgesPage />;
+  else if (route === '/ui/buttons') page = <ButtonsPage />;
+  else if (route === '/ui/button-groups') page = <ButtonsGroupPage />;
+  else if (route === '/ui/cards') page = <CardsPage />;
+  else if (route === '/ui/menus') page = <DropdownsMenusPage />;
+  else if (route === '/ui/images') page = <ImagesPage />;
+  else if (route === '/ui/lists') page = <ListsPage />;
+  else if (route === '/ui/tabs') page = <NavigationTabsPage />;
+  else if (route === '/ui/popovers') page = <PopoversPage />;
+  else if (route === '/ui/progress') page = <ProgressPage />;
+  else if (route === '/ui/spinners') page = <SpinnersPage />;
+  else if (route === '/ui/dialogs') page = <DialogsPage />;
+  else if (route === '/ui/notifications') page = <NotificationsPage />;
+  else if (route === '/ui/pagination') page = <PaginationsPage />;
+  else if (route === '/ui/toasts') page = <ToastsPage />;
+  else if (route === '/ui/tooltips') page = <TooltipsPage />;
+  else if (route === '/ui/typography') page = <TypographyPage />;
+  else if (route === '/advanced/accordions') page = <AccordionsPage />;
+  else if (route === '/advanced/carousel') page = <CarouselsPage />;
+  else if (route === '/advanced/draggable-cards') page = <DraggableCardsPage />;
+  else if (route === '/advanced/modals') page = <ModalsPage />;
+  else if (route === '/advanced/ratings') page = <RatingsPage />;
+  else if (route === '/advanced/widgets') page = <WidgetsPage />;
+  else if (route === '/advanced/chats') page = <ChatsPage />;
+  else if (route === '/advanced/assistant') page = <AssistantPage />;
+  else if (route === '/advanced/charts') page = <ChartsPage />;
+  else if (route === '/advanced/calendar') page = <CalendarPage />;
+  else if (route === '/apps/kanban' || route.startsWith('/apps/kanban/')) page = <KanbanPage route={route} navigate={navigate} />;
+  else if (route === '/apps/tasks') page = <TasksPage />;
+  else if (ehFinancas(route)) page = <FinancePage route={route} navigate={navigate} />;
+  else if (route === '/ui/breadcrumb') page = <BreadcrumbsPage currentTemplate={breadcrumbTemplate} onTemplateChange={changeBreadcrumbTemplate} navigate={navigate} />;
+  else if (route === '/profile' || route.startsWith('/profile/'))
+    page = <ProfilePage route={route} navigate={navigate} profile={profile} onSave={setProfile} />;
+  else if (route === '/tables/buttons') page = <ButtonsTablePage />;
+  else if (route.startsWith('/tables/')) page = <TablesPage table={route.slice('/tables/'.length)} />;
+  else page = <PanelPage navigate={navigate} />;
 
-  // a tela de login ocupa a janela inteira, fora da moldura do sistema
-  if (rota === '/login' || rota === '/login/simples')
-    return <PaginaLogin key={rota} navegar={navegar} modelo={rota === '/login' ? 'conteudo' : 'formulario'} />;
-  // o site público tem a própria moldura (EstruturaSite), fora da do sistema
-  if (rota === '/site' || rota.startsWith('/site/')) return <PaginaSite rota={rota} navegar={navegar} />;
-  // as páginas de erro também ocupam a janela inteira
-  if (rota === '/erro/401' || rota === '/erro/404' || rota === '/erro/500')
-    return <PaginaErro codigo={rota.slice('/erro/'.length) as '401' | '404' | '500'} navegar={navegar} />;
+  // the login screen takes the whole window, outside the system frame
+  if (route === '/login' || route === '/login/simple')
+    return <LoginPage key={route} navigate={navigate} template={route === '/login' ? 'content' : 'form'} />;
+  // the public website has its own frame (SiteShell), outside the system's
+  if (route === '/site' || route.startsWith('/site/')) return <SitePage route={route} navigate={navigate} />;
+  // error pages also take the whole window
+  if (route === '/error/401' || route === '/error/404' || route === '/error/500')
+    return <ErrorPage code={route.slice('/error/'.length) as '401' | '404' | '500'} navigate={navigate} />;
 
   return (
-    <Estrutura
-      marca={{ nome: 'Gestor', subtitulo: t('paginas.moldura.textos.gestaoComercial') }}
+    <AppShell
+      brand={{ name: 'Celke', subtitle: t('pages.frame.texts.adminPanel') }}
       nav={nav}
-      rotaAtual={rota}
-      // seletor de idioma na topbar: os textos da biblioteca e o menu da demo (demo/i18n)
-      idiomas={['pt-BR', 'en', 'es']}
-      // nas finanças, o topo troca entre o pessoal e a empresa
-      contexto={ehFinancas(rota) ? <SeletorEspaco /> : undefined}
-      aoNavegar={navegar}
-      modeloTrilha={MODELOS_TRILHA.find((m) => m.id === modeloTrilha)?.modelo}
-      usuario={{ nome: perfil.nome, cargo: tc(perfil.cargo), foto: perfil.foto }}
-      menuUsuario={[
-        { id: 'perfil', rotulo: t('paginas.moldura.textos.meuPerfil'), icone: 'user' },
-        { id: 'senha', rotulo: t('paginas.moldura.textos.alterarSenha'), icone: 'key' },
-        { id: 'sair', rotulo: t('paginas.moldura.textos.sair'), icone: 'log-out', destrutivo: true, divisorAntes: true },
+      currentRoute={route}
+      // language picker in the topbar: the library texts and the demo menu (demo/i18n)
+      languages={['pt-BR', 'en', 'es']}
+      // in finances, the top switches between personal and company
+      context={ehFinancas(route) ? <SeletorEspaco /> : undefined}
+      onNavigate={navigate}
+      breadcrumbTemplate={BREADCRUMB_TEMPLATES.find((m) => m.id === breadcrumbTemplate)?.template}
+      user={{ name: profile.name, role: tc(profile.role), photo: profile.photo }}
+      userMenu={[
+        { id: 'perfil', label: t('pages.frame.texts.myProfile'), icon: 'user' },
+        { id: 'senha', label: t('pages.frame.texts.changePassword'), icon: 'key' },
+        { id: 'sair', label: t('pages.frame.texts.signOut'), icon: 'log-out', destructive: true, dividerBefore: true },
       ]}
-      aoEscolherMenuUsuario={(id) => {
-        if (id === 'perfil') navegar('/perfil');
-        else if (id === 'senha') navegar('/perfil/senha');
-        else if (id === 'sair') navegar('/login');
+      onUserMenuSelect={(id) => {
+        if (id === 'perfil') navigate('/profile');
+        else if (id === 'senha') navigate('/profile/password');
+        else if (id === 'sair') navigate('/login');
       }}
-      notificacoes={[
-        { id: '1', titulo: t('paginas.moldura.textos.pagamentoConfirmado'), descricao: t('paginas.moldura.textos.pedidoPed20260042'), tempo: 'há 5 min', naoLida: true, icone: 'wallet' },
-        { id: '2', titulo: t('paginas.moldura.textos.novoClienteCadastrado'), tempo: 'há 1 h', icone: 'user-plus' },
+      notifications={[
+        { id: '1', title: t('pages.frame.texts.paymentConfirmed'), description: t('pages.frame.texts.orderPed20260042'), time: 'há 5 min', unread: true, icon: 'wallet' },
+        { id: '2', title: t('pages.frame.texts.newCustomerRegistered'), time: 'há 1 h', icon: 'user-plus' },
       ]}
-      aoEscolherNotificacao={(id) => toast.info(t('paginas.moldura.textos.notificacaoId', { id }))}
-      menuDesenvolvimento={[{ id: 'cache', rotulo: t('paginas.moldura.textos.limparCache'), icone: 'refresh-cw' }]}
-      aoEscolherMenuDesenvolvimento={() => toast.ok(t('paginas.moldura.textos.cacheLimpo'))}
-      ambiente={{ rotulo: t('paginas.moldura.textos.homologacao'), severidade: 'warn' }}
-      // a versão do pacote, lida do package.json: acompanha cada release
-      versao={`v${version}`}
-      rodape={
+      onNotificationSelect={(id) => toast.info(t('pages.frame.texts.notification', { id }))}
+      devMenu={[{ id: 'cache', label: t('pages.frame.texts.clearCache'), icon: 'refresh-cw' }]}
+      onDevMenuSelect={() => toast.success(t('pages.frame.texts.cacheCleared'))}
+      environment={{ label: t('pages.frame.texts.staging'), severity: 'warning' }}
+      // the package version, read from package.json: follows each release
+      version={`v${version}`}
+      footer={
         <>
-          <span>{t('paginas.moldura.textos.t2026CelkeLicencaMit')}</span>
-          <span>{rico(t('paginas.moldura.textos.criadoPorCesarSzpak'))}</span>
+          <span>{t('pages.frame.texts.n2026CelkeMitLicense')}</span>
+          <span>{rich(t('pages.frame.texts.createdCesarSzpak'))}</span>
         </>
       }
-      rodapeSidebar={<span className="lp-ocultar-recolhido">{t('paginas.moldura.textos.celkeKole')}</span>}
-      aoBuscar={(t) => toast.info(tx('paginas.moldura.textos.busca'), t || tx('paginas.moldura.textos.vazia'))}
+      sidebarFooter={<span className="kl-hide-collapsed">{t('pages.frame.texts.celkeKole')}</span>}
+      onSearch={(t) => toast.info(tx('pages.frame.texts.search'), t || tx('pages.frame.texts.empty'))}
     >
-      {pagina}
-    </Estrutura>
+      {page}
+    </AppShell>
   );
 }
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ProvedorUi>
+    <UiProvider>
       <App />
-    </ProvedorUi>
+    </UiProvider>
   </StrictMode>,
 );

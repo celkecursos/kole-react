@@ -1,164 +1,164 @@
 import { NAV_DOCS } from './docs/nav';
-import type { SecaoNavDemo } from './i18n/menu';
-import { ROTAS as FIN } from './paginas/solucoes/financas/rotas';
+import type { DemoNavSection } from './i18n/menu';
+import { ROUTES as FIN } from './pages/solutions/finance/routes';
 
 /**
- * Menu da demo. Também é a lista de páginas do teste visual (tests/visual/demo.spec.ts).
- * `rotulo` é o texto em pt-BR; `chave` aponta para o dicionário (demo/i18n), e a
- * `Estrutura` recebe o menu já traduzido (`traduzirNav`, em demo/main.tsx).
+ * Demo menu. It's also the list of pages for the visual test (tests/visual/demo.spec.ts).
+ * `label` is the pt-BR text; `chave` points to the dictionary (demo/i18n), and
+ * `AppShell` gets the already translated menu (`translateNav`, in demo/main.tsx).
  */
-export const NAV: SecaoNavDemo[] = [
+export const NAV: DemoNavSection[] = [
   {
-    itens: [{ chave: 'menu.itens.painel', rotulo: 'Painel', icone: 'house', rota: '/' }],
+    items: [{ key: 'menu.items.dashboard', label: 'Painel', icon: 'house', route: '/' }],
   },
   NAV_DOCS,
   {
-    chave: 'menu.secoes.paginas',
-    rotulo: 'Pages',
-    itens: [
-      { chave: 'menu.itens.perfil', rotulo: 'Meu perfil', icone: 'user', rota: '/perfil' },
-      { chave: 'menu.itens.pedidos', rotulo: 'Pedidos', icone: 'shopping-cart', rota: '/pedidos' },
-      { chave: 'menu.itens.novoPedido', rotulo: 'Novo pedido', icone: 'circle-plus', rota: '/pedidos/novo' },
+    key: 'menu.sections.pages',
+    label: 'Pages',
+    items: [
+      { key: 'menu.items.profile', label: 'Meu perfil', icon: 'user', route: '/profile' },
+      { key: 'menu.items.orders', label: 'Pedidos', icon: 'shopping-cart', route: '/orders' },
+      { key: 'menu.items.newOrder', label: 'Novo pedido', icon: 'circle-plus', route: '/orders/new' },
     ],
   },
   {
-    chave: 'menu.secoes.tabelasForm',
-    rotulo: 'Tabelas / Form',
-    itens: [
+    key: 'menu.sections.tablesForm',
+    label: 'Tabelas / Form',
+    items: [
       {
-        chave: 'menu.itens.tabelas',
-        rotulo: 'Tabelas',
-        icone: 'table',
-        filhos: [
-          { chave: 'menu.itens.categorias', rotulo: 'Categorias', icone: 'tags', rota: '/tabelas/categorias' },
-          { chave: 'menu.itens.formasPagamento', rotulo: 'Formas de pagamento', icone: 'credit-card', rota: '/tabelas/pagamentos' },
+        key: 'menu.items.tables',
+        label: 'Tabelas',
+        icon: 'table',
+        childList: [
+          { key: 'menu.items.categories', label: 'Categorias', icon: 'tags', route: '/tables/categories' },
+          { key: 'menu.items.paymentMethods', label: 'Formas de pagamento', icon: 'credit-card', route: '/tables/payments' },
           {
-            chave: 'menu.itens.localidades',
-            rotulo: 'Localidades',
-            icone: 'map',
-            filhos: [
-              { chave: 'menu.itens.estados', rotulo: 'Estados', rota: '/tabelas/estados' },
-              { chave: 'menu.itens.cidades', rotulo: 'Cidades', rota: '/tabelas/cidades' },
+            key: 'menu.items.locations',
+            label: 'Localidades',
+            icon: 'map',
+            childList: [
+              { key: 'menu.items.states', label: 'Estados', route: '/tables/states' },
+              { key: 'menu.items.cities', label: 'Cidades', route: '/tables/cities' },
             ],
           },
         ],
       },
-      { chave: 'menu.itens.tabelaBotoes', rotulo: 'Tabela com botões', icone: 'list', rota: '/tabelas/botoes' },
+      { key: 'menu.items.buttonsTable', label: 'Tabela com botões', icon: 'list', route: '/tables/buttons' },
     ],
   },
   {
-    chave: 'menu.secoes.ui',
-    rotulo: 'UI Elements',
-    itens: [
-      { chave: 'menu.itens.alertas', rotulo: 'Alertas', icone: 'triangle-alert', rota: '/ui/alertas' },
-      { chave: 'menu.itens.badges', rotulo: 'Badges', icone: 'tag', rota: '/ui/badges' },
-      { chave: 'menu.itens.trilha', rotulo: 'Trilha de navegação', icone: 'list', rota: '/ui/trilha' },
-      { chave: 'menu.itens.botoes', rotulo: 'Botões', icone: 'square-mouse-pointer', rota: '/ui/botoes' },
-      { chave: 'menu.itens.grupoBotoes', rotulo: 'Grupo de botões', icone: 'layout-grid', rota: '/ui/grupo-botoes' },
-      { chave: 'menu.itens.cards', rotulo: 'Cards', icone: 'layers', rota: '/ui/cards' },
-      { chave: 'menu.itens.menus', rotulo: 'Menus suspensos', icone: 'chevron-down', rota: '/ui/menus' },
-      { chave: 'menu.itens.imagens', rotulo: 'Imagens e figuras', icone: 'image', rota: '/ui/imagens' },
-      { chave: 'menu.itens.listas', rotulo: 'Listas', icone: 'list', rota: '/ui/listas' },
-      { chave: 'menu.itens.abas', rotulo: 'Abas e navegação', icone: 'panel-right', rota: '/ui/abas' },
-      { chave: 'menu.itens.baloes', rotulo: 'Balões', icone: 'message-square', rota: '/ui/baloes' },
-      { chave: 'menu.itens.progresso', rotulo: 'Progresso', icone: 'chart-column', rota: '/ui/progresso' },
-      { chave: 'menu.itens.giradores', rotulo: 'Giradores', icone: 'loader-circle', rota: '/ui/giradores' },
-      { chave: 'menu.itens.dialogos', rotulo: 'Diálogos', icone: 'app-window', rota: '/ui/dialogos' },
-      { chave: 'menu.itens.notificacoes', rotulo: 'Notificações', icone: 'bell', rota: '/ui/notificacoes' },
-      { chave: 'menu.itens.paginacao', rotulo: 'Paginação', icone: 'chevrons-right', rota: '/ui/paginacao' },
-      { chave: 'menu.itens.toasts', rotulo: 'Toasts', icone: 'bell', rota: '/ui/toasts' },
-      { chave: 'menu.itens.dicas', rotulo: 'Dicas', icone: 'circle-question-mark', rota: '/ui/dicas' },
-      { chave: 'menu.itens.tipografia', rotulo: 'Tipografia', icone: 'file-type', rota: '/ui/tipografia' },
+    key: 'menu.sections.ui',
+    label: 'UI Elements',
+    items: [
+      { key: 'menu.items.alerts', label: 'Alertas', icon: 'triangle-alert', route: '/ui/alerts' },
+      { key: 'menu.items.badges', label: 'Badges', icon: 'tag', route: '/ui/badges' },
+      { key: 'menu.items.breadcrumb', label: 'Trilha de navegação', icon: 'list', route: '/ui/breadcrumb' },
+      { key: 'menu.items.buttons', label: 'Botões', icon: 'square-mouse-pointer', route: '/ui/buttons' },
+      { key: 'menu.items.buttonGroups', label: 'Grupo de botões', icon: 'layout-grid', route: '/ui/button-groups' },
+      { key: 'menu.items.cards', label: 'Cards', icon: 'layers', route: '/ui/cards' },
+      { key: 'menu.items.menus', label: 'Menus suspensos', icon: 'chevron-down', route: '/ui/menus' },
+      { key: 'menu.items.images', label: 'Imagens e figuras', icon: 'image', route: '/ui/images' },
+      { key: 'menu.items.lists', label: 'Listas', icon: 'list', route: '/ui/lists' },
+      { key: 'menu.items.tabs', label: 'Abas e navegação', icon: 'panel-right', route: '/ui/tabs' },
+      { key: 'menu.items.popovers', label: 'Balões', icon: 'message-square', route: '/ui/popovers' },
+      { key: 'menu.items.progress', label: 'Progresso', icon: 'chart-column', route: '/ui/progress' },
+      { key: 'menu.items.spinners', label: 'Giradores', icon: 'loader-circle', route: '/ui/spinners' },
+      { key: 'menu.items.dialogs', label: 'Diálogos', icon: 'app-window', route: '/ui/dialogs' },
+      { key: 'menu.items.notifications', label: 'Notificações', icon: 'bell', route: '/ui/notifications' },
+      { key: 'menu.items.pagination', label: 'Paginação', icon: 'chevrons-right', route: '/ui/pagination' },
+      { key: 'menu.items.toasts', label: 'Toasts', icon: 'bell', route: '/ui/toasts' },
+      { key: 'menu.items.tooltips', label: 'Dicas', icon: 'circle-question-mark', route: '/ui/tooltips' },
+      { key: 'menu.items.typography', label: 'Tipografia', icon: 'file-type', route: '/ui/typography' },
     ],
   },
   {
-    chave: 'menu.secoes.avancado',
-    rotulo: 'Advanced UI',
-    itens: [
-      { chave: 'menu.itens.acordeoes', rotulo: 'Acordeões e recolhíveis', icone: 'list', rota: '/avancado/acordeoes' },
-      { chave: 'menu.itens.carrossel', rotulo: 'Carrossel', icone: 'image', rota: '/avancado/carrossel' },
-      { chave: 'menu.itens.cardsArrastaveis', rotulo: 'Cards arrastáveis', icone: 'grip-vertical', rota: '/avancado/cards-arrastaveis' },
-      { chave: 'menu.itens.modais', rotulo: 'Modais e fechar', icone: 'app-window', rota: '/avancado/modais' },
-      { chave: 'menu.itens.avaliacoes', rotulo: 'Avaliações', icone: 'star', rota: '/avancado/avaliacoes' },
-      { chave: 'menu.itens.widgets', rotulo: 'Widgets', icone: 'layout-grid', rota: '/avancado/widgets' },
-      { chave: 'menu.itens.graficos', rotulo: 'Gráficos', icone: 'chart-line', rota: '/avancado/graficos' },
-      { chave: 'menu.itens.calendario', rotulo: 'Calendário', icone: 'calendar', rota: '/avancado/calendario' },
-      { chave: 'menu.itens.conversas', rotulo: 'Conversas', icone: 'message-square', rota: '/avancado/conversas' },
-      { chave: 'menu.itens.assistente', rotulo: 'Assistente', icone: 'sparkles', rota: '/avancado/assistente' },
+    key: 'menu.sections.advanced',
+    label: 'Advanced UI',
+    items: [
+      { key: 'menu.items.accordions', label: 'Acordeões e recolhíveis', icon: 'list', route: '/advanced/accordions' },
+      { key: 'menu.items.carousel', label: 'Carrossel', icon: 'image', route: '/advanced/carousel' },
+      { key: 'menu.items.draggableCards', label: 'Cards arrastáveis', icon: 'grip-vertical', route: '/advanced/draggable-cards' },
+      { key: 'menu.items.modals', label: 'Modais e fechar', icon: 'app-window', route: '/advanced/modals' },
+      { key: 'menu.items.ratings', label: 'Avaliações', icon: 'star', route: '/advanced/ratings' },
+      { key: 'menu.items.widgets', label: 'Widgets', icon: 'layout-grid', route: '/advanced/widgets' },
+      { key: 'menu.items.charts', label: 'Gráficos', icon: 'chart-line', route: '/advanced/charts' },
+      { key: 'menu.items.calendar', label: 'Calendário', icon: 'calendar', route: '/advanced/calendar' },
+      { key: 'menu.items.chats', label: 'Conversas', icon: 'message-square', route: '/advanced/chats' },
+      { key: 'menu.items.assistant', label: 'Assistente', icon: 'sparkles', route: '/advanced/assistant' },
     ],
   },
   {
-    chave: 'menu.secoes.aplicativos',
-    rotulo: 'Aplicativos',
-    itens: [
+    key: 'menu.sections.apps',
+    label: 'Aplicativos',
+    items: [
       {
-        chave: 'menu.itens.kanban',
-        rotulo: 'Kanban',
-        icone: 'square-kanban',
-        filhos: [
-          { chave: 'menu.itens.quadros', rotulo: 'Quadros', rota: '/apps/kanban' },
-          { chave: 'menu.itens.quadroLancamento', rotulo: 'Quadro: Lançamento do site', rota: '/apps/kanban/lancamento-site' },
-          { chave: 'menu.itens.quadroVendas', rotulo: 'Quadro: Funil de vendas', rota: '/apps/kanban/vendas' },
+        key: 'menu.items.kanban',
+        label: 'Kanban',
+        icon: 'square-kanban',
+        childList: [
+          { key: 'menu.items.boards', label: 'Quadros', route: '/apps/kanban' },
+          { key: 'menu.items.siteLaunchBoard', label: 'Quadro: Lançamento do site', route: '/apps/kanban/site-launch' },
+          { key: 'menu.items.salesBoard', label: 'Quadro: Funil de vendas', route: '/apps/kanban/sales' },
         ],
       },
-      { chave: 'menu.itens.tarefas', rotulo: 'Tarefas', icone: 'list-todo', rota: '/apps/tarefas' },
+      { key: 'menu.items.tasks', label: 'Tarefas', icon: 'list-todo', route: '/apps/tasks' },
     ],
   },
   {
-    chave: 'menu.secoes.solucoes',
-    rotulo: 'Soluções',
-    itens: [
+    key: 'menu.sections.solutions',
+    label: 'Soluções',
+    items: [
       {
-        chave: 'menu.itens.financas',
-        rotulo: 'Finanças',
-        icone: 'wallet',
-        filhos: [
-          { chave: 'menu.itens.finVisaoGeral', rotulo: 'Visão geral', rota: FIN.visaoGeral },
-          { chave: 'menu.itens.finLancamentos', rotulo: 'Lançamentos', rota: FIN.lancamentos },
-          { chave: 'menu.itens.finContas', rotulo: 'Contas e cartões', rota: FIN.contas },
-          { chave: 'menu.itens.finPagarReceber', rotulo: 'A pagar e receber', rota: FIN.pagarReceber },
-          { chave: 'menu.itens.finOrcamento', rotulo: 'Orçamento', rota: FIN.orcamento },
-          { chave: 'menu.itens.finMetas', rotulo: 'Metas', rota: FIN.metas },
-          { chave: 'menu.itens.finFluxoCaixa', rotulo: 'Fluxo de caixa', rota: FIN.fluxoCaixa },
-          { chave: 'menu.itens.finRelatorios', rotulo: 'Relatórios e DRE', rota: FIN.relatorios },
+        key: 'menu.items.finance',
+        label: 'Finanças',
+        icon: 'wallet',
+        childList: [
+          { key: 'menu.items.finOverview', label: 'Visão geral', route: FIN.generalView },
+          { key: 'menu.items.finEntries', label: 'Lançamentos', route: FIN.entries },
+          { key: 'menu.items.finAccounts', label: 'Contas e cartões', route: FIN.accounts },
+          { key: 'menu.items.finPayables', label: 'A pagar e receber', route: FIN.receivePay },
+          { key: 'menu.items.finBudget', label: 'Orçamento', route: FIN.budget },
+          { key: 'menu.items.finGoals', label: 'Metas', route: FIN.goals },
+          { key: 'menu.items.finCashFlow', label: 'Fluxo de caixa', route: FIN.boxFlow },
+          { key: 'menu.items.finReports', label: 'Relatórios e DRE', route: FIN.reports },
         ],
       },
     ],
   },
   {
-    chave: 'menu.secoes.site',
-    rotulo: 'Site',
-    itens: [
-      { chave: 'menu.itens.siteHome', rotulo: 'Home do site', icone: 'app-window', rota: '/site' },
-      { chave: 'menu.itens.siteHomeClaro', rotulo: 'Home com faixa clara', icone: 'sun', rota: '/site/inicio-claro' },
-      { chave: 'menu.itens.siteSobre', rotulo: 'Sobre', icone: 'users', rota: '/site/sobre' },
-      { chave: 'menu.itens.siteServicos', rotulo: 'Serviços e planos', icone: 'package', rota: '/site/servicos' },
-      { chave: 'menu.itens.siteBlog', rotulo: 'Blog', icone: 'file-text', rota: '/site/blog' },
-      { chave: 'menu.itens.sitePost', rotulo: 'Post', icone: 'file-pen', rota: '/site/blog/post' },
-      { chave: 'menu.itens.sitePostLateral', rotulo: 'Post com coluna lateral', icone: 'panel-right', rota: '/site/blog/post-lateral' },
-      { chave: 'menu.itens.siteContato', rotulo: 'Contato', icone: 'mail', rota: '/site/contato' },
-      { chave: 'menu.itens.siteTermos', rotulo: 'Termos de uso', icone: 'file-text', rota: '/site/termos' },
-      { chave: 'menu.itens.sitePrivacidade', rotulo: 'Política de Privacidade', icone: 'shield', rota: '/site/privacidade' },
-      { chave: 'menu.itens.siteCookies', rotulo: 'Política de Cookies', icone: 'file-text', rota: '/site/cookies' },
+    key: 'menu.sections.site',
+    label: 'Site',
+    items: [
+      { key: 'menu.items.siteHome', label: 'Home do site', icon: 'app-window', route: '/site' },
+      { key: 'menu.items.siteHomeLight', label: 'Home com faixa clara', icon: 'sun', route: '/site/home-light' },
+      { key: 'menu.items.siteAbout', label: 'Sobre', icon: 'users', route: '/site/about' },
+      { key: 'menu.items.siteServices', label: 'Serviços e planos', icon: 'package', route: '/site/services' },
+      { key: 'menu.items.siteBlog', label: 'Blog', icon: 'file-text', route: '/site/blog' },
+      { key: 'menu.items.sitePost', label: 'Post', icon: 'file-pen', route: '/site/blog/post' },
+      { key: 'menu.items.sitePostSidebar', label: 'Post com coluna lateral', icon: 'panel-right', route: '/site/blog/post-sidebar' },
+      { key: 'menu.items.siteContact', label: 'Contato', icon: 'mail', route: '/site/contact' },
+      { key: 'menu.items.siteTerms', label: 'Termos de uso', icon: 'file-text', route: '/site/terms' },
+      { key: 'menu.items.sitePrivacy', label: 'Política de Privacidade', icon: 'shield', route: '/site/privacy' },
+      { key: 'menu.items.siteCookies', label: 'Política de Cookies', icon: 'file-text', route: '/site/cookies' },
     ],
   },
   {
-    chave: 'menu.secoes.erro',
-    rotulo: 'Error',
-    itens: [
-      { chave: 'menu.itens.erro401', rotulo: 'Erro 401', icone: 'lock', rota: '/erro/401' },
-      { chave: 'menu.itens.erro404', rotulo: 'Erro 404', icone: 'search', rota: '/erro/404' },
-      { chave: 'menu.itens.erro500', rotulo: 'Erro 500', icone: 'triangle-alert', rota: '/erro/500' },
+    key: 'menu.sections.error',
+    label: 'Error',
+    items: [
+      { key: 'menu.items.error401', label: 'Erro 401', icon: 'lock', route: '/error/401' },
+      { key: 'menu.items.error404', label: 'Erro 404', icon: 'search', route: '/error/404' },
+      { key: 'menu.items.error500', label: 'Erro 500', icon: 'triangle-alert', route: '/error/500' },
     ],
   },
   {
-    chave: 'menu.secoes.designSystem',
-    rotulo: 'Design System',
-    itens: [
-      { chave: 'menu.itens.campos', rotulo: 'Campos e arquivos', icone: 'pencil', rota: '/campos' },
-      { chave: 'menu.itens.utilitarios', rotulo: 'Utilitários', icone: 'code', rota: '/utilitarios' },
-      { chave: 'menu.itens.loginConteudo', rotulo: 'Login com conteúdo', icone: 'log-in', rota: '/login' },
-      { chave: 'menu.itens.loginFormulario', rotulo: 'Login só formulário', icone: 'lock', rota: '/login/simples' },
+    key: 'menu.sections.designSystem',
+    label: 'Design System',
+    items: [
+      { key: 'menu.items.fields', label: 'Campos e arquivos', icon: 'pencil', route: '/fields' },
+      { key: 'menu.items.utilities', label: 'Utilitários', icon: 'code', route: '/utilities' },
+      { key: 'menu.items.loginContent', label: 'Login com conteúdo', icon: 'log-in', route: '/login' },
+      { key: 'menu.items.loginForm', label: 'Login só formulário', icon: 'lock', route: '/login/simple' },
     ],
   },
 ];

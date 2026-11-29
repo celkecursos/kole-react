@@ -1,0 +1,93 @@
+.kl-breadcrumb {
+  min-width: 0;
+}
+.kl-breadcrumb-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.125rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.kl-breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+.kl-breadcrumb-sep {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0.375rem;
+  font-size: 0.75rem;
+  color: var(--t5);
+  user-select: none;
+}
+.kl-breadcrumb-link,
+.kl-breadcrumb-group,
+.kl-breadcrumb-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  max-width: 16rem;
+}
+.kl-breadcrumb-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.kl-breadcrumb-link {
+  color: var(--t3);
+  text-decoration: none;
+  border-radius: 0.25rem;
+}
+.kl-breadcrumb-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.kl-breadcrumb-link:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.125rem;
+}
+.kl-breadcrumb-group {
+  color: var(--t4);
+}
+.kl-breadcrumb-current {
+  color: var(--primary);
+  font-weight: 700;
+}
+.kl-breadcrumb-icon {
+  font-size: 0.875rem;
+}
+/* "‹" only shows in narrow mode */
+.kl-breadcrumb-back {
+  display: none;
+  font-size: 0.875rem;
+}
+
+/* background appearance: soft strip */
+.kl-breadcrumb--background .kl-breadcrumb-list {
+  display: inline-flex;
+  padding: 0.3125rem 0.75rem;
+  border-radius: var(--r-field);
+  background: var(--surf-3);
+}
+
+/* narrow screen: only the link to the level above ("‹ Pedidos") */
+@media (max-width: 40rem) {
+  .kl-breadcrumb-item:not(.is-parent) {
+    display: none;
+  }
+  .kl-breadcrumb-item.is-parent .kl-breadcrumb-sep,
+  .kl-breadcrumb-item.is-parent .kl-breadcrumb-icon {
+    display: none;
+  }
+  .kl-breadcrumb-back {
+    display: inline-flex;
+  }
+}

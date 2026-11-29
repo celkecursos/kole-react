@@ -2,32 +2,32 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { CAMADA, comTemaSistema, naCamada } from './scripts/css-kole.mjs';
+import { LAYER, withSystemTheme, inLayer } from './scripts/kole-css.mjs';
 
 const SRC = resolve(import.meta.dirname, 'src').replace(/\\/g, '/') + '/';
 const TOKENS = resolve(import.meta.dirname, 'src/styles/tokens.css');
 
 /**
- * CSS de `src/` na camada `@layer kole` e com o tema "sistema" no tokens.css.
- * Vale no dev, na demo e no build: a demo vê a mesma cascata que o app que
- * instala o pacote (o demo.css fica fora da camada, como o CSS de um app).
+ * CSS from `src/` in the `@layer kole` layer and with the "system" theme in tokens.css.
+ * Applies in dev, in the demo and in the build: the demo sees the same cascade as the app that
+ * installs the package (demo.css stays outside the layer, like an app's CSS).
  */
 function cssKole(): Plugin {
   return {
-    name: 'css-kole',
+    name: 'kole-css',
     enforce: 'pre',
-    transform(codigo, id) {
-      const caminho = id.split('?')[0].replace(/\\/g, '/');
-      if (!caminho.startsWith(SRC) || !caminho.endsWith('.css')) return null;
-      const css = caminho.endsWith('/styles/tokens.css') ? comTemaSistema(codigo) : codigo;
-      return { code: naCamada(css), map: null };
+    transform(code, id) {
+      const path = id.split('?')[0].replace(/\\/g, '/');
+      if (!path.startsWith(SRC) || !path.endsWith('.css')) return null;
+      const css = path.endsWith('/styles/tokens.css') ? withSystemTheme(code) : code;
+      return { code: inLayer(css), map: null };
     },
   };
 }
 
-// `vite`            → servidor da demo (index.html → demo/main.tsx)
-// `vite build`      → biblioteca em dist/ (index.js + estilos.css + tokens.css + tailwind.css)
-// `vite build --mode demo` → demo estática em dist-demo/
+// `vite`            → demo server (index.html → demo/main.tsx)
+// `vite build`      → library in dist/ (index.js + styles.css + tokens.css + tailwind.css)
+// `vite build --mode demo` → static demo in dist-demo/
 export default defineConfig(({ mode }) => {
   if (mode === 'demo') {
     return {
@@ -35,14 +35,14 @@ export default defineConfig(({ mode }) => {
         react(),
         cssKole(),
         {
-          name: 'conferir-tokens-demo',
-          // a demo estática já saiu sem os tokens de cor (o CSS usava var(--acento) sem definir)
+          name: 'check-demo-tokens',
+          // the static demo once shipped without the color tokens (the CSS used var(--brand) undefined)
           generateBundle(_, bundle) {
             const css = Object.values(bundle)
               .filter((a) => a.type === 'asset' && a.fileName.endsWith('.css'))
               .map((a) => (a.type === 'asset' ? String(a.source) : ''))
               .join('');
-            if (!css.includes('--acento:')) this.error('build da demo: o CSS saiu sem os tokens (--acento:)');
+            if (!css.includes('--brand:')) this.error('demo build: the CSS came out without the tokens (--brand:)');
           },
         },
       ],
@@ -55,14 +55,14 @@ export default defineConfig(({ mode }) => {
       react(),
       cssKole(),
       {
-        name: 'copiar-css-avulso',
+        name: 'copy-standalone-css',
         closeBundle() {
-          const dist = (nome: string) => resolve(import.meta.dirname, 'dist', nome);
-          if (!readFileSync(dist('estilos.css'), 'utf8').includes(`@layer ${CAMADA}`)) {
-            throw new Error(`build: dist/estilos.css saiu sem @layer ${CAMADA}`);
+          const dist = (name: string) => resolve(import.meta.dirname, 'dist', name);
+          if (!readFileSync(dist('styles.css'), 'utf8').includes(`@layer ${LAYER}`)) {
+            throw new Error(`build: dist/styles.css came out without @layer ${LAYER}`);
           }
-          writeFileSync(dist('tokens.css'), naCamada(comTemaSistema(readFileSync(TOKENS, 'utf8'))));
-          // diretivas do Tailwind: quem processa é o Tailwind do app, então vai sem camada
+          writeFileSync(dist('tokens.css'), inLayer(withSystemTheme(readFileSync(TOKENS, 'utf8'))));
+          // Tailwind directives: the app's Tailwind processes them, so they go without a layer
           copyFileSync(resolve(import.meta.dirname, 'src/tailwind.css'), dist('tailwind.css'));
         },
       },
@@ -72,16 +72,16 @@ export default defineConfig(({ mode }) => {
         entry: resolve(import.meta.dirname, 'src/index.ts'),
         formats: ['es'],
         fileName: () => 'index.js',
-        cssFileName: 'estilos',
+        cssFileName: 'styles',
       },
       rollupOptions: {
-        // dependências e peers ficam fora do bundle, inclusive subcaminhos (react/jsx-runtime, react-dom/client…)
+        // dependencies and peers stay out of the bundle, including subpaths (react/jsx-runtime, react-dom/client…)
         external: [/^react(\/|$)/, /^react-dom(\/|$)/, /^lucide-react(\/|$)/],
-        // componentes usam hooks: no Next.js (App Router) o pacote precisa ser client component
+        // components use hooks: in Next.js (App Router) the package must be a client component
         output: { banner: "'use client';" },
       },
       sourcemap: true,
-      // public/ (favicon) é só da demo; não entra no pacote da biblioteca
+      // public/ (favicon) is demo-only; it doesn't go into the library package
       copyPublicDir: false,
     },
   };

@@ -1,0 +1,289 @@
+.kl-login {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  isolation: isolate;
+}
+
+/* ---- decorative background ---- */
+.kl-login-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.kl-login-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(4rem);
+}
+.kl-login-blob--1 {
+  top: -10rem;
+  left: -10rem;
+  width: 32rem;
+  height: 32rem;
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+}
+.kl-login-blob--2 {
+  right: -8rem;
+  bottom: -12rem;
+  width: 28rem;
+  height: 28rem;
+  background: color-mix(in srgb, var(--brand-light) 14%, transparent);
+}
+.kl-login-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+  opacity: 0.45;
+}
+
+/* ---- header ---- */
+.kl-login-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 2rem;
+}
+.kl-login-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.kl-login-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+}
+.kl-login-shield {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--r-card);
+  background: var(--navy);
+  color: var(--brand-light);
+  font-size: 1.125rem;
+  flex: none;
+}
+.kl-login-name {
+  font-size: var(--fs-title-section);
+  font-weight: 800;
+  color: var(--brand-ink);
+  line-height: 1.15;
+}
+.kl-login-sub {
+  font-size: var(--fs-caption);
+  color: var(--t3);
+}
+.kl-login-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--t2);
+  cursor: pointer;
+}
+.kl-login-theme:hover {
+  color: var(--primary);
+  border-color: var(--primary-bd);
+}
+.kl-login-theme:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.125rem;
+}
+
+/* ---- corpo ---- */
+.kl-login-main {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  gap: 3rem;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 2rem 3rem;
+}
+.kl-login--content .kl-login-main {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.kl-login--form .kl-login-main {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+/* presentation */
+.kl-login-intro {
+  display: flex;
+  flex-direction: column;
+  max-width: 28rem;
+}
+.kl-login-cta {
+  margin: 0;
+  font-size: var(--fs-body-2);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.kl-login-intro-title {
+  margin: 0.75rem 0 0;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.kl-login-intro-desc {
+  margin: 1rem 0 0;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--t3);
+}
+.kl-login-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.kl-login-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--fs-body);
+  color: var(--ink);
+}
+.kl-login-accent-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.kl-login-extra {
+  margin-top: 2.5rem;
+}
+
+/* card */
+.kl-login-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 28rem;
+  justify-self: center;
+  padding: 2rem;
+  border: var(--hairline) solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 1.25rem 2.5rem -0.75rem var(--overlay-shadow);
+}
+.kl-login-card-head {
+  display: flex;
+  flex-direction: column;
+}
+.kl-login-stripe {
+  width: 3rem;
+  height: 0.25rem;
+  margin-bottom: 1rem;
+  border-radius: var(--r-pill);
+  background: linear-gradient(to right, var(--primary), var(--brand-light));
+}
+.kl-login-title {
+  margin: 0;
+  font-size: var(--fs-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.kl-login-desc {
+  margin: 0.25rem 0 0;
+  font-size: var(--fs-body-2);
+  color: var(--t3);
+}
+.kl-login-form,
+.kl-login-otp {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.kl-login-password {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.kl-login-link-password {
+  align-self: flex-end;
+}
+.kl-login-link-password a,
+.kl-login-actions a {
+  color: var(--primary);
+  font-size: var(--fs-body-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+.kl-login-link-password a:hover,
+.kl-login-link-password a:focus-visible,
+.kl-login-actions a:hover,
+.kl-login-actions a:focus-visible {
+  text-decoration: underline;
+}
+.kl-login-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+}
+.kl-login-footer {
+  font-size: var(--fs-caption);
+  color: var(--t4);
+  text-align: center;
+}
+.kl-login-otp-field .kl-input {
+  font-family: var(--kl-font-mono);
+  font-size: 1.5rem;
+  letter-spacing: 0.5em;
+  text-align: center;
+}
+
+@media (max-width: 64rem) {
+  .kl-login--content .kl-login-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kl-login-intro {
+    display: none;
+  }
+}
+@media (max-width: 40rem) {
+  .kl-login-head {
+    padding: 1rem;
+  }
+  .kl-login-main {
+    padding: 0.5rem 1rem 2rem;
+  }
+  .kl-login-card {
+    padding: 1.5rem;
+  }
+}

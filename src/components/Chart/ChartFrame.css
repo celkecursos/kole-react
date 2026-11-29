@@ -1,0 +1,247 @@
+.kl-chart {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.kl-chart-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 1.75rem;
+}
+.kl-chart-title {
+  min-width: 0;
+  font-size: var(--fs-body-2);
+  font-weight: 700;
+  color: var(--ink);
+}
+.kl-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.375rem;
+}
+.kl-chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-caption);
+  color: var(--t2);
+  cursor: pointer;
+}
+.kl-chart-legend-item:hover {
+  background: var(--surf-2);
+}
+.kl-chart-legend-item:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.0625rem;
+}
+.kl-chart-legend-item.is-hidden {
+  color: var(--t5);
+  text-decoration: line-through;
+}
+.kl-chart-legend-item.is-hidden .kl-chart-swatch {
+  opacity: 0.35;
+}
+.kl-chart-swatch {
+  flex: none;
+}
+.kl-chart-area {
+  position: relative;
+  min-width: 0;
+}
+.kl-chart-note {
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--t3);
+}
+
+/* drawn area: takes focus and the keyboard arrows */
+.kl-chart-plot {
+  position: relative;
+  border-radius: var(--r-field);
+  outline: none;
+  touch-action: pan-y;
+}
+.kl-chart-plot:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.125rem;
+}
+.kl-chart-svg {
+  display: block;
+  overflow: visible;
+}
+.kl-chart-text {
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  fill: var(--chart-text);
+}
+.kl-chart-text--axis {
+  font-weight: 700;
+}
+/* outline in the background color: the label stays readable over lines and bars */
+.kl-chart-text--background {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.kl-chart-grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.kl-chart-axis {
+  stroke: var(--chart-axis);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.kl-chart-zero {
+  stroke: var(--chart-text);
+  stroke-width: 1.5;
+  shape-rendering: crispEdges;
+}
+.kl-chart-band {
+  fill: var(--chart-band);
+}
+.kl-chart-ref {
+  stroke: var(--chart-text);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 4;
+}
+.kl-chart-row {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.kl-chart-area-series {
+  opacity: 0.14;
+}
+.kl-chart-dot {
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+.kl-chart-crosshair {
+  stroke: var(--chart-axis);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+  pointer-events: none;
+}
+.kl-chart-crosshair-band {
+  fill: var(--chart-grid);
+  pointer-events: none;
+}
+
+/* details box */
+.kl-chart-box {
+  position: absolute;
+  z-index: 2;
+  min-width: 9rem;
+  max-width: min(18rem, 80%);
+  padding: 0.5rem 0.625rem;
+  border: var(--hairline) solid var(--overlay-edge);
+  border-radius: var(--r-btn);
+  background: var(--surf-raised);
+  box-shadow: 0 0.25rem 0.875rem var(--overlay-shadow);
+  font-size: var(--fs-caption);
+  color: var(--t2);
+  pointer-events: none;
+}
+.kl-chart-box-title {
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.kl-chart-box-row {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  line-height: 1.6;
+}
+.kl-chart-box-label {
+  flex: 1;
+  min-width: 0;
+}
+.kl-chart-box-value {
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.kl-chart-stats {
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  fill: var(--chart-text);
+}
+
+/* ---- animated entrance (`animation` prop): CSS only, only the first time the
+   element appears. With "reduce motion" in the system, nothing moves. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .kl-chart--animated .kl-chart-reveal {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: kl-chart-reveal 0.7s cubic-bezier(0.3, 0.6, 0.3, 1) both;
+  }
+  .kl-chart--animated .kl-chart-bar {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: kl-chart-grow-y 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  .kl-chart--animated .kl-chart-bar.is-neg {
+    transform-origin: center top;
+  }
+  .kl-chart--animated .kl-chart-svg--horizontal .kl-chart-bar {
+    transform-origin: left center;
+    animation-name: kl-chart-grow-x;
+  }
+  .kl-chart--animated .kl-chart-svg--horizontal .kl-chart-bar.is-neg {
+    transform-origin: right center;
+  }
+  /* labels and references arrive after the data */
+  .kl-chart--animated .kl-chart-after {
+    animation: kl-chart-appear 0.3s ease-out 0.5s both;
+  }
+  .kl-chart--animated .kl-chart-dot-scatter {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: kl-chart-pop 0.4s cubic-bezier(0.3, 0.7, 0.4, 1.2) both;
+  }
+  .kl-chart--animated .kl-chart-map-cell {
+    animation: kl-chart-appear 0.35s ease-out both;
+  }
+}
+@keyframes kl-chart-reveal {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes kl-chart-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes kl-chart-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes kl-chart-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes kl-chart-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}

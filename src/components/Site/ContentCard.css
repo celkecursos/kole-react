@@ -1,0 +1,195 @@
+.kl-content-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-site-2);
+  background: var(--surface);
+  color: var(--ink);
+}
+.kl-content-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-width: 0;
+}
+.kl-content-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--t4);
+}
+.kl-content-card-title {
+  margin: 0;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.kl-content-card-summary {
+  margin: 0;
+  line-height: 1.55;
+  color: var(--t3);
+  text-wrap: pretty;
+}
+.kl-content-card-footer {
+  font-size: var(--fs-body-2);
+  font-weight: 600;
+  color: var(--t4);
+}
+.kl-content-card-media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* title link stretched over the whole card */
+.kl-content-card-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.kl-content-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.kl-content-card-link:focus-visible {
+  outline: none;
+}
+.kl-content-card--actionable:has(.kl-content-card-link:focus-visible) {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.125rem;
+}
+.kl-content-card--actionable:hover {
+  border-color: var(--primary-bd);
+  box-shadow: var(--site-shadow);
+}
+.kl-content-card--actionable:hover .kl-content-card-title {
+  color: var(--primary-ink);
+}
+
+/* featured: media on top, large title */
+.kl-content-card--accent {
+  border-radius: var(--r-site);
+  box-shadow: var(--site-shadow);
+}
+.kl-content-card--accent .kl-content-card-body {
+  padding: 1.5rem;
+  gap: 0.75rem;
+}
+.kl-content-card--accent .kl-content-card-title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.kl-content-card--accent .kl-content-card-media > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+}
+
+/* compact: square thumbnail on the left */
+.kl-content-card--compact {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding: 0.875rem;
+}
+.kl-content-card--compact .kl-content-card-body {
+  gap: 0.375rem;
+}
+.kl-content-card--compact .kl-content-card-title {
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.kl-content-card--compact .kl-content-card-media {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+.kl-content-card--compact .kl-content-card-media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* row: listing item with a box on the right */
+.kl-content-card--row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.375rem 1.5rem;
+}
+.kl-content-card-side {
+  min-width: 4.75rem;
+  padding: 0.75rem 0.875rem;
+  border: var(--hairline) solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surf-2);
+  text-align: center;
+}
+@media (max-width: 36rem) {
+  .kl-content-card--row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kl-content-card-side {
+    justify-self: start;
+  }
+}
+
+/* vertical: 16:9 media on top (post grid, team) */
+.kl-content-card--vertical {
+  border-radius: 1.125rem;
+}
+.kl-content-card--vertical .kl-content-card-media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.kl-content-card--vertical .kl-content-card-body {
+  padding: 1.25rem 1.375rem 1.375rem;
+  gap: 0.5rem;
+}
+.kl-content-card--vertical .kl-content-card-title {
+  font-size: 1.125rem;
+}
+
+/* horizontal: media on the left (becomes vertical on narrow screens) */
+.kl-content-card--horizontal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr));
+  border-radius: var(--r-site);
+  box-shadow: var(--site-shadow);
+}
+.kl-content-card--horizontal .kl-content-card-media {
+  min-height: 15rem;
+  overflow: hidden;
+}
+.kl-content-card--horizontal .kl-content-card-body {
+  justify-content: center;
+  padding: 1.625rem;
+  gap: 0.75rem;
+}
+.kl-content-card--horizontal .kl-content-card-title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}

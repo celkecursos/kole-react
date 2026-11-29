@@ -1,96 +1,96 @@
 import { useId, useState, type FormEvent } from 'react';
 import { cx } from '../../utils/cx';
-import { isEmail } from '../../utils/validadores';
+import { isEmail } from '../../utils/validators';
 import './Newsletter.css';
-import { useTextos } from '../../i18n/contexto';
+import { useMessages } from '../../i18n/context';
 
 export interface NewsletterProps {
-  /** Recebe o e-mail já conferido. Pode devolver uma Promise (o botão espera). */
-  aoInscrever: (email: string) => void | Promise<void>;
-  /** Com `aparencia="cartao"`: título do cartão. */
-  titulo?: string;
-  descricao?: string;
+  /** Receives the already checked email. It can return a Promise (the button waits). */
+  onSubscribe: (email: string) => void | Promise<void>;
+  /** With `appearance="card"`: the card's title. */
+  title?: string;
+  description?: string;
   placeholder?: string;
-  rotuloBotao?: string;
-  /** Mensagem depois de inscrever. */
-  mensagemSucesso?: string;
-  /** `cartao` = bloco marinho com título (coluna lateral) · `linha` = campo e botão numa pílula (rodapé). */
-  aparencia?: 'cartao' | 'linha';
+  buttonLabel?: string;
+  /** Message after subscribing. */
+  successMessage?: string;
+  /** `card` = navy block with a title (side column) · `row` = field and button in a pill (footer). */
+  appearance?: 'card' | 'row';
   className?: string;
 }
 
-/** Inscrição por e-mail (newsletter), para fundo marinho: rodapé ou coluna lateral. */
+/** Email signup (newsletter), for a navy background: footer or side column. */
 export function Newsletter({
-  aoInscrever,
-  titulo: tituloProp,
-  descricao,
+  onSubscribe,
+  title: titleProp,
+  description,
   placeholder: placeholderProp,
-  rotuloBotao: rotuloBotaoProp,
-  mensagemSucesso: mensagemSucessoProp,
-  aparencia = 'cartao',
+  buttonLabel: buttonLabelProp,
+  successMessage: successMessageProp,
+  appearance = 'card',
   className,
 }: NewsletterProps) {
-  const t = useTextos();
-  const titulo = tituloProp ?? t.site.newsletterTitulo;
-  const placeholder = placeholderProp ?? t.site.newsletterCampo;
-  const rotuloBotao = rotuloBotaoProp ?? t.site.newsletterBotao;
-  const mensagemSucesso = mensagemSucessoProp ?? t.site.newsletterOk;
+  const t = useMessages();
+  const title = titleProp ?? t.site.newsletterTitle;
+  const placeholder = placeholderProp ?? t.site.newsletterField;
+  const buttonLabel = buttonLabelProp ?? t.site.newsletterButton;
+  const successMessage = successMessageProp ?? t.site.newsletterSuccess;
   const id = useId();
   const [email, setEmail] = useState('');
-  const [erro, setErro] = useState('');
-  const [enviando, setEnviando] = useState(false);
-  const [feito, setFeito] = useState(false);
+  const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
+  const [done, setDone] = useState(false);
 
-  const enviar = async (e: FormEvent) => {
+  const send = async (e: FormEvent) => {
     e.preventDefault();
-    const valor = email.trim();
-    if (!isEmail(valor)) {
-      setErro(t.site.newsletterInvalido);
+    const value = email.trim();
+    if (!isEmail(value)) {
+      setError(t.site.newsletterInvalid);
       return;
     }
-    setErro('');
-    setEnviando(true);
+    setError('');
+    setSending(true);
     try {
-      await aoInscrever(valor);
-      setFeito(true);
+      await onSubscribe(value);
+      setDone(true);
       setEmail('');
     } catch {
-      setErro(t.site.newsletterErro);
+      setError(t.site.newsletterError);
     } finally {
-      setEnviando(false);
+      setSending(false);
     }
   };
 
   return (
-    <form className={cx('lp-news', `lp-news--${aparencia}`, className)} onSubmit={enviar} noValidate aria-label={titulo}>
-      {aparencia === 'cartao' && <h3 className="lp-news-titulo">{titulo}</h3>}
-      {descricao && <p className="lp-news-desc">{descricao}</p>}
-      <div className="lp-news-campo">
-        <label className="lp-sr" htmlFor={id}>
+    <form className={cx('kl-newsletter', `kl-newsletter--${appearance}`, className)} onSubmit={send} noValidate aria-label={title}>
+      {appearance === 'card' && <h3 className="kl-newsletter-title">{title}</h3>}
+      {description && <p className="kl-newsletter-desc">{description}</p>}
+      <div className="kl-newsletter-field">
+        <label className="kl-sr" htmlFor={id}>
           E-mail
         </label>
         <input
           id={id}
-          className="lp-news-input"
+          className="kl-newsletter-input"
           type="email"
           autoComplete="email"
           maxLength={254}
           value={email}
           placeholder={placeholder}
-          aria-invalid={erro ? true : undefined}
-          aria-describedby={erro || feito ? `${id}-msg` : undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error || done ? `${id}-msg` : undefined}
           onChange={(e) => {
             setEmail(e.target.value);
-            if (feito) setFeito(false);
+            if (done) setDone(false);
           }}
         />
-        <button type="submit" className="lp-news-botao" disabled={enviando}>
-          {rotuloBotao}
+        <button type="submit" className="kl-newsletter-button" disabled={sending}>
+          {buttonLabel}
         </button>
       </div>
-      {(erro || feito) && (
-        <p id={`${id}-msg`} className={cx('lp-news-msg', erro && 'is-erro')} role={erro ? 'alert' : 'status'}>
-          {erro || mensagemSucesso}
+      {(error || done) && (
+        <p id={`${id}-msg`} className={cx('kl-newsletter-msg', error && 'is-error')} role={error ? 'alert' : 'status'}>
+          {error || successMessage}
         </p>
       )}
     </form>

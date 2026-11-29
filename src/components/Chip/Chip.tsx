@@ -1,35 +1,35 @@
-import { Icone } from '../../utils/Icone';
+import { Icon } from '../../utils/Icon';
 import { cx } from '../../utils/cx';
 import './Chip.css';
-import { useTextos } from '../../i18n/contexto';
-import { interpolar } from '../../i18n/idiomas';
+import { useMessages } from '../../i18n/context';
+import { interpolate } from '../../i18n/languages';
 
 export interface ChipProps {
-  rotulo: string;
-  /** Nome do que está etiquetado (ex.: "Protocolo" → PROTOCOLO: 123). */
-  campo?: string;
-  /** Mostra o "×" e dispara `aoRemover`. */
-  aoRemover?: () => void;
-  /** `false` tira o "×" da ordem do Tab (chips dentro de controles compostos). */
-  focavel?: boolean;
+  label: string;
+  /** Name of what is tagged (e.g. "Protocolo" → PROTOCOLO: 123). */
+  field?: string;
+  /** Shows the "×" and fires `onRemove`. */
+  onRemove?: () => void;
+  /** `false` takes the "×" out of the Tab order (chips inside composite controls). */
+  focusable?: boolean;
   className?: string;
 }
 
-export function Chip({ rotulo, campo, aoRemover, focavel = true, className }: ChipProps) {
-  const t = useTextos();
+export function Chip({ label, field, onRemove, focusable = true, className }: ChipProps) {
+  const t = useMessages();
   return (
-    <span className={cx('lp-chip', className)}>
-      {campo && <span className="lp-chip-campo">{campo}:</span>}
-      <span className="lp-chip-rotulo">{rotulo}</span>
-      {aoRemover && (
+    <span className={cx('kl-chip', className)}>
+      {field && <span className="kl-chip-field">{field}:</span>}
+      <span className="kl-chip-label">{label}</span>
+      {onRemove && (
         <button
           type="button"
-          className="lp-chip-remover"
-          tabIndex={focavel ? undefined : -1}
-          aria-label={interpolar(t.filtros.removerChip, { nome: `${campo ? `${campo}: ` : ''}${rotulo}` })}
-          onClick={aoRemover}
+          className="kl-chip-remove"
+          tabIndex={focusable ? undefined : -1}
+          aria-label={interpolate(t.filterBar.removeChip, { name: `${field ? `${field}: ` : ''}${label}` })}
+          onClick={onRemove}
         >
-          <Icone icone="x" />
+          <Icon icon="x" />
         </button>
       )}
     </span>

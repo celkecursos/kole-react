@@ -1,5 +1,5 @@
-/* cores: [data-cor] em base.css (--cor-fg/-bg/-bd/-solid/-ink) */
-.lp-badge {
+/* colors: [data-color] in base.css (--tone-fg/-bg/-bd/-solid/-ink) */
+.kl-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -13,97 +13,97 @@
   white-space: nowrap;
   vertical-align: middle;
 }
-.lp-badge--pequeno {
+.kl-badge--small {
   min-width: 1.25rem;
   padding: 0.125rem 0.4375rem;
   font-size: var(--fs-micro);
 }
-.lp-badge--medio {
+.kl-badge--medium {
   min-width: 1.5rem;
   padding: 0.25rem 0.625rem;
   font-size: var(--fs-caption);
 }
-/* acompanha o texto em volta (ex.: dentro de um h1) */
-.lp-badge--herdar {
+/* follows the surrounding text (e.g. inside an h1) */
+.kl-badge--inherit {
   padding: 0.12em 0.4em;
   font-size: 0.75em;
   border-radius: 0.3em;
 }
-.lp-badge--pilula {
+.kl-badge--pill {
   border-radius: var(--r-pill);
 }
 
-.lp-badge--solido {
-  background: var(--cor-solid);
-  border-color: var(--cor-solid);
-  color: var(--cor-ink);
+.kl-badge--solid {
+  background: var(--tone-solid);
+  border-color: var(--tone-solid);
+  color: var(--tone-ink);
 }
-.lp-badge--suave {
-  background: var(--cor-bg);
-  border-color: var(--cor-bg);
-  color: var(--cor-fg);
+.kl-badge--soft {
+  background: var(--tone-bg);
+  border-color: var(--tone-bg);
+  color: var(--tone-fg);
 }
-.lp-badge--contorno {
+.kl-badge--outline {
   background: transparent;
-  border-color: var(--cor-solid);
-  color: var(--cor-fg);
+  border-color: var(--tone-solid);
+  color: var(--tone-fg);
 }
-.lp-badge--gradiente {
-  background: linear-gradient(135deg, var(--cor-solid), color-mix(in srgb, var(--cor-solid) 70%, var(--acento)));
+.kl-badge--gradient {
+  background: linear-gradient(135deg, var(--tone-solid), color-mix(in srgb, var(--tone-solid) 70%, var(--brand)));
   border-color: transparent;
-  color: var(--cor-ink);
+  color: var(--tone-ink);
 }
-.lp-badge--gradiente:is([data-cor='destaque'], [data-cor='neutral']) {
-  background: linear-gradient(135deg, var(--cor-solid), color-mix(in srgb, var(--cor-solid) 65%, var(--pri)));
+.kl-badge--gradient:is([data-color='accent'], [data-color='neutral']) {
+  background: linear-gradient(135deg, var(--tone-solid), color-mix(in srgb, var(--tone-solid) 65%, var(--primary)));
 }
-.lp-badge--inverso {
+.kl-badge--inverse {
   background: var(--surface);
   border-color: var(--surface);
-  color: var(--cor-fg);
+  color: var(--tone-fg);
 }
 
-/* ---- ComBadge: marca no canto de outro elemento ---- */
-.lp-com-badge {
+/* ---- WithBadge: mark in the corner of another element ---- */
+.kl-with-badge {
   position: relative;
   display: inline-flex;
   vertical-align: middle;
 }
-.lp-com-badge-marca {
+.kl-with-badge-brand {
   position: absolute;
   z-index: 1;
   pointer-events: none;
   box-shadow: 0 0 0 0.125rem var(--surface);
 }
-.lp-com-badge-marca.is-superior-direita {
+.kl-with-badge-brand.is-top-right {
   top: 0;
   right: 0;
   transform: translate(45%, -45%);
 }
-.lp-com-badge-marca.is-inferior-direita {
+.kl-with-badge-brand.is-bottom-right {
   bottom: 0;
   right: 0;
   transform: translate(45%, 45%);
 }
-.lp-com-badge-marca.is-superior-esquerda {
+.kl-with-badge-brand.is-top-left {
   top: 0;
   left: 0;
   transform: translate(-45%, -45%);
 }
-.lp-com-badge-marca.is-inferior-esquerda {
+.kl-with-badge-brand.is-bottom-left {
   bottom: 0;
   left: 0;
   transform: translate(-45%, 45%);
 }
-.lp-com-badge-ponto {
+.kl-with-badge-dot {
   width: 0.625rem;
   height: 0.625rem;
   border-radius: var(--r-pill);
-  background: var(--cor-solid);
+  background: var(--tone-solid);
 }
-.lp-com-badge-ponto.is-superior-direita,
-.lp-com-badge-ponto.is-inferior-direita {
+.kl-with-badge-dot.is-top-right,
+.kl-with-badge-dot.is-bottom-right {
   transform: translate(25%, -25%);
 }
-.lp-com-badge-ponto.is-inferior-direita {
+.kl-with-badge-dot.is-bottom-right {
   transform: translate(25%, 25%);
 }

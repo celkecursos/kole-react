@@ -1,140 +1,140 @@
 import { useEffect, useId, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
-import { Icone } from '../../utils/Icone';
-import type { Severidade } from '../../utils/tipos';
+import { Icon } from '../../utils/Icon';
+import type { Severity } from '../../utils/types';
 import './Card.css';
-import { useTextos } from '../../i18n/contexto';
+import { useMessages } from '../../i18n/context';
 
-/** Mesmas cores do `Alerta`/`Badge`. */
-export type CorCard = Severidade | 'pri' | 'destaque';
+/** Same colors as `Alert`/`Badge`. */
+export type CardColor = Severity | 'primary' | 'accent';
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick' | 'title'> {
-  /** Capa que sangra até a borda (imagem, mapa…). */
-  midia?: ReactNode;
+  /** Cover that bleeds to the edge (image, map…). */
+  media?: ReactNode;
   /**
-   * Onde fica a mídia: `topo` (padrão) · `base` · `esquerda`/`direita`
-   * (card horizontal) · `fundo` (texto sobre a imagem, com véu escuro).
+   * Where the media goes: `top` (default) · `base` · `left`/`right` (horizontal card) · `background` (text
+   * over the image, with a dark overlay).
    */
-  posicaoMidia?: 'topo' | 'base' | 'esquerda' | 'direita' | 'fundo';
-  /** Título do cabeçalho (com linha embaixo). */
-  titulo?: ReactNode;
-  subtitulo?: ReactNode;
-  /** Conteúdo à direita do título (botões, badge). */
-  ferramentas?: ReactNode;
-  /** Botão de recolher/expandir o corpo no cabeçalho. */
-  recolhivel?: boolean;
-  /** Começa recolhido (com `recolhivel`). */
-  recolhidoInicial?: boolean;
-  /** Botão de fechar no cabeçalho: o card sai da tela. */
-  dispensavel?: boolean;
-  aoFechar?: () => void;
-  /** Botão que abre o card em tela cheia (Esc volta). */
-  telaCheia?: boolean;
-  /** Ações flutuantes no canto superior direito (aparecem no hover). */
-  acoes?: ReactNode;
-  rodape?: ReactNode;
-  /** Fundo na cor (texto claro/escuro conforme o contraste). */
-  cor?: CorCard;
-  /** Borda na cor, fundo normal. */
-  borda?: CorCard;
-  alinhamento?: 'esquerda' | 'centro' | 'direita';
-  /** Corpo sem espaçamento interno (listas, tabelas, imagem inteira). */
-  corpoSemEspaco?: boolean;
+  mediaPosition?: 'top' | 'base' | 'left' | 'right' | 'background';
+  /** Header title (with a line below). */
+  title?: ReactNode;
+  subtitle?: ReactNode;
+  /** Content to the right of the title (buttons, badge). */
+  tools?: ReactNode;
+  /** Button in the header to collapse/expand the body. */
+  collapsible?: boolean;
+  /** Starts collapsed (with `collapsible`). */
+  defaultCollapsed?: boolean;
+  /** Close button in the header: the card leaves the screen. */
+  dismissible?: boolean;
+  onClose?: () => void;
+  /** Button that opens the card full screen (Esc goes back). */
+  fullScreen?: boolean;
+  /** Floating actions in the top right corner (appear on hover). */
+  actions?: ReactNode;
+  footer?: ReactNode;
+  /** Background in the color (light/dark text depending on contrast). */
+  color?: CardColor;
+  /** Border in the color, normal background. */
+  border?: CardColor;
+  align?: 'left' | 'center' | 'right';
+  /** Body with no inner padding (lists, tables, full image). */
+  noBodyPadding?: boolean;
   /**
-   * Painel de leitura que COBRE o card ao passar o mouse ou focar (ex.: algumas
-   * linhas de `<Detalhes>`). Enriquecimento rápido, não substitui a ficha.
+   * Read panel that COVERS the card on hover or focus (e.g. a few lines of `<Details>`). A quick enrichment,
+   * it doesn't replace the record sheet.
    */
-  detalhes?: ReactNode;
-  /** Torna o card inteiro clicável (role=button + Enter/Espaço). */
-  aoClicar?: () => void;
+  details?: ReactNode;
+  /** Makes the whole card clickable (role=button + Enter/Space). */
+  onClick?: () => void;
   children?: ReactNode;
 }
 
 export function Card({
-  midia,
-  posicaoMidia = 'topo',
-  titulo,
-  subtitulo,
-  ferramentas,
-  recolhivel = false,
-  recolhidoInicial = false,
-  dispensavel = false,
-  aoFechar,
-  telaCheia = false,
-  acoes,
-  rodape,
-  cor,
-  borda,
-  alinhamento,
-  corpoSemEspaco = false,
-  detalhes,
-  aoClicar,
+  media,
+  mediaPosition = 'top',
+  title,
+  subtitle,
+  tools,
+  collapsible = false,
+  defaultCollapsed: initialCollapsed = false,
+  dismissible = false,
+  onClose,
+  fullScreen = false,
+  actions,
+  footer,
+  color,
+  border,
+  align,
+  noBodyPadding: bodyInPadding = false,
+  details,
+  onClick,
   children,
   className,
-  ...resto
+  ...rest
 }: CardProps) {
-  const t = useTextos();
-  const [recolhido, setRecolhido] = useState(recolhidoInicial);
-  const [fechado, setFechado] = useState(false);
-  const [cheio, setCheio] = useState(false);
-  const corpoId = useId();
+  const t = useMessages();
+  const [collapsed, setCollapsed] = useState(initialCollapsed);
+  const [closed, setClosed] = useState(false);
+  const [full, setFull] = useState(false);
+  const bodyId = useId();
 
-  // tela cheia: Esc volta e a página atrás não rola
+  // full screen: Esc goes back and the page behind doesn't scroll
   useEffect(() => {
-    if (!cheio) return;
-    const h = (e: globalThis.KeyboardEvent) => e.key === 'Escape' && setCheio(false);
+    if (!full) return;
+    const h = (e: globalThis.KeyboardEvent) => e.key === 'Escape' && setFull(false);
     document.addEventListener('keydown', h);
-    const antes = document.body.style.overflow;
+    const before = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.removeEventListener('keydown', h);
-      document.body.style.overflow = antes;
+      document.body.style.overflow = before;
     };
-  }, [cheio]);
+  }, [full]);
 
-  if (fechado) return null;
+  if (closed) return null;
 
-  const interativo = !!aoClicar;
-  const aoTeclar = (e: KeyboardEvent<HTMLDivElement>) => {
+  const interactive = !!onClick;
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.target !== e.currentTarget) return;
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      aoClicar?.();
+      onClick?.();
     }
   };
 
-  const comFerramentas = recolhivel || dispensavel || telaCheia || !!ferramentas;
-  const cabecalho = (titulo || subtitulo || comFerramentas) && (
-    <div className="lp-card-cab">
-      <div className="lp-card-titulos">
-        {titulo && <div className="lp-card-titulo">{titulo}</div>}
-        {subtitulo && <div className="lp-card-subtitulo">{subtitulo}</div>}
+  const withTools = collapsible || dismissible || fullScreen || !!tools;
+  const header = (title || subtitle || withTools) && (
+    <div className="kl-card-head">
+      <div className="kl-card-titles">
+        {title && <div className="kl-card-title">{title}</div>}
+        {subtitle && <div className="kl-card-subtitle">{subtitle}</div>}
       </div>
-      {comFerramentas && (
-        <div className="lp-card-ferramentas" onClick={(e) => e.stopPropagation()}>
-          {ferramentas}
-          {recolhivel && (
-            <button type="button" className="lp-card-ferr" aria-expanded={!recolhido} aria-controls={corpoId} aria-label={recolhido ? t.comum.expandir : t.comum.recolher} title={recolhido ? t.comum.expandir : t.comum.recolher} onClick={() => setRecolhido((x) => !x)}>
-              <Icone icone={recolhido ? 'chevron-down' : 'chevron-up'} />
+      {withTools && (
+        <div className="kl-card-tools" onClick={(e) => e.stopPropagation()}>
+          {tools}
+          {collapsible && (
+            <button type="button" className="kl-card-tool" aria-expanded={!collapsed} aria-controls={bodyId} aria-label={collapsed ? t.common.expand : t.common.collapse} title={collapsed ? t.common.expand : t.common.collapse} onClick={() => setCollapsed((x) => !x)}>
+              <Icon icon={collapsed ? 'chevron-down' : 'chevron-up'} />
             </button>
           )}
-          {telaCheia && (
-            <button type="button" className="lp-card-ferr" aria-pressed={cheio} aria-label={cheio ? t.card.sairTelaCheia : t.card.telaCheia} title={cheio ? t.card.sairTelaCheia : t.card.telaCheia} onClick={() => setCheio((x) => !x)}>
-              <Icone icone={cheio ? 'minimize' : 'maximize'} />
+          {fullScreen && (
+            <button type="button" className="kl-card-tool" aria-pressed={full} aria-label={full ? t.card.exitFullScreen : t.card.fullScreen} title={full ? t.card.exitFullScreen : t.card.fullScreen} onClick={() => setFull((x) => !x)}>
+              <Icon icon={full ? 'minimize' : 'maximize'} />
             </button>
           )}
-          {dispensavel && (
+          {dismissible && (
             <button
               type="button"
-              className="lp-card-ferr"
-              aria-label={t.comum.fechar}
-              title={t.comum.fechar}
+              className="kl-card-tool"
+              aria-label={t.common.close}
+              title={t.common.close}
               onClick={() => {
-                aoFechar?.();
-                setFechado(true);
+                onClose?.();
+                setClosed(true);
               }}
             >
-              <Icone icone="x" />
+              <Icon icon="x" />
             </button>
           )}
         </div>
@@ -142,55 +142,55 @@ export function Card({
     </div>
   );
 
-  const fundo = posicaoMidia === 'fundo';
-  const horizontal = posicaoMidia === 'esquerda' || posicaoMidia === 'direita';
-  const conteudo = (
+  const background = mediaPosition === 'background';
+  const horizontal = mediaPosition === 'left' || mediaPosition === 'right';
+  const content = (
     <>
-      {cabecalho}
-      <div id={corpoId} className={cx('lp-card-corpo', corpoSemEspaco && 'lp-card-corpo--sem-espaco')} hidden={recolhido}>
+      {header}
+      <div id={bodyId} className={cx('kl-card-body', bodyInPadding && 'kl-card-body--no-spacing')} hidden={collapsed}>
         {children}
       </div>
-      {rodape && !recolhido && <div className="lp-card-rodape">{rodape}</div>}
+      {footer && !collapsed && <div className="kl-card-footer">{footer}</div>}
     </>
   );
 
   return (
     <div
       className={cx(
-        'lp-card',
-        interativo && 'lp-card--interativo',
-        !!midia && `lp-card--midia-${posicaoMidia}`,
-        cor && 'lp-card--cor',
-        borda && 'lp-card--borda',
-        alinhamento && alinhamento !== 'esquerda' && `lp-card--${alinhamento}`,
-        cheio && 'lp-card--cheio',
+        'kl-card',
+        interactive && 'kl-card--interactive',
+        !!media && `kl-card--media-${mediaPosition}`,
+        color && 'kl-card--color',
+        border && 'kl-card--border',
+        align && align !== 'left' && `kl-card--${align}`,
+        full && 'kl-card--full',
         className,
       )}
-      data-cor={cor ?? borda}
-      role={interativo ? 'button' : undefined}
-      tabIndex={interativo ? 0 : undefined}
-      onClick={aoClicar}
-      onKeyDown={interativo ? aoTeclar : undefined}
-      {...resto}
+      data-color={color ?? border}
+      role={interactive ? 'button' : undefined}
+      tabIndex={interactive ? 0 : undefined}
+      onClick={onClick}
+      onKeyDown={interactive ? onKeyDown : undefined}
+      {...rest}
     >
-      {acoes && (
-        <div className="lp-card-acoes" onClick={(e) => e.stopPropagation()}>
-          {acoes}
+      {actions && (
+        <div className="kl-card-actions" onClick={(e) => e.stopPropagation()}>
+          {actions}
         </div>
       )}
-      {midia && posicaoMidia !== 'base' && posicaoMidia !== 'direita' && <div className="lp-card-midia">{midia}</div>}
-      {horizontal || fundo ? <div className="lp-card-conteudo">{conteudo}</div> : conteudo}
-      {midia && (posicaoMidia === 'base' || posicaoMidia === 'direita') && <div className="lp-card-midia">{midia}</div>}
-      {detalhes && (
-        <div className="lp-card-detalhes" tabIndex={0} role="group" aria-label={t.comum.detalhes}>
-          {detalhes}
+      {media && mediaPosition !== 'base' && mediaPosition !== 'right' && <div className="kl-card-media">{media}</div>}
+      {horizontal || background ? <div className="kl-card-content">{content}</div> : content}
+      {media && (mediaPosition === 'base' || mediaPosition === 'right') && <div className="kl-card-media">{media}</div>}
+      {details && (
+        <div className="kl-card-details" tabIndex={0} role="group" aria-label={t.common.details}>
+          {details}
         </div>
       )}
     </div>
   );
 }
 
-/** Cards colados lado a lado, com a mesma altura (vira coluna em tela estreita). */
-export function GrupoCards({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx('lp-grupo-cards', className)}>{children}</div>;
+/** Cards joined side by side, with the same height (becomes a column on narrow screens). */
+export function CardGroup({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cx('kl-group-cards', className)}>{children}</div>;
 }

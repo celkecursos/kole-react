@@ -1,0 +1,102 @@
+.kl-filters {
+  position: relative;
+}
+.kl-filter-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.kl-filter-field--section {
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  padding: 0.875rem 0.875rem 1rem;
+}
+.kl-filter-field-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.4375rem;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.kl-filter-field-legend .kl-ic {
+  font-size: 0.9375rem;
+}
+.kl-filter-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  padding: 0.5rem 0.625rem;
+}
+.kl-filter-bar--section {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  align-items: flex-end;
+}
+.kl-filter-bar-fields {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.kl-filter-bar-fields > * {
+  flex: 0 1 14rem;
+  min-width: 10rem;
+}
+.kl-filter-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+}
+.kl-filter-bar-search {
+  position: relative;
+  display: inline-flex;
+}
+.kl-filter-bar-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: var(--r-pill);
+  background: var(--warning-solid);
+  border: 0.125rem solid var(--surface);
+  pointer-events: none;
+}
+.kl-filter-bar-warnings {
+  margin-top: 0.5rem;
+}
+.kl-filter-bar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0.5rem 0 0;
+}
+.kl-filter-bar-chips .kl-chip-label {
+  max-width: 18rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (max-width: 40rem) {
+  .kl-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .kl-filter-bar-actions {
+    justify-content: flex-end;
+  }
+}

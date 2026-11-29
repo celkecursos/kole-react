@@ -1,0 +1,69 @@
+.kl-header-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+.kl-header-section-text {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+.kl-header-section-over {
+  margin-bottom: 0.375rem;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-fg);
+}
+.kl-header-section-title {
+  margin: 0;
+  font-size: var(--fs-site-section);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.kl-header-section--page .kl-header-section-title {
+  font-size: var(--fs-site-title);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.kl-header-section-desc {
+  margin: 0.5rem 0 0;
+  color: var(--t3);
+}
+.kl-header-section-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* on the navy strip (SiteSection background="dark") */
+.kl-site-section--dark .kl-header-section-title {
+  color: var(--site-dark-ink);
+}
+.kl-site-section--dark .kl-header-section-over {
+  color: var(--brand-light);
+}
+.kl-site-section--dark .kl-header-section-desc {
+  color: var(--site-dark-t3);
+}
+.kl-header-section--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.kl-header-section--center .kl-header-section-text {
+  flex: none;
+  max-width: 40rem;
+}
+.kl-header-section-desc {
+  max-width: 40rem;
+  line-height: 1.6;
+}
+.kl-header-section--page .kl-header-section-desc {
+  font-size: 1.0625rem;
+}

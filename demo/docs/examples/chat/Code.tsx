@@ -1,0 +1,37 @@
+import { CodeBlock, Message } from '../../../../src';
+
+// the Markdown answer is rendered by the app; CodeBlock takes the place of `code`
+export default function Example() {
+  return (
+    <Message author="assistant" name="Assistente" avatar copyable copyText="Faturamento por região">
+      <p>
+        O faturamento de outubro foi de <strong>R$ 1,28 milhão</strong>:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Região</th>
+            <th className="is-num">Faturamento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sudeste</td>
+            <td className="is-num">R$ 612.400</td>
+          </tr>
+          <tr>
+            <td>Sul</td>
+            <td className="is-num">R$ 318.900</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>O Sul ficou 9% acima da meta.</li>
+        <li>
+          Ticket médio: <code>R$ 459,90</code>.
+        </li>
+      </ul>
+      <CodeBlock language="sql" code={'SELECT regiao, SUM(valor_total)\n  FROM pedidos\n GROUP BY regiao;'} />
+    </Message>
+  );
+}

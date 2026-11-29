@@ -1,0 +1,81 @@
+.kl-quote {
+  --ct-color: var(--primary);
+  --ct-halo: var(--primary-bg);
+  position: relative;
+  margin: 0;
+  font-family: var(--font-ui);
+}
+.kl-quote-text {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.kl-quote-author {
+  margin-top: 0.5rem;
+  font-size: var(--fs-body-2);
+  color: var(--t3);
+}
+.kl-quote-author cite {
+  font-style: italic;
+}
+
+/* simple: colored rule on the side */
+.kl-quote--simple {
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-inline-start: 0.1875rem solid var(--ct-color);
+}
+.kl-quote--simple.kl-quote--end {
+  padding: 0.25rem 1rem 0.25rem 0;
+  border-inline-start: 0;
+  border-inline-end: 0.1875rem solid var(--ct-color);
+}
+.kl-quote--simple.kl-quote--center {
+  padding: 0.25rem 0;
+  border-inline-start: 0;
+}
+
+/* card: light background, corner icon and large quote marks behind */
+.kl-quote--card {
+  padding: 1.25rem 1.25rem 1rem;
+  border: var(--hairline) solid color-mix(in srgb, var(--ct-color) 30%, transparent);
+  border-inline-start: 0.1875rem solid var(--ct-color);
+  border-radius: var(--r-card);
+  background: var(--ct-halo);
+  overflow: hidden;
+}
+.kl-quote--card::before {
+  content: '\201C';
+  position: absolute;
+  top: -0.75rem;
+  left: 0.5rem;
+  font-family: Georgia, serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--ct-color);
+  opacity: 0.15;
+  pointer-events: none;
+}
+.kl-quote-icon {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-size: 1rem;
+  color: var(--ct-color);
+}
+.kl-quote--center {
+  text-align: center;
+}
+.kl-quote--end {
+  text-align: end;
+}
+
+/* ---- cores ---- */
+.kl-quote--secondary { --ct-color: var(--t3); --ct-halo: var(--surf-3); }
+.kl-quote--success { --ct-color: var(--success-fg); --ct-halo: var(--success-bg); }
+.kl-quote--warning { --ct-color: var(--warning-fg); --ct-halo: var(--warning-bg); }
+.kl-quote--danger { --ct-color: var(--danger-fg); --ct-halo: var(--danger-bg); }
+.kl-quote--info { --ct-color: var(--info-fg); --ct-halo: var(--info-bg); }
+.kl-quote--accent { --ct-color: var(--accent-fg); --ct-halo: color-mix(in srgb, var(--brand) 12%, var(--surface)); }
+.kl-quote--dark { --ct-color: var(--ink); --ct-halo: var(--surf-3); }

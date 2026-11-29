@@ -1,0 +1,199 @@
+/* frame with the same stroke and focus as the fields (.kl-input / .kl-ctl-frame) */
+.kl-message-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  padding: var(--d-row) var(--d-row) var(--d-row) var(--d-px);
+  font-family: var(--font-ui);
+  background: var(--surface);
+  border: var(--hairline) solid var(--border-2);
+  border-radius: var(--r-card);
+  cursor: text;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.kl-message-input:hover:not(.is-disabled):not(:focus-within) {
+  border-color: var(--t4);
+}
+.kl-message-input:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.1875rem var(--primary-bg);
+}
+.kl-message-input.is-disabled {
+  background: var(--surf-3);
+  cursor: not-allowed;
+}
+.kl-message-input-text {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0.25rem 0;
+  font-family: inherit;
+  font-size: var(--d-fs);
+  line-height: 1.5;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow-y: hidden;
+}
+.kl-message-input-text::placeholder {
+  color: var(--t5);
+}
+.kl-message-input-text:disabled {
+  color: var(--tdis);
+  cursor: not-allowed;
+}
+.kl-message-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  cursor: default;
+}
+.kl-message-input-extras {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.kl-message-input-counter {
+  margin-inline-start: auto;
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--t4);
+}
+.kl-message-input-counter.is-warning {
+  color: var(--warning-fg);
+}
+.kl-message-input-counter.is-danger {
+  color: var(--danger-fg);
+  font-weight: 700;
+}
+/* the button (or the tooltip target wrapping it) always stays on the right */
+.kl-message-input-bar > :last-child {
+  margin-inline-start: auto;
+}
+.kl-message-input-counter + * {
+  margin-inline-start: 0;
+}
+
+/* ---- anexos ---- */
+.kl-message-input {
+  position: relative;
+}
+.kl-message-input-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0 0 0.25rem;
+  padding: 0;
+  list-style: none;
+  cursor: default;
+}
+.kl-message-input-attachment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 15rem;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.375rem 0.375rem 0.375rem 0.5rem;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-field);
+  background: var(--surf-2);
+}
+.kl-message-input-attachment.is-error {
+  border-color: var(--danger-solid);
+  background: var(--danger-bg);
+}
+.kl-message-input-attachment-icon {
+  flex: none;
+  font-size: 1.125rem;
+  color: var(--primary);
+}
+.kl-message-input-attachment.is-error .kl-message-input-attachment-icon {
+  color: var(--danger-fg);
+}
+.kl-message-input-attachment-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+.kl-message-input-attachment-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--ink);
+}
+.kl-message-input-attachment-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-micro);
+  color: var(--t4);
+}
+.kl-message-input-attachment.is-error .kl-message-input-attachment-detail {
+  color: var(--danger-fg);
+}
+.kl-message-input-attachment-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.1875rem;
+  background: var(--surf-3);
+}
+.kl-message-input-attachment-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.2s ease;
+}
+.kl-message-input-attachment-remove {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--t3);
+  cursor: pointer;
+}
+.kl-message-input-attachment-remove:hover {
+  background: var(--surf-3);
+  color: var(--ink);
+}
+.kl-message-input-attachment-remove:focus-visible {
+  outline: 0.125rem solid var(--primary);
+}
+/* arquivo sendo arrastado por cima */
+.kl-message-input.is-dropping {
+  border-color: var(--primary);
+  border-style: dashed;
+}
+.kl-message-input-drop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--primary-bg) 92%, transparent);
+  color: var(--primary-ink);
+  font-size: var(--fs-body-2);
+  font-weight: 700;
+  pointer-events: none;
+}

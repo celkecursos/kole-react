@@ -1,0 +1,22 @@
+.kl-search-field-icon {
+  flex: none;
+  color: var(--t4);
+  font-size: var(--d-fs);
+}
+.kl-search-field-loading {
+  flex: none;
+  color: var(--t4);
+  font-size: 0.875rem;
+}
+.kl-search-field-option {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.0625rem;
+  padding-block: 0.375rem;
+  white-space: normal;
+}
+.kl-search-field-detail {
+  font-size: var(--fs-caption);
+  color: var(--t4);
+}

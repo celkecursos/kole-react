@@ -1,0 +1,28 @@
+.kl-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+.kl-details--row {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.75rem;
+}
+.kl-details-label {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--t3);
+}
+.kl-details--row .kl-details-label {
+  flex: none;
+}
+.kl-details-value {
+  font-size: var(--fs-body-2);
+  color: var(--ink);
+}
+.kl-details--row .kl-details-value {
+  margin-inline-start: auto;
+  text-align: right;
+}

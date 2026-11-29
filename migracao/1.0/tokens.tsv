@@ -1,0 +1,7 @@
+# tokens CSS com nome à mão (o resto sai do dicionário, palavra a palavra)
+--cor-bd	--tone-bd	variável local do Alerta (não confundir com --color-* da ponte Tailwind)
+--cor-bg	--tone-bg
+--cor-fg	--tone-fg
+--cor-ink	--tone-ink
+--cor-solid	--tone-solid
+--sombra-site	--site-shadow	a ponte Tailwind já usa --shadow-site

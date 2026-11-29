@@ -1,0 +1,227 @@
+import type { PartialDemoTexts } from '../../types';
+import type { dataDocs as Pt } from '../../pt-BR/docs/data';
+
+export const dataDocs: PartialDemoTexts<typeof Pt> = {
+  table: {
+    title: 'Tabla',
+    texts: {
+      summary: 'Listado de registros con columnas con formato, sello de situación, acciones por fila, ordenación, selección, paginación y los estados de carga, vacío y error.',
+      tableDoesntSortPaginate: 'La tabla no ordena ni pagina sola: muestra `sort` y `pagination` y avisa por `onSort` y `onPageChange`. Así, el mismo código sirve para datos del servidor.',
+      fieldAcceptsDottedPath: '`field` acepta una ruta con punto (`endereco.city`). `format` da formato al valor; `render` dibuja la celda entera.',
+      loadingShowsSkeletonsFirst: '`loading` muestra siluetas en la primera carga; `refreshing` atenúa la tabla ya completa al paginar u ordenar.',
+      narrowScreenTableScrolls: 'En pantalla angosta, la tabla se desplaza en horizontal dentro de su propio marco; la página no gana desplazamiento lateral.',
+      recordsReadBetterCard: 'Para registros que se leen mejor como tarjeta (productos, personas), vea la `CardList`.',
+      description: 'Ordenación, selección, acciones y estados',
+    },
+    sections: {
+      columnsStatusActions: 'Columnas, situación y acciones',
+      sortingSelectionPagination: 'Ordenación, selección y paginación',
+      loadingEmptyError: 'Cargando, vacía y error',
+    },
+  },
+  cardList: {
+    title: 'Lista de tarjetas',
+    texts: {
+      summary: 'El mismo listado de la Table, en cuadrícula de tarjetas: con paginación y los estados de carga, vacío y error.',
+      cardDrawsEachItem: '`card` dibuja cada elemento; la cuadrícula se ajusta al ancho por la `minWidth` de cada tarjeta.',
+      cardheightHeightSkeletonsWhile: '`cardHeight` es la altura de las siluetas mientras carga, para que la página no salte cuando llegan los datos.',
+      useWhenRecordHas: 'Úsela cuando el registro tiene imagen o pocos campos; con muchas columnas para comparar, la `Table` es mejor.',
+      description: 'Listado en cuadrícula de tarjetas',
+    },
+    sections: { basicPagination: 'Básico con paginación' },
+  },
+  pagination: {
+    title: 'Paginación',
+    texts: {
+      summary: 'Navegación entre páginas de un listado, con el total de registros y la elección de elementos por página.',
+      tableCardlistAlreadyDraw: 'La `Table` y la `CardList` ya dibujan la paginación por la prop `pagination`: use este componente solo en otras listas.',
+      pageStarts1When: '`page` empieza en 1. Al cambiar el tamaño, vuelva a la primera página.',
+      withoutOnsizechangeItemsPer: 'Sin `onSizeChange`, la elección de elementos por página no aparece.',
+      description: 'Páginas y elementos por página',
+    },
+    sections: { basic: 'Básico' },
+  },
+  list: {
+    title: 'Lista',
+    texts: {
+      summary: 'Lista de elementos con icono, título, contenido al inicio y al final, elemento activo, enlaces y marcación (casilla o radio).',
+      itemOnclickBecomesButton: 'Un elemento con `onClick` se vuelve botón, y con `href`, enlace: los dos entran en el Tab.',
+      checkboxWholeItemInputs: 'Con `checkbox`, el elemento entero es la etiqueta del input. En el radio, pase el mismo `name` en todos los elementos.',
+      numberedUses: '`numbered` usa ',
+      horizontalLaysListOut: '; `horizontal` acuesta la lista a partir de un ancho (`sm` a `xl`).',
+      description: 'Elementos con icono, marcación y enlaces',
+    },
+    sections: {
+      itemsActiveDisabled: 'Elementos, activo y deshabilitado',
+      checkboxRadio: 'Con casilla y radio',
+    },
+  },
+  details: {
+    title: 'Detalles',
+    texts: {
+      summary: 'Par etiqueta y valor para pantallas de visualización: resumen de pedido, perfil, diálogo de detalles.',
+      valueCanTextValue: 'El valor puede ser texto (`value`) o cualquier contenido (`children`): estado, enlace, insignia.',
+      emptyValueShowsDash: 'Un valor vacío muestra un guion, para no dejar la etiqueta suelta.',
+      formModeViewSave: 'En un `Form` con `mode="view"`, Guardar desaparece y Cancelar se vuelve Cerrar: bueno para un diálogo de visualización.',
+      description: 'Pares etiqueta y valor',
+    },
+    sections: { columnRow: 'Columna y fila' },
+  },
+  stat: {
+    title: 'Indicador',
+    texts: {
+      summary: 'Número destacado del panel: etiqueta, valor, icono, variación sobre el período anterior y minigráfico de tendencia.',
+      putIndicatorsInsideStatgroup: 'Coloque los indicadores dentro de `StatGroup`, que arma la cuadrícula y salta las filas en el celular.',
+      changePercentagePointsColor: '`change` está en puntos porcentuales. El color (verde o rojo) sigue `goodChange`: en cancelaciones, bajar es bueno.',
+      hrefOnclickWholeCard: 'Con `href` o `onClick`, la tarjeta entera se vuelve enlace al listado detallado.',
+      trendDrawsSparklineCan: '`trend` dibuja un `Sparkline`; también puede usarse solo, en una celda de tabla.',
+      description: 'Número de panel con variación',
+    },
+    sections: { indicatorsDashboard: 'Panel de indicadores' },
+  },
+  charts: {
+    title: 'Gráficos',
+    texts: {
+      summary: 'Gráficos en SVG propio, sin biblioteca externa: línea, barras, combinado (barras y línea con dos ejes), dispersión, dona y mapa de calor. Siguen el tema y la densidad.',
+      dataListObjectsXaxis: '`data` es una lista de objetos; `xAxis.key` y cada `series[].key` apuntan a los campos. Fechas en ISO (`2026-06` o `2026-06-15`) con `type: \'data\'`.',
+      titleDescriptionBecomeCharts: '`title` y `description` se vuelven el nombre y la descripción del gráfico para el lector de pantalla. El botón de ver datos (`viewData`, activado por defecto) alterna a una tabla con los mismos números.',
+      donutchartShowsEachParts: '`DonutChart` muestra la participación de cada parte: la porción activa (mouse, toque o flechas) aparece en el centro del anillo, la leyenda trae valor y porcentaje y oculta porciones, `maxSlices` junta las menores en “Outros” y `onSelect` recibe el clic o el Enter en una porción.',
+      combochartLineAxisEsquerdo: 'En el `ComboChart`, la línea con `axis: \'esquerdo\'` comparte el eje de las barras y el eje derecho no aparece.',
+      nullValueMissingData: 'Un valor `null` es falta de dato: la línea se interrumpe en vez de caer a cero.',
+      colorsComeTokensChart: 'Los colores vienen de los tokens `--chart-1` a `--chart-6` (series), `--chart-pos`/`--chart-neg` (barras divergentes) y `--chart-seq-1` a `--chart-seq-5` (mapa de calor), con versión para el tema oscuro.',
+      description: 'Línea, barras, dona, dispersión y mapa de calor',
+    },
+    sections: {
+      lineAreaTarget: 'Línea con área y meta',
+      bars: 'Barras',
+      barsLineTwoAxes: 'Barras y línea, dos ejes',
+      donutShareCategory: 'Dona: participación por categoría',
+      heatMap: 'Mapa de calor',
+    },
+  },
+  money: {
+    title: 'Valor y dinero',
+    texts: {
+      summary: 'Valor en dinero con signo y color de entrada y salida, números alineados en columna y el “ocultar valores” de las apps de finanzas. Junto vienen los formateadores de moneda y porcentaje.',
+      alwaysStoreValuesPositive: 'Guarde los valores siempre positivos e indique el sentido con `type`: `income` sale en verde con `+`, `expense` en rojo con `−`, `neutral` (transferencia) sin color. Sin `type`, `colorize` pinta según el signo del número.',
+      everyMoneyInsideAmountsprovider: 'Todo `Money` dentro de un `AmountsProvider` obedece al `HideAmountsButton`. Con `storageKey`, la elección queda recordada en el navegador. Para textos fuera del componente (un `Stat`, el eje de un gráfico), lea `useHiddenAmounts().hidden`.',
+      formatcurrencyUsesTypographicMinus: '`formatCurrency` usa el signo menos tipográfico (`−R$ 80,00`), espacio de no separación después del `R$` y nunca muestra `−0,00`. `splitInstallments` cierra los centavos (la diferencia va a la primera cuota) y `sumCurrency` suma en centavos, sin el error del punto flotante.',
+      description: 'Moneda con signo, color y ocultar valores',
+    },
+    sections: { directionSizesHiding: 'Sentido, tamaños y ocultar', formatters: 'Formateadores' },
+  },
+  periodNavigator: {
+    title: 'Navegador de período',
+    texts: {
+      summary: '“‹ Noviembre de 2026 ›”: las flechas avanzan de mes en mes (o trimestre, año, intervalo), y la etiqueta abre atajos y un intervalo libre desde/hasta. Para informes, extractos y paneles.',
+      periodAaaaMmDd: '`Period` es `{ type, from, until }` con fechas `AAAA-MM-DD` en la zona horaria local, las mismas del `DateField`. Envíe `from` y `until` directo a la API.',
+      utilitiesPeriodofMesTrimestre: 'Utilidades: `periodOf(\'mes\' | \'trimestre\' | \'ano\', date)`, `shiftPeriod(p, passos)` (el personalizado avanza por su propio tamaño), `inPeriod(date, p)`, `periodLabel(p)`, `monthsInPeriod(p)` y `isoDate(date)`.',
+      shortcutsReplacesPanelsList: '`shortcuts` cambia la lista del panel (ej.: “Safra 2025/26”); `custom={false}` quita el intervalo libre.',
+      description: 'Mes a mes, atajos e intervalo',
+    },
+    sections: { monthMonthShortcutsRange: 'Mes a mes, atajos e intervalo' },
+  },
+  calendar: {
+    title: 'Calendario',
+    texts: {
+      summary: 'Agenda de eventos en las vistas mes, semana, día y lista, en portugués de Brasil, con arrastrar, eventos que se repiten y el MiniCalendar para la columna lateral. La app guarda y busca los eventos; el calendario muestra y avisa los cambios.',
+      onperiodchangeReportsVisiblePeriod: '`onPeriodChange` avisa el período visible (al abrir y en cada cambio de mes, semana, día o vista): busque solo los eventos de ese período.',
+      weekDayEventsLaid: 'En la semana y en el día, los eventos quedan por hora, lado a lado cuando se superponen; los de `allDay` van a la franja superior, y la línea roja marca la hora actual. `onTimeClick` recibe el horario pulsado, redondeado a la media hora.',
+      colorUsesTokensPrimary: '`color` usa los tokens: `primary`, `success`, `warning`, `danger`, `info`, `featured` y `chart-1` a `chart-6`.',
+      oneventchangeEventsCanDragged: 'Con `onEventChange`, los eventos se pueden arrastrar a otro día u horario (de 15 en 15 minutos) y el borde inferior del bloque estira la duración. En pantalla táctil, mantenga presionado el evento antes de arrastrar; Esc cancela. La app guarda y devuelve la lista nueva;`fixed` bloquea un evento.',
+      creatingOntimeselectReceivesRange: 'Registro: `onTimeSelect` recibe el intervalo elegido en la semana y en el día (arrastrando sobre horarios vacíos, de 15 en 15 minutos; un clic elige la media hora; en el cursor, Shift+↑↓ amplían y Enter confirma). Abra el formulario con él y pase los datos en `draft`: el evento aparece punteado mientras el diálogo está abierto. El formulario queda en la app; el ejemplo "Cadastro e edição" trae uno listo para copiar.',
+      recurringEventsComputedApp: 'Los eventos que se repiten los calcula la app: `expandRecurrence(base, regra, period)` devuelve las ocurrencias del período (diaria, semanal con `weekdays`, mensual o anual, con `range`, `until`, `times` y `exceptions`). Cada una trae `series` con el id de la base. Para cambiar solo una ocurrencia, ponga el día en `exceptions` y cree un evento suelto.',
+      minicalendarPicksDayOnselect: '`MiniCalendar` elige el día (`onSelect`), muestra puntitos en los `checked` y destaca la semana visible (`featured`). Vincule el día elegido a la prop `date` del calendario.',
+      keyboardMonthArrowsMove: 'Teclado: en el mes, las flechas recorren los días y Page Up/Down cambian de mes; en la semana y en el día, un cursor de 30 minutos avanza con las flechas y Enter elige el horario. En un evento, Alt+flechas mueven y Alt+Shift+↑↓ estiran.',
+      description: 'Agenda en mes, semana, día y lista',
+    },
+    sections: {
+      monthView: 'Vista mes',
+      weekView: 'Vista semana',
+      listView: 'Vista lista',
+      dragStretch: 'Arrastrar y estirar',
+      weeklySeriesMiniCalendar: 'Serie semanal y minicalendario',
+      createEditRepeat: 'Registro y edición (con Repite)',
+    },
+  },
+  status: {
+    title: 'Estado',
+    texts: {
+      summary: 'Sello de la situación de un registro: pagado, en análisis, cancelado. Color e icono vienen de la severidad.',
+      tableColumnsSeverityProp: 'En la `Table`, la prop `severity` de la columna dibuja este sello sin necesidad de `render`.',
+      statusSituationRecordsState: 'Status es situación (estado del registro); `Badge` es etiqueta (categoría, conteo, novedad).',
+      keepSameSeveritySame: 'Mantenga la misma severidad para la misma situación en todo el sistema.',
+      description: 'Situación de un registro',
+    },
+    sections: { severities: 'Severidades' },
+  },
+  badge: {
+    title: 'Insignia',
+    texts: {
+      summary: 'Etiqueta corta para conteo, categoría o novedad.',
+      recordsStatusPaidCancelled: 'Para la situación de un registro (pagado, cancelado) en una tabla, prefiera la `severity` de la columna de la `Table`, que ya dibuja el sello.',
+      countCornerAvatarIcon: 'El conteo en la esquina de un avatar o icono es el `WithBadge`.',
+      colorAloneDoesntCommunicate: 'El color solo no comunica: el texto de la insignia tiene que decir lo que significa.',
+      sizeInheritFollowsSurrounding: '`size="inherit"` acompaña el texto de alrededor; `appearance="inverse"` queda legible sobre un botón sólido.',
+      description: 'Etiqueta y conteo',
+    },
+    sections: {
+      colors: 'Colores',
+      appearanceShapeSize: 'Apariencia, formato y tamaño',
+      headingsButtons: 'En títulos y botones',
+    },
+  },
+  chip: {
+    title: 'Chip',
+    texts: {
+      summary: 'Píldora de un filtro aplicado o valor elegido, con el campo, el valor y el botón de quitar.',
+      onremoveButtonAppearsAccessible: 'Con `onRemove`, aparece el botón ×, con nombre accesible "Remover" seguido del filtro.',
+      filterbarAlreadyDrawsChips: 'Los `FilterBar` ya dibujan los chips por la prop `applied`.',
+      description: 'Filtro aplicado removible',
+    },
+    sections: { removable: 'Removibles' },
+  },
+  avatar: {
+    title: 'Avatar',
+    texts: {
+      summary: 'Foto o iniciales de una persona o empresa, con conteo o punto de estado en la esquina (WithBadge) y avatares superpuestos con +N (AvatarGroup).',
+      withoutPhotoIfImage: 'Sin `photo`, o si la imagen falla, muestra las `initials` del `name`.',
+      nameBecomesAlternativeText: 'El `name` se vuelve el texto alternativo. Páselo siempre, incluso con foto.',
+      withbadgeWorksAnyElement: '`WithBadge` sirve para cualquier elemento (icono, botón). La `description` es lo que anuncia el lector de pantalla ("5 mensajes no leídos"); por encima de `max`, se vuelve "99+".',
+      avatargroupShowsUpMax: '`AvatarGroup` muestra hasta `max` personas (predeterminado: 3) y junta el resto en "+N". El lector de pantalla escucha el `label` seguido de todos los nombres ("Responsáveis: Ana, Bruno e Carla").',
+      description: 'Foto o iniciales',
+    },
+    sections: { photoInitialsBadge: 'Foto, iniciales e insignia', avatarGroup: 'Grupo de avatares' },
+  },
+  licensePlate: {
+    title: 'Matrícula',
+    texts: {
+      summary: 'Matrícula de vehículo en el estándar Mercosur, para registros de flota, entregas y estacionamiento.',
+      numberAlwaysComesOut: 'El `number` sale siempre en mayúsculas. Para escribir la matrícula, use el `LicensePlateField`.',
+      screenReaderAnnouncesPlaca: 'El lector de pantalla anuncia "Placa BRA2E19, PR" (`role="img"` con `aria-label`), sin deletrear la franja azul.',
+      description: 'Matrícula de vehículo Mercosur',
+    },
+    sections: { basic: 'Básico' },
+  },
+  quote: {
+    title: 'Cita',
+    texts: {
+      summary: 'Fragmento destacado con autor y fuente: regla de negocio, testimonio, nota de manual.',
+      uses: 'Usa ',
+      screenReaderAnnouncesQuote: ': el lector de pantalla anuncia que es una cita.',
+      customerTestimonialPublicWebsite: 'El testimonio de cliente en el sitio público es el `TestimonialCard`.',
+      description: 'Fragmento destacado con autor',
+    },
+    sections: { simpleCard: 'Simple y tarjeta' },
+  },
+  sources: {
+    title: 'Referencias',
+    texts: {
+      summary: 'Lista plegable de las fuentes de una respuesta (asistente, búsqueda): título, detalle, fragmento y enlace.',
+      pairsMessageChatPass: 'Combina con la `Message` de la `Chat`: páselo en el `footer` del mensaje del asistente.',
+      longExcerptTruncatedMostrar: 'El fragmento largo queda cortado, con "Mostrar trecho completo". Cambie los textos con `label`, `showMoreLabel` y `showLessLabel`.',
+      description: 'Fuentes de una respuesta',
+    },
+    sections: { basic: 'Básico' },
+  },
+};

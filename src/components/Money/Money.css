@@ -1,0 +1,35 @@
+.kl-money {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.kl-money--small {
+  font-size: var(--fs-caption);
+}
+.kl-money--large {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.kl-money--accent {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.kl-money--strong {
+  font-weight: 600;
+}
+.kl-money--income {
+  color: var(--success-fg);
+}
+.kl-money--expense {
+  color: var(--danger-fg);
+}
+.kl-money--strikethrough {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.kl-money.is-hidden {
+  color: var(--t3);
+  letter-spacing: 0.08em;
+}

@@ -1,73 +1,72 @@
 import type { ReactNode } from 'react';
 import { cx } from '../../utils/cx';
-import { Icone, type IconeProp } from '../../utils/Icone';
-import type { Severidade } from '../../utils/tipos';
+import { Icon, type IconProp } from '../../utils/Icon';
+import type { Severity } from '../../utils/types';
 import './Badge.css';
 
-/** Mesmas cores do `Alerta`: severidades + `pri` (azul) e `destaque` (laranja). */
-export type CorBadge = Severidade | 'pri' | 'destaque';
+/** Same colors as `Alert`: severities + `primary` (blue) and `featured` (orange). */
+export type BadgeColor = Severity | 'primary' | 'accent';
 
 export interface BadgeProps {
-  cor?: CorBadge;
+  color?: BadgeColor;
   /**
-   * `solido` (padrão) · `suave` = fundo claro · `contorno` = só a borda ·
-   * `gradiente` · `inverso` = fundo da superfície com texto colorido (para
-   * usar dentro de um botão sólido da mesma cor).
+   * `solid` (default) · `soft` = light background · `outline` = border only · `gradient` · `inverse` =
+   * surface background with colored text (to use inside a solid button of the same color).
    */
-  aparencia?: 'solido' | 'suave' | 'contorno' | 'gradiente' | 'inverso';
-  /** `pilula` = cantos totalmente arredondados. */
-  formato?: 'padrao' | 'pilula';
-  /** `herdar` = acompanha o tamanho do texto em volta (títulos). */
-  tamanho?: 'pequeno' | 'medio' | 'herdar';
-  icone?: IconeProp;
-  /** Texto do badge (ou use `children`). */
-  rotulo?: ReactNode;
+  appearance?: 'solid' | 'soft' | 'outline' | 'gradient' | 'inverse';
+  /** `pill` = fully rounded corners. */
+  format?: 'default' | 'pill';
+  /** `inherit` = follows the size of the surrounding text (headings). */
+  size?: 'small' | 'medium' | 'inherit';
+  icon?: IconProp;
+  /** Badge text (or use `children`). */
+  label?: ReactNode;
   children?: ReactNode;
   className?: string;
 }
 
-/** Etiqueta curta: contagem, rótulo de novidade, categoria. */
-export function Badge({ cor = 'pri', aparencia = 'solido', formato = 'padrao', tamanho = 'pequeno', icone, rotulo, children, className }: BadgeProps) {
+/** Short label: count, "new" tag, category. */
+export function Badge({ color = 'primary', appearance = 'solid', format = 'default', size = 'small', icon, label, children, className }: BadgeProps) {
   return (
     <span
-      className={cx('lp-badge', `lp-badge--${aparencia}`, formato === 'pilula' && 'lp-badge--pilula', `lp-badge--${tamanho}`, className)}
-      data-cor={cor}
+      className={cx('kl-badge', `kl-badge--${appearance}`, format === 'pill' && 'kl-badge--pill', `kl-badge--${size}`, className)}
+      data-color={color}
     >
-      <Icone icone={icone} />
-      {rotulo}
+      <Icon icon={icon} />
+      {label}
       {children}
     </span>
   );
 }
 
-export interface ComBadgeProps {
-  /** Elemento que recebe o badge (avatar, botão, ícone). */
+export interface WithBadgeProps {
+  /** Element that receives the badge (avatar, button, icon). */
   children: ReactNode;
-  /** Contagem ou texto no canto; com `ponto`, é ignorado. */
-  conteudo?: ReactNode;
-  /** Acima disto vira "N+" (só para números; padrão: 99). */
+  /** Count or text in the corner; with `dot`, it's ignored. */
+  content?: ReactNode;
+  /** Above this it becomes "N+" (numbers only; default: 99). */
   max?: number;
-  /** Só um ponto (ex.: "online", "não lido"). */
-  ponto?: boolean;
-  cor?: CorBadge;
-  /** Canto do badge (padrão: superior direito). */
-  posicao?: 'superior-direita' | 'inferior-direita' | 'superior-esquerda' | 'inferior-esquerda';
-  /** Texto para leitor de tela (ex.: "99 mensagens não lidas"). */
-  descricao?: string;
+  /** Just a dot (e.g. "online", "unread"). */
+  dot?: boolean;
+  color?: BadgeColor;
+  /** Badge corner (default: top right). */
+  position?: 'top-right' | 'bottom-right' | 'top-left' | 'bottom-left';
+  /** Text for screen readers (e.g. "99 unread messages"). */
+  description?: string;
   className?: string;
 }
 
-/** Posiciona um badge (ou ponto) no canto de outro elemento. */
-export function ComBadge({ children, conteudo, max = 99, ponto = false, cor = 'err', posicao = 'superior-direita', descricao, className }: ComBadgeProps) {
-  const vazio = conteudo === undefined || conteudo === null || conteudo === false || conteudo === '';
-  const texto = typeof conteudo === 'number' && conteudo > max ? `${max}+` : conteudo;
+/** Positions a badge (or dot) in the corner of another element. */
+export function WithBadge({ children, content, max = 99, dot = false, color = 'danger', position = 'top-right', description, className }: WithBadgeProps) {
+  const empty = content === undefined || content === null || content === false || content === '';
+  const text = typeof content === 'number' && content > max ? `${max}+` : content;
   return (
-    <span className={cx('lp-com-badge', className)}>
+    <span className={cx('kl-with-badge', className)}>
       {children}
-      {(ponto || !vazio) && (
-        <span className={cx('lp-com-badge-marca', `is-${posicao}`, ponto ? 'lp-com-badge-ponto' : 'lp-badge lp-badge--solido lp-badge--pilula lp-badge--pequeno')} data-cor={cor}>
-          {!ponto && texto}
-          {descricao && <span className="lp-sr">{descricao}</span>}
+      {(dot || !empty) && (
+        <span className={cx('kl-with-badge-brand', `is-${position}`, dot ? 'kl-with-badge-dot' : 'kl-badge kl-badge--solid kl-badge--pill kl-badge--small')} data-color={color}>
+          {!dot && text}
+          {description && <span className="kl-sr">{description}</span>}
         </span>
       )}
     </span>

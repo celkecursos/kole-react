@@ -1,0 +1,42 @@
+.kl-pills {
+  display: flex;
+  gap: 0.375rem;
+}
+.kl-pills--wrap {
+  flex-wrap: wrap;
+}
+.kl-pills--scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.125rem;
+}
+.kl-pills--center {
+  justify-content: center;
+}
+.kl-pill {
+  flex: none;
+  min-width: 2.875rem;
+  padding: 0.4375rem 0.875rem;
+  border: var(--hairline) solid var(--border-2);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--t2);
+  font: inherit;
+  font-size: var(--fs-body-2);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.kl-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.kl-pill[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+.kl-pill:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.125rem;
+}
