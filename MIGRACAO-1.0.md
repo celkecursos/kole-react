@@ -39,7 +39,10 @@ npx -p @celke/kole-react@1 kole-migrate --write --report kole-migrate.json
 # 3. só agora troca a versão instalada
 npm install @celke/kole-react@1
 
-# 4. o TypeScript aponta o que o script não enxergou
+# 4. segunda passada, já com a 1.0: o que o app monta por conta própria
+npx kole-migrate --types --write
+
+# 5. o TypeScript aponta o que sobrou
 npx tsc --noEmit
 npm run build
 ```
@@ -51,10 +54,17 @@ npm run build
 2. **Aplicar.** Rode com `--write`. Revise o `git diff` como se fosse um PR.
 3. **Conferir à mão** os itens listados (veja a tabela abaixo).
 4. **Instalar a 1.0** só depois do passo 2: o script precisa dos tipos da 0.7.
-5. **Typecheck e build.** Cada erro aqui é uma troca que o script não alcançou
-   (por exemplo, um valor guardado numa variável solta). O nome novo está na
-   tabela `node_modules/@celke/kole-react/dist/migrate/migracao-1.0.json`.
-6. **Abrir as telas.** Veja principalmente:
+5. **Segunda passada.** Com os tipos da 1.0, o `kole-migrate --types` lê os erros
+   do typecheck e troca, pela tabela, o que o app monta por conta própria e só
+   depois passa ao kole: chaves de listas e objetos sem tipo (inclusive dentro de
+   `.map` e de funções do app), as leituras dessas chaves (`o.valor` →
+   `o.value`), valores em texto e os tipos próprios do app (`type Tom = 'ok' |
+   'err'`). Rode sem `--write` para ver antes. Ela também lista o que precisa de
+   decisão sua (veja a tabela abaixo).
+6. **Typecheck e build.** O que sobrar é uma troca que nenhuma das passadas
+   alcançou. O nome novo está na tabela
+   `node_modules/@celke/kole-react/dist/migrate/migracao-1.0.json`.
+7. **Abrir as telas.** Veja principalmente:
    - páginas de `Form` e de `Tabs` com `page`: o cabeçalho virou o mesmo cartão
      do `PageHeader` das listagens;
    - tema, densidade e idioma escolhidos antes continuam (a 1.0 converte a chave
@@ -69,6 +79,7 @@ Opções do `kole-migrate`:
 | `--write` | Grava as trocas. Sem ela, é só simulação. |
 | `--report arquivo.json` | Salva em JSON as trocas (`files`: linha, tipo, de → para) e as pendências (`toCheck`). |
 | `--table arquivo.json` | Usa outra tabela de nomes. |
+| `--types` | Segunda passada, com a 1.0 instalada (passo 5). |
 | `--quiet` | Mostra só o resumo. |
 
 O script percorre `.ts`, `.tsx`, `.js`, `.jsx`, `.mjs`, `.cjs`, `.css`,
@@ -86,6 +97,9 @@ começam com ponto.
 | `inline theme script` | O script do `<head>` que evita o piscar do tema: gere de novo com `initialThemeScript()` da 1.0 (veja o README, "Tema sem piscar ao abrir"). |
 | `saved preferences key` | Código do app que lê `lp-preferencias` direto do `localStorage`: passe a ler `kl-preferences`, com valores em inglês (`{ theme: 'dark', density: 'compact', language }`). |
 | `string with escapes` | Texto com escapes que o script não reescreve com segurança: troque à mão. |
+| `the app's type X changed` | (`--types`) Um tipo do app (`type Tom = 'ok' \| 'err'`) passou a usar os valores do kole. Confirme que esses valores não vêm de um backend ou banco de dados; se vierem, desfaça e converta onde o valor chega ao kole. |
+| `value typed outside a named union of the app` | (`--types`) Um valor com tipo escrito no próprio campo ou vindo de fora, talvez do backend (uma situação `'concluida'` usada como `state` da `Message`). Converta no app: `state: m.state === 'erro' ? 'error' : 'done'`. |
+| `type error left` | (`--types`) Erro de tipo que a segunda passada não resolveu. |
 | `Blade component not in the table` | Só em app Laravel: o componente vem do `kole-laravel`, que migra numa versão própria. |
 
 Casos que o script não aponta, mas o typecheck ou o uso revelam:
@@ -101,17 +115,18 @@ Casos que o script não aponta, mas o typecheck ou o uso revelam:
 - **Textos da biblioteca (`messages`)** montados fora do objeto passado ao
   provedor e repassados depois: as chaves e os marcadores (`{nome}` → `{name}`)
   mudaram.
-- **Valores guardados em variáveis sem tipo do kole** (`const tom = 'secundario'`
-  usado depois em `severity={tom}`): o typecheck da 1.0 aponta.
+- **Objetos que o app recebe de fora já prontos** (uma resposta da API passada
+  direto como `options`): as chaves vêm do backend, então converta no app
+  (`docs.map((d) => ({ value: d.id, label: d.nome }))`).
 
 ## Com um assistente de IA
 
-Depois do passo 2, se sobrarem pendências ou erros de typecheck, cole este
+Depois do passo 5, se sobrarem pendências ou erros de typecheck, cole este
 pedido num assistente que tenha acesso ao código do app:
 
 ```text
 Estou migrando este app de @celke/kole-react 0.7 para 1.0 (API em inglês).
-O kole-migrate já rodou com --write; o relatório está em kole-migrate.json
+O kole-migrate já rodou com --write e com --types --write; o relatório está em kole-migrate.json
 (pendências no campo toCheck) e a tabela de nomes em
 node_modules/@celke/kole-react/dist/migrate/migracao-1.0.json.
 

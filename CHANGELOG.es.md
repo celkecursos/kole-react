@@ -15,6 +15,7 @@ en la raíz de la app (lee los tipos de la 0.7 para saber qué es de kole):
 npx -p @celke/kole-react@1 kole-migrate                 # simulación: lista lo que cambiaría
 npx -p @celke/kole-react@1 kole-migrate --write         # lo aplica
 npm install @celke/kole-react@1                         # solo después
+npx kole-migrate --types --write                        # segunda pasada, con la 1.0
 ```
 
 Luego corrija lo que el script liste en "To check by hand" y ejecute el
@@ -109,7 +110,10 @@ Lo que `kole-migrate` no resuelve solo (revíselo a mano):
 Novedades:
 
 - `kole-migrate` en el paquete (`bin`), con simulación, informe en JSON y
-  lista de lo que revisar a mano.
+  lista de lo que revisar a mano. La segunda pasada (`--types`, con la 1.0
+  instalada) usa los errores del typecheck para cambiar lo que la app arma por
+  su cuenta y entrega a kole después: listas y objetos sin tipo, `.map`,
+  lecturas de esas claves y los tipos propios de la app.
 - Comentarios y JSDoc del código en inglés. Las tablas de props de la
   documentación leen el JSDoc en inglés y ofrecen pt-BR y español
   (`demo/docs/props.pt-BR.json` y `props.es.json`, por el texto en inglés;

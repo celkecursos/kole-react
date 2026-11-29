@@ -15,6 +15,7 @@ app's root (it reads the 0.7 types to know what belongs to kole):
 npx -p @celke/kole-react@1 kole-migrate                 # dry run: lists what would change
 npx -p @celke/kole-react@1 kole-migrate --write         # applies it
 npm install @celke/kole-react@1                         # only afterwards
+npx kole-migrate --types --write                        # second pass, with 1.0
 ```
 
 Then fix what the script lists under "To check by hand" and run the typecheck
@@ -105,7 +106,10 @@ What `kole-migrate` doesn't solve on its own (check by hand):
 New:
 
 - `kole-migrate` in the package (`bin`), with a dry run, a JSON report and a
-  list of what to check by hand.
+  list of what to check by hand. The second pass (`--types`, with 1.0
+  installed) uses the typecheck errors to rename what the app builds on its own
+  and only later hands to kole: untyped lists and objects, `.map`, reads of
+  those keys and the app's own union types.
 - Code comments and JSDoc in English. The documentation's props tables read
   the English JSDoc and offer pt-BR and Spanish (`demo/docs/props.pt-BR.json`
   and `props.es.json`, keyed by the English text; `props.en.json` is gone).

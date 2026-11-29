@@ -11,14 +11,16 @@
 //   npx -p @celke/kole-react@1 kole-migrate                          # dry run: lists what would change
 //   npx -p @celke/kole-react@1 kole-migrate --write                  # applies the changes
 //   npx -p @celke/kole-react@1 kole-migrate --report report.json     # also saves a JSON report
+//   npx kole-migrate --types --write                                 # second pass, with 1.0 installed
 //
 // Options: [paths…] (default: the current folder), --write, --report <file>,
-// --table <migracao-1.0.json>, --quiet.
+// --table <migracao-1.0.json>, --quiet, --types.
 //
 // Order: 1) a clean branch with the app working on 0.7; 2) dry run, then
 // --write; 3) fix what is listed under "To check by hand"; 4) only then
-// `npm install @celke/kole-react@1`; 5) typecheck and build (TypeScript points
-// out what the script can't see, like a value kept in a loose variable).
+// `npm install @celke/kole-react@1`; 5) `npx kole-migrate --types --write`: with the
+// 1.0 types, renames what the app builds on its own and hands to kole later (untyped
+// lists, `.map` callbacks, its own union types); 6) typecheck and build.
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
@@ -34,6 +36,7 @@ const fileTable = option('--table') ?? [join(HERE, 'migracao-1.0.json'), join(HE
 const fileReport = option('--report');
 const SAVE = args.includes('--write');
 const QUIET = args.includes('--quiet');
+const TYPES = args.includes('--types');
 const paths = args.filter((a) => !a.startsWith('--'));
 if (!fileTable) { console.error('kole-migrate: migracao-1.0.json not found (use --table).'); process.exit(2); }
 const T = JSON.parse(readFileSync(fileTable, 'utf8'));
@@ -212,18 +215,24 @@ function migrarBlade(arq, text) {
 }
 
 // ---------------------------------------------------------------- TypeScript
-function tsMigrate(tsFiles, projectRoot) {
-  if (!tsFiles.length) return new Map();
+/** The app's TypeScript (or the one next to this script) and the options of its tsconfig.json. */
+function loadTs(projectRoot) {
   const req = createRequire(join(projectRoot, 'package.json'));
   let ts;
   try { ts = req('typescript'); } catch { ts = createRequire(import.meta.url)('typescript'); }
-
   const cfgArq = ts.findConfigFile(projectRoot, ts.sys.fileExists, 'tsconfig.json');
+  let fileNames = null;
   let options = { allowJs: true, jsx: ts.JsxEmit.Preserve, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler, target: ts.ScriptTarget.ES2022, skipLibCheck: true, noEmit: true };
   if (cfgArq) {
     const cfg = ts.getParsedCommandLineOfConfigFile(cfgArq, {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {} });
-    if (cfg) options = { ...cfg.options, allowJs: true, noEmit: true };
+    if (cfg) { options = { ...cfg.options, allowJs: true, noEmit: true }; fileNames = cfg.fileNames; }
   }
+  return { ts, options, fileNames };
+}
+
+function tsMigrate(tsFiles, projectRoot) {
+  if (!tsFiles.length) return new Map();
+  const { ts, options } = loadTs(projectRoot);
   const program = ts.createProgram(tsFiles, options);
   const tc = program.getTypeChecker();
 
@@ -513,6 +522,222 @@ function tsMigrate(tsFiles, projectRoot) {
   return result;
 }
 
+// ---------------------------------------------------------------- second pass (--types)
+// Run AFTER installing 1.0. Reads the typecheck errors and renames, by the table, what the app builds on
+// its own and only hands to kole later: keys of objects in untyped constants and `.map` callbacks, reads
+// of those keys, string values, and the app's own union types. Values whose type the app doesn't own
+// (e.g. a status that comes from the backend) are listed to convert by hand.
+function typesFix(tsFiles, projectRoot) {
+  const updated = new Map();
+  if (!tsFiles.length) return updated;
+  const { ts, options, fileNames } = loadTs(projectRoot);
+  const norm = (p) => resolve(p);
+  // the files the app's tsconfig checks (vite.config.ts and the like stay out)
+  if (fileNames) { const cfg = new Set(fileNames.map(norm)); tsFiles = tsFiles.filter((a) => cfg.has(norm(a))); }
+  const mine = new Set(tsFiles.map(norm));
+  const texts = new Map(); // edited file -> text
+  const host = ts.createCompilerHost(options);
+  const getSourceFile = host.getSourceFile.bind(host);
+  host.getSourceFile = (name, lang, onError, create) => {
+    const text = texts.get(norm(name));
+    return text !== undefined ? ts.createSourceFile(name, text, lang, true) : getSourceFile(name, lang, onError, create);
+  };
+  const readFile = host.readFile.bind(host);
+  host.readFile = (name) => texts.get(norm(name)) ?? readFile(name);
+  const noted = new Set();
+  let program;
+  for (let round = 0; round < 8; round++) {
+    program = ts.createProgram(tsFiles, options, host, program);
+    const tc = program.getTypeChecker();
+    const edits = new Map(); // file -> Map(start -> edit)
+    const isMine = (node) => mine.has(norm(node.getSourceFile().fileName));
+    const edit = (node, text, from, kind, start = node.getStart(), end = node.getEnd()) => {
+      if (!isMine(node)) return;
+      const sf = node.getSourceFile();
+      const list = edits.get(sf.fileName) ?? edits.set(sf.fileName, new Map()).get(sf.fileName);
+      if (!list.has(start)) list.set(start, { start, end, text, from, kind, line: sf.getLineAndCharacterOfPosition(start).line + 1 });
+    };
+    const note = (key, file, line, reason, excerpt) => { if (!noted.has(key)) { noted.add(key); pendente(norm(file), line, reason, excerpt); } };
+    const literalsOf = (type) => (type ? (type.isUnion() ? type.types : [type]).filter((x) => x.isStringLiteral()).map((x) => x.value) : []);
+    const unwrap = (e) => { while (e && (ts.isParenthesizedExpression(e) || ts.isAsExpression(e) || ts.isNonNullExpression(e) || (ts.isSatisfiesExpression && ts.isSatisfiesExpression(e)))) e = e.expression; return e; };
+    const elementType = (type) => {
+      const t = type.isUnion() ? type.types.find((x) => tc.isArrayType(x)) ?? type : type;
+      return tc.isArrayType(t) ? tc.getTypeArguments(t)[0] : t;
+    };
+    const returnsOf = (fn) => {
+      if (!ts.isBlock(fn.body)) return [fn.body];
+      const out = [];
+      (function v(n) { if (ts.isFunctionLike(n) && n !== fn) return; if (ts.isReturnStatement(n) && n.expression) out.push(n.expression); ts.forEachChild(n, v); })(fn.body);
+      return out;
+    };
+    // the app's own function behind an expression (inline, or by name), without a declared return type
+    const functionsOf = (e) => {
+      e = unwrap(e);
+      if (!e) return [];
+      if (ts.isArrowFunction(e) || ts.isFunctionExpression(e)) return e.type ? [] : [e];
+      if (!ts.isIdentifier(e)) return [];
+      const d = declOf(e);
+      const fn = d && ts.isVariableDeclaration(d) ? d.initializer : d;
+      return fn && (ts.isFunctionDeclaration(fn) || ts.isArrowFunction(fn) || ts.isFunctionExpression(fn)) && !fn.type ? [fn] : [];
+    };
+    // the app's declaration behind an identifier (untyped const or function), if any
+    const declOf = (id) => {
+      const sym = tc.getSymbolAtLocation(id);
+      const d = sym && (sym.valueDeclaration ?? sym.declarations?.[0]);
+      return d && isMine(d) ? d : null;
+    };
+
+    // keys of the object literals that `expr` produces, renamed for the type kole expects
+    const visited = new Set();
+    function rekey(expr, expected, depth = 0) {
+      expr = unwrap(expr);
+      if (!expr || !expected || depth > 8 || visited.has(expr)) return;
+      visited.add(expr);
+      if (ts.isArrayLiteralExpression(expr)) { for (const e of expr.elements) rekey(ts.isSpreadElement(e) ? e.expression : e, elementType(expected), depth + 1); return; }
+      if (ts.isConditionalExpression(expr)) { rekey(expr.whenTrue, expected, depth + 1); rekey(expr.whenFalse, expected, depth + 1); return; }
+      if (ts.isIdentifier(expr)) {
+        const d = declOf(expr);
+        if (d && ts.isVariableDeclaration(d) && d.initializer && !d.type) rekey(d.initializer, expected, depth + 1);
+        return;
+      }
+      if (ts.isCallExpression(expr)) {
+        const callee = expr.expression;
+        if (ts.isPropertyAccessExpression(callee) && ['map', 'flatMap'].includes(callee.name.text)) {
+          for (const fn of functionsOf(expr.arguments[0])) for (const r of returnsOf(fn)) rekey(r, elementType(expected), depth + 1);
+        } else if (ts.isPropertyAccessExpression(callee) && ['filter', 'slice', 'concat', 'sort', 'reverse', 'toSorted'].includes(callee.name.text)) {
+          rekey(callee.expression, expected, depth + 1);
+        } else {
+          for (const fn of functionsOf(callee)) for (const r of returnsOf(fn)) rekey(r, expected, depth + 1);
+        }
+        return;
+      }
+      if (!ts.isObjectLiteralExpression(expr)) return;
+      const target = expected.isUnion() ? expected.types.find((x) => x.getProperties().length) ?? expected : expected;
+      const names = new Set(target.getProperties().map((p) => p.name));
+      if (!names.size) return;
+      for (const p of expr.properties) {
+        if (ts.isSpreadAssignment(p)) { rekey(p.expression, expected, depth + 1); continue; }
+        if (!p.name || !(ts.isIdentifier(p.name) || ts.isStringLiteral(p.name))) continue;
+        const k = p.name.text;
+        let key = k;
+        const en = TAB.campos.get(k);
+        if (!names.has(k) && en && names.has(en)) {
+          key = en;
+          edit(p.name, ts.isShorthandPropertyAssignment(p) ? `${en}: ${k}` : en, k, 'key');
+        }
+        const prop = target.getProperty(key);
+        if (prop && ts.isPropertyAssignment(p)) fix(p.initializer, tc.getTypeOfSymbol(prop), depth + 1);
+      }
+    }
+
+    // a value that should be of `expected`: a string, the app's own union type, or an object/array
+    function fix(src, expected, depth = 0) {
+      src = unwrap(src);
+      if (!src || !expected) return;
+      const wanted = literalsOf(expected);
+      if (ts.isStringLiteral(src) || ts.isNoSubstitutionTemplateLiteral(src)) {
+        const en = TAB.literais.get(src.text);
+        if (en && wanted.includes(en) && !wanted.includes(src.text)) edit(src, `'${en}'`, src.text, 'value');
+        return;
+      }
+      if (wanted.length) {
+        const own = literalsOf(tc.getTypeAtLocation(src));
+        if (!own.length || own.every((v) => wanted.includes(v))) return;
+        if (ts.isIdentifier(src)) {
+          const d = declOf(src);
+          if (d && ts.isVariableDeclaration(d) && d.initializer && !d.type && (ts.isStringLiteral(d.initializer) || ts.isNoSubstitutionTemplateLiteral(d.initializer))) return fix(d.initializer, expected, depth);
+        }
+        // the app's own union type (`type Tone = 'ok' | 'err'`): rename its members
+        const alias = tc.getTypeAtLocation(src).aliasSymbol;
+        const decl = alias?.declarations?.[0];
+        if (decl && isMine(decl) && ts.isTypeAliasDeclaration(decl)) {
+          const changed = [];
+          (function v(n) {
+            if (ts.isLiteralTypeNode(n) && ts.isStringLiteral(n.literal)) {
+              const en = TAB.literais.get(n.literal.text);
+              if (en && wanted.includes(en)) { edit(n.literal, `'${en}'`, n.literal.text, 'type value'); changed.push(`${n.literal.text} → ${en}`); }
+            }
+            ts.forEachChild(n, v);
+          })(decl.type);
+          const sf = decl.getSourceFile();
+          if (changed.length) note(`alias:${alias.name}`, sf.fileName, sf.getLineAndCharacterOfPosition(decl.getStart()).line + 1, `the app's type ${alias.name} changed (${changed.join(', ')}): confirm these values don't come from a backend or database`, decl.getText().slice(0, 120));
+          return;
+        }
+        const sf = src.getSourceFile();
+        note(`value:${sf.fileName}:${sf.getLineAndCharacterOfPosition(src.getStart()).line}`, sf.fileName, sf.getLineAndCharacterOfPosition(src.getStart()).line + 1, `value typed outside a named union of the app (${own.join(' | ')}), maybe from a backend: convert it to kole's (${wanted.join(' | ')})`, src.getText());
+        return;
+      }
+      rekey(src, expected, depth);
+    }
+
+    // where an error lands: the value and the type kole expects there
+    function valueAndTarget(node) {
+      const isName = (n) => n.parent && ((ts.isPropertyAssignment(n.parent) || ts.isJsxAttribute(n.parent) || ts.isPropertyAccessExpression(n.parent) || ts.isShorthandPropertyAssignment(n.parent)) && n.parent.name === n);
+      for (let n = node; n && !ts.isSourceFile(n); n = n.parent) {
+        if (ts.isJsxAttribute(n)) {
+          const e = n.initializer && ts.isJsxExpression(n.initializer) ? n.initializer.expression : n.initializer;
+          return e ? [e, tc.getContextualType(e)] : null;
+        }
+        if (ts.isPropertyAssignment(n)) return [n.initializer, tc.getContextualType(n.initializer)];
+        if (ts.isExpression(n) && !isName(n) && tc.getContextualType(n)) return [n, tc.getContextualType(n)];
+        if (ts.isStatement(n)) return null;
+      }
+      return null;
+    }
+    const nodeAt = (sf, pos) => { let found = null; (function v(n) { if (pos >= n.getStart(sf) && pos < n.getEnd()) { found = n; ts.forEachChild(n, v); } })(sf); return found; };
+
+    const diagnostics = program.getSemanticDiagnostics().filter((d) => d.file && mine.has(norm(d.file.fileName)));
+    for (const d of diagnostics) {
+      const node = nodeAt(d.file, d.start);
+      if (!node) continue;
+      // `o.valor` / `const { valor } = o` on an object that now has `value`
+      if (d.code === 2339) {
+        const k = ts.isIdentifier(node) ? node.text : null;
+        const en = k && TAB.campos.get(k);
+        if (!en) continue;
+        if (ts.isPropertyAccessExpression(node.parent) && node.parent.name === node && tc.getTypeAtLocation(node.parent.expression).getProperty(en)) edit(node, en, k, 'read');
+        else if (ts.isBindingElement(node.parent) && ts.isObjectBindingPattern(node.parent.parent)) {
+          const b = node.parent;
+          if (tc.getTypeAtLocation(b.parent).getProperty(en)) edit(b.propertyName ?? b.name, b.propertyName ? en : `${en}: ${k}`, k, 'read');
+        }
+        continue;
+      }
+      // `m.state === 'gerando'` / `case 'gerando':` after the type moved to English
+      if (d.code === 2367 || d.code === 2678) {
+        let n = node;
+        while (n && !ts.isBinaryExpression(n) && !ts.isCaseClause(n) && !ts.isSourceFile(n)) n = n.parent;
+        if (n && ts.isBinaryExpression(n)) { fix(n.right, tc.getTypeAtLocation(n.left)); fix(n.left, tc.getTypeAtLocation(n.right)); }
+        else if (n && ts.isCaseClause(n)) fix(n.expression, tc.getTypeAtLocation(n.parent.parent.expression));
+        continue;
+      }
+      if (![2322, 2345, 2353, 2561, 2739, 2740, 2741, 2820].includes(d.code)) continue;
+      const vt = valueAndTarget(node);
+      if (vt) fix(vt[0], vt[1]);
+    }
+
+    let n = 0;
+    for (const [file, list] of edits) {
+      let text = texts.get(norm(file)) ?? readFileSync(file, 'utf8');
+      for (const e of [...list.values()].sort((a, b) => b.start - a.start)) {
+        text = text.slice(0, e.start) + e.text + text.slice(e.end);
+        annotate(norm(file), e.line, e.from, e.text.replace(/^'|'$/g, ''), e.kind);
+        n++;
+      }
+      texts.set(norm(file), text);
+      updated.set(norm(file), text);
+    }
+    if (!n) break;
+  }
+  // whatever the typecheck still reports
+  program = ts.createProgram(tsFiles, options, host, program);
+  for (const d of program.getSemanticDiagnostics().filter((x) => x.file && mine.has(norm(x.file.fileName)))) {
+    const line = d.file.getLineAndCharacterOfPosition(d.start).line + 1;
+    const msg = ts.flattenDiagnosticMessageText(d.messageText, ' ').slice(0, 160);
+    if (!pending.some((p) => p.file === norm(d.file.fileName) && p.line === line)) pendente(norm(d.file.fileName), line, 'type error left', msg);
+  }
+  return updated;
+}
+
 // ---------------------------------------------------------------- principal
 export function migrate(targets, { write: save = false } = {}) {
   changes.clear();
@@ -531,10 +756,37 @@ export function migrate(targets, { write: save = false } = {}) {
   return { updated, changes, toCheck: pending };
 }
 
+/** The kole installed for the app: version, and whether it's 1.0+ (only 1.0 ships dist/migrate). null if not found. */
+function installedKole(projectRoot) {
+  for (let d = resolve(projectRoot); ; d = dirname(d)) {
+    const p = join(d, 'node_modules', PACKAGE);
+    if (existsSync(join(p, 'package.json'))) return { version: JSON.parse(readFileSync(join(p, 'package.json'), 'utf8')).version, v1: existsSync(join(p, 'dist', 'migrate')) };
+    if (dirname(d) === d) return null;
+  }
+}
+
+/** Second pass, with 1.0 installed: fixes by the table what the typecheck points out. */
+export function migrateTypes(targets, { write: save = false } = {}) {
+  changes.clear();
+  pending.length = 0;
+  const projectRoot = resolve(targets[0] && statSync(targets[0]).isDirectory() ? targets[0] : process.cwd());
+  const ts = targets.flatMap((a) => listar(a)).filter((a) => EXT_TS.has(extname(a)));
+  const updated = typesFix(ts, projectRoot);
+  if (save) for (const [arq, text] of updated) writeFileSync(arq, text);
+  return { updated, changes, toCheck: pending };
+}
+
 const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 if (isMain) {
   const targets = paths.length ? paths : ['.'];
-  const { updated } = migrate(targets, { write: SAVE });
+  if (TYPES) {
+    const k = installedKole(resolve(targets[0]));
+    if (k && !k.v1) {
+      console.error('kole-migrate --types: ' + PACKAGE + ' ' + k.version + ' is installed; run it after npm install ' + PACKAGE + '@1.');
+      process.exit(2);
+    }
+  }
+  const { updated } = (TYPES ? migrateTypes : migrate)(targets, { write: SAVE });
   const base = resolve(targets[0]);
   const rel = (a) => (a.startsWith('(') ? a : relative(statSync(base).isDirectory() ? base : dirname(base), a).replace(/\\/g, '/'));
   const total = [...changes.values()].reduce((s, l) => s + l.length, 0);
