@@ -65,7 +65,7 @@
 }
 
 /* chave (switch) */
-.kl-check--key .kl-check-visual {
+.kl-check--switch .kl-check-visual {
   position: relative;
   width: 2rem;
   height: 1.125rem;
@@ -73,7 +73,7 @@
   border-radius: var(--r-pill);
   background: var(--border-2);
 }
-.kl-check--key .kl-check-visual::after {
+.kl-check--switch .kl-check-visual::after {
   content: '';
   position: absolute;
   top: 0.125rem;
@@ -84,10 +84,10 @@
   background: var(--surface);
   transition: left 0.12s;
 }
-.kl-check--key .kl-check-in:checked ~ .kl-check-visual {
+.kl-check--switch .kl-check-in:checked ~ .kl-check-visual {
   background: var(--primary);
 }
-.kl-check--key .kl-check-in:checked ~ .kl-check-visual::after {
+.kl-check--switch .kl-check-in:checked ~ .kl-check-visual::after {
   left: calc(100% - 1rem);
   width: 0.875rem;
   height: 0.875rem;

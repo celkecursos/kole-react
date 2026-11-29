@@ -31,7 +31,7 @@ export function CheckboxField({
   const { id, msgId } = useFieldIds(externalId);
   return (
     <div className={cx('kl-check-wrap', className)}>
-      <label className={cx('kl-check', appearance === 'switch' && 'kl-check--key')}>
+      <label className={cx('kl-check', appearance === 'switch' && 'kl-check--switch')}>
         <input
           id={id}
           type="checkbox"

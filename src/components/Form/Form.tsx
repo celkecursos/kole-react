@@ -283,7 +283,7 @@ export function FormSection({ legend: legendNode, icon, actions, columns, childr
   const { layout } = useContext(FormCtx);
   const id = `kl-section-${useId().replace(/:/g, '')}`;
 
-  const style = columns ? ({ '--kl-colunas': columns } as CSSProperties) : undefined;
+  const style = columns ? ({ '--kl-columns': columns } as CSSProperties) : undefined;
   const grid = (
     <div className={cx('kl-form-section-grid', !!columns && 'has-columns')} style={style}>
       {children}
