@@ -24,9 +24,9 @@ export interface MessageAttachment {
 
 export interface MessageInputProps {
   value: string;
-  onChange: (valor: string) => void;
+  onChange: (value: string) => void;
   /** Receives the text trimmed; only comes empty when there are attachments. */
-  onSend: (texto: string) => void;
+  onSend: (text: string) => void;
   /** An answer is arriving: Send becomes Stop. */
   generating?: boolean;
   /** Called by the Stop button (without it, Stop is disabled). */
@@ -45,7 +45,7 @@ export interface MessageInputProps {
   /** Shows the "×" on each chip. */
   onAttachmentRemove?: (id: MessageAttachment['id']) => void;
   /** Files dropped on the field or pasted into it (Ctrl+V of an image): the app validates and uploads. */
-  onFilesAdd?: (arquivos: File[]) => void;
+  onFilesAdd?: (files: File[]) => void;
   /** Field label for screen readers. */
   label?: string;
   sendLabel?: string;
@@ -55,153 +55,153 @@ export interface MessageInputProps {
 }
 
 /** from which fraction of the limit the counter appears */
-const AVISO_CONTADOR = 0.8;
+const COUNTER_WARNING = 0.8;
 
 /**
  * Message input: Enter sends, Shift+Enter breaks the line. Grows
  * with the text up to `maxRows` and then scrolls.
  */
-export const MessageInput = forwardRef<HTMLTextAreaElement, MessageInputProps>(function CampoMensagem(
+export const MessageInput = forwardRef<HTMLTextAreaElement, MessageInputProps>(function MessageInput(
   {
-    value: valor,
-    onChange: aoMudar,
-    onSend: aoEnviar,
-    generating: gerando = false,
-    onStop: aoParar,
-    disabled: desabilitado = false,
+    value,
+    onChange,
+    onSend,
+    generating: generating = false,
+    onStop,
+    disabled: disabled = false,
     placeholder: placeholderProp,
-    maxChars: maxCaracteres,
-    maxRows: linhasMaximas = 6,
+    maxChars,
+    maxRows: maxRows = 6,
     autoFocus,
-    extraActions: acoesExtras,
-    attachments: anexos = [],
-    onAttachmentRemove: aoRemoverAnexo,
-    onFilesAdd: aoAdicionarArquivos,
-    label: rotuloProp,
-    sendLabel: rotuloEnviarProp,
-    stopLabel: rotuloPararProp,
-    id: idExterno,
+    extraActions,
+    attachments: attachments = [],
+    onAttachmentRemove,
+    onFilesAdd,
+    label: labelProp,
+    sendLabel: sendLabelProp,
+    stopLabel: stopLabelProp,
+    id: externalId,
     className,
   },
   ref,
 ) {
-  const { id } = useFieldIds(idExterno);
+  const { id } = useFieldIds(externalId);
   const t = useMessages();
-  const placeholder = placeholderProp ?? t.mensagem.placeholder;
-  const rotulo = rotuloProp ?? t.mensagem.rotulo;
-  const rotuloEnviar = rotuloEnviarProp ?? t.mensagem.enviar;
-  const rotuloParar = rotuloPararProp ?? t.mensagem.parar;
-  const campo = useRef<HTMLTextAreaElement>(null);
-  useImperativeHandle(ref, () => campo.current as HTMLTextAreaElement);
+  const placeholder = placeholderProp ?? t.message.placeholder;
+  const labelText = labelProp ?? t.message.label;
+  const sendLabel = sendLabelProp ?? t.message.send;
+  const stopLabel = stopLabelProp ?? t.message.stop;
+  const field = useRef<HTMLTextAreaElement>(null);
+  useImperativeHandle(ref, () => field.current as HTMLTextAreaElement);
 
-  const texto = valor.trim();
-  const anexoCarregando = anexos.some((a) => a.progress != null && a.progress < 100 && !a.error);
-  const anexosOk = anexos.filter((a) => !a.error).length;
-  const podeEnviar =
-    !desabilitado && !gerando && !anexoCarregando && (texto !== '' || anexosOk > 0) && (!maxCaracteres || valor.length <= maxCaracteres);
-  const [soltando, setSoltando] = useState(false);
-  const pct = maxCaracteres ? valor.length / maxCaracteres : 0;
+  const text = value.trim();
+  const loadingAttachment = attachments.some((a) => a.progress != null && a.progress < 100 && !a.error);
+  const readyAttachments = attachments.filter((a) => !a.error).length;
+  const canSend =
+    !disabled && !generating && !loadingAttachment && (text !== '' || readyAttachments > 0) && (!maxChars || value.length <= maxChars);
+  const [dropping, setDropping] = useState(false);
+  const pct = maxChars ? value.length / maxChars : 0;
 
   // height = content, up to the row limit; from there on, it scrolls
-  const ajustarAltura = useCallback(() => {
-    const el = campo.current;
+  const fitHeight = useCallback(() => {
+    const el = field.current;
     if (!el) return;
     const cs = getComputedStyle(el);
-    const linha = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
-    const max = linha * linhasMaximas + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    const row = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
+    const max = row * maxRows + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
     el.style.height = 'auto';
     el.style.height = `${Math.min(el.scrollHeight, max)}px`;
     el.style.overflowY = el.scrollHeight > max ? 'auto' : 'hidden';
-  }, [linhasMaximas]);
+  }, [maxRows]);
 
-  useLayoutEffect(ajustarAltura, [valor, ajustarAltura]);
+  useLayoutEffect(fitHeight, [value, fitHeight]);
 
   // width changed (window, panel): lines wrap at another point
   useLayoutEffect(() => {
-    const el = campo.current;
+    const el = field.current;
     if (!el) return;
-    let largura = el.clientWidth;
+    let width = el.clientWidth;
     const ro = new ResizeObserver(() => {
-      if (el.clientWidth === largura) return;
-      largura = el.clientWidth;
-      ajustarAltura();
+      if (el.clientWidth === width) return;
+      width = el.clientWidth;
+      fitHeight();
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [ajustarAltura]);
+  }, [fitHeight]);
 
-  const enviar = () => {
-    if (!podeEnviar) return;
-    aoEnviar(texto);
+  const send = () => {
+    if (!canSend) return;
+    onSend(text);
   };
 
   // dragging files onto the field, or pasting an image
-  const temArquivos = (e: DragEvent) => Array.from(e.dataTransfer.types).includes('Files');
-  const arrasto = aoAdicionarArquivos
+  const hasFiles = (e: DragEvent) => Array.from(e.dataTransfer.types).includes('Files');
+  const drag = onFilesAdd
     ? {
         onDragEnter: (e: DragEvent<HTMLDivElement>) => {
-          if (!temArquivos(e) || desabilitado) return;
+          if (!hasFiles(e) || disabled) return;
           e.preventDefault();
-          setSoltando(true);
+          setDropping(true);
         },
         onDragOver: (e: DragEvent<HTMLDivElement>) => {
-          if (!temArquivos(e) || desabilitado) return;
+          if (!hasFiles(e) || disabled) return;
           e.preventDefault();
           e.dataTransfer.dropEffect = 'copy';
         },
         onDragLeave: (e: DragEvent<HTMLDivElement>) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setSoltando(false);
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropping(false);
         },
         onDrop: (e: DragEvent<HTMLDivElement>) => {
-          setSoltando(false);
-          if (!temArquivos(e) || desabilitado) return;
+          setDropping(false);
+          if (!hasFiles(e) || disabled) return;
           e.preventDefault();
-          const arquivos = Array.from(e.dataTransfer.files);
-          if (arquivos.length) aoAdicionarArquivos(arquivos);
+          const files = Array.from(e.dataTransfer.files);
+          if (files.length) onFilesAdd(files);
         },
       }
     : {};
-  const colar = (e: ClipboardEvent<HTMLTextAreaElement>) => {
-    if (!aoAdicionarArquivos) return;
-    const arquivos = Array.from(e.clipboardData.files);
-    if (!arquivos.length) return;
+  const handlePaste = (e: ClipboardEvent<HTMLTextAreaElement>) => {
+    if (!onFilesAdd) return;
+    const files = Array.from(e.clipboardData.files);
+    if (!files.length) return;
     e.preventDefault();
-    aoAdicionarArquivos(arquivos);
+    onFilesAdd(files);
   };
 
-  const aoTeclar = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+  const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key !== 'Enter' || e.shiftKey) return;
     // an Enter that confirms the IME composition (Japanese, Chinese…) doesn't send
     if (e.nativeEvent.isComposing || e.keyCode === 229) return;
     e.preventDefault();
-    enviar();
+    send();
   };
 
   return (
-    <div className={cx('kl-message-input', desabilitado && 'is-disabled', soltando && 'is-soltando', className)} onClick={() => campo.current?.focus()} {...arrasto}>
+    <div className={cx('kl-message-input', disabled && 'is-disabled', dropping && 'is-dropping', className)} onClick={() => field.current?.focus()} {...drag}>
       <label className="kl-sr" htmlFor={id}>
-        {rotulo}
+        {labelText}
       </label>
-      {anexos.length > 0 && (
-        <ul className="kl-message-input-attachments" aria-label={t.mensagem.anexos} onClick={(e) => e.stopPropagation()}>
-          {anexos.map((a) => {
-            const carregando = a.progress != null && a.progress < 100 && !a.error;
+      {attachments.length > 0 && (
+        <ul className="kl-message-input-attachments" aria-label={t.message.attachments} onClick={(e) => e.stopPropagation()}>
+          {attachments.map((a) => {
+            const loading = a.progress != null && a.progress < 100 && !a.error;
             return (
-              <li key={a.id} className={cx('kl-message-input-attachment', !!a.error && 'is-erro', carregando && 'is-carregando')} title={a.error ?? a.name}>
+              <li key={a.id} className={cx('kl-message-input-attachment', !!a.error && 'is-error', loading && 'is-loading')} title={a.error ?? a.name}>
                 <Icon icon={a.error ? 'triangle-alert' : fileIcon(a.type ?? '', a.name)} className="kl-message-input-attachment-icon" />
                 <span className="kl-message-input-attachment-text">
                   <span className="kl-message-input-attachment-name">{a.name}</span>
                   <span className="kl-message-input-attachment-detail">
-                    {a.error ?? (carregando ? interpolate(t.mensagem.enviandoProgresso, { n: Math.round(a.progress!) }) : a.size != null ? formatBytes(a.size) : '')}
+                    {a.error ?? (loading ? interpolate(t.message.sendingProgress, { n: Math.round(a.progress!) }) : a.size != null ? formatBytes(a.size) : '')}
                   </span>
                 </span>
-                {carregando && (
-                  <span className="kl-message-input-attachment-bar" role="progressbar" aria-label={interpolate(t.mensagem.enviandoNome, { nome: a.name })} aria-valuenow={Math.round(a.progress!)} aria-valuemin={0} aria-valuemax={100}>
+                {loading && (
+                  <span className="kl-message-input-attachment-bar" role="progressbar" aria-label={interpolate(t.message.sendingName, { name: a.name })} aria-valuenow={Math.round(a.progress!)} aria-valuemin={0} aria-valuemax={100}>
                     <span style={{ width: `${a.progress}%` }} />
                   </span>
                 )}
-                {aoRemoverAnexo && (
-                  <button type="button" className="kl-message-input-attachment-remove" aria-label={interpolate(t.mensagem.removerNome, { nome: a.name })} title={t.comum.remover} onClick={() => aoRemoverAnexo(a.id)}>
+                {onAttachmentRemove && (
+                  <button type="button" className="kl-message-input-attachment-remove" aria-label={interpolate(t.message.removeName, { name: a.name })} title={t.common.remove} onClick={() => onAttachmentRemove(a.id)}>
                     <Icon icon="x" />
                   </button>
                 )}
@@ -210,45 +210,45 @@ export const MessageInput = forwardRef<HTMLTextAreaElement, MessageInputProps>(f
           })}
         </ul>
       )}
-      {soltando && (
+      {dropping && (
         <div className="kl-message-input-drop" aria-hidden="true">
           <Icon icon="upload" /> Solte para anexar
         </div>
       )}
       <textarea
-        ref={campo}
+        ref={field}
         id={id}
         rows={1}
         className="kl-message-input-text"
-        value={valor}
+        value={value}
         placeholder={placeholder}
-        maxLength={maxCaracteres}
-        disabled={desabilitado}
+        maxLength={maxChars}
+        disabled={disabled}
         autoFocus={autoFocus}
         enterKeyHint="send"
-        onChange={(e) => aoMudar(e.target.value)}
-        onKeyDown={aoTeclar}
-        onPaste={colar}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={onKeyDown}
+        onPaste={handlePaste}
       />
       <div className="kl-message-input-bar" onClick={(e) => e.stopPropagation()}>
-        {acoesExtras && <div className="kl-message-input-extras">{acoesExtras}</div>}
-        {maxCaracteres && pct >= AVISO_CONTADOR && (
-          <span className={cx('kl-message-input-counter', pct >= 1 ? 'is-err' : pct >= 0.9 && 'is-warn')} aria-hidden="true">
-            {valor.length}/{maxCaracteres}
+        {extraActions && <div className="kl-message-input-extras">{extraActions}</div>}
+        {maxChars && pct >= COUNTER_WARNING && (
+          <span className={cx('kl-message-input-counter', pct >= 1 ? 'is-danger' : pct >= 0.9 && 'is-warning')} aria-hidden="true">
+            {value.length}/{maxChars}
           </span>
         )}
-        {gerando ? (
+        {generating ? (
           <Button
             
             icon="square"
-            aria-label={rotuloParar}
-            tooltip={rotuloParar}
+            aria-label={stopLabel}
+            tooltip={stopLabel}
             severity="secondary"
-            disabled={!aoParar}
-            onClick={aoParar}
+            disabled={!onStop}
+            onClick={onStop}
           />
         ) : (
-          <Button icon="send" aria-label={rotuloEnviar} tooltip={rotuloEnviar} disabled={!podeEnviar} onClick={enviar} />
+          <Button icon="send" aria-label={sendLabel} tooltip={sendLabel} disabled={!canSend} onClick={send} />
         )}
       </div>
     </div>

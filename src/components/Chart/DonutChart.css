@@ -13,7 +13,7 @@
 .kl-donut-plot {
   flex: none;
 }
-.kl-donut-plot.is-clicavel {
+.kl-donut-plot.is-clickable {
   cursor: pointer;
 }
 .kl-donut-slice {
@@ -23,7 +23,7 @@
   stroke-linejoin: round;
   transition: opacity 0.15s;
 }
-.kl-donut-slice.is-apagada {
+.kl-donut-slice.is-dimmed {
   opacity: 0.45;
 }
 .kl-donut-center {
@@ -82,17 +82,17 @@
   cursor: pointer;
 }
 .kl-donut-legend-item:hover,
-.kl-donut-legend-item.is-ativa {
+.kl-donut-legend-item.is-active {
   background: var(--surf-2);
 }
 .kl-donut-legend-item:focus-visible {
   outline: 0.125rem solid var(--primary);
   outline-offset: -0.125rem;
 }
-.kl-donut-legend-item.is-oculta {
+.kl-donut-legend-item.is-hidden {
   opacity: 0.5;
 }
-.kl-donut-legend-item.is-oculta .kl-donut-legend-label {
+.kl-donut-legend-item.is-hidden .kl-donut-legend-label {
   text-decoration: line-through;
 }
 .kl-donut-legend-label {

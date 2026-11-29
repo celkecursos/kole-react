@@ -1,6 +1,6 @@
 import { Sources, type SourceItem } from '../../../../src';
 
-const FONTES: SourceItem[] = [
+const SOURCES: SourceItem[] = [
   {
     id: '1',
     title: 'Política de trocas e devoluções',
@@ -11,6 +11,6 @@ const FONTES: SourceItem[] = [
   { id: '2', title: 'Manual de entregas', detail: 'Seção 4.2', excerpt: 'Pedidos pagos até as 14h saem no mesmo dia.' },
 ];
 
-export default function Exemplo() {
-  return <Sources items={FONTES} defaultOpen />;
+export default function Example() {
+  return <Sources items={SOURCES} defaultOpen />;
 }

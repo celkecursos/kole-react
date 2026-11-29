@@ -21,11 +21,11 @@
   flex: 0 0 var(--qd-coluna, 18rem);
   width: var(--qd-coluna, 18rem);
 }
-.kl-board--band > .kl-board-column.is-recolhida {
+.kl-board--band > .kl-board-column.is-collapsed {
   flex-basis: auto;
   width: auto;
 }
-.kl-board.is-arrastando {
+.kl-board.is-dragging {
   cursor: grabbing;
   user-select: none;
 }
@@ -51,19 +51,19 @@
   font-weight: 600;
   color: var(--t2);
 }
-.kl-board.is-arrastando-item .kl-board-items {
+.kl-board.is-dragging-item .kl-board-items {
   outline: var(--hairline) dashed var(--border-2);
   outline-offset: 0.25rem;
 }
-.kl-board.is-arrastando-item .kl-board-column.is-alvo .kl-board-items {
+.kl-board.is-dragging-item .kl-board-column.is-target .kl-board-items {
   outline-color: var(--primary);
 }
 /* destino recusado por `canDrop` */
-.kl-board.is-arrastando-item .kl-board-column.is-bloqueada {
+.kl-board.is-dragging-item .kl-board-column.is-locked {
   cursor: no-drop;
 }
-.kl-board.is-arrastando-item .kl-board-column.is-bloqueada .kl-board-items,
-.kl-board.is-arrastando-item .kl-board-column.is-bloqueada.is-recolhida {
+.kl-board.is-dragging-item .kl-board-column.is-locked .kl-board-items,
+.kl-board.is-dragging-item .kl-board-column.is-locked.is-collapsed {
   outline: 0.125rem dashed var(--danger-solid);
   outline-offset: 0.25rem;
 }
@@ -73,19 +73,19 @@
   min-width: 0;
 }
 /* the spot of the item (or column) being dragged */
-.kl-board-item.is-vazio,
-.kl-board-column.is-vazio {
+.kl-board-item.is-empty,
+.kl-board-column.is-empty {
   border-radius: var(--r-card);
   outline: 0.125rem dashed var(--primary);
   outline-offset: -0.125rem;
 }
-.kl-board-item.is-vazio > *,
-.kl-board-column.is-vazio > * {
+.kl-board-item.is-empty > *,
+.kl-board-column.is-empty > * {
   visibility: hidden;
 }
 /* picked up by keyboard */
-.kl-board-item.is-pego > *,
-.kl-board-column.is-pego {
+.kl-board-item.is-grabbed > *,
+.kl-board-column.is-grabbed {
   box-shadow: 0 0 0 0.1875rem var(--primary), 0 0.75rem 1.5rem var(--overlay-shadow);
 }
 
@@ -115,7 +115,7 @@
   outline: 0.125rem solid var(--primary);
   outline-offset: 0.0625rem;
 }
-.kl-board-handle.is-pego {
+.kl-board-handle.is-grabbed {
   opacity: 1;
   background: var(--primary);
   color: var(--on-primary);

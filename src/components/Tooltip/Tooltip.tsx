@@ -24,86 +24,86 @@ interface Pos {
 }
 
 /** Minimum space (px) for the tooltip to fit on a side before flipping to the other. */
-const FOLGA_V = 48;
-const FOLGA_H = 160;
-const DISTANCIA = 6;
+const V_GAP = 48;
+const H_GAP = 160;
+const DISTANCE = 6;
 
-function posicionar(r: DOMRect, preferido: TooltipPlacement): Pos {
-  let lado = preferido;
-  if (lado === 'top' && r.top < FOLGA_V) lado = 'bottom';
-  else if (lado === 'bottom' && window.innerHeight - r.bottom < FOLGA_V) lado = 'top';
-  else if (lado === 'right' && window.innerWidth - r.right < FOLGA_H) lado = 'left';
-  else if (lado === 'left' && r.left < FOLGA_H) lado = 'right';
+function position(r: DOMRect, preferred: TooltipPlacement): Pos {
+  let side = preferred;
+  if (side === 'top' && r.top < V_GAP) side = 'bottom';
+  else if (side === 'bottom' && window.innerHeight - r.bottom < V_GAP) side = 'top';
+  else if (side === 'right' && window.innerWidth - r.right < H_GAP) side = 'left';
+  else if (side === 'left' && r.left < H_GAP) side = 'right';
   const cx_ = r.left + r.width / 2;
   const cy = r.top + r.height / 2;
-  if (lado === 'top') return { top: r.top - DISTANCIA, left: cx_, side: lado };
-  if (lado === 'bottom') return { top: r.bottom + DISTANCIA, left: cx_, side: lado };
-  if (lado === 'right') return { top: cy, left: r.right + DISTANCIA, side: lado };
-  return { top: cy, left: r.left - DISTANCIA, side: lado };
+  if (side === 'top') return { top: r.top - DISTANCE, left: cx_, side };
+  if (side === 'bottom') return { top: r.bottom + DISTANCE, left: cx_, side };
+  if (side === 'right') return { top: cy, left: r.right + DISTANCE, side };
+  return { top: cy, left: r.left - DISTANCE, side };
 }
 
 /** Tooltip on hover/focus of the wrapped element. */
-export function Tooltip({ text: texto, children, delay: atraso = 350, position: posicao = 'top', color: cor = 'default' }: TooltipProps) {
-  const alvo = useRef<HTMLSpanElement>(null);
+export function Tooltip({ text, children, delay: delay = 350, position: placementValue = 'top', color: color = 'default' }: TooltipProps) {
+  const target = useRef<HTMLSpanElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const [pos, setPos] = useState<Pos | null>(null);
 
-  const abrir = (imediato: boolean) => {
+  const open = (immediate: boolean) => {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(
       () => {
-        const el = alvo.current;
+        const el = target.current;
         if (!el) return;
         // measures its own child (the target span can be larger than it)
-        const medido = (el.firstElementChild as HTMLElement | null) ?? el;
-        setPos(posicionar(medido.getBoundingClientRect(), posicao));
+        const measured = (el.firstElementChild as HTMLElement | null) ?? el;
+        setPos(position(measured.getBoundingClientRect(), placementValue));
       },
-      imediato ? 0 : atraso,
+      immediate ? 0 : delay,
     );
   };
-  const fechar = () => {
+  const close = () => {
     window.clearTimeout(timer.current);
     setPos(null);
   };
 
   useEffect(() => {
     if (!pos) return;
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && fechar();
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && close();
     window.addEventListener('keydown', esc);
-    window.addEventListener('scroll', fechar, true);
+    window.addEventListener('scroll', close, true);
     return () => {
       window.removeEventListener('keydown', esc);
-      window.removeEventListener('scroll', fechar, true);
+      window.removeEventListener('scroll', close, true);
     };
   }, [pos]);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  if (!texto) return <>{children}</>;
+  if (!text) return <>{children}</>;
 
   // a disabled element gets neither focus nor events: the target itself takes over
-  const filhoDesabilitado = isValidElement<{ disabled?: boolean }>(children) && !!children.props.disabled;
+  const disabledChild = isValidElement<{ disabled?: boolean }>(children) && !!children.props.disabled;
 
   return (
     <span
-      ref={alvo}
+      ref={target}
       className="kl-tooltip-target"
-      tabIndex={filhoDesabilitado ? 0 : undefined}
-      onMouseEnter={() => abrir(false)}
-      onMouseLeave={fechar}
-      onFocus={() => abrir(true)}
-      onBlur={fechar}
-      onPointerDown={fechar}
+      tabIndex={disabledChild ? 0 : undefined}
+      onMouseEnter={() => open(false)}
+      onMouseLeave={close}
+      onFocus={() => open(true)}
+      onBlur={close}
+      onPointerDown={close}
     >
       {children}
       {pos &&
         portal(
           <div
-            className={cx('kl-tooltip', `kl-tooltip--${pos.side}`, cor !== 'default' && `kl-tooltip--${cor}`)}
+            className={cx('kl-tooltip', `kl-tooltip--${pos.side}`, color !== 'default' && `kl-tooltip--${color}`)}
             style={{ top: pos.top, left: pos.left }}
             aria-hidden="true"
           >
-            {texto}
+            {text}
           </div>,
         )}
     </span>

@@ -14,10 +14,10 @@ export type AccordionVariant = 'default' | 'no-border' | 'solid' | 'soft' | 'out
 
 interface Ctx {
   open: string[];
-  alternar: (valor: string) => void;
+  toggle: (value: string) => void;
   icon: 'arrow' | 'more' | 'none';
 }
-const AcordeaoCtx = createContext<Ctx | null>(null);
+const AccordionCtx = createContext<Ctx | null>(null);
 
 export interface AccordionProps {
   children: ReactNode;
@@ -27,7 +27,7 @@ export interface AccordionProps {
   open?: string[];
   /** Items open at the start (uncontrolled). */
   defaultOpenItems?: string[];
-  onChange?: (abertos: string[]) => void;
+  onChange?: (open: string[]) => void;
   variant?: AccordionVariant;
   color?: AccordionColor;
   /** Separate items, with space between them. */
@@ -42,42 +42,42 @@ export interface AccordionProps {
 /** List of sections that open and close (accordion). */
 export function Accordion({
   children,
-  multiple: multiplo = false,
-  open: controlado,
-  defaultOpenItems: padraoAbertos = [],
-  onChange: aoMudar,
-  variant: variante = 'default',
-  color: cor,
-  separated: separado = false,
-  icon: icone = 'arrow',
-  iconPosition: posicaoIcone = 'end',
+  multiple: multi = false,
+  open: controlled,
+  defaultOpenItems: defaultOpen = [],
+  onChange,
+  variant: variant = 'default',
+  color,
+  separated: separated = false,
+  icon: icon = 'arrow',
+  iconPosition: iconPosition = 'end',
   className,
 }: AccordionProps) {
-  const [interno, setInterno] = useState(padraoAbertos);
-  const abertos = controlado ?? interno;
+  const [inner, setInner] = useState(defaultOpen);
+  const open = controlled ?? inner;
 
-  const alternar = (valor: string) => {
-    const aberto = abertos.includes(valor);
-    const novos = aberto ? abertos.filter((v) => v !== valor) : multiplo ? [...abertos, valor] : [valor];
-    setInterno(novos);
-    aoMudar?.(novos);
+  const toggle = (value: string) => {
+    const isOpen = open.includes(value);
+    const updated = isOpen ? open.filter((v) => v !== value) : multi ? [...open, value] : [value];
+    setInner(updated);
+    onChange?.(updated);
   };
 
   return (
-    <AcordeaoCtx.Provider value={{ open: abertos, alternar, icon: icone }}>
+    <AccordionCtx.Provider value={{ open, toggle, icon }}>
       <div
         className={cx(
           'kl-accordion',
-          `kl-accordion--${variante}`,
-          cor && cor !== 'primary' && `kl-accordion--${cor}`,
-          separado && 'kl-accordion--separated',
-          posicaoIcone === 'start' && 'kl-accordion--icon-start',
+          `kl-accordion--${variant}`,
+          color && color !== 'primary' && `kl-accordion--${color}`,
+          separated && 'kl-accordion--separated',
+          iconPosition === 'start' && 'kl-accordion--icon-start',
           className,
         )}
       >
         {children}
       </div>
-    </AcordeaoCtx.Provider>
+    </AccordionCtx.Provider>
   );
 }
 
@@ -93,34 +93,34 @@ export interface AccordionItemProps {
 }
 
 /** Section of an `Accordion`. */
-export function AccordionItem({ value: valor, title: titulo, icon: icone, color: cor, disabled: desabilitado = false, children }: AccordionItemProps) {
-  const ctx = useContext(AcordeaoCtx);
+export function AccordionItem({ value, title, icon, color, disabled: disabled = false, children }: AccordionItemProps) {
+  const ctx = useContext(AccordionCtx);
   const id = useId();
   if (!ctx) throw new Error('ItemAcordeao precisa estar dentro de <Acordeao>.');
-  const aberto = ctx.open.includes(valor);
+  const open = ctx.open.includes(value);
 
   return (
-    <div className={cx('kl-accordion-item', cor && `kl-accordion--${cor}`, aberto && 'is-aberto', desabilitado && 'is-desabilitado')}>
+    <div className={cx('kl-accordion-item', color && `kl-accordion--${color}`, open && 'is-open', disabled && 'is-disabled')}>
       <h3 className="kl-accordion-head">
         <button
           type="button"
           id={`${id}-cab`}
           className="kl-accordion-button"
-          aria-expanded={aberto}
+          aria-expanded={open}
           aria-controls={`${id}-painel`}
-          disabled={desabilitado}
-          onClick={() => ctx.alternar(valor)}
+          disabled={disabled}
+          onClick={() => ctx.toggle(value)}
         >
-          {icone && <Icon icon={icone} className="kl-accordion-icon-title" />}
-          <span className="kl-accordion-title">{titulo}</span>
+          {icon && <Icon icon={icon} className="kl-accordion-icon-title" />}
+          <span className="kl-accordion-title">{title}</span>
           {ctx.icon !== 'none' && (
             <span className={cx('kl-accordion-indicator', ctx.icon === 'arrow' && 'kl-accordion-indicator--arrow')} aria-hidden="true">
-              <Icon icon={ctx.icon === 'more' ? (aberto ? 'minus' : 'plus') : 'chevron-down'} />
+              <Icon icon={ctx.icon === 'more' ? (open ? 'minus' : 'plus') : 'chevron-down'} />
             </span>
           )}
         </button>
       </h3>
-      <Collapsible open={aberto}>
+      <Collapsible open={open}>
         <div id={`${id}-painel`} role="region" aria-labelledby={`${id}-cab`} className="kl-accordion-body">
           {children}
         </div>

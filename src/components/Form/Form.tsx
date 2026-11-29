@@ -6,6 +6,7 @@ import { Button } from '../Button/Button';
 import { Breadcrumb, type BreadcrumbItem } from '../Breadcrumb/Breadcrumb';
 import { RevealFieldsCtx } from '../Field/Field';
 import { Dialog, type DialogSize } from '../Dialog/Dialog';
+import '../PageHeader/PageHeader.css';
 import './Form.css';
 import { useLanguage, useMessages } from '../../i18n/context';
 import { pluralize } from '../../i18n/languages';
@@ -63,7 +64,7 @@ export interface FormProps {
   /** `id` of the menu item that corresponds to this form. */
   activeMenu?: string;
   /** Click on a menu item; on an item with `href`, call `preventDefault` to navigate on your own. */
-  onMenuSelect?: (id: string, evento: MouseEvent) => void;
+  onMenuSelect?: (id: string, event: MouseEvent) => void;
   /** Extra buttons in the footer, before Cancel/Save. */
   actions?: ReactNode;
   /** Cancel + Save in the footer (default: yes). */
@@ -83,72 +84,72 @@ export interface FormProps {
  * the side menu and the footer with Save/Cancel come ready.
  */
 export function Form({
-  layout: arranjo = 'page',
-  title: tituloProp,
-  entity: entidade,
-  mode: modo = 'create',
-  breadcrumb: trilha,
-  brand: identidade,
-  icon: icone,
-  open: aberto = true,
-  size: tamanho = 'large',
-  onSave: aoSalvar,
-  onCancel: aoCancelar,
-  saving: salvando = false,
-  pendingCount: pendencias,
+  layout: layout = 'page',
+  title: titleProp,
+  entity,
+  mode: mode = 'create',
+  breadcrumb,
+  brand: identity,
+  icon,
+  open: open = true,
+  size: size = 'large',
+  onSave,
+  onCancel,
+  saving: saving = false,
+  pendingCount: pending,
   menu,
-  menuTitle: menuTituloProp,
-  activeMenu: menuAtivo,
-  onMenuSelect: aoEscolherMenu,
-  actions: acoes,
-  defaultActions: acoesPadrao = true,
-  actionsPosition: posicaoAcoes = 'section',
-  saveLabel: rotuloSalvarProp,
+  menuTitle: menuTitleProp,
+  activeMenu,
+  onMenuSelect,
+  actions,
+  defaultActions: defaultActions = true,
+  actionsPosition: actionsPosition = 'section',
+  saveLabel: saveLabelProp,
   children,
   className,
 }: FormProps) {
   const t = useMessages();
-  const idioma = useLanguage();
-  const menuTitulo = menuTituloProp ?? t.form.formularios;
-  const rotuloSalvar = rotuloSalvarProp ?? t.comum.salvar;
+  const language = useLanguage();
+  const menuTitle = menuTitleProp ?? t.form.forms;
+  const saveLabel = saveLabelProp ?? t.common.save;
   const formId = `kl-form-${useId().replace(/:/g, '')}`;
-  const titulo = tituloProp ?? (entidade ? entityTitle(entidade, modo) : '');
-  const leitura = modo === 'view';
+  const title = titleProp ?? (entity ? entityTitle(entity, mode) : '');
+  const read = mode === 'view';
   // each submit reveals the issues of every field; reopening resets
-  const [tentativas, setTentativas] = useState(0);
+  const [attempts, setAttempts] = useState(0);
   useEffect(() => {
-    if (aberto) setTentativas(0);
-  }, [aberto]);
+    if (open) setAttempts(0);
+  }, [open]);
 
-  const aoSubmeter = (e: FormEvent) => {
+  const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    setTentativas((n) => n + 1);
-    if (!salvando) aoSalvar?.();
+    setAttempts((n) => n + 1);
+    if (!saving) onSave?.();
   };
 
-  const rodape = (
+  const footerNode = (
     <div className="kl-form-footer">
-      {pendencias !== undefined && (
-        <span className={cx('kl-form-pending', pendencias ? 'is-warn' : 'is-ok')} role="status">
-          <Icon icon={pendencias ? 'circle-alert' : 'circle-check'} />
-          {pendencias ? pluralize(idioma, pendencias, t.form.pendencias) : t.form.pronto}
+      {pending !== undefined && (
+        <span className={cx('kl-form-pending', pending ? 'is-warning' : 'is-success')} role="status">
+          <Icon icon={pending ? 'circle-alert' : 'circle-check'} />
+          {pending ? pluralize(language, pending, t.form.pendingCount) : t.form.ready}
         </span>
       )}
       <span className="kl-form-footer-spacer" />
-      {acoes}
-      {acoesPadrao && (
+      {actions}
+      {defaultActions && (
         <>
-          <Button label={leitura ? t.comum.fechar : t.comum.cancelar} severity="secondary" disabled={salvando} onClick={aoCancelar} />
-          {!leitura && <Button type="submit" form={formId} label={rotuloSalvar} icon="save" loading={salvando} />}
+          <Button label={read ? t.common.close : t.common.cancel} severity="secondary" disabled={saving} onClick={onCancel} />
+          {!read && <Button type="submit" form={formId} label={saveLabel} icon="save" loading={saving} />}
         </>
       )}
     </div>
   );
 
-  const corpo = (
-    <form id={formId} className="kl-form-sections" onSubmit={aoSubmeter} noValidate>
-      <RevealFieldsCtx.Provider value={tentativas}>
-        {leitura ? (
+  const body = (
+    <form id={formId} className="kl-form-sections" onSubmit={onSubmit} noValidate>
+      <RevealFieldsCtx.Provider value={attempts}>
+        {read ? (
           <fieldset className="kl-form-read" disabled>
             {children}
           </fieldset>
@@ -159,65 +160,70 @@ export function Form({
     </form>
   );
 
-  const ctx: CtxForm = { layout: arranjo };
+  const ctx: CtxForm = { layout };
 
-  if (arranjo === 'modal') {
+  if (layout === 'modal') {
     return (
       <FormCtx.Provider value={ctx}>
         <Dialog
-          open={aberto}
-          onClose={() => aoCancelar?.()}
-          title={titulo}
-          subtitle={identidade}
-          icon={icone}
-          size={tamanho}
-          dismissible={!salvando}
-          footer={acoesPadrao || acoes ? rodape : undefined}
+          open={open}
+          onClose={() => onCancel?.()}
+          title={title}
+          subtitle={identity}
+          icon={icon}
+          size={size}
+          dismissible={!saving}
+          footer={defaultActions || actions ? footerNode : undefined}
           className={className}
         >
-          {corpo}
+          {body}
         </Dialog>
       </FormCtx.Provider>
     );
   }
 
-  if (!aberto) return null;
-  const comMenu = !!menu?.length;
-  const temAcoes = acoesPadrao || !!acoes;
+  if (!open) return null;
+  const withMenu = !!menu?.length;
+  const hasActions = defaultActions || !!actions;
 
   return (
     <FormCtx.Provider value={ctx}>
       <div className={cx('kl-form-page', className)}>
-        <header className="kl-form-head">
-          {aoCancelar && (
-            <button type="button" className="kl-back" aria-label={t.comum.voltar} title={t.comum.voltar} onClick={aoCancelar}>
-              <Icon icon="arrow-left" />
-            </button>
-          )}
-          {icone && (
-            <span className="kl-form-head-icon">
-              <Icon icon={icone} />
-            </span>
-          )}
-          <div className="kl-form-titles-col">
-            <div className="kl-form-titles">
-              <h2 className="kl-form-title">{titulo}</h2>
-              {identidade && <span className="kl-form-ident">{identidade}</span>}
+        {/* same card as PageHeader (listing pages), so every page opens with the same header */}
+        <div className="kl-form-head">
+          <header className="kl-header">
+            <div className="kl-header-top">
+              {onCancel && (
+                <button type="button" className="kl-back" aria-label={t.common.back} title={t.common.back} onClick={onCancel}>
+                  <Icon icon="arrow-left" />
+                </button>
+              )}
+              {icon && (
+                <span className="kl-header-tile">
+                  <Icon icon={icon} />
+                </span>
+              )}
+              <div className="kl-header-titles">
+                <div className="kl-form-titles">
+                  <h1 className="kl-header-title">{title}</h1>
+                  {identity && <span className="kl-form-ident">{identity}</span>}
+                </div>
+                {breadcrumb && <Breadcrumb extras={Array.isArray(breadcrumb) ? breadcrumb : undefined} className="kl-header-breadcrumb" />}
+              </div>
             </div>
-            {trilha && <Breadcrumb extras={Array.isArray(trilha) ? trilha : undefined} className="kl-form-breadcrumb" />}
-          </div>
-        </header>
+          </header>
+        </div>
 
-        <div className={cx('kl-form-body', !comMenu && 'sem-menu')}>
-          {comMenu && (
+        <div className={cx('kl-form-body', !withMenu && 'no-menu')}>
+          {withMenu && (
             <aside className="kl-form-menu">
               <div className="kl-form-menu-head">
-                <h3 className="kl-form-menu-title">{menuTitulo}</h3>
+                <h3 className="kl-form-menu-title">{menuTitle}</h3>
               </div>
-              <nav className="kl-form-menu-nav" aria-label={menuTitulo}>
+              <nav className="kl-form-menu-nav" aria-label={menuTitle}>
                 {menu.map((item) => {
-                  const on = item.id === menuAtivo;
-                  const conteudo = (
+                  const on = item.id === activeMenu;
+                  const content = (
                     <>
                       <Icon icon={item.icon} />
                       <span className="kl-form-menu-label">{item.label}</span>
@@ -227,15 +233,15 @@ export function Form({
                   const props = {
                     className: cx('kl-form-menu-item', on && 'is-on'),
                     'aria-current': on ? ('page' as const) : undefined,
-                    onClick: (e: MouseEvent) => aoEscolherMenu?.(item.id, e),
+                    onClick: (e: MouseEvent) => onMenuSelect?.(item.id, e),
                   };
                   return item.href && !item.disabled ? (
                     <a key={item.id} href={item.href} {...props}>
-                      {conteudo}
+                      {content}
                     </a>
                   ) : (
                     <button key={item.id} type="button" disabled={item.disabled} {...props}>
-                      {conteudo}
+                      {content}
                     </button>
                   );
                 })}
@@ -243,14 +249,14 @@ export function Form({
             </aside>
           )}
           <div className="kl-form-col">
-            {corpo}
-            {temAcoes && posicaoAcoes === 'section' && <div className="kl-form-section kl-form-actions">{rodape}</div>}
+            {body}
+            {hasActions && actionsPosition === 'section' && <div className="kl-form-section kl-form-actions">{footerNode}</div>}
           </div>
         </div>
 
-        {temAcoes && posicaoAcoes === 'fixed' && (
+        {hasActions && actionsPosition === 'fixed' && (
           <footer className="kl-form-foot">
-            <div className="kl-form-foot-col">{rodape}</div>
+            <div className="kl-form-foot-col">{footerNode}</div>
           </footer>
         )}
       </div>
@@ -273,26 +279,26 @@ export interface FormSectionProps {
  * Form section: card with a title and a grid of fields.
  * Widths: `className="kl-col-2"`, `kl-col-3` or `kl-col-full` on the field.
  */
-export function FormSection({ legend: legenda, icon: icone, actions: acoes, columns: colunas, children, className }: FormSectionProps) {
-  const { layout: arranjo } = useContext(FormCtx);
+export function FormSection({ legend: legendNode, icon, actions, columns, children, className }: FormSectionProps) {
+  const { layout } = useContext(FormCtx);
   const id = `kl-section-${useId().replace(/:/g, '')}`;
 
-  const estilo = colunas ? ({ '--kl-colunas': colunas } as CSSProperties) : undefined;
-  const grade = (
-    <div className={cx('kl-form-section-grid', !!colunas && 'tem-colunas')} style={estilo}>
+  const style = columns ? ({ '--kl-colunas': columns } as CSSProperties) : undefined;
+  const grid = (
+    <div className={cx('kl-form-section-grid', !!columns && 'has-columns')} style={style}>
       {children}
     </div>
   );
 
-  if (arranjo === 'modal') {
+  if (layout === 'modal') {
     return (
-      <fieldset id={id} className={cx('kl-form-section kl-form-section--modal', !!acoes && 'tem-acoes', className)}>
+      <fieldset id={id} className={cx('kl-form-section kl-form-section--modal', !!actions && 'has-actions', className)}>
         <legend className="kl-form-section-legend-up">
-          <Icon icon={icone} />
-          {legenda}
+          <Icon icon={icon} />
+          {legendNode}
         </legend>
-        {acoes && <div className="kl-form-section-actions kl-form-section-actions--border">{acoes}</div>}
-        {grade}
+        {actions && <div className="kl-form-section-actions kl-form-section-actions--border">{actions}</div>}
+        {grid}
       </fieldset>
     );
   }
@@ -300,13 +306,13 @@ export function FormSection({ legend: legenda, icon: icone, actions: acoes, colu
   return (
     <section id={id} className={cx('kl-form-section kl-form-section--page', className)} aria-labelledby={`${id}-t`}>
       <div className="kl-form-section-legend">
-        <Icon icon={icone} />
+        <Icon icon={icon} />
         <span className="kl-form-section-legend-text" id={`${id}-t`}>
-          {legenda}
+          {legendNode}
         </span>
-        {acoes && <span className="kl-form-section-actions">{acoes}</span>}
+        {actions && <span className="kl-form-section-actions">{actions}</span>}
       </div>
-      {grade}
+      {grid}
     </section>
   );
 }

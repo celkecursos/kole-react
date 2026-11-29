@@ -1,19 +1,19 @@
 import { useState } from 'react';
 import { Chip } from '../../../../src';
 
-export default function Exemplo() {
-  const [filtros, setFiltros] = useState([
-    { campo: 'Cliente', rotulo: 'Mercado Bom Preço' },
-    { campo: 'Situação', rotulo: 'Pago' },
-    { campo: 'UF', rotulo: 'PR' },
+export default function Example() {
+  const [filters, setFilters] = useState([
+    { field: 'Cliente', label: 'Mercado Bom Preço' },
+    { field: 'Situação', label: 'Pago' },
+    { field: 'UF', label: 'PR' },
   ]);
 
   return (
     <div className="demo-linha">
-      {filtros.map((f) => (
-        <Chip key={f.campo} field={f.campo} label={f.rotulo} onRemove={() => setFiltros(filtros.filter((x) => x !== f))} />
+      {filters.map((f) => (
+        <Chip key={f.field} field={f.field} label={f.label} onRemove={() => setFilters(filters.filter((x) => x !== f))} />
       ))}
-      {!filtros.length && <span>Nenhum filtro aplicado.</span>}
+      {!filters.length && <span>Nenhum filtro aplicado.</span>}
       <Chip label="Só leitura" />
     </div>
   );

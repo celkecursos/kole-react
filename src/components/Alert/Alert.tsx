@@ -10,7 +10,7 @@ export type AlertColor = Severity | 'primary' | 'accent';
 
 export type AlertAppearance = 'soft' | 'solid' | 'outline' | 'accent' | 'band' | 'card';
 
-const ICONES: Record<AlertColor, string> = {
+const ICONS: Record<AlertColor, string> = {
   primary: 'info',
   accent: 'circle-alert',
   success: 'circle-check',
@@ -53,89 +53,89 @@ export interface AlertProps {
 }
 
 export function Alert({
-  severity: severidade = 'info',
-  appearance: aparencia = 'soft',
-  format: formato = 'default',
-  shadow: sombra,
-  title: titulo,
-  message: mensagem,
+  severity: severity = 'info',
+  appearance: appearance = 'soft',
+  format: format = 'default',
+  shadow,
+  title,
+  message,
   children,
-  icon: icone,
-  media: midia,
-  actions: acoes,
-  actionsPosition: posicaoAcoes,
-  dismissible: dispensavel = false,
-  onClose: aoFechar,
-  closeButton: botaoFechar = 'simple',
+  icon,
+  media,
+  actions,
+  actionsPosition,
+  dismissible: dismissible = false,
+  onClose,
+  closeButton: closeButton = 'simple',
   className,
 }: AlertProps) {
   const t = useMessages();
-  const [fechado, setFechado] = useState(false);
-  if (fechado) return null;
+  const [closed, setClosed] = useState(false);
+  if (closed) return null;
 
-  const cartao = aparencia === 'card';
-  const faixa = aparencia === 'band';
-  const comFechar = dispensavel || !!aoFechar;
-  const iconeFinal = icone === false ? null : (icone ?? ICONES[severidade]);
-  const acoesAbaixo = (posicaoAcoes ?? (cartao || titulo ? 'below' : 'side')) === 'below';
+  const card = appearance === 'card';
+  const band = appearance === 'band';
+  const withClose = dismissible || !!onClose;
+  const finalIcon = icon === false ? null : (icon ?? ICONS[severity]);
+  const belowActions = (actionsPosition ?? (card || title ? 'below' : 'side')) === 'below';
 
-  const fechar = () => {
-    aoFechar?.();
-    if (dispensavel) setFechado(true);
+  const close = () => {
+    onClose?.();
+    if (dismissible) setClosed(true);
   };
-  const botaoX = comFechar && (
-    <button type="button" className={cx('kl-alert-close', botaoFechar === 'circle' && 'kl-alert-close--circle')} aria-label={t.alerta.fechar} onClick={fechar}>
+  const xButton = withClose && (
+    <button type="button" className={cx('kl-alert-close', closeButton === 'circle' && 'kl-alert-close--circle')} aria-label={t.alert.close} onClick={close}>
       <Icon icon="x" />
     </button>
   );
 
-  const texto = (mensagem || children) && (
+  const text = (message || children) && (
     <span className="kl-alert-text">
-      {mensagem}
+      {message}
       {children}
     </span>
   );
-  const blocoAcoes = acoes && <span className={cx('kl-alert-actions', acoesAbaixo && 'kl-alert-actions--below')}>{acoes}</span>;
+  const actionsBlock = actions && <span className={cx('kl-alert-actions', belowActions && 'kl-alert-actions--below')}>{actions}</span>;
 
   const classes = cx(
     'kl-alert',
-    `kl-alert--${aparencia}`,
-    formato === 'pill' && 'kl-alert--pill',
-    sombra && `kl-alert--shadow-${sombra}`,
-    !!titulo && 'tem-titulo',
-    comFechar && 'tem-fechar',
+    `kl-alert--${appearance}`,
+    format === 'pill' && 'kl-alert--pill',
+    shadow && `kl-alert--shadow-${shadow}`,
+    !!title && 'has-title',
+    withClose && 'has-close',
     className,
   );
-  const papel = severidade === 'danger' ? 'alert' : 'status';
+  const role = severity === 'danger' ? 'alert' : 'status';
 
-  if (faixa) {
+  if (band) {
     return (
-      <div className={classes} data-color={severidade} role={papel}>
+      <div className={classes} data-color={severity} role={role}>
         <div className="kl-alert-band">
-          {iconeFinal && <Icon icon={iconeFinal} className="kl-alert-icon" />}
-          <span className="kl-alert-title">{titulo}</span>
-          {botaoX}
+          {finalIcon && <Icon icon={finalIcon} className="kl-alert-icon" />}
+          <span className="kl-alert-title">{title}</span>
+          {xButton}
         </div>
         <div className="kl-alert-body">
-          {texto}
-          {blocoAcoes}
+          {text}
+          {actionsBlock}
         </div>
       </div>
     );
   }
 
   return (
-    <div className={classes} data-color={severidade} role={papel}>
+    <div className={classes} data-color={severity} role={role}>
       <span className="kl-alert-msg">
-        {midia ? <span className="kl-alert-media">{midia}</span> : iconeFinal && <Icon icon={iconeFinal} className="kl-alert-icon" />}
+        {media ? <span className="kl-alert-media">{media}</span> : finalIcon && <Icon icon={finalIcon} className="kl-alert-icon" />}
         <span className="kl-alert-content">
-          {titulo && <span className="kl-alert-title">{titulo}</span>}
-          {texto}
-          {acoesAbaixo && blocoAcoes}
+          {title && <span className="kl-alert-title">{title}</span>}
+          {text}
+          {belowActions && actionsBlock}
         </span>
       </span>
-      {!acoesAbaixo && blocoAcoes}
-      {botaoX}
+      {!belowActions && actionsBlock}
+      {xButton}
     </div>
   );
 }

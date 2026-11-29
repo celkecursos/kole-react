@@ -1,9 +1,9 @@
 import type { CalendarEvent } from '../../../../src';
 
 /** Events around today (the visual test freezes the clock, so they always come out the same). */
-export function eventosExemplo(): CalendarEvent[] {
+export function sampleEvents(): CalendarEvent[] {
   const h = new Date();
-  const em = (dias: number, hora = 0, min = 0) => new Date(h.getFullYear(), h.getMonth(), h.getDate() + dias, hora, min);
+  const em = (days: number, time = 0, min = 0) => new Date(h.getFullYear(), h.getMonth(), h.getDate() + days, time, min);
   return [
     { id: 1, title: 'Reunião de vendas', start: em(0, 9), end: em(0, 10), color: 'primary', category: 'Reunião' },
     { id: 2, title: 'Visita · Mercado Bom Preço', start: em(0, 9, 30), end: em(0, 11), color: 'chart-4', category: 'Visita' },

@@ -34,44 +34,44 @@ export interface StatProps {
 
 
 /** KPI card for dashboards. */
-export function Stat({ label: rotulo, value: valor, icon: icone, color: cor, href, onClick: aoClicar, loading: carregando, change: variacao, goodChange: variacaoBoa = 'high', trend: tendencia, animation: animacao, description: descricao, children, className }: StatProps) {
+export function Stat({ label, value, icon, color, href, onClick, loading, change, goodChange: goodChange = 'high', trend, animation, description, children, className }: StatProps) {
   const t = useMessages();
-  const idioma = useLanguage();
-  const texto = typeof valor === 'number' ? numberFormat(idioma).format(valor) : valor;
-  const subiu = (variacao ?? 0) >= 0;
-  const boa = subiu === (variacaoBoa === 'high');
-  const estilo = cor ? ({ '--ind-cor': cor } as CSSProperties) : undefined;
-  const acionavel = !!href || !!aoClicar;
+  const language = useLanguage();
+  const text = typeof value === 'number' ? numberFormat(language).format(value) : value;
+  const wentUp = (change ?? 0) >= 0;
+  const good = wentUp === (goodChange === 'high');
+  const style = color ? ({ '--ind-cor': color } as CSSProperties) : undefined;
+  const actionable = !!href || !!onClick;
   return (
-    <div className={cx('kl-stat', cor && 'kl-stat--color', acionavel && 'kl-stat--link', className)} style={estilo}>
+    <div className={cx('kl-stat', color && 'kl-stat--color', actionable && 'kl-stat--link', className)} style={style}>
       {href ? (
-        <a className="kl-stat-link" href={href} onClick={aoClicar} aria-label={`${rotulo}: ${texto}`} />
-      ) : aoClicar ? (
-        <button type="button" className="kl-stat-link" onClick={aoClicar} aria-label={`${rotulo}: ${texto}`} />
+        <a className="kl-stat-link" href={href} onClick={onClick} aria-label={`${label}: ${text}`} />
+      ) : onClick ? (
+        <button type="button" className="kl-stat-link" onClick={onClick} aria-label={`${label}: ${text}`} />
       ) : null}
       <div className="kl-stat-top">
-        <span className="kl-stat-label">{rotulo}</span>
-        {icone && (
+        <span className="kl-stat-label">{label}</span>
+        {icon && (
           <span className="kl-stat-tile">
-            <Icon icon={icone} />
+            <Icon icon={icon} />
           </span>
         )}
       </div>
-      {carregando ? (
+      {loading ? (
         <Skeleton width="4.5rem" height="1.8rem" />
-      ) : variacao === undefined ? (
-        <div className="kl-stat-value">{texto}</div>
+      ) : change === undefined ? (
+        <div className="kl-stat-value">{text}</div>
       ) : (
         <div className="kl-stat-row">
-          <span className="kl-stat-value">{texto}</span>
-          <span className={cx('kl-stat-var', boa ? 'is-boa' : 'is-ruim')}>
-            <Icon icon={subiu ? 'arrow-up' : 'arrow-down'} />
-            {numberFormat(idioma, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(variacao))}%<span className="kl-sr">{subiu ? t.grafico.alta : t.grafico.queda}</span>
+          <span className="kl-stat-value">{text}</span>
+          <span className={cx('kl-stat-var', good ? 'is-good' : 'is-bad')}>
+            <Icon icon={wentUp ? 'arrow-up' : 'arrow-down'} />
+            {numberFormat(language, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(change))}%<span className="kl-sr">{wentUp ? t.chart.up : t.chart.down}</span>
           </span>
         </div>
       )}
-      {tendencia && !carregando && <Sparkline values={tendencia} animation={animacao} />}
-      {descricao && <div className="kl-stat-desc">{descricao}</div>}
+      {trend && !loading && <Sparkline values={trend} animation={animation} />}
+      {description && <div className="kl-stat-desc">{description}</div>}
       {children && <div className="kl-stat-footer">{children}</div>}
     </div>
   );

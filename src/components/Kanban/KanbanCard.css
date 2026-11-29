@@ -76,7 +76,7 @@
   color: var(--ink);
   overflow-wrap: anywhere;
 }
-.kl-kanban-card.is-concluido .kl-kanban-card-title {
+.kl-kanban-card.is-done .kl-kanban-card-title {
   color: var(--t3);
 }
 .kl-kanban-card-open {

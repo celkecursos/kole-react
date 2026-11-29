@@ -1,6 +1,6 @@
 import { Button, PageHeader } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <PageHeader
       title="Pedidos"

@@ -18,23 +18,23 @@ export interface TestimonialCardProps {
 }
 
 /** Customer testimonial: stars, quote and who said it. */
-export function TestimonialCard({ text: texto, name: nome, role: cargo, photo: foto, rating: nota = 5, className }: TestimonialCardProps) {
+export function TestimonialCard({ text, name, role, photo, rating: note = 5, className }: TestimonialCardProps) {
   const t = useMessages();
-  const estrelas = Math.max(0, Math.min(5, Math.round(nota)));
+  const stars = Math.max(0, Math.min(5, Math.round(note)));
   return (
     <figure className={cx('kl-testimonial', className)}>
-      {estrelas > 0 && (
-        <div className="kl-testimonial-note" role="img" aria-label={interpolate(t.site.nota, { n: estrelas })}>
-          {'★'.repeat(estrelas)}
-          <span className="kl-testimonial-note-empty">{'★'.repeat(5 - estrelas)}</span>
+      {stars > 0 && (
+        <div className="kl-testimonial-note" role="img" aria-label={interpolate(t.site.rating, { n: stars })}>
+          {'★'.repeat(stars)}
+          <span className="kl-testimonial-note-empty">{'★'.repeat(5 - stars)}</span>
         </div>
       )}
-      <blockquote className="kl-testimonial-text">“{texto}”</blockquote>
+      <blockquote className="kl-testimonial-text">“{text}”</blockquote>
       <figcaption className="kl-testimonial-author">
-        <Avatar name={nome} photo={foto} size="2.5rem" />
+        <Avatar name={name} photo={photo} size="2.5rem" />
         <span>
-          <span className="kl-testimonial-name">{nome}</span>
-          {cargo && <span className="kl-testimonial-role">{cargo}</span>}
+          <span className="kl-testimonial-name">{name}</span>
+          {role && <span className="kl-testimonial-role">{role}</span>}
         </span>
       </figcaption>
     </figure>

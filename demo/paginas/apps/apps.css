@@ -35,8 +35,11 @@
   flex: none;
   min-width: 0;
 }
+/* the pills take their natural width (no 20rem cap): the fields share the rest and wrap below when it runs out */
 .demo-apps-filtros > .kl-pills {
-  flex: 1 1 100%;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
 }
 .demo-apps-form {
   display: flex;
@@ -231,7 +234,7 @@
 .demo-tarefas-visao:hover {
   background: var(--surf-2);
 }
-.demo-tarefas-visao.is-ativo {
+.demo-tarefas-visao.is-active {
   background: var(--primary-bg);
   color: var(--primary);
 }
@@ -267,7 +270,7 @@
   background: none;
   cursor: pointer;
 }
-.demo-tarefas-etiqueta.is-ativo .kl-tag {
+.demo-tarefas-etiqueta.is-active .kl-tag {
   box-shadow: 0 0 0 0.125rem var(--primary);
 }
 .demo-tarefas-nova {

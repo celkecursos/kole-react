@@ -12,12 +12,12 @@ import {
 } from 'react';
 import { cx } from '../../utils/cx';
 import { Icon, type IconProp } from '../../utils/Icon';
-import { useCliqueFora } from '../../utils/useClickOutside';
+import { useClickOutside } from '../../utils/useClickOutside';
 import { Avatar } from '../Avatar/Avatar';
 import { LanguagePicker } from '../LanguagePicker/LanguagePicker';
 import { CommandSearch, type SearchItem } from '../CommandSearch/CommandSearch';
 import { Tooltip } from '../Tooltip/Tooltip';
-import { ProvedorTrilha, menuPath, type BreadcrumbItem, type BreadcrumbStyle } from '../Breadcrumb/Breadcrumb';
+import { BreadcrumbProvider, menuPath, type BreadcrumbItem, type BreadcrumbStyle } from '../Breadcrumb/Breadcrumb';
 import { useOptionalPreferences, type Density } from '../Preferences/Preferences';
 import './AppShell.css';
 import { useLanguage, useMessages } from '../../i18n/context';
@@ -93,7 +93,7 @@ export interface AppShellProps {
   /** Current route — marks the active item (e.g. `location.pathname`). */
   currentRoute?: string;
   /** SPA navigation: receives the route and avoids the reload. */
-  onNavigate?: (rota: string) => void;
+  onNavigate?: (route: string) => void;
   /** Renders the links with your router's component. */
   renderLink?: (props: LinkProps, item: NavItem) => ReactNode;
   user?: ShellUser;
@@ -127,7 +127,7 @@ export interface AppShellProps {
   /** Replaces the default search (menu filter). `false` removes it. */
   search?: ReactNode | false;
   searchPlaceholder?: string;
-  onSearch?: (termo: string) => void;
+  onSearch?: (term: string) => void;
   /** Extra controls on the right of the top bar (disappear on phones). */
   topbarExtras?: ReactNode;
   /**
@@ -143,7 +143,7 @@ export interface AppShellProps {
   children?: ReactNode;
 }
 
-const DENSIDADES: Array<{ value: Density; icon: string }> = [
+const DENSITIES: Array<{ value: Density; icon: string }> = [
   { value: 'compact', icon: 'minus' },
   { value: 'comfortable', icon: 'equal' },
   { value: 'spacious', icon: 'menu' },
@@ -151,57 +151,57 @@ const DENSIDADES: Array<{ value: Density; icon: string }> = [
 
 type Menu = 'densidade' | 'dev' | 'sino' | 'user' | 'compact' | null;
 
-const CHAVE_SIDEBAR = 'kl-sidebar-expanded';
+const SIDEBAR_KEY = 'kl-sidebar-expanded';
 /** 0.x key, read while the 1.0 one doesn't exist. */
-const CHAVE_SIDEBAR_ANTIGA = 'lp-sidebar-expandida';
+const OLD_SIDEBAR_KEY = 'lp-sidebar-expandida';
 
-function useMedia(consulta: string) {
-  const [casa, setCasa] = useState(() => typeof window !== 'undefined' && window.matchMedia(consulta).matches);
+function useMedia(query: string) {
+  const [matches, setMatches] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
   useEffect(() => {
-    const mq = window.matchMedia(consulta);
-    const h = () => setCasa(mq.matches);
+    const mq = window.matchMedia(query);
+    const h = () => setMatches(mq.matches);
     h();
     mq.addEventListener('change', h);
     return () => mq.removeEventListener('change', h);
-  }, [consulta]);
-  return casa;
+  }, [query]);
+  return matches;
 }
 
-function lerExpandida(): boolean {
+function readExpanded(): boolean {
   try {
-    return (localStorage.getItem(CHAVE_SIDEBAR) ?? localStorage.getItem(CHAVE_SIDEBAR_ANTIGA)) !== '0';
+    return (localStorage.getItem(SIDEBAR_KEY) ?? localStorage.getItem(OLD_SIDEBAR_KEY)) !== '0';
   } catch {
     return true;
   }
 }
 
-function achatar(nav: NavSection[]): SearchItem[] {
-  const lista: SearchItem[] = [];
-  const visitar = (itens: NavItem[], trilha: string[], icone?: IconProp) => {
-    for (const i of itens) {
+function flatten(nav: NavSection[]): SearchItem[] {
+  const list: SearchItem[] = [];
+  const visit = (items: NavItem[], breadcrumb: string[], icon?: IconProp) => {
+    for (const i of items) {
       if (i.disabled) continue;
-      if (i.children?.length) visitar(i.children, [...trilha, i.label], i.icon ?? icone);
+      if (i.children?.length) visit(i.children, [...breadcrumb, i.label], i.icon ?? icon);
       else if (i.route)
-        lista.push({
+        list.push({
           label: i.label,
           route: i.route,
-          icon: i.icon ?? icone,
-          breadcrumb: trilha.join(' › ') || undefined,
+          icon: i.icon ?? icon,
+          breadcrumb: breadcrumb.join(' › ') || undefined,
           reload: i.reload || undefined,
         });
     }
   };
-  nav.forEach((s) => visitar(s.items, s.label ? [s.label] : []));
-  return lista;
+  nav.forEach((s) => visit(s.items, s.label ? [s.label] : []));
+  return list;
 }
 
-function ItensMenu({ items: itens, onSelect: aoEscolher }: { items: MenuItem[]; onSelect: (id: string) => void }) {
+function MenuItems({ items, onSelect }: { items: MenuItem[]; onSelect: (id: string) => void }) {
   return (
     <>
-      {itens.map((item) => (
+      {items.map((item) => (
         <Fragment key={item.id}>
           {item.dividerBefore && <div className="kl-tb-menu-ln" aria-hidden="true" />}
-          <button type="button" className={cx('kl-tb-menu-item', item.destructive && 'kl-danger')} onClick={() => aoEscolher(item.id)}>
+          <button type="button" className={cx('kl-tb-menu-item', item.destructive && 'kl-danger')} onClick={() => onSelect(item.id)}>
             {item.icon && <Icon icon={item.icon} />}
             <span>{item.label}</span>
           </button>
@@ -218,82 +218,82 @@ function ItensMenu({ items: itens, onSelect: aoEscolher }: { items: MenuItem[]; 
  * drawer with a hamburger.
  */
 export function AppShell({
-  brand: marca,
+  brand,
   nav,
-  currentRoute: rotaAtual,
-  onNavigate: aoNavegar,
+  currentRoute,
+  onNavigate,
   renderLink,
-  user: usuario,
-  userMenu: menuUsuario = [],
-  onUserMenuSelect: aoEscolherMenuUsuario,
-  notifications: notificacoes,
-  onNotificationSelect: aoEscolherNotificacao,
-  devMenu: menuDesenvolvimento = [],
-  onDevMenuSelect: aoEscolherMenuDesenvolvimento,
-  environment: ambiente,
-  version: versao,
-  sidebarFooter: rodapeSidebar,
-  footer: rodape,
-  breadcrumbTemplate: modeloTrilha,
+  user,
+  userMenu: userMenu = [],
+  onUserMenuSelect,
+  notifications,
+  onNotificationSelect,
+  devMenu: devMenu = [],
+  onDevMenuSelect,
+  environment,
+  version,
+  sidebarFooter,
+  footer: footerNode,
+  breadcrumbTemplate,
   submenu = 'below',
-  search: busca,
-  searchPlaceholder: placeholderBuscaProp,
-  onSearch: aoBuscar,
-  topbarExtras: complementosTopbar,
-  context: contexto,
-  languages: idiomas,
+  search,
+  searchPlaceholder: searchPlaceholderProp,
+  onSearch,
+  topbarExtras,
+  context,
+  languages,
   children,
 }: AppShellProps) {
   const t = useMessages();
-  const idioma = useLanguage();
-  const placeholderBusca = placeholderBuscaProp ?? t.estrutura.buscarNoSistema;
+  const language = useLanguage();
+  const searchPlaceholder = searchPlaceholderProp ?? t.appShell.searchPlaceholder;
   const prefs = useOptionalPreferences();
-  const idConteudo = `kl-content-${useId().replace(/:/g, '')}`;
-  const estreito = useMedia('(max-width: 64rem)');
-  const movel = useMedia('(max-width: 48rem)');
+  const contentId = `kl-content-${useId().replace(/:/g, '')}`;
+  const narrow = useMedia('(max-width: 64rem)');
+  const mobile = useMedia('(max-width: 48rem)');
 
-  const [expandida, setExpandida] = useState(() => !estreito && lerExpandida());
+  const [expanded, setExpanded] = useState(() => !narrow && readExpanded());
   const [aside, setAside] = useState<string | null>(null);
   // height (px) of the item that opened the floating card, with the sidebar collapsed
-  const [asideTopo, setAsideTopo] = useState(0);
-  const [subAbertos, setSubAbertos] = useState<Set<string>>(new Set());
+  const [topAside, setTopAside] = useState(0);
+  const [openSubs, setOpenSubs] = useState<Set<string>>(new Set());
   const [menu, setMenu] = useState<Menu>(null);
   const [logoOk, setLogoOk] = useState(true);
 
   const sidebarRef = useRef<HTMLElement>(null);
   const asideRef = useRef<HTMLDivElement>(null);
-  const direitaRef = useRef<HTMLDivElement>(null);
-  const conteudoRef = useRef<HTMLElement>(null);
+  const rightRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLElement>(null);
 
   // narrow screens start (and return) collapsed
   useEffect(() => {
-    if (estreito) setExpandida(false);
-    else setExpandida(lerExpandida());
-  }, [estreito]);
+    if (narrow) setExpanded(false);
+    else setExpanded(readExpanded());
+  }, [narrow]);
 
   // a new page starts at the top (the scroll belongs to <main>, not the window)
   useEffect(() => {
-    conteudoRef.current?.scrollTo({ top: 0 });
-  }, [rotaAtual]);
+    contentRef.current?.scrollTo({ top: 0 });
+  }, [currentRoute]);
 
-  const alternarSidebar = () => {
-    setExpandida((e) => {
-      const nova = !e;
-      if (!estreito) {
+  const toggleSidebar = () => {
+    setExpanded((e) => {
+      const next = !e;
+      if (!narrow) {
         try {
-          localStorage.setItem(CHAVE_SIDEBAR, nova ? '1' : '0');
+          localStorage.setItem(SIDEBAR_KEY, next ? '1' : '0');
         } catch {
           /* sem armazenamento: segue */
         }
       }
-      return nova;
+      return next;
     });
   };
 
-  const fecharMenus = useCallback(() => setMenu(null), []);
-  const fecharAside = useCallback(() => setAside(null), []);
-  useCliqueFora([direitaRef], menu !== null, fecharMenus);
-  useCliqueFora([sidebarRef, asideRef], aside !== null, fecharAside);
+  const closeMenus = useCallback(() => setMenu(null), []);
+  const closeAside = useCallback(() => setAside(null), []);
+  useClickOutside([rightRef], menu !== null, closeMenus);
+  useClickOutside([sidebarRef, asideRef], aside !== null, closeAside);
 
   useEffect(() => {
     if (!menu && !aside) return;
@@ -309,189 +309,189 @@ export function AppShell({
   // Only ONE item is active: the one with the most specific route matching the current one.
   // On /pedidos/novo, "Novo pedido" wins over "Pedidos"; on /perfil/editar (outside
   // the menu), the prefix still lights up "Meu perfil".
-  const rotaAtiva = useMemo(() => {
-    if (!rotaAtual) return undefined;
-    const casa = (rota: string) =>
-      rota === '/' ? rotaAtual === '/' : rotaAtual === rota || rotaAtual.startsWith(rota.endsWith('/') ? rota : `${rota}/`);
-    let melhor: string | undefined;
-    const visitar = (itens: NavItem[]) => {
-      for (const i of itens) {
-        if (i.route && casa(i.route) && (!melhor || i.route.length > melhor.length)) melhor = i.route;
-        if (i.children) visitar(i.children);
+  const activeRoute = useMemo(() => {
+    if (!currentRoute) return undefined;
+    const matches = (route: string) =>
+      route === '/' ? currentRoute === '/' : currentRoute === route || currentRoute.startsWith(route.endsWith('/') ? route : `${route}/`);
+    let best: string | undefined;
+    const visit = (items: NavItem[]) => {
+      for (const i of items) {
+        if (i.route && matches(i.route) && (!best || i.route.length > best.length)) best = i.route;
+        if (i.children) visit(i.children);
       }
     };
-    nav.forEach((secao) => visitar(secao.items));
-    return melhor;
-  }, [nav, rotaAtual]);
-  const ativo = useCallback((rota?: string) => !!rota && rota === rotaAtiva, [rotaAtiva]);
+    nav.forEach((section) => visit(section.items));
+    return best;
+  }, [nav, currentRoute]);
+  const active = useCallback((route?: string) => !!route && route === activeRoute, [activeRoute]);
   // routes with a full reload: the breadcrumb and the brand build links with the route only,
   // so the item's marking applies to any link pointing to it
-  const rotasRecarregar = useMemo(() => {
-    const rotas = new Set<string>();
-    if (marca.reload) rotas.add(marca.href ?? '/');
-    const visitar = (itens: NavItem[]) => {
-      for (const i of itens) {
-        if (i.reload && i.route) rotas.add(i.route);
-        if (i.children) visitar(i.children);
+  const reloadRoutes = useMemo(() => {
+    const routes = new Set<string>();
+    if (brand.reload) routes.add(brand.href ?? '/');
+    const visit = (items: NavItem[]) => {
+      for (const i of items) {
+        if (i.reload && i.route) routes.add(i.route);
+        if (i.children) visit(i.children);
       }
     };
-    nav.forEach((secao) => visitar(secao.items));
-    return rotas;
-  }, [nav, marca.reload, marca.href]);
-  const grupoAtivo = (item: NavItem): boolean => !!item.children?.some((f) => ativo(f.route) || grupoAtivo(f));
+    nav.forEach((section) => visit(section.items));
+    return routes;
+  }, [nav, brand.reload, brand.href]);
+  const activeGroup = (item: NavItem): boolean => !!item.children?.some((f) => active(f.route) || activeGroup(f));
 
   // accordion: with the sidebar expanded, groups open downward
-  const emLinha = submenu === 'below' && expandida;
-  const alternarGrupo = (chave: string) =>
-    setSubAbertos((s) => {
+  const inline = submenu === 'below' && expanded;
+  const toggleGroup = (key: string) =>
+    setOpenSubs((s) => {
       const n = new Set(s);
-      if (n.has(chave)) n.delete(chave);
-      else n.add(chave);
+      if (n.has(key)) n.delete(key);
+      else n.add(key);
       return n;
     });
   // on reaching a page, its group(s) open (and the user can still close them)
   useEffect(() => {
-    const chaves: string[] = [];
-    const visitar = (itens: NavItem[], pai: string): boolean => {
-      let achou = false;
-      for (const i of itens) {
-        const chave = pai ? `${pai}›${i.label}` : i.label;
-        if (i.children && visitar(i.children, chave)) {
-          chaves.push(chave);
-          achou = true;
-        } else if (!i.children && ativo(i.route)) achou = true;
+    const keys: string[] = [];
+    const visit = (items: NavItem[], parent: string): boolean => {
+      let found = false;
+      for (const i of items) {
+        const key = parent ? `${parent}›${i.label}` : i.label;
+        if (i.children && visit(i.children, key)) {
+          keys.push(key);
+          found = true;
+        } else if (!i.children && active(i.route)) found = true;
       }
-      return achou;
+      return found;
     };
-    nav.forEach((s) => visitar(s.items, ''));
-    if (chaves.length) setSubAbertos((s) => new Set([...s, ...chaves]));
-  }, [nav, ativo]);
+    nav.forEach((s) => visit(s.items, ''));
+    if (keys.length) setOpenSubs((s) => new Set([...s, ...keys]));
+  }, [nav, active]);
   // switched to opening downward: the side panel goes away
   useEffect(() => {
-    if (emLinha) setAside(null);
-  }, [emLinha]);
+    if (inline) setAside(null);
+  }, [inline]);
 
-  const aoNavegou = () => {
+  const onNavigated = () => {
     setAside(null);
-    if (estreito) setExpandida(false);
+    if (narrow) setExpanded(false);
   };
 
-  const link = (item: NavItem, className: string, conteudo: ReactNode) => {
-    const on = ativo(item.route);
-    const recarregar = !!item.reload || (!!item.route && rotasRecarregar.has(item.route));
+  const link = (item: NavItem, className: string, content: ReactNode) => {
+    const on = active(item.route);
+    const reload = !!item.reload || (!!item.route && reloadRoutes.has(item.route));
     const props: LinkProps = {
       href: item.route ?? '#',
       className: cx(className, on && 'kl-active', item.disabled && 'kl-is-disabled'),
       'aria-current': on ? 'page' : undefined,
       'aria-disabled': item.disabled || undefined,
-      children: conteudo,
+      children: content,
       onClick: (e) => {
         if (item.disabled) {
           e.preventDefault();
           return;
         }
-        if (aoNavegar && item.route && !recarregar) {
+        if (onNavigate && item.route && !reload) {
           e.preventDefault();
-          aoNavegar(item.route);
+          onNavigate(item.route);
         }
-        aoNavegou();
+        onNavigated();
       },
     };
-    return renderLink && !recarregar ? renderLink(props, item) : <a {...props} />;
+    return renderLink && !reload ? renderLink(props, item) : <a {...props} />;
   };
 
   // current page breadcrumb: Home › section › group(s) › menu item
-  const trilha = useMemo(() => {
-    const inicio: BreadcrumbItem = { label: t.estrutura.inicio, route: marca.href ?? '/', icon: 'house' };
-    const caminho = menuPath(nav, ativo);
-    const fim = caminho[caminho.length - 1];
+  const breadcrumb = useMemo(() => {
+    const start: BreadcrumbItem = { label: t.appShell.home, route: brand.href ?? '/', icon: 'house' };
+    const path = menuPath(nav, active);
+    const end = path[path.length - 1];
     return {
-      items: !fim || fim.route === inicio.route ? [inicio] : [inicio, ...caminho],
-      link: (rota: string, conteudo: ReactNode, className: string) => link({ label: '', route: rota }, className, conteudo),
-      variant: modeloTrilha,
+      items: !end || end.route === start.route ? [start] : [start, ...path],
+      link: (route: string, content: ReactNode, className: string) => link({ label: '', route }, className, content),
+      variant: breadcrumbTemplate,
     };
     // `link` lê aoNavegar/renderLink do render atual
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nav, ativo, marca.href, aoNavegar, renderLink, modeloTrilha, rotasRecarregar, t]);
+  }, [nav, active, brand.href, onNavigate, renderLink, breadcrumbTemplate, reloadRoutes, t]);
 
   /** Children of a group opened downward (any depth). */
-  const renderFilhos = (itens: NavItem[], chavePai: string): ReactNode =>
-    itens.map((filho) => {
-      if (!filho.children?.length) {
+  const renderChildren = (items: NavItem[], parentKey: string): ReactNode =>
+    items.map((child) => {
+      if (!child.children?.length) {
         return (
-          <Fragment key={filho.label}>
+          <Fragment key={child.label}>
             {link(
-              filho,
+              child,
               'kl-nav-sub',
               <>
                 <span className="kl-nav-sub-icon">
-                  <Icon icon={filho.icon ?? 'chevron-right'} />
+                  <Icon icon={child.icon ?? 'chevron-right'} />
                 </span>
-                <span className="kl-nav-sub-text">{filho.label}</span>
+                <span className="kl-nav-sub-text">{child.label}</span>
               </>,
             )}
           </Fragment>
         );
       }
-      const chave = `${chavePai}›${filho.label}`;
-      const aberto = subAbertos.has(chave);
+      const key = `${parentKey}›${child.label}`;
+      const open = openSubs.has(key);
       return (
-        <div key={filho.label} className={cx('kl-nav-sub-group', aberto && 'kl-sub-open', grupoAtivo(filho) && 'kl-has-active')}>
+        <div key={child.label} className={cx('kl-nav-sub-group', open && 'kl-sub-open', activeGroup(child) && 'kl-has-active')}>
           <button
             type="button"
-            className={cx('kl-nav-sub kl-nav-sub-parent', filho.disabled && 'kl-is-disabled')}
-            disabled={filho.disabled}
-            aria-expanded={aberto}
-            onClick={() => alternarGrupo(chave)}
+            className={cx('kl-nav-sub kl-nav-sub-parent', child.disabled && 'kl-is-disabled')}
+            disabled={child.disabled}
+            aria-expanded={open}
+            onClick={() => toggleGroup(key)}
           >
             <span className="kl-nav-sub-icon">
-              <Icon icon={filho.icon ?? 'folder'} />
+              <Icon icon={child.icon ?? 'folder'} />
             </span>
-            <span className="kl-nav-sub-text">{filho.label}</span>
+            <span className="kl-nav-sub-text">{child.label}</span>
             <Icon icon="chevron-down" className="kl-nav-ch kl-nav-ch--rotate" />
           </button>
-          {aberto && (
-            <div className="kl-nav-sub-grandchildren" role="group" aria-label={filho.label}>
-              {renderFilhos(filho.children, chave)}
+          {open && (
+            <div className="kl-nav-sub-grandchildren" role="group" aria-label={child.label}>
+              {renderChildren(child.children, key)}
             </div>
           )}
         </div>
       );
     });
 
-  const itensBusca = useMemo(() => achatar(nav), [nav]);
+  const searchItems = useMemo(() => flatten(nav), [nav]);
   const itemAside = useMemo(() => {
     for (const s of nav) for (const i of s.items) if (i.label === aside && i.children) return i;
     return null;
   }, [nav, aside]);
 
-  const naoLidas = notificacoes?.filter((n) => n.unread).length ?? 0;
-  const temDev = menuDesenvolvimento.length > 0;
-  const densidadeAtual = DENSIDADES.find((d) => d.value === prefs?.density) ?? DENSIDADES[1];
+  const unread = notifications?.filter((n) => n.unread).length ?? 0;
+  const hasDev = devMenu.length > 0;
+  const currentDensity = DENSITIES.find((d) => d.value === prefs?.density) ?? DENSITIES[1];
 
-  const alternarMenu = (m: Exclude<Menu, null>) => setMenu((atual) => (atual === m ? null : m));
-  const escolher = (fn?: (id: string) => void) => (id: string) => {
+  const toggleMenu = (m: Exclude<Menu, null>) => setMenu((current) => (current === m ? null : m));
+  const select = (fn?: (id: string) => void) => (id: string) => {
     setMenu(null);
     fn?.(id);
   };
 
-  const avatar = usuario && (
-    <Avatar className="kl-avatar-top" tone="dark" size="1.875rem" name={usuario.name} photo={usuario.photo} initials={usuario.initials} />
+  const avatar = user && (
+    <Avatar className="kl-avatar-top" tone="dark" size="1.875rem" name={user.name} photo={user.photo} initials={user.initials} />
   );
 
-  const cabecalhoUsuario = usuario && (
+  const userHeader = user && (
     <div className="kl-tb-menu-head">
       {avatar}
       <div className="kl-tb-menu-head-text">
-        <div className="kl-profile-name">{usuario.name}</div>
-        {usuario.role && <div className="kl-profile-role">{usuario.role}</div>}
+        <div className="kl-profile-name">{user.name}</div>
+        {user.role && <div className="kl-profile-role">{user.role}</div>}
       </div>
     </div>
   );
 
-  const menuDensidade = prefs && (
+  const densityMenu = prefs && (
     <>
-      {DENSIDADES.map((d) => (
+      {DENSITIES.map((d) => (
         <button
           key={d.value}
           type="button"
@@ -500,75 +500,75 @@ export function AppShell({
           onClick={() => prefs.setDensity(d.value)}
         >
           <Icon icon={d.icon} />
-          <span>{t.estrutura[d.value]}</span>
+          <span>{t.appShell[d.value]}</span>
           {prefs.density === d.value && <Icon icon="check" className="kl-tb-menu-check" />}
         </button>
       ))}
     </>
   );
 
-  const buscaPadrao =
-    busca === undefined ? (
-      <CommandSearch placeholder={placeholderBusca} menuItems={itensBusca} onNavigate={aoNavegar} onSearch={aoBuscar} />
+  const defaultSearch =
+    search === undefined ? (
+      <CommandSearch placeholder={searchPlaceholder} menuItems={searchItems} onNavigate={onNavigate} onSearch={onSearch} />
     ) : (
-      busca || null
+      search || null
     );
 
   return (
     <div className="kl-shell">
-      <div className={cx('kl-layout', expandida && 'kl-sidebar-expanded', estreito && 'kl-vp-narrow', movel && 'kl-vp-mobile')}>
+      <div className={cx('kl-layout', expanded && 'kl-sidebar-expanded', narrow && 'kl-vp-narrow', mobile && 'kl-vp-mobile')}>
         <a
           className="kl-skip-link"
-          href={`#${idConteudo}`}
+          href={`#${contentId}`}
           onClick={(e) => {
             e.preventDefault();
-            conteudoRef.current?.focus();
+            contentRef.current?.focus();
           }}
         >
-          {t.estrutura.pularConteudo}
+          {t.appShell.skipContent}
         </a>
-        {estreito && expandida && <div className="kl-sidebar-backdrop" aria-hidden="true" onClick={() => setExpandida(false)} />}
+        {narrow && expanded && <div className="kl-sidebar-backdrop" aria-hidden="true" onClick={() => setExpanded(false)} />}
 
         {/* ===== SIDEBAR ===== */}
         <aside className="kl-sidebar" ref={sidebarRef}>
-          {ambiente?.label && (
-            <div className="kl-env" data-sev={ambiente.severity ?? 'warning'} title={ambiente.label}>
-              <span className="kl-sr">{t.estrutura.ambienteSr}</span>
-              <span className="kl-env-full">{ambiente.label}</span>
+          {environment?.label && (
+            <div className="kl-env" data-sev={environment.severity ?? 'warning'} title={environment.label}>
+              <span className="kl-sr">{t.appShell.environmentSr}</span>
+              <span className="kl-env-full">{environment.label}</span>
               <span className="kl-env-abbr" aria-hidden="true">
-                {ambiente.initials ?? ambiente.label.slice(0, 3)}
+                {environment.initials ?? environment.label.slice(0, 3)}
               </span>
             </div>
           )}
           <div className="kl-sidebar-head">
             <a
               className="kl-brand-logo"
-              href={marca.href ?? '/'}
-              aria-label={marca.name}
+              href={brand.href ?? '/'}
+              aria-label={brand.name}
               onClick={(e) => {
-                if (aoNavegar && !marca.reload) {
+                if (onNavigate && !brand.reload) {
                   e.preventDefault();
-                  aoNavegar(marca.href ?? '/');
+                  onNavigate(brand.href ?? '/');
                 }
               }}
             >
-              {marca.logo && logoOk ? (
-                <img className="kl-brand-img" src={marca.logo} alt="" onError={() => setLogoOk(false)} />
+              {brand.logo && logoOk ? (
+                <img className="kl-brand-img" src={brand.logo} alt="" onError={() => setLogoOk(false)} />
               ) : (
                 <Icon icon="shield" />
               )}
             </a>
             <span className="kl-brand-name">
-              <b>{marca.name}</b>
-              {marca.subtitle && <span>{marca.subtitle}</span>}
+              <b>{brand.name}</b>
+              {brand.subtitle && <span>{brand.subtitle}</span>}
             </span>
-            <Tooltip text={expandida ? t.estrutura.recolherMenu : t.estrutura.expandirMenu}>
+            <Tooltip text={expanded ? t.appShell.collapseMenu : t.appShell.expandMenu}>
               <button
                 type="button"
                 className="kl-ham"
-                onClick={alternarSidebar}
-                aria-label={expandida ? t.estrutura.recolherMenu : t.estrutura.expandirMenu}
-                aria-expanded={expandida}
+                onClick={toggleSidebar}
+                aria-label={expanded ? t.appShell.collapseMenu : t.appShell.expandMenu}
+                aria-expanded={expanded}
               >
                 <Icon icon="chevrons-left" />
               </button>
@@ -577,7 +577,7 @@ export function AppShell({
 
           <div className="kl-sidebar-divline" />
 
-          <nav className="kl-sidebar-nav" aria-label={t.comum.menuPrincipal} onScroll={!expandida && aside ? fecharAside : undefined}>
+          <nav className="kl-sidebar-nav" aria-label={t.common.mainMenu} onScroll={!expanded && aside ? closeAside : undefined}>
             {nav.map((sec, si) => (
               <Fragment key={si}>
                 {sec.label && (
@@ -589,7 +589,7 @@ export function AppShell({
                 <div className="kl-sidebar-items">
                   {sec.items.map((item) =>
                     !item.children ? (
-                      <Tooltip key={item.label} text={expandida ? undefined : item.label} position="right" delay={150}>
+                      <Tooltip key={item.label} text={expanded ? undefined : item.label} position="right" delay={150}>
                         {link(
                           item,
                           'kl-nav-item',
@@ -602,17 +602,17 @@ export function AppShell({
                         )}
                       </Tooltip>
                     ) : (
-                      emLinha ? (
+                      inline ? (
                         <div
                           key={item.label}
-                          className={cx('kl-nav-group', subAbertos.has(item.label) && 'kl-group-open', grupoAtivo(item) && 'kl-has-active')}
+                          className={cx('kl-nav-group', openSubs.has(item.label) && 'kl-group-open', activeGroup(item) && 'kl-has-active')}
                         >
                           <button
                             type="button"
                             className={cx('kl-nav-item kl-nav-parent', item.disabled && 'kl-is-disabled')}
                             disabled={item.disabled}
-                            aria-expanded={subAbertos.has(item.label)}
-                            onClick={() => alternarGrupo(item.label)}
+                            aria-expanded={openSubs.has(item.label)}
+                            onClick={() => toggleGroup(item.label)}
                           >
                             <span className="kl-nav-tile">
                               <Icon icon={item.icon ?? 'folder'} />
@@ -620,16 +620,16 @@ export function AppShell({
                             <span className="kl-nav-text">{item.label}</span>
                             <Icon icon="chevron-down" className="kl-nav-ch kl-nav-ch--rotate" />
                           </button>
-                          {subAbertos.has(item.label) && (
+                          {openSubs.has(item.label) && (
                             <div className="kl-nav-children" role="group" aria-label={item.label}>
-                              {renderFilhos(item.children, item.label)}
+                              {renderChildren(item.children, item.label)}
                             </div>
                           )}
                         </div>
                       ) : (
                       <div
                         key={item.label}
-                        className={cx('kl-nav-group', aside === item.label && 'kl-aside-on', grupoAtivo(item) && 'kl-has-active')}
+                        className={cx('kl-nav-group', aside === item.label && 'kl-aside-on', activeGroup(item) && 'kl-has-active')}
                       >
                         <button
                           type="button"
@@ -637,7 +637,7 @@ export function AppShell({
                           disabled={item.disabled}
                           aria-expanded={aside === item.label}
                           onClick={(e) => {
-                            setAsideTopo(e.currentTarget.getBoundingClientRect().top);
+                            setTopAside(e.currentTarget.getBoundingClientRect().top);
                             setAside((a) => (a === item.label ? null : item.label));
                           }}
                         >
@@ -656,14 +656,14 @@ export function AppShell({
             ))}
           </nav>
 
-          {(rodapeSidebar || versao) && (
+          {(sidebarFooter || version) && (
             <div className="kl-sidebar-foot">
               <div className="kl-sidebar-divline" />
-              {rodapeSidebar && <div className="kl-sidebar-footer">{rodapeSidebar}</div>}
-              {versao && (
+              {sidebarFooter && <div className="kl-sidebar-footer">{sidebarFooter}</div>}
+              {version && (
                 <span className="kl-version">
-                  <span className="kl-sr">{t.estrutura.versaoSr}</span>
-                  {versao}
+                  <span className="kl-sr">{t.appShell.versionSr}</span>
+                  {version}
                 </span>
               )}
             </div>
@@ -673,75 +673,75 @@ export function AppShell({
         {/* ===== SUBMENU PANEL ===== */}
         {itemAside && (
           <div
-            className={cx('kl-sidebar-aside', !expandida && 'kl-aside--floating')}
+            className={cx('kl-sidebar-aside', !expanded && 'kl-aside--floating')}
             ref={asideRef}
             role="region"
-            aria-label={interpolate(t.estrutura.submenu, { nome: itemAside.label })}
-            style={!expandida ? ({ '--aside-topo': `${Math.max(8, Math.min(asideTopo, window.innerHeight - 320))}px` } as CSSProperties) : undefined}
+            aria-label={interpolate(t.appShell.submenu, { name: itemAside.label })}
+            style={!expanded ? ({ '--aside-topo': `${Math.max(8, Math.min(topAside, window.innerHeight - 320))}px` } as CSSProperties) : undefined}
           >
             <div className="kl-aside-head">
               <span className="kl-aside-icon">
                 <Icon icon={itemAside.icon ?? 'folder'} />
               </span>
               <span className="kl-aside-title">{itemAside.label}</span>
-              <button type="button" className="kl-aside-x" aria-label={t.estrutura.fecharSubmenu} title={t.comum.fechar} onClick={() => setAside(null)}>
+              <button type="button" className="kl-aside-x" aria-label={t.appShell.closeSubmenu} title={t.common.close} onClick={() => setAside(null)}>
                 <Icon icon="x" />
               </button>
             </div>
             <div className="kl-aside-body">
-              {itemAside.children!.map((filho) => {
-                if (!filho.children?.length) {
+              {itemAside.children!.map((child) => {
+                if (!child.children?.length) {
                   return (
-                    <Fragment key={filho.label}>
+                    <Fragment key={child.label}>
                       {link(
-                        filho,
+                        child,
                         'kl-nav-sub',
                         <>
                           <span className="kl-nav-sub-icon">
-                            <Icon icon={filho.icon ?? 'chevron-right'} />
+                            <Icon icon={child.icon ?? 'chevron-right'} />
                           </span>
-                          <span className="kl-nav-sub-text">{filho.label}</span>
+                          <span className="kl-nav-sub-text">{child.label}</span>
                         </>,
                       )}
                     </Fragment>
                   );
                 }
-                const chave = `${itemAside.label}›${filho.label}`;
-                const aberto = subAbertos.has(chave) || grupoAtivo(filho);
+                const key = `${itemAside.label}›${child.label}`;
+                const open = openSubs.has(key) || activeGroup(child);
                 return (
-                  <div key={filho.label} className={cx('kl-nav-sub-group', aberto && 'kl-sub-open', grupoAtivo(filho) && 'kl-has-active')}>
+                  <div key={child.label} className={cx('kl-nav-sub-group', open && 'kl-sub-open', activeGroup(child) && 'kl-has-active')}>
                     <button
                       type="button"
-                      className={cx('kl-nav-sub kl-nav-sub-parent', filho.disabled && 'kl-is-disabled')}
-                      disabled={filho.disabled}
-                      aria-expanded={aberto}
+                      className={cx('kl-nav-sub kl-nav-sub-parent', child.disabled && 'kl-is-disabled')}
+                      disabled={child.disabled}
+                      aria-expanded={open}
                       onClick={() =>
-                        setSubAbertos((s) => {
+                        setOpenSubs((s) => {
                           const n = new Set(s);
-                          if (n.has(chave)) n.delete(chave);
-                          else n.add(chave);
+                          if (n.has(key)) n.delete(key);
+                          else n.add(key);
                           return n;
                         })
                       }
                     >
                       <span className="kl-nav-sub-icon">
-                        <Icon icon={filho.icon ?? 'folder'} />
+                        <Icon icon={child.icon ?? 'folder'} />
                       </span>
-                      <span className="kl-nav-sub-text">{filho.label}</span>
-                      <Icon icon={aberto ? 'chevron-up' : 'chevron-down'} className="kl-nav-ch" />
+                      <span className="kl-nav-sub-text">{child.label}</span>
+                      <Icon icon={open ? 'chevron-up' : 'chevron-down'} className="kl-nav-ch" />
                     </button>
-                    {aberto && (
-                      <div className="kl-nav-sub-grandchildren" role="group" aria-label={filho.label}>
-                        {filho.children.map((neto) => (
-                          <Fragment key={neto.label}>
+                    {open && (
+                      <div className="kl-nav-sub-grandchildren" role="group" aria-label={child.label}>
+                        {child.children.map((grandchild) => (
+                          <Fragment key={grandchild.label}>
                             {link(
-                              neto,
+                              grandchild,
                               'kl-nav-sub kl-nav-sub-grandchild',
                               <>
                                 <span className="kl-nav-sub-icon">
-                                  <Icon icon={neto.icon ?? 'chevron-right'} />
+                                  <Icon icon={grandchild.icon ?? 'chevron-right'} />
                                 </span>
-                                <span className="kl-nav-sub-text">{neto.label}</span>
+                                <span className="kl-nav-sub-text">{grandchild.label}</span>
                               </>,
                             )}
                           </Fragment>
@@ -758,75 +758,75 @@ export function AppShell({
         {/* ===== MAIN ===== */}
         <div className="kl-main">
           <header className="kl-topbar">
-            {movel && (
-              <button type="button" className="kl-tb-icon" onClick={alternarSidebar} aria-label={t.estrutura.abrirMenu} aria-expanded={expandida}>
+            {mobile && (
+              <button type="button" className="kl-tb-icon" onClick={toggleSidebar} aria-label={t.appShell.openMenu} aria-expanded={expanded}>
                 <Icon icon="menu" />
               </button>
             )}
-            {!expandida && (
+            {!expanded && (
               <span className="kl-tb-system">
-                <b>{marca.name}</b>
-                {marca.subtitle && <span>{marca.subtitle}</span>}
+                <b>{brand.name}</b>
+                {brand.subtitle && <span>{brand.subtitle}</span>}
               </span>
             )}
 
-            {contexto && <div className="kl-tb-context">{contexto}</div>}
+            {context && <div className="kl-tb-context">{context}</div>}
 
-            {!movel && buscaPadrao}
+            {!mobile && defaultSearch}
 
-            <div className="kl-tb-right" ref={direitaRef}>
-              {!movel && (
+            <div className="kl-tb-right" ref={rightRef}>
+              {!mobile && (
                 <>
-                  {complementosTopbar}
+                  {topbarExtras}
                   {prefs && (
                     <div className="kl-tb-menu-wrap">
-                      <Tooltip text={interpolate(t.estrutura.densidadeAtual, { nome: t.estrutura[densidadeAtual.value] })}>
+                      <Tooltip text={interpolate(t.appShell.currentDensity, { name: t.appShell[currentDensity.value] })}>
                         <button
                           type="button"
                           className={cx('kl-tb-icon', menu === 'densidade' && 'kl-menu-open')}
                           aria-expanded={menu === 'densidade'}
-                          aria-label={interpolate(t.estrutura.densidadeAtual, { nome: t.estrutura[densidadeAtual.value] })}
-                          onClick={() => alternarMenu('densidade')}
+                          aria-label={interpolate(t.appShell.currentDensity, { name: t.appShell[currentDensity.value] })}
+                          onClick={() => toggleMenu('densidade')}
                         >
-                          <Icon icon={densidadeAtual.icon} />
+                          <Icon icon={currentDensity.icon} />
                         </button>
                       </Tooltip>
                       {menu === 'densidade' && (
-                        <div className="kl-tb-menu" role="group" aria-label={t.estrutura.densidade}>
-                          <div className="kl-tb-menu-title">{t.estrutura.densidade}</div>
-                          {menuDensidade}
+                        <div className="kl-tb-menu" role="group" aria-label={t.appShell.density}>
+                          <div className="kl-tb-menu-title">{t.appShell.density}</div>
+                          {densityMenu}
                         </div>
                       )}
                     </div>
                   )}
 
-                  {temDev && (
+                  {hasDev && (
                     <div className="kl-tb-menu-wrap">
-                      <Tooltip text={t.estrutura.desenvolvimento}>
+                      <Tooltip text={t.appShell.development}>
                         <button
                           type="button"
                           className={cx('kl-tb-icon', menu === 'dev' && 'kl-menu-open')}
                           aria-expanded={menu === 'dev'}
-                          aria-label={t.estrutura.desenvolvimento}
-                          onClick={() => alternarMenu('dev')}
+                          aria-label={t.appShell.development}
+                          onClick={() => toggleMenu('dev')}
                         >
                           <Icon icon="code" />
                         </button>
                       </Tooltip>
                       {menu === 'dev' && (
-                        <div className="kl-tb-menu" role="group" aria-label={t.estrutura.desenvolvimento}>
-                          <ItensMenu items={menuDesenvolvimento} onSelect={escolher(aoEscolherMenuDesenvolvimento)} />
+                        <div className="kl-tb-menu" role="group" aria-label={t.appShell.development}>
+                          <MenuItems items={devMenu} onSelect={select(onDevMenuSelect)} />
                         </div>
                       )}
                     </div>
                   )}
 
                   {prefs && (
-                    <Tooltip text={prefs.dark ? t.comum.temaClaro : t.comum.temaEscuro}>
+                    <Tooltip text={prefs.dark ? t.common.lightTheme : t.common.darkTheme}>
                       <button
                         type="button"
                         className="kl-tb-icon"
-                        aria-label={prefs.dark ? t.comum.temaClaro : t.comum.temaEscuro}
+                        aria-label={prefs.dark ? t.common.lightTheme : t.common.darkTheme}
                         onClick={prefs.toggleTheme}
                       >
                         <Icon icon={prefs.dark ? 'sun' : 'moon'} />
@@ -837,35 +837,35 @@ export function AppShell({
               )}
 
               {/* language: only with the `languages` prop; also shows on mobile */}
-              {idiomas && idiomas.length > 1 && <LanguagePicker languages={idiomas} appearance="icon" />}
+              {languages && languages.length > 1 && <LanguagePicker languages={languages} appearance="icon" />}
 
-              {notificacoes && (
+              {notifications && (
                 <div className="kl-tb-menu-wrap">
-                  <Tooltip text={t.estrutura.notificacoes}>
+                  <Tooltip text={t.appShell.notifications}>
                     <button
                       type="button"
                       className={cx('kl-tb-icon kl-tb-bell', menu === 'sino' && 'kl-menu-open')}
                       aria-expanded={menu === 'sino'}
-                      aria-label={naoLidas ? pluralize(idioma, naoLidas, t.estrutura.naoLidas) : t.estrutura.notificacoes}
-                      onClick={() => alternarMenu('sino')}
+                      aria-label={unread ? pluralize(language, unread, t.appShell.unread) : t.appShell.notifications}
+                      onClick={() => toggleMenu('sino')}
                     >
                       <Icon icon="bell" />
-                      {naoLidas > 0 && <span className="kl-bell-dot" aria-hidden="true" />}
+                      {unread > 0 && <span className="kl-bell-dot" aria-hidden="true" />}
                     </button>
                   </Tooltip>
                   {menu === 'sino' && (
-                    <div className="kl-tb-menu kl-tb-menu-notif" role="group" aria-label={t.estrutura.notificacoes}>
+                    <div className="kl-tb-menu kl-tb-menu-notif" role="group" aria-label={t.appShell.notifications}>
                       <div className="kl-tb-menu-title">
-                        <span>{t.estrutura.notificacoes}</span>
-                        {naoLidas > 0 && <span className="kl-notif-count">{interpolate(t.estrutura.naoLidasCurto, { n: naoLidas })}</span>}
+                        <span>{t.appShell.notifications}</span>
+                        {unread > 0 && <span className="kl-notif-count">{interpolate(t.appShell.unreadShort, { n: unread })}</span>}
                       </div>
-                      {notificacoes.length ? (
-                        notificacoes.map((n) => (
+                      {notifications.length ? (
+                        notifications.map((n) => (
                           <button
                             key={n.id}
                             type="button"
                             className={cx('kl-tb-menu-item kl-notif-item', n.unread && 'kl-unread')}
-                            onClick={() => escolher(aoEscolherNotificacao)(n.id)}
+                            onClick={() => select(onNotificationSelect)(n.id)}
                           >
                             <span className="kl-notif-icon">
                               <Icon icon={n.icon ?? 'bell'} />
@@ -881,7 +881,7 @@ export function AppShell({
                       ) : (
                         <p className="kl-notif-empty">
                           <Icon icon="circle-check" />
-                          {t.estrutura.semNotificacoesTudo}
+                          {t.appShell.noNotifications}
                         </p>
                       )}
                     </div>
@@ -889,31 +889,31 @@ export function AppShell({
                 </div>
               )}
 
-              {usuario &&
-                (!movel ? (
+              {user &&
+                (!mobile ? (
                   <>
                     <span className="kl-tb-divider" />
                     <div className="kl-tb-menu-wrap">
                       <button
                         type="button"
-                        className={cx('kl-profile', !menuUsuario.length && 'kl-no-menu')}
-                        aria-expanded={menuUsuario.length ? menu === 'user' : undefined}
-                        aria-label={interpolate(t.estrutura.usuario, { nome: usuario.name })}
-                        onClick={() => menuUsuario.length && alternarMenu('user')}
+                        className={cx('kl-profile', !userMenu.length && 'kl-no-menu')}
+                        aria-expanded={userMenu.length ? menu === 'user' : undefined}
+                        aria-label={interpolate(t.appShell.user, { name: user.name })}
+                        onClick={() => userMenu.length && toggleMenu('user')}
                       >
                         {avatar}
                         <div className="kl-profile-info">
-                          <div className="kl-profile-name">{usuario.name}</div>
-                          {usuario.role && <div className="kl-profile-role">{usuario.role}</div>}
+                          <div className="kl-profile-name">{user.name}</div>
+                          {user.role && <div className="kl-profile-role">{user.role}</div>}
                         </div>
-                        {menuUsuario.length > 0 && (
+                        {userMenu.length > 0 && (
                           <Icon icon="chevron-down" className={cx('kl-profile-caret', menu === 'user' && 'kl-caret-open')} />
                         )}
                       </button>
                       {menu === 'user' && (
-                        <div className="kl-tb-menu kl-tb-menu-user" role="group" aria-label={t.estrutura.menuUsuario}>
-                          {cabecalhoUsuario}
-                          <ItensMenu items={menuUsuario} onSelect={escolher(aoEscolherMenuUsuario)} />
+                        <div className="kl-tb-menu kl-tb-menu-user" role="group" aria-label={t.appShell.userMenu}>
+                          {userHeader}
+                          <MenuItems items={userMenu} onSelect={select(onUserMenuSelect)} />
                         </div>
                       )}
                     </div>
@@ -924,25 +924,25 @@ export function AppShell({
                       type="button"
                       className="kl-profile"
                       aria-expanded={menu === 'compact'}
-                      aria-label={interpolate(t.estrutura.contaDe, { nome: usuario.name })}
-                      onClick={() => alternarMenu('compact')}
+                      aria-label={interpolate(t.appShell.accountOf, { name: user.name })}
+                      onClick={() => toggleMenu('compact')}
                     >
                       {avatar}
                     </button>
                     {menu === 'compact' && (
-                      <div className="kl-tb-menu kl-tb-menu-compact" role="group" aria-label={t.estrutura.contaPreferencias}>
-                        {cabecalhoUsuario}
-                        {aoBuscar && (
+                      <div className="kl-tb-menu kl-tb-menu-compact" role="group" aria-label={t.appShell.accountPreferences}>
+                        {userHeader}
+                        {onSearch && (
                           <div className="kl-cmd-search" role="search">
                             <Icon icon="search" />
                             <input
                               type="search"
                               className="kl-cmd-search-input"
-                              placeholder={placeholderBusca}
-                              aria-label={t.estrutura.buscaGlobal}
+                              placeholder={searchPlaceholder}
+                              aria-label={t.appShell.globalSearch}
                               onKeyDown={(e) => {
                                 if (e.key === 'Enter') {
-                                  aoBuscar(e.currentTarget.value.trim());
+                                  onSearch(e.currentTarget.value.trim());
                                   setMenu(null);
                                 }
                               }}
@@ -951,29 +951,29 @@ export function AppShell({
                         )}
                         {prefs && (
                           <>
-                            <div className="kl-tb-menu-title">{t.estrutura.aparencia}</div>
+                            <div className="kl-tb-menu-title">{t.appShell.appearance}</div>
                             <button type="button" className="kl-tb-menu-item" onClick={prefs.toggleTheme}>
                               <Icon icon={prefs.dark ? 'sun' : 'moon'} />
-                              <span>{prefs.dark ? t.comum.temaClaro : t.comum.temaEscuro}</span>
+                              <span>{prefs.dark ? t.common.lightTheme : t.common.darkTheme}</span>
                             </button>
                           </>
                         )}
-                        {temDev && (
+                        {hasDev && (
                           <>
-                            <div className="kl-tb-menu-title">{t.estrutura.desenvolvimento}</div>
-                            <ItensMenu items={menuDesenvolvimento} onSelect={escolher(aoEscolherMenuDesenvolvimento)} />
+                            <div className="kl-tb-menu-title">{t.appShell.development}</div>
+                            <MenuItems items={devMenu} onSelect={select(onDevMenuSelect)} />
                           </>
                         )}
                         {prefs && (
                           <>
-                            <div className="kl-tb-menu-title">{t.estrutura.densidade}</div>
-                            {menuDensidade}
+                            <div className="kl-tb-menu-title">{t.appShell.density}</div>
+                            {densityMenu}
                           </>
                         )}
-                        {menuUsuario.length > 0 && (
+                        {userMenu.length > 0 && (
                           <>
                             <div className="kl-tb-menu-ln" aria-hidden="true" />
-                            <ItensMenu items={menuUsuario} onSelect={escolher(aoEscolherMenuUsuario)} />
+                            <MenuItems items={userMenu} onSelect={select(onUserMenuSelect)} />
                           </>
                         )}
                       </div>
@@ -983,12 +983,12 @@ export function AppShell({
             </div>
           </header>
 
-          <main className="kl-content" id={idConteudo} ref={conteudoRef} tabIndex={-1}>
+          <main className="kl-content" id={contentId} ref={contentRef} tabIndex={-1}>
             <div className="kl-content-inner">
-              <ProvedorTrilha value={trilha}>{children}</ProvedorTrilha>
+              <BreadcrumbProvider value={breadcrumb}>{children}</BreadcrumbProvider>
             </div>
           </main>
-          {rodape && <footer className="kl-footer">{rodape}</footer>}
+          {footerNode && <footer className="kl-footer">{footerNode}</footer>}
         </div>
       </div>
     </div>

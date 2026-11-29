@@ -6,9 +6,9 @@ import { useMessages } from '../../i18n/context';
 
 export interface SearchInputProps {
   value: string;
-  onChange: (valor: string) => void;
+  onChange: (value: string) => void;
   /** Enter or the button. Receives the term trimmed. */
-  onSearch?: (termo: string) => void;
+  onSearch?: (term: string) => void;
   placeholder?: string;
   /** Field name for screen readers. Default: the `placeholder`. */
   label?: string;
@@ -19,24 +19,24 @@ export interface SearchInputProps {
 }
 
 /** Pill search with a button (`role="search"`), as in the site's strips and listings. */
-export function SearchInput({ value: valor, onChange: aoMudar, onSearch: aoPesquisar, placeholder: placeholderProp, label: rotulo, buttonLabel: rotuloBotaoProp, appearance: aparencia = 'default', className }: SearchInputProps) {
+export function SearchInput({ value, onChange, onSearch, placeholder: placeholderProp, label: labelText, buttonLabel: buttonLabelProp, appearance: appearance = 'default', className }: SearchInputProps) {
   const t = useMessages();
-  const placeholder = placeholderProp ?? t.site.pesquisar;
-  const rotuloBotao = rotuloBotaoProp ?? t.comum.buscar;
+  const placeholder = placeholderProp ?? t.site.search;
+  const buttonLabel = buttonLabelProp ?? t.common.search;
   const id = useId();
-  const enviar = (e: FormEvent) => {
+  const send = (e: FormEvent) => {
     e.preventDefault();
-    aoPesquisar?.(valor.trim());
+    onSearch?.(value.trim());
   };
   return (
-    <form role="search" className={cx('kl-search-input', `kl-search-input--${aparencia}`, className)} onSubmit={enviar}>
+    <form role="search" className={cx('kl-search-input', `kl-search-input--${appearance}`, className)} onSubmit={send}>
       <label className="kl-sr" htmlFor={id}>
-        {rotulo ?? placeholder}
+        {labelText ?? placeholder}
       </label>
       <Icon icon="search" className="kl-search-input-icon" />
-      <input id={id} className="kl-search-input-input" type="search" value={valor} placeholder={placeholder} onChange={(e) => aoMudar(e.target.value)} />
+      <input id={id} className="kl-search-input-input" type="search" value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
       <button type="submit" className="kl-search-input-button">
-        {rotuloBotao}
+        {buttonLabel}
       </button>
     </form>
   );

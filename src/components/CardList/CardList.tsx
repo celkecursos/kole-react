@@ -10,8 +10,8 @@ import { useMessages } from '../../i18n/context';
 export interface CardListProps<T> {
   items: T[];
   /** Builds each item's card (usually a `<Card>` composed by the module). */
-  card: (item: T, indice: number) => ReactNode;
-  getKey?: (item: T, indice: number) => Key;
+  card: (item: T, index: number) => ReactNode;
+  getKey?: (item: T, index: number) => Key;
   /** Minimum width of each cell (default: 16rem) — defines how many columns fit. */
   minWidth?: string;
   /** Height of the skeletons: calibrate it by YOUR card's height (default: 8.5rem). */
@@ -34,59 +34,59 @@ export interface CardListProps<T> {
 
 /** Listing as a card grid, sibling of `Table` (sorting lives in the filter bar). */
 export function CardList<T>({
-  items: itens,
+  items,
   card,
-  getKey: chave = (i, n) => ((i as { id?: Key }).id ?? n) as Key,
-  minWidth: larguraMin = '16rem',
-  cardHeight: alturaCard = '8.5rem',
-  label: rotulo,
-  loading: carregando,
-  refreshing: atualizando,
-  error: erro,
-  onReload: aoRecarregar,
-  emptyTitle: vazioTituloProp,
-  emptyDescription: vazioDescricao,
-  emptyIcon: vazioIcone = 'inbox',
-  emptyActions: vazioAcoes,
-  pagination: paginacao,
+  getKey: key = (i, n) => ((i as { id?: Key }).id ?? n) as Key,
+  minWidth: minWidth = '16rem',
+  cardHeight: cardHeight = '8.5rem',
+  label,
+  loading,
+  refreshing,
+  error,
+  onReload,
+  emptyTitle: emptyTitleProp,
+  emptyDescription,
+  emptyIcon: emptyIcon = 'inbox',
+  emptyActions,
+  pagination,
   className,
 }: CardListProps<T>) {
   const t = useMessages();
-  const vazioTitulo = vazioTituloProp ?? t.estados.vazioTitulo;
-  const estilo = { '--kl-cards-min': larguraMin } as CSSProperties;
+  const emptyTitle = emptyTitleProp ?? t.states.emptyTitle;
+  const style = { '--kl-cards-min': minWidth } as CSSProperties;
 
-  let corpo: ReactNode;
-  if (carregando) {
-    corpo = (
-      <div className="kl-card-list" style={estilo} role="status" aria-busy="true" aria-label={t.estados.carregandoRegistros}>
-        {Array.from({ length: Math.min(paginacao?.size ?? 6, 12) }, (_, i) => (
-          <Skeleton key={i} height={alturaCard} />
+  let body: ReactNode;
+  if (loading) {
+    body = (
+      <div className="kl-card-list" style={style} role="status" aria-busy="true" aria-label={t.states.loadingRecords}>
+        {Array.from({ length: Math.min(pagination?.size ?? 6, 12) }, (_, i) => (
+          <Skeleton key={i} height={cardHeight} />
         ))}
       </div>
     );
-  } else if (erro) {
-    corpo = (
-      <EmptyState icon="triangle-alert" title={t.estados.erroTitulo} description={typeof erro === 'string' ? erro : t.estados.erroDescricao}>
-        {aoRecarregar && <Button label={t.comum.tentarDeNovo} icon="refresh-cw" severity="secondary" onClick={aoRecarregar} />}
+  } else if (error) {
+    body = (
+      <EmptyState icon="triangle-alert" title={t.states.errorTitle} description={typeof error === 'string' ? error : t.states.errorDescription}>
+        {onReload && <Button label={t.common.tryAgain} icon="refresh-cw" severity="secondary" onClick={onReload} />}
       </EmptyState>
     );
-  } else if (!itens.length) {
-    corpo = (
-      <EmptyState icon={vazioIcone} title={vazioTitulo} description={vazioDescricao}>
-        {vazioAcoes}
+  } else if (!items.length) {
+    body = (
+      <EmptyState icon={emptyIcon} title={emptyTitle} description={emptyDescription}>
+        {emptyActions}
       </EmptyState>
     );
   } else {
-    corpo = (
+    body = (
       <div
-        className={cx('kl-card-list', atualizando && 'is-atualizando')}
-        style={estilo}
-        role={rotulo ? 'group' : undefined}
-        aria-label={rotulo || undefined}
-        aria-busy={atualizando || undefined}
+        className={cx('kl-card-list', refreshing && 'is-refreshing')}
+        style={style}
+        role={label ? 'group' : undefined}
+        aria-label={label || undefined}
+        aria-busy={refreshing || undefined}
       >
-        {itens.map((item, i) => (
-          <div key={chave(item, i)} className="kl-card-list-cell">
+        {items.map((item, i) => (
+          <div key={key(item, i)} className="kl-card-list-cell">
             {card(item, i)}
           </div>
         ))}
@@ -96,8 +96,8 @@ export function CardList<T>({
 
   return (
     <div className={cx('kl-card-list-list', className)}>
-      {corpo}
-      {paginacao && !carregando && !erro && paginacao.total > 0 && <Pagination {...paginacao} />}
+      {body}
+      {pagination && !loading && !error && pagination.total > 0 && <Pagination {...pagination} />}
     </div>
   );
 }

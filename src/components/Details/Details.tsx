@@ -13,12 +13,12 @@ export interface DetailsProps {
 }
 
 /** Label/value pair for view screens. */
-export function Details({ label: rotulo, value: valor, layout: disposicao = 'column', children, className }: DetailsProps) {
-  const conteudo = children ?? (valor === undefined || valor === null || valor === '' ? '—' : valor);
+export function Details({ label, value, layout: layout = 'column', children, className }: DetailsProps) {
+  const content = children ?? (value === undefined || value === null || value === '' ? '—' : value);
   return (
-    <div className={cx('kl-details', disposicao === 'row' && 'kl-details--row', className)}>
-      <span className="kl-details-label">{rotulo}</span>
-      <span className="kl-details-value">{conteudo}</span>
+    <div className={cx('kl-details', layout === 'row' && 'kl-details--row', className)}>
+      <span className="kl-details-label">{label}</span>
+      <span className="kl-details-value">{content}</span>
     </div>
   );
 }

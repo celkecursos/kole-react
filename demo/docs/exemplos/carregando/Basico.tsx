@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Button, Loading } from '../../../../src';
 
-export default function Exemplo() {
-  const [bloqueado, setBloqueado] = useState(false);
+export default function Example() {
+  const [blocked, setBlocked] = useState(false);
 
-  const gerar = () => {
-    setBloqueado(true);
-    setTimeout(() => setBloqueado(false), 2000);
+  const generate = () => {
+    setBlocked(true);
+    setTimeout(() => setBlocked(false), 2000);
   };
 
   return (
@@ -15,9 +15,9 @@ export default function Exemplo() {
       <Loading message="Carregando pedidos" />
       {/* blocking: covers the screen and holds focus until it's done */}
       <div className="demo-linha">
-        <Button label="Gerar relatório (2 s)" icon="file-text" onClick={gerar} />
+        <Button label="Gerar relatório (2 s)" icon="file-text" onClick={generate} />
       </div>
-      {bloqueado && <Loading message="Gerando relatório" blocking />}
+      {blocked && <Loading message="Gerando relatório" blocking />}
     </div>
   );
 }

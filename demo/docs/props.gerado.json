@@ -32,7 +32,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(abertos: string[]) => void",
+        "tipo": "(open: string[]) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -300,7 +300,7 @@
       },
       {
         "nome": "onNavigate",
-        "tipo": "(rota: string) => void",
+        "tipo": "(route: string) => void",
         "obrigatorio": false,
         "descricao": "SPA navigation: receives the route and avoids the reload."
       },
@@ -405,7 +405,7 @@
       },
       {
         "nome": "onSearch",
-        "tipo": "(termo: string) => void",
+        "tipo": "(term: string) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -461,7 +461,7 @@
     "props": [
       {
         "nome": "search",
-        "tipo": "(termo: string) => Promise<T[]>",
+        "tipo": "(term: string) => Promise<T[]>",
         "obrigatorio": true,
         "descricao": "The search belongs to the module: term → records."
       },
@@ -533,11 +533,12 @@
         "nome": "value",
         "tipo": "Attachment[]",
         "obrigatorio": false,
+        "padrao": "[]",
         "descricao": "Serializable list of attachments (without the `File`)."
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: Attachment[]) => void",
+        "tipo": "(value: Attachment[]) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -551,24 +552,28 @@
         "nome": "multiple",
         "tipo": "boolean",
         "obrigatorio": false,
+        "padrao": "true",
         "descricao": "Several files (default: yes). With `false`, a new choice replaces the old one."
       },
       {
         "nome": "maxSize",
         "tipo": "number",
         "obrigatorio": false,
+        "padrao": "0",
         "descricao": "Maximum size per file, in bytes (0 = no limit)."
       },
       {
         "nome": "min",
         "tipo": "number",
         "obrigatorio": false,
+        "padrao": "0",
         "descricao": "Minimum number of attachments; above zero the field is required."
       },
       {
         "nome": "disabled",
         "tipo": "boolean",
         "obrigatorio": false,
+        "padrao": "false",
         "descricao": ""
       },
       {
@@ -621,7 +626,7 @@
     "props": [
       {
         "nome": "getFile",
-        "tipo": "(anexo: Pick<Attachment, 'name' | 'size'>) => File | null",
+        "tipo": "(attachment: Pick<Attachment, 'name' | 'size'>) => File | null",
         "obrigatorio": true,
         "descricao": "The session's `File` behind the attachment, or `null` (attachment already saved on the backend)."
       }
@@ -1115,6 +1120,7 @@
         "nome": "iconPosition",
         "tipo": "'left' | 'right'",
         "obrigatorio": false,
+        "padrao": "'left'",
         "descricao": ""
       },
       {
@@ -1133,12 +1139,14 @@
         "nome": "loading",
         "tipo": "boolean",
         "obrigatorio": false,
+        "padrao": "false",
         "descricao": "Shows a spinner and refuses the click (the button stays focusable)."
       },
       {
         "nome": "block",
         "tipo": "boolean",
         "obrigatorio": false,
+        "padrao": "false",
         "descricao": "Takes 100% of the width."
       },
       {
@@ -1163,6 +1171,7 @@
         "nome": "highlightedIcon",
         "tipo": "boolean",
         "obrigatorio": false,
+        "padrao": "false",
         "descricao": "Icon in a darker segment, attached to the edge (\"labeled button\")."
       },
       {
@@ -1355,19 +1364,19 @@
       },
       {
         "nome": "onPeriodChange",
-        "tipo": "(periodo: CalendarPeriod) => void",
+        "tipo": "(period: CalendarPeriod) => void",
         "obrigatorio": false,
         "descricao": "The visible period changed: the app fetches its events. Also called on mount."
       },
       {
         "nome": "onDayClick",
-        "tipo": "(dia: Date) => void",
+        "tipo": "(day: Date) => void",
         "obrigatorio": false,
         "descricao": ""
       },
       {
         "nome": "onEventClick",
-        "tipo": "(evento: CalendarEvent) => void",
+        "tipo": "(event: CalendarEvent) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -1411,7 +1420,7 @@
       },
       {
         "nome": "onTimeClick",
-        "tipo": "(dataHora: Date) => void",
+        "tipo": "(dateTime: Date) => void",
         "obrigatorio": false,
         "descricao": "Week and day: click on an empty slot, rounded to the half hour (e.g. create an event there)."
       },
@@ -1423,13 +1432,13 @@
       },
       {
         "nome": "onEventChange",
-        "tipo": "(evento: CalendarEvent, mudanca: EventChange) => void",
+        "tipo": "(event: CalendarEvent, change: EventChange) => void",
         "obrigatorio": false,
         "descricao": "Turns on dragging: the event moves to another day (month) or time (week and day, in 15-minute steps), and the block's bottom edge stretches the duration. On touch, hold the event before dragging. On the keyboard: Alt+arrows move and Alt+Shift+↑↓ stretch. The app saves the change and returns the new event in `events`; until then the calendar shows the event where it was."
       },
       {
         "nome": "onTimeSelect",
-        "tipo": "(intervalo: TimeRange) => void",
+        "tipo": "(range: TimeRange) => void",
         "obrigatorio": false,
         "descricao": "Week and day: dragging over empty slots picks a range (in 15-minute steps), and a click picks the half hour. On the keyboard, Shift+↑↓ on the cursor widen the range and Enter confirms. With it, click and Enter on the time range call this, not `onTimeClick`."
       },
@@ -1724,13 +1733,13 @@
       },
       {
         "nome": "card",
-        "tipo": "(item: T, indice: number) => ReactNode",
+        "tipo": "(item: T, index: number) => ReactNode",
         "obrigatorio": true,
         "descricao": "Builds each item's card (usually a `<Card>` composed by the module)."
       },
       {
         "nome": "getKey",
-        "tipo": "(item: T, indice: number) => Key",
+        "tipo": "(item: T, index: number) => Key",
         "obrigatorio": false,
         "padrao": "(i, n) => ((i as { id?: Key }).id ?? n) as Key",
         "descricao": ""
@@ -1955,7 +1964,7 @@
       },
       {
         "nome": "format",
-        "tipo": "(valor: number) => string",
+        "tipo": "(value: number) => string",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -2146,7 +2155,7 @@
       },
       {
         "nome": "format",
-        "tipo": "(valor: string | number | Date) => string",
+        "tipo": "(value: string | number | Date) => string",
         "obrigatorio": false,
         "descricao": ""
       }
@@ -2263,7 +2272,7 @@
       },
       {
         "nome": "onRename",
-        "tipo": "(id: ChatItem['id'], titulo: string) => void",
+        "tipo": "(id: ChatItem['id'], title: string) => void",
         "obrigatorio": false,
         "descricao": "Turns on \"Renomear\" in the item menu (inline edit: Enter saves, Esc cancels)."
       },
@@ -2275,7 +2284,7 @@
       },
       {
         "nome": "onPin",
-        "tipo": "(id: ChatItem['id'], fixada: boolean) => void",
+        "tipo": "(id: ChatItem['id'], pinned: boolean) => void",
         "obrigatorio": false,
         "descricao": "Turns on \"Fixar\"/\"Desafixar\" in the item menu."
       },
@@ -2399,7 +2408,7 @@
       },
       {
         "nome": "onSelect",
-        "tipo": "(sugestao: ChatSuggestion) => void",
+        "tipo": "(suggestion: ChatSuggestion) => void",
         "obrigatorio": false,
         "descricao": "The person picked a suggestion: the app sends it or puts the text in the field."
       },
@@ -2480,7 +2489,7 @@
       },
       {
         "nome": "onOpenChange",
-        "tipo": "(aberto: boolean) => void",
+        "tipo": "(open: boolean) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -2533,7 +2542,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: boolean) => void",
+        "tipo": "(value: boolean) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -2629,7 +2638,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: V) => void",
+        "tipo": "(value: V) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -2741,7 +2750,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: City | string | null) => void",
+        "tipo": "(value: City | string | null) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -2968,19 +2977,19 @@
       },
       {
         "nome": "format",
-        "tipo": "(valor: unknown, linha: T) => ReactNode",
+        "tipo": "(value: unknown, row: T) => ReactNode",
         "obrigatorio": false,
         "descricao": "Formats the cell's raw value."
       },
       {
         "nome": "severity",
-        "tipo": "(linha: T) => Severity",
+        "tipo": "(row: T) => Severity",
         "obrigatorio": false,
         "descricao": "Renders the cell as a status badge."
       },
       {
         "nome": "render",
-        "tipo": "(linha: T) => ReactNode",
+        "tipo": "(row: T) => ReactNode",
         "obrigatorio": false,
         "descricao": "Fully custom cell."
       }
@@ -3162,19 +3171,19 @@
       },
       {
         "nome": "onNavigate",
-        "tipo": "(rota: string) => void",
+        "tipo": "(route: string) => void",
         "obrigatorio": false,
         "descricao": ""
       },
       {
         "nome": "onSearch",
-        "tipo": "(termo: string) => void",
+        "tipo": "(term: string) => void",
         "obrigatorio": false,
         "descricao": "Enter with no active menu item."
       },
       {
         "nome": "onTermChange",
-        "tipo": "(termo: string) => void",
+        "tipo": "(term: string) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -3206,13 +3215,13 @@
     "props": [
       {
         "nome": "remove",
-        "tipo": "(opcoes?: RemoveOptions) => Promise<boolean>",
+        "tipo": "(options?: RemoveOptions) => Promise<boolean>",
         "obrigatorio": true,
         "descricao": "The standard shortcut for deleting saved data (irreversible)."
       },
       {
         "nome": "notify",
-        "tipo": "(opcoes: NoticeOptions) => Promise<void>",
+        "tipo": "(options: NoticeOptions) => Promise<void>",
         "obrigatorio": true,
         "descricao": "Acknowledgment only — \"alert\" is `notify({ severity: 'danger' })`."
       }
@@ -3707,7 +3716,7 @@
       },
       {
         "nome": "format",
-        "tipo": "(valor: number) => string",
+        "tipo": "(value: number) => string",
         "obrigatorio": false,
         "descricao": "Formats the values (default: Brazilian number). E.g. `(v) => formatCurrency(v)`."
       },
@@ -3743,7 +3752,7 @@
       },
       {
         "nome": "onSelect",
-        "tipo": "(item: ChartDatum, indice: number) => void",
+        "tipo": "(item: ChartDatum, index: number) => void",
         "obrigatorio": false,
         "descricao": "Click on a slice (e.g. filter the category's transactions)."
       },
@@ -3825,19 +3834,19 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(colunas: C[]) => void",
+        "tipo": "(columns: C[]) => void",
         "obrigatorio": true,
         "descricao": "Receives the columns in the new order, once, on drop (while dragging the board shows a preview)."
       },
       {
         "nome": "onDrop",
-        "tipo": "(evento: ItemDrop<T, C>) => void",
+        "tipo": "(event: ItemDrop<T, C>) => void",
         "obrigatorio": false,
         "descricao": "Reports from where to where the item went, on drop: that's what the server needs to save."
       },
       {
         "nome": "canDrop",
-        "tipo": "(item: T, para: BoardPosition, de: BoardPosition) => boolean",
+        "tipo": "(item: T, to: BoardPosition, de: BoardPosition) => boolean",
         "obrigatorio": false,
         "descricao": "Destination rule: `false` prevents dropping the item there (e.g. a full column). `from` is where the drag started."
       },
@@ -3849,7 +3858,7 @@
       },
       {
         "nome": "renderItem",
-        "tipo": "(item: T, alca: ReactNode) => ReactNode",
+        "tipo": "(item: T, handle: ReactNode) => ReactNode",
         "obrigatorio": true,
         "descricao": "Draws the item; put the `handle` (drag button) wherever you like, e.g. in the card header."
       },
@@ -3874,13 +3883,13 @@
       },
       {
         "nome": "columnHeader",
-        "tipo": "(coluna: C, alca: ReactNode) => ReactNode",
+        "tipo": "(column: C, handle: ReactNode) => ReactNode",
         "obrigatorio": false,
         "descricao": "Top of each column. `handle` is the column's drag button (with `draggableColumns`)."
       },
       {
         "nome": "columnFooter",
-        "tipo": "(coluna: C) => ReactNode",
+        "tipo": "(column: C) => ReactNode",
         "obrigatorio": false,
         "descricao": "Foot of each column (e.g. \"Adicionar cartão\"). Disappears on a collapsed column."
       },
@@ -3893,7 +3902,7 @@
       },
       {
         "nome": "onColumnDrop",
-        "tipo": "(evento: ColumnDrop<C>) => void",
+        "tipo": "(event: ColumnDrop<C>) => void",
         "obrigatorio": false,
         "descricao": "Reports the column that moved, on drop."
       },
@@ -3905,7 +3914,7 @@
       },
       {
         "nome": "columnClass",
-        "tipo": "(coluna: C) => string",
+        "tipo": "(column: C) => string",
         "obrigatorio": false,
         "descricao": "Extra class for each column (also applies to the copy that follows the pointer)."
       },
@@ -3997,7 +4006,7 @@
       },
       {
         "nome": "children",
-        "tipo": "ReactNode | ((fechar: () => void) => ReactNode)",
+        "tipo": "ReactNode | ((close: () => void) => ReactNode)",
         "obrigatorio": false,
         "descricao": "Free content in the panel (text, form). The function receives `close`."
       },
@@ -4095,7 +4104,7 @@
       },
       {
         "nome": "trigger",
-        "tipo": "(props: MenuTriggerProps, aberto: boolean) => ReactNode",
+        "tipo": "(props: MenuTriggerProps, open: boolean) => ReactNode",
         "obrigatorio": false,
         "descricao": "Custom trigger in place of `Button` (e.g. a tab). Spread the props on the `<button>`."
       },
@@ -4635,7 +4644,7 @@
       },
       {
         "nome": "validate",
-        "tipo": "(valor: string, idioma?: Language) => string",
+        "tipo": "(value: string, language?: Language) => string",
         "obrigatorio": true,
         "descricao": "Error message (empty if valid), in `language` (default: the app's active language, `en` outside the provider)."
       },
@@ -4753,7 +4762,7 @@
       },
       {
         "nome": "onIndexChange",
-        "tipo": "(indice: number) => void",
+        "tipo": "(index: number) => void",
         "obrigatorio": true,
         "descricao": ""
       }
@@ -4772,7 +4781,7 @@
       },
       {
         "nome": "onFail",
-        "tipo": "(arquivo: Attachment) => void",
+        "tipo": "(file: Attachment) => void",
         "obrigatorio": false,
         "descricao": "The image/video/audio failed to load (expired URL, 404, codec)."
       },
@@ -4987,7 +4996,7 @@
       },
       {
         "nome": "onMenuSelect",
-        "tipo": "(id: string, evento: MouseEvent) => void",
+        "tipo": "(id: string, event: MouseEvent) => void",
         "obrigatorio": false,
         "descricao": "Click on a menu item; on an item with `href`, call `preventDefault` to navigate on your own."
       },
@@ -5156,7 +5165,7 @@
       },
       {
         "nome": "format",
-        "tipo": "(valor: number) => string",
+        "tipo": "(value: number) => string",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -5471,31 +5480,31 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(colunas: C[]) => void",
+        "tipo": "(columns: C[]) => void",
         "obrigatorio": true,
         "descricao": "The columns in the new order (when a card or a column is dropped)."
       },
       {
         "nome": "onDrop",
-        "tipo": "(evento: ItemDrop<T, C>) => void",
+        "tipo": "(event: ItemDrop<T, C>) => void",
         "obrigatorio": false,
         "descricao": "From where to where the card went: save it on the server here."
       },
       {
         "nome": "onColumnDrop",
-        "tipo": "(evento: ColumnDrop<C>) => void",
+        "tipo": "(event: ColumnDrop<C>) => void",
         "obrigatorio": false,
         "descricao": "Turns on column dragging by the header handle and reports the new order."
       },
       {
         "nome": "canDrop",
-        "tipo": "(item: T, para: BoardPosition, de: BoardPosition) => boolean",
+        "tipo": "(item: T, to: BoardPosition, de: BoardPosition) => boolean",
         "obrigatorio": false,
         "descricao": "Extra destination rule (the columns' `limit` is already respected)."
       },
       {
         "nome": "renderCard",
-        "tipo": "(item: T, alca: ReactNode) => ReactNode",
+        "tipo": "(item: T, handle: ReactNode) => ReactNode",
         "obrigatorio": true,
         "descricao": "Draws the card (usually a `KanbanCard`); put the `handle` on it."
       },
@@ -5513,43 +5522,43 @@
       },
       {
         "nome": "onCardAdd",
-        "tipo": "(colunaId: string, titulo: string) => void",
+        "tipo": "(columnId: string, title: string) => void",
         "obrigatorio": false,
         "descricao": "Shows \"Adicionar cartão\" at the foot of each column; receives the typed title."
       },
       {
         "nome": "onColumnAdd",
-        "tipo": "(titulo: string) => void",
+        "tipo": "(title: string) => void",
         "obrigatorio": false,
         "descricao": "Shows \"Adicionar coluna\" at the end of the board."
       },
       {
         "nome": "onColumnRename",
-        "tipo": "(colunaId: string, titulo: string) => void",
+        "tipo": "(columnId: string, title: string) => void",
         "obrigatorio": false,
         "descricao": "Turns on \"Renomear\" in the column menu (the title becomes a field)."
       },
       {
         "nome": "onColumnCollapse",
-        "tipo": "(colunaId: string, recolhida: boolean) => void",
+        "tipo": "(columnId: string, collapsed: boolean) => void",
         "obrigatorio": false,
         "descricao": "Turns on \"Recolher\" in the menu and the expand button on the collapsed column."
       },
       {
         "nome": "onColumnDelete",
-        "tipo": "(colunaId: string) => void",
+        "tipo": "(columnId: string) => void",
         "obrigatorio": false,
         "descricao": "Turns on \"Excluir coluna\" in the menu. Ask for confirmation in the app, if you want (`useConfirm`)."
       },
       {
         "nome": "columnActions",
-        "tipo": "(coluna: C) => DropdownMenuItem[]",
+        "tipo": "(column: C) => DropdownMenuItem[]",
         "obrigatorio": false,
         "descricao": "Extra items in each column's menu."
       },
       {
         "nome": "onColumnActionSelect",
-        "tipo": "(acao: string, coluna: C) => void",
+        "tipo": "(action: string, column: C) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -5793,7 +5802,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(idioma: Language) => void",
+        "tipo": "(language: Language) => void",
         "obrigatorio": false,
         "descricao": "Default: changes the language of `PreferencesProvider` (which notifies the system in `onLanguageChange`)."
       },
@@ -6177,7 +6186,7 @@
       },
       {
         "nome": "onCheck",
-        "tipo": "(marcado: boolean) => void",
+        "tipo": "(checked: boolean) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -6334,13 +6343,13 @@
       },
       {
         "nome": "onLogin",
-        "tipo": "(credenciais: LoginCredentials) => Promise<LoginResult> | LoginResult",
+        "tipo": "(credentials: LoginCredentials) => Promise<LoginResult> | LoginResult",
         "obrigatorio": true,
         "descricao": ""
       },
       {
         "nome": "onCodeConfirm",
-        "tipo": "(codigo: string, confiarDispositivo: boolean) => Promise<void | { error: string }> | void | { error: string }",
+        "tipo": "(code: string, trustDevice: boolean) => Promise<void | { error: string }> | void | { error: string }",
         "obrigatorio": false,
         "descricao": "Confirms the 6-digit code; return `{ error }` to keep the dialog open."
       },
@@ -6637,13 +6646,13 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: string) => void",
+        "tipo": "(value: string) => void",
         "obrigatorio": true,
         "descricao": ""
       },
       {
         "nome": "onSend",
-        "tipo": "(texto: string) => void",
+        "tipo": "(text: string) => void",
         "obrigatorio": true,
         "descricao": "Receives the text trimmed; only comes empty when there are attachments."
       },
@@ -6651,6 +6660,7 @@
         "nome": "generating",
         "tipo": "boolean",
         "obrigatorio": false,
+        "padrao": "false",
         "descricao": "An answer is arriving: Send becomes Stop."
       },
       {
@@ -6663,6 +6673,7 @@
         "nome": "disabled",
         "tipo": "boolean",
         "obrigatorio": false,
+        "padrao": "false",
         "descricao": ""
       },
       {
@@ -6681,6 +6692,7 @@
         "nome": "maxRows",
         "tipo": "number",
         "obrigatorio": false,
+        "padrao": "6",
         "descricao": "How many lines the field grows to before scrolling."
       },
       {
@@ -6699,6 +6711,7 @@
         "nome": "attachments",
         "tipo": "MessageAttachment[]",
         "obrigatorio": false,
+        "padrao": "[]",
         "descricao": "Chips of the attached files, above the text. With attachments, it can be sent without text."
       },
       {
@@ -6709,7 +6722,7 @@
       },
       {
         "nome": "onFilesAdd",
-        "tipo": "(arquivos: File[]) => void",
+        "tipo": "(files: File[]) => void",
         "obrigatorio": false,
         "descricao": "Files dropped on the field or pasted into it (Ctrl+V of an image): the app validates and uploads."
       },
@@ -6758,7 +6771,7 @@
       },
       {
         "nome": "onSelect",
-        "tipo": "(dia: Date) => void",
+        "tipo": "(day: Date) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -6784,7 +6797,7 @@
       },
       {
         "nome": "onMonthChange",
-        "tipo": "(mes: Date) => void",
+        "tipo": "(month: Date) => void",
         "obrigatorio": false,
         "descricao": "The shown month changed (arrows or keyboard): the app can fetch its `checked`."
       },
@@ -6920,7 +6933,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: V[]) => void",
+        "tipo": "(value: V[]) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -7047,7 +7060,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: V[]) => void",
+        "tipo": "(value: V[]) => void",
         "obrigatorio": false,
         "descricao": "",
         "de": "MultiSelectFieldProps"
@@ -7469,13 +7482,13 @@
       },
       {
         "nome": "onPageChange",
-        "tipo": "(pagina: number) => void",
+        "tipo": "(page: number) => void",
         "obrigatorio": true,
         "descricao": ""
       },
       {
         "nome": "onSizeChange",
-        "tipo": "(tamanho: number) => void",
+        "tipo": "(size: number) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -7537,7 +7550,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: string) => void",
+        "tipo": "(value: string) => void",
         "obrigatorio": false,
         "descricao": "",
         "de": "TextFieldProps"
@@ -7566,7 +7579,7 @@
       },
       {
         "nome": "validate",
-        "tipo": "(valor: string) => string",
+        "tipo": "(value: string) => string",
         "obrigatorio": false,
         "descricao": "Format rule: returns the message, or `''` if valid. The error appears when leaving the field after typing (or when the `Form` saves).",
         "de": "TextFieldProps"
@@ -7733,7 +7746,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(periodo: Period) => void",
+        "tipo": "(period: Period) => void",
         "obrigatorio": true,
         "descricao": ""
       },
@@ -7789,7 +7802,7 @@
       },
       {
         "nome": "period",
-        "tipo": "Period | ((agora: Date) => Period)",
+        "tipo": "Period | ((now: Date) => Period)",
         "obrigatorio": true,
         "descricao": "The period, or a function of \"now\" (e.g. last month)."
       }
@@ -7824,7 +7837,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: string) => void",
+        "tipo": "(value: string) => void",
         "obrigatorio": false,
         "descricao": "",
         "de": "TextFieldProps"
@@ -7866,7 +7879,7 @@
       },
       {
         "nome": "validate",
-        "tipo": "(valor: string) => string",
+        "tipo": "(value: string) => string",
         "obrigatorio": false,
         "descricao": "Format rule: returns the message, or `''` if valid. The error appears when leaving the field after typing (or when the `Form` saves).",
         "de": "TextFieldProps"
@@ -7959,13 +7972,13 @@
       },
       {
         "nome": "onIndexChange",
-        "tipo": "(indice: number) => void",
+        "tipo": "(index: number) => void",
         "obrigatorio": false,
         "descricao": ""
       },
       {
         "nome": "onZoom",
-        "tipo": "(indice: number) => void",
+        "tipo": "(index: number) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -8004,7 +8017,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: PicklistValue<T>) => void",
+        "tipo": "(value: PicklistValue<T>) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -8156,7 +8169,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: V) => void",
+        "tipo": "(value: V) => void",
         "obrigatorio": true,
         "descricao": ""
       },
@@ -8402,7 +8415,7 @@
       },
       {
         "nome": "onLanguageChange",
-        "tipo": "(idioma: Language) => void",
+        "tipo": "(language: Language) => void",
         "obrigatorio": false,
         "descricao": "Called on mount and on every language change: the place to sync the system's i18n (e.g. `i18n.changeLanguage`) and save the choice on the server."
       },
@@ -8609,9 +8622,9 @@
       },
       {
         "nome": "format",
-        "tipo": "(valor: number, max: number) => string",
+        "tipo": "(value: number, max: number) => string",
         "obrigatorio": false,
-        "padrao": "PADRAO",
+        "padrao": "DEFAULT",
         "descricao": "Formats the displayed value (default: percentage)."
       },
       {
@@ -8719,7 +8732,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: number) => void | Promise<unknown>",
+        "tipo": "(value: number) => void | Promise<unknown>",
         "obrigatorio": false,
         "descricao": "Changes the rating. If it returns a Promise (e.g. saving on the server), the component stays busy until it finishes."
       },
@@ -8772,7 +8785,7 @@
       },
       {
         "nome": "onHover",
-        "tipo": "(valor: number | null) => void",
+        "tipo": "(value: number | null) => void",
         "obrigatorio": false,
         "descricao": "Called on hover (with the rating under the pointer, or `null` on leave)."
       },
@@ -9024,7 +9037,7 @@
     "props": [
       {
         "nome": "search",
-        "tipo": "(termo: string) => Promise<T[]>",
+        "tipo": "(term: string) => Promise<T[]>",
         "obrigatorio": true,
         "descricao": "The module's search: term → records."
       },
@@ -9044,7 +9057,7 @@
         "nome": "getKey",
         "tipo": "(item: T) => Key",
         "obrigatorio": false,
-        "padrao": "(i) => ((i as { id?: Key }).id ?? paraRotulo(i)) as Key",
+        "padrao": "(i) => ((i as { id?: Key }).id ?? targetLabelOf(i)) as Key",
         "descricao": "Key of each result (default: `item.id` or the label)."
       },
       {
@@ -9056,7 +9069,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: T | null) => void",
+        "tipo": "(value: T | null) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -9164,13 +9177,13 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: string) => void",
+        "tipo": "(value: string) => void",
         "obrigatorio": true,
         "descricao": ""
       },
       {
         "nome": "onSearch",
-        "tipo": "(termo: string) => void",
+        "tipo": "(term: string) => void",
         "obrigatorio": false,
         "descricao": "Enter or the button. Receives the term trimmed."
       },
@@ -9315,7 +9328,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: V | null) => void",
+        "tipo": "(value: V | null) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -9584,7 +9597,7 @@
       },
       {
         "nome": "onNavigate",
-        "tipo": "(rota: string) => void",
+        "tipo": "(route: string) => void",
         "obrigatorio": false,
         "descricao": "The app router's navigation. Ctrl+click and the middle button still open in a new tab."
       },
@@ -9774,7 +9787,7 @@
       },
       {
         "nome": "label",
-        "tipo": "(quantidade: number) => ReactNode",
+        "tipo": "(quantity: number) => ReactNode",
         "obrigatorio": false,
         "descricao": "Text of the button that opens the list. Default: \"3 fontes\"."
       },
@@ -9992,7 +10005,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: V | null) => void",
+        "tipo": "(value: V | null) => void",
         "obrigatorio": false,
         "descricao": "",
         "de": "SelectFieldProps"
@@ -10235,14 +10248,14 @@
       },
       {
         "nome": "getRowKey",
-        "tipo": "(linha: T, indice: number) => Key",
+        "tipo": "(row: T, index: number) => Key",
         "obrigatorio": false,
         "padrao": "(l, i) => ((l as { id?: Key }).id ?? i) as Key",
         "descricao": "Key of each row (default: `row.id` or the index)."
       },
       {
         "nome": "actions",
-        "tipo": "(linha: T) => ReactNode",
+        "tipo": "(row: T) => ReactNode",
         "obrigatorio": false,
         "descricao": "Action buttons per row (use `<RowAction>`), in the last column."
       },
@@ -10316,7 +10329,7 @@
       },
       {
         "nome": "onSort",
-        "tipo": "(campo: string) => void",
+        "tipo": "(field: string) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -10335,13 +10348,13 @@
       },
       {
         "nome": "onSelectionChange",
-        "tipo": "(chaves: Key[]) => void",
+        "tipo": "(keys: Key[]) => void",
         "obrigatorio": false,
         "descricao": ""
       },
       {
         "nome": "onRowClick",
-        "tipo": "(linha: T) => void",
+        "tipo": "(row: T) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -10397,7 +10410,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: string) => void",
+        "tipo": "(value: string) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -10592,19 +10605,19 @@
       },
       {
         "nome": "onComplete",
-        "tipo": "(tarefa: T, concluida: boolean) => void",
+        "tipo": "(task: T, done: boolean) => void",
         "obrigatorio": false,
         "descricao": "Mark or unmark as done. Without it, the circle doesn't show."
       },
       {
         "nome": "onOpen",
-        "tipo": "(tarefa: T) => void",
+        "tipo": "(task: T) => void",
         "obrigatorio": false,
         "descricao": "Clicking the task opens the details (e.g. a side `Dialog`)."
       },
       {
         "nome": "onReorder",
-        "tipo": "(tarefas: T[], evento: TaskReorder<T>) => void",
+        "tipo": "(tasks: T[], event: TaskReorder<T>) => void",
         "obrigatorio": false,
         "descricao": "Turns on dragging to reorder; receives the list in the new order, on drop."
       },
@@ -10616,13 +10629,13 @@
       },
       {
         "nome": "filter",
-        "tipo": "(tarefa: T) => boolean",
+        "tipo": "(task: T) => boolean",
         "obrigatorio": false,
         "descricao": "View and filters: tasks with `false` disappear, and the order of the others still holds when dragging."
       },
       {
         "nome": "extra",
-        "tipo": "(tarefa: T) => ReactNode",
+        "tipo": "(task: T) => ReactNode",
         "obrigatorio": false,
         "descricao": "Extra content on each row, before the assignees."
       },
@@ -10756,7 +10769,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: string) => void",
+        "tipo": "(value: string) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -10764,6 +10777,7 @@
         "nome": "counter",
         "tipo": "boolean",
         "obrigatorio": false,
+        "padrao": "true",
         "descricao": "With `maxLength`, shows the `n/máx` counter in the corner."
       },
       {
@@ -10825,7 +10839,7 @@
       },
       {
         "nome": "onChange",
-        "tipo": "(valor: string) => void",
+        "tipo": "(value: string) => void",
         "obrigatorio": false,
         "descricao": ""
       },
@@ -10861,7 +10875,7 @@
       },
       {
         "nome": "validate",
-        "tipo": "(valor: string) => string",
+        "tipo": "(value: string) => string",
         "obrigatorio": false,
         "descricao": "Format rule: returns the message, or `''` if valid. The error appears when leaving the field after typing (or when the `Form` saves)."
       },
@@ -10904,6 +10918,7 @@
         "nome": "variant",
         "tipo": "'field' | 'inline'",
         "obrigatorio": false,
+        "padrao": "'field'",
         "descricao": "`field` = label on top · `inline` = pill with the label inside (filter bars).",
         "de": "FieldBaseProps"
       },
@@ -11019,25 +11034,25 @@
       },
       {
         "nome": "success",
-        "tipo": "(titulo: string, detalhe?: string) => number",
+        "tipo": "(title: string, detail?: string) => number",
         "obrigatorio": true,
         "descricao": ""
       },
       {
         "nome": "info",
-        "tipo": "(titulo: string, detalhe?: string) => number",
+        "tipo": "(title: string, detail?: string) => number",
         "obrigatorio": true,
         "descricao": ""
       },
       {
         "nome": "warning",
-        "tipo": "(titulo: string, detalhe?: string) => number",
+        "tipo": "(title: string, detail?: string) => number",
         "obrigatorio": true,
         "descricao": ""
       },
       {
         "nome": "danger",
-        "tipo": "(titulo: string, detalhe?: string) => number",
+        "tipo": "(title: string, detail?: string) => number",
         "obrigatorio": true,
         "descricao": ""
       },

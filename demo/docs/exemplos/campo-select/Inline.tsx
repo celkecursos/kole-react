@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { SelectField } from '../../../../src';
 
-export default function Exemplo() {
-  const [situacao, setSituacao] = useState<string | null>(null);
+export default function Example() {
+  const [status, setStatus] = useState<string | null>(null);
 
   return (
     // variant="inline": a pill with the label inside, for filter bars
@@ -11,8 +11,8 @@ export default function Exemplo() {
       label="Situação"
       placeholder="Todas"
       clearButton
-      value={situacao}
-      onChange={setSituacao}
+      value={status}
+      onChange={setStatus}
       options={[
         { value: 'aberto', label: 'Em aberto' },
         { value: 'pago', label: 'Pago' },

@@ -104,7 +104,7 @@ export const docsDados: TextosDemoParciais<typeof Pt> = {
     textos: {
       resumo: 'Valor en dinero con signo y color de entrada y salida, números alineados en columna y el “ocultar valores” de las apps de finanzas. Junto vienen los formateadores de moneda y porcentaje.',
       guardeOsValoresSempre: 'Guarde los valores siempre positivos e indique el sentido con `type`: `income` sale en verde con `+`, `expense` en rojo con `−`, `neutral` (transferencia) sin color. Sin `type`, `colorize` pinta según el signo del número.',
-      todoValorDentroDe: 'Todo `Money` dentro de un `AmountsProvider` obedece al `HideAmountsButton`. Con `key`, la elección queda recordada en el navegador. Para textos fuera del componente (un `Stat`, el eje de un gráfico), lea `useHiddenAmounts().ocultos`.',
+      todoValorDentroDe: 'Todo `Money` dentro de un `AmountsProvider` obedece al `HideAmountsButton`. Con `storageKey`, la elección queda recordada en el navegador. Para textos fuera del componente (un `Stat`, el eje de un gráfico), lea `useHiddenAmounts().hidden`.',
       formatarmoedaUsaOSinal: '`formatCurrency` usa el signo menos tipográfico (`−R$ 80,00`), espacio de no separación después del `R$` y nunca muestra `−0,00`. `splitInstallments` cierra los centavos (la diferencia va a la primera cuota) y `sumCurrency` suma en centavos, sin el error del punto flotante.',
       descricao: 'Moneda con signo, color y ocultar valores',
     },

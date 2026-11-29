@@ -12,7 +12,7 @@ export interface RatingProps {
    * Changes the rating. If it returns a Promise (e.g. saving on the server), the component stays busy until
    * it finishes.
    */
-  onChange?: (valor: number) => void | Promise<unknown>;
+  onChange?: (value: number) => void | Promise<unknown>;
   /** Number of stars. */
   max?: number;
   /** `1` = whole stars · `0.5` = half stars. */
@@ -26,7 +26,7 @@ export interface RatingProps {
   /** Text for each whole rating (index 0 = 1 star), shown alongside. */
   messages?: string[];
   /** Called on hover (with the rating under the pointer, or `null` on leave). */
-  onHover?: (valor: number | null) => void;
+  onHover?: (value: number | null) => void;
   /** Button to clear the rating. */
   clearable?: boolean;
   /** Text while `onChange` hasn't finished. */
@@ -37,118 +37,118 @@ export interface RatingProps {
 
 /** Star (or heart) rating: editable, with half stars, or read only. */
 export function Rating({
-  value: valor,
-  onChange: aoMudar,
+  value,
+  onChange,
   max = 5,
-  step: passo = 1,
-  readOnly: somenteLeitura = false,
-  label: rotulo,
-  icon: icone = 'star',
-  size: tamanho = 'medium',
-  messages: mensagens,
-  onHover: aoPassar,
-  clearable: limpavel = false,
-  busyText: textoOcupadoProp,
+  step: step = 1,
+  readOnly: readOnly = false,
+  label: labelText,
+  icon: icon = 'star',
+  size: size = 'medium',
+  messages,
+  onHover,
+  clearable: clearable = false,
+  busyText: busyTextProp,
   className,
 }: RatingProps) {
   const t = useMessages();
-  const idioma = useLanguage();
-  const textoOcupado = textoOcupadoProp ?? t.avaliacao.salvando;
-  const fmt = (v: number) => numberFormat(idioma, { maximumFractionDigits: 1 }).format(v);
-  const nome = useId();
-  const [sob, setSob] = useState<number | null>(null);
-  const [ocupado, setOcupado] = useState(false);
-  const exibido = sob ?? valor;
-  const bloqueado = somenteLeitura || ocupado;
+  const language = useLanguage();
+  const busyText = busyTextProp ?? t.rating.saving;
+  const fmt = (v: number) => numberFormat(language, { maximumFractionDigits: 1 }).format(v);
+  const name = useId();
+  const [hoverValue, setHovered] = useState<number | null>(null);
+  const [busy, setBusy] = useState(false);
+  const shown = hoverValue ?? value;
+  const blocked = readOnly || busy;
 
-  const escolher = async (v: number) => {
-    if (bloqueado) return;
-    const r = aoMudar?.(v);
+  const select = async (v: number) => {
+    if (blocked) return;
+    const r = onChange?.(v);
     if (r instanceof Promise) {
-      setOcupado(true);
+      setBusy(true);
       try {
         await r;
       } finally {
-        setOcupado(false);
+        setBusy(false);
       }
     }
   };
 
   // rating under the pointer: with half stars, the left half counts as x.5
-  const notaNoPonteiro = (e: MouseEvent<HTMLSpanElement>, i: number) => {
-    if (passo === 1) return i + 1;
+  const ratingAtPointer = (e: MouseEvent<HTMLSpanElement>, i: number) => {
+    if (step === 1) return i + 1;
     const r = e.currentTarget.getBoundingClientRect();
     return e.clientX - r.left < r.width / 2 ? i + 0.5 : i + 1;
   };
-  const passar = (v: number | null) => {
-    if (bloqueado) return;
-    setSob(v);
-    aoPassar?.(v);
+  const hover = (v: number | null) => {
+    if (blocked) return;
+    setHovered(v);
+    onHover?.(v);
   };
 
-  const estrelas = Array.from({ length: max }, (_, i) => {
-    const preenchido = Math.max(0, Math.min(1, exibido - i)) * 100;
+  const stars = Array.from({ length: max }, (_, i) => {
+    const filled = Math.max(0, Math.min(1, shown - i)) * 100;
     return (
       <span
         key={i}
         className="kl-rating-star"
-        style={{ '--aval-pct': `${preenchido}%` } as CSSProperties}
-        onMouseMove={bloqueado ? undefined : (e) => passar(notaNoPonteiro(e, i))}
-        onClick={bloqueado ? undefined : (e) => escolher(notaNoPonteiro(e, i))}
+        style={{ '--aval-pct': `${filled}%` } as CSSProperties}
+        onMouseMove={blocked ? undefined : (e) => hover(ratingAtPointer(e, i))}
+        onClick={blocked ? undefined : (e) => select(ratingAtPointer(e, i))}
         aria-hidden="true"
       >
-        <Icon icon={icone} className="kl-rating-background" />
+        <Icon icon={icon} className="kl-rating-background" />
         <span className="kl-rating-full">
-          <Icon icon={icone} />
+          <Icon icon={icon} />
         </span>
       </span>
     );
   });
 
-  const mensagem = mensagens && exibido > 0 ? mensagens[Math.ceil(exibido) - 1] : undefined;
-  const classes = cx('kl-rating', `kl-rating--${tamanho}`, icone === 'heart' && 'kl-rating--heart', ocupado && 'is-ocupado', className);
+  const message = messages && shown > 0 ? messages[Math.ceil(shown) - 1] : undefined;
+  const classes = cx('kl-rating', `kl-rating--${size}`, icon === 'heart' && 'kl-rating--heart', busy && 'is-busy', className);
 
-  if (somenteLeitura)
+  if (readOnly)
     return (
-      <span className={classes} role="img" aria-label={`${rotulo}: ${interpolate(t.avaliacao.de, { valor: fmt(valor), max })}`}>
-        <span className="kl-rating-stars">{estrelas}</span>
+      <span className={classes} role="img" aria-label={`${labelText}: ${interpolate(t.rating.outOf, { value: fmt(value), max })}`}>
+        <span className="kl-rating-stars">{stars}</span>
       </span>
     );
 
   // hidden radios: arrows, Tab and screen readers work without extra code
-  const opcoes: number[] = [];
-  for (let v = passo; v <= max; v += passo) opcoes.push(v);
+  const options: number[] = [];
+  for (let v = step; v <= max; v += step) options.push(v);
 
   return (
     <span className={classes}>
-      <span className="kl-rating-stars" role="radiogroup" aria-label={rotulo} aria-busy={ocupado || undefined} onMouseLeave={() => passar(null)}>
-        {estrelas}
+      <span className="kl-rating-stars" role="radiogroup" aria-label={labelText} aria-busy={busy || undefined} onMouseLeave={() => hover(null)}>
+        {stars}
         <span className="kl-sr">
-          {opcoes.map((v) => (
+          {options.map((v) => (
             <label key={v}>
               <input
                 type="radio"
-                name={nome}
+                name={name}
                 value={v}
-                checked={valor === v}
-                disabled={ocupado}
-                onChange={() => escolher(v)}
-                onFocus={() => setSob(null)}
+                checked={value === v}
+                disabled={busy}
+                onChange={() => select(v)}
+                onFocus={() => setHovered(null)}
               />
-              {interpolate(t.avaliacao.de, { valor: fmt(v), max })}
+              {interpolate(t.rating.outOf, { value: fmt(v), max })}
             </label>
           ))}
         </span>
       </span>
-      {ocupado ? (
+      {busy ? (
         <span className="kl-rating-msg" role="status">
-          {textoOcupado}
+          {busyText}
         </span>
       ) : (
-        mensagem && <span className="kl-rating-msg">{mensagem}</span>
+        message && <span className="kl-rating-msg">{message}</span>
       )}
-      {limpavel && valor > 0 && !ocupado && (
-        <button type="button" className="kl-rating-clear" onClick={() => escolher(0)}>
+      {clearable && value > 0 && !busy && (
+        <button type="button" className="kl-rating-clear" onClick={() => select(0)}>
           Limpar
         </button>
       )}

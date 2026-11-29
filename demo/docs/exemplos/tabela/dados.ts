@@ -1,19 +1,19 @@
 // Sample data for the documentation's tables and lists.
-export interface Pedido {
+export interface Order {
   id: number;
-  numero: string;
-  cliente: string;
+  number: string;
+  customer: string;
   total: number;
-  situacao: 'Pago' | 'Em aberto' | 'Cancelado';
+  status: 'Pago' | 'Em aberto' | 'Cancelado';
 }
 
-const CLIENTES = ['Mercado Bom Preço', 'Padaria Pão Quente', 'Mercearia do Bairro', 'Supermercado Central', 'Empório Sabor'];
-const SITUACOES: Pedido['situacao'][] = ['Pago', 'Em aberto', 'Pago', 'Cancelado', 'Pago'];
+const CUSTOMERS = ['Mercado Bom Preço', 'Padaria Pão Quente', 'Mercearia do Bairro', 'Supermercado Central', 'Empório Sabor'];
+const STATUSES: Order['status'][] = ['Pago', 'Em aberto', 'Pago', 'Cancelado', 'Pago'];
 
-export const PEDIDOS: Pedido[] = Array.from({ length: 23 }, (_, i) => ({
+export const ORDERS: Order[] = Array.from({ length: 23 }, (_, i) => ({
   id: i + 1,
-  numero: `PED-2026-${String(i + 1).padStart(4, '0')}`,
-  cliente: CLIENTES[i % CLIENTES.length],
+  number: `PED-2026-${String(i + 1).padStart(4, '0')}`,
+  customer: CUSTOMERS[i % CUSTOMERS.length],
   total: Math.round((120 + ((i * 37) % 90) * 21.5) * 100) / 100,
-  situacao: SITUACOES[(i * 3) % SITUACOES.length],
+  status: STATUSES[(i * 3) % STATUSES.length],
 }));

@@ -1,6 +1,6 @@
 import { Accordion, AccordionItem } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <Accordion defaultOpenItems={['prazo']}>
       <AccordionItem value="prazo" title="Qual o prazo de entrega?" icon="truck">

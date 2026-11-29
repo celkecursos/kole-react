@@ -23,8 +23,8 @@ export interface PhotoProps {
   zoomable?: boolean;
   /** Which photo of the collection (default: 0). */
   index?: number;
-  onIndexChange?: (indice: number) => void;
-  onZoom?: (indice: number) => void;
+  onIndexChange?: (index: number) => void;
+  onZoom?: (index: number) => void;
   /** Replaces the default avatar when there's no photo (e.g. "Foto indisponível"). */
   noPhoto?: ReactNode;
   /** Content over the image (badge, watermark). */
@@ -34,9 +34,9 @@ export interface PhotoProps {
 
 const AVATAR = { sm: '3rem', md: '4.5rem', lg: '6rem' };
 
-const normalizarFotos = (f: PhotoInput): Attachment[] =>
+const normalizePhotos = (f: PhotoInput): Attachment[] =>
   (f == null ? [] : Array.isArray(f) ? f : [f])
-    .map((x) => (typeof x === 'string' ? { nome: '', tamanho: 0, tipo: 'image/*', url: x } : x))
+    .map((x) => (typeof x === 'string' ? { name: '', size: 0, type: 'image/*', url: x } : x))
     .filter((x): x is Attachment => !!x?.url?.trim());
 
 /**
@@ -44,54 +44,54 @@ const normalizarFotos = (f: PhotoInput): Attachment[] =>
  * shadow and ring. Between `Avatar` (thumbnail) and `FileDialog` (full screen).
  */
 export function Photo({
-  photos: fotos,
-  name: nome,
-  size: tamanho = 'md',
-  height: altura,
-  width: largura,
-  zoomable: ampliavel = false,
-  index: indiceExterno,
-  onIndexChange: aoMudarIndice,
-  onZoom: aoAmpliar,
-  noPhoto: semFoto,
-  overlay: sobreposto,
+  photos,
+  name,
+  size: size = 'md',
+  height,
+  width,
+  zoomable: zoomable = false,
+  index: externalIndex,
+  onIndexChange,
+  onZoom,
+  noPhoto: withoutPhoto,
+  overlay: overlapping,
   className,
 }: PhotoProps) {
   const t = useMessages();
-  const lista = normalizarFotos(fotos);
-  const [indiceInterno, setIndiceInterno] = useState(0);
-  const [aberto, setAberto] = useState(false);
-  const indice = Math.max(0, Math.min(indiceExterno ?? indiceInterno, lista.length - 1));
-  const mudar = (i: number) => {
-    setIndiceInterno(i);
-    aoMudarIndice?.(i);
+  const list = normalizePhotos(photos);
+  const [innerIndex, setInnerIndex] = useState(0);
+  const [open, setOpen] = useState(false);
+  const index = Math.max(0, Math.min(externalIndex ?? innerIndex, list.length - 1));
+  const change = (i: number) => {
+    setInnerIndex(i);
+    onIndexChange?.(i);
   };
-  const atual = lista[indice];
-  const estilo: CSSProperties = { height: altura, width: largura };
+  const current = list[index];
+  const style: CSSProperties = { height, width };
 
-  if (!atual) {
+  if (!current) {
     return (
-      <div className={cx('kl-photo', `kl-photo--${tamanho}`, className)} style={estilo}>
-        {semFoto ?? <Avatar name={nome} tone="dark" format="square" size={AVATAR[tamanho]} />}
-        {sobreposto && <div className="kl-photo-overlapping">{sobreposto}</div>}
+      <div className={cx('kl-photo', `kl-photo--${size}`, className)} style={style}>
+        {withoutPhoto ?? <Avatar name={name} tone="dark" format="square" size={AVATAR[size]} />}
+        {overlapping && <div className="kl-photo-overlapping">{overlapping}</div>}
       </div>
     );
   }
 
-  const exibida = atual.thumbnail ?? atual.url!;
+  const shown = current.thumbnail ?? current.url!;
   return (
-    <div className={cx('kl-photo', `kl-photo--${tamanho}`, className)} style={estilo}>
+    <div className={cx('kl-photo', `kl-photo--${size}`, className)} style={style}>
       {/* background: the smallest available version, since it gets blurred */}
-      <div className="kl-photo-background" style={{ backgroundImage: `url("${exibida}")` }} aria-hidden="true" />
-      <img className="kl-photo-img" src={exibida} alt={nome ? interpolate(t.anexo.fotoDe, { nome }) : t.anexo.foto} />
-      {ampliavel && (
+      <div className="kl-photo-background" style={{ backgroundImage: `url("${shown}")` }} aria-hidden="true" />
+      <img className="kl-photo-img" src={shown} alt={name ? interpolate(t.attachment.photoOf, { name }) : t.attachment.photo} />
+      {zoomable && (
         <button
           type="button"
           className="kl-photo-zoom"
-          aria-label={nome ? interpolate(t.anexo.ampliarFotoDe, { nome }) : t.anexo.ampliarFoto}
+          aria-label={name ? interpolate(t.attachment.enlargePhotoOf, { name }) : t.attachment.enlargePhoto}
           onClick={() => {
-            aoAmpliar?.(indice);
-            setAberto(true);
+            onZoom?.(index);
+            setOpen(true);
           }}
         >
           <span className="kl-photo-magnifier" aria-hidden="true">
@@ -99,14 +99,14 @@ export function Photo({
           </span>
         </button>
       )}
-      {sobreposto && <div className="kl-photo-overlapping">{sobreposto}</div>}
-      {ampliavel && (
+      {overlapping && <div className="kl-photo-overlapping">{overlapping}</div>}
+      {zoomable && (
         <FileDialog
-          open={aberto}
-          onClose={() => setAberto(false)}
-          files={lista.map((a, i) => ({ ...a, name: a.name || (lista.length > 1 ? interpolate(t.anexo.fotoN, { n: i + 1 }) : t.anexo.foto) }))}
-          index={indice}
-          onIndexChange={mudar}
+          open={open}
+          onClose={() => setOpen(false)}
+          files={list.map((a, i) => ({ ...a, name: a.name || (list.length > 1 ? interpolate(t.attachment.photoN, { n: i + 1 }) : t.attachment.photo) }))}
+          index={index}
+          onIndexChange={change}
         />
       )}
     </div>

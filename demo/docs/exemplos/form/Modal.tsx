@@ -1,30 +1,30 @@
 import { useState } from 'react';
 import { Button, EmailField, TextField, Form, FormSection, useToast } from '../../../../src';
 
-const VAZIO = { nome: '', email: '' };
+const EMPTY = { name: '', email: '' };
 
-export default function Exemplo() {
+export default function Example() {
   const toast = useToast();
-  const [aberto, setAberto] = useState(false);
-  const [f, setF] = useState(VAZIO);
+  const [open, setOpen] = useState(false);
+  const [f, setF] = useState(EMPTY);
 
-  const abrir = () => {
-    setF(VAZIO);
-    setAberto(true);
+  const openForm = () => {
+    setF(EMPTY);
+    setOpen(true);
   };
   // on save, every empty required field reports its issue, even without having been touched
-  const salvar = () => {
-    if (!f.nome || !f.email) return;
-    setAberto(false);
+  const save = () => {
+    if (!f.name || !f.email) return;
+    setOpen(false);
     toast.success('Cliente salvo');
   };
 
   return (
     <>
-      <Button label="Novo cliente" icon="user-plus" onClick={abrir} />
-      <Form layout="modal" entity="cliente" size="medium" open={aberto} onCancel={() => setAberto(false)} onSave={salvar}>
+      <Button label="Novo cliente" icon="user-plus" onClick={openForm} />
+      <Form layout="modal" entity="cliente" size="medium" open={open} onCancel={() => setOpen(false)} onSave={save}>
         <FormSection legend="Identificação" icon="id-card">
-          <TextField className="kl-col-full" label="Nome" required value={f.nome} onChange={(nome) => setF({ ...f, nome })} />
+          <TextField className="kl-col-full" label="Nome" required value={f.name} onChange={(name) => setF({ ...f, name: name })} />
           <EmailField className="kl-col-full" label="E-mail" required value={f.email} onChange={(email) => setF({ ...f, email })} />
         </FormSection>
       </Form>

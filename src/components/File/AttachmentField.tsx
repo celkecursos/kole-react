@@ -13,7 +13,7 @@ import { interpolate, pluralize } from '../../i18n/languages';
 export interface AttachmentFieldProps extends Omit<FieldBaseProps, 'variant' | 'required'> {
   /** Serializable list of attachments (without the `File`). */
   value?: Attachment[];
-  onChange?: (valor: Attachment[]) => void;
+  onChange?: (value: Attachment[]) => void;
   /** Native picker filter (e.g. `image/*,.pdf`). */
   accept?: string;
   /** Several files (default: yes). With `false`, a new choice replaces the old one. */
@@ -29,118 +29,118 @@ export interface AttachmentFieldProps extends Omit<FieldBaseProps, 'variant' | '
 /** What `AttachmentField`'s `ref` exposes. */
 export interface AttachmentFieldRef {
   /** The session's `File` behind the attachment, or `null` (attachment already saved on the backend). */
-  getFile: (anexo: Pick<Attachment, 'name' | 'size'>) => File | null;
+  getFile: (attachment: Pick<Attachment, 'name' | 'size'>) => File | null;
 }
 
-const chaveDe = (a: Pick<Attachment, 'name' | 'size'>) => `${a.name}|${a.size}`;
+const keyOf = (a: Pick<Attachment, 'name' | 'size'>) => `${a.name}|${a.size}`;
 
 /**
  * Attachment drop zone (click or drag). The value is `Attachment[]`; the real `File` stays
  * in the session and comes out through `ref.current.getFile(attachment)` at upload time.
  */
-export const AttachmentField = forwardRef<AttachmentFieldRef, AttachmentFieldProps>(function CampoAnexo({
-  label: rotulo,
-  tooltip: dica,
-  error: erro,
-  warning: aviso,
+export const AttachmentField = forwardRef<AttachmentFieldRef, AttachmentFieldProps>(function AttachmentField({
+  label,
+  tooltip,
+  error,
+  warning,
   className,
-  id: idExterno,
-  value: valor = [],
-  onChange: aoMudar,
+  id: externalId,
+  value: value = [],
+  onChange,
   accept,
   multiple = true,
-  maxSize: maxTamanho = 0,
-  min: minimo = 0,
+  maxSize: maxSize = 0,
+  min: min = 0,
   disabled = false,
 }, ref) {
   const t = useMessages();
-  const idioma = useLanguage();
-  const { id, msgId } = useFieldIds(idExterno);
+  const language = useLanguage();
+  const { id, msgId } = useFieldIds(externalId);
   const input = useRef<HTMLInputElement>(null);
-  const arquivos = useRef(new Map<string, File>());
+  const files = useRef(new Map<string, File>());
   const urls = useRef(new Map<string, string>());
-  const [sobre, setSobre] = useState(false);
-  const [recusados, setRecusados] = useState('');
-  const [visualizando, setVisualizando] = useState<number | null>(null);
-  const [mexido, setMexido] = useState(false);
-  const tentativas = useContext(RevealFieldsCtx);
+  const [over, setOver] = useState(false);
+  const [rejected, setRejected] = useState('');
+  const [viewing, setViewing] = useState<number | null>(null);
+  const [touched, setTouched] = useState(false);
+  const attempts = useContext(RevealFieldsCtx);
 
-  useImperativeHandle(ref, () => ({ getFile: (a) => arquivos.current.get(chaveDe(a)) ?? null }), []);
+  useImperativeHandle(ref, () => ({ getFile: (a) => files.current.get(keyOf(a)) ?? null }), []);
 
   // releases the preview URLs on unmount
   useEffect(() => () => urls.current.forEach((u) => URL.revokeObjectURL(u)), []);
 
-  const adicionar = (lista: FileList | null) => {
-    if (!lista?.length || disabled) return;
-    setMexido(true);
-    const aceitos: Attachment[] = [];
-    const grandes: string[] = [];
-    for (const f of Array.from(lista)) {
-      if (maxTamanho && f.size > maxTamanho) {
-        grandes.push(f.name);
+  const add = (list: FileList | null) => {
+    if (!list?.length || disabled) return;
+    setTouched(true);
+    const accepted: Attachment[] = [];
+    const tooLarge: string[] = [];
+    for (const f of Array.from(list)) {
+      if (maxSize && f.size > maxSize) {
+        tooLarge.push(f.name);
         continue;
       }
-      const k = chaveDe({ name: f.name, size: f.size });
-      arquivos.current.set(k, f);
+      const k = keyOf({ name: f.name, size: f.size });
+      files.current.set(k, f);
       let url = urls.current.get(k);
       if (!url) {
         url = URL.createObjectURL(f);
         urls.current.set(k, url);
       }
-      aceitos.push({ name: f.name, size: f.size, type: f.type, url });
+      accepted.push({ name: f.name, size: f.size, type: f.type, url });
     }
-    setRecusados(grandes.length ? pluralize(idioma, grandes.length, t.anexo.excede, { nomes: joinList(grandes, idioma), tamanho: formatBytes(maxTamanho) }) : '');
-    if (!aceitos.length) return;
-    if (!multiple) aoMudar?.(aceitos.slice(0, 1));
+    setRejected(tooLarge.length ? pluralize(language, tooLarge.length, t.attachment.exceeds, { names: joinList(tooLarge, language), size: formatBytes(maxSize) }) : '');
+    if (!accepted.length) return;
+    if (!multiple) onChange?.(accepted.slice(0, 1));
     else {
-      const existentes = new Set(valor.map(chaveDe));
-      aoMudar?.([...valor, ...aceitos.filter((a) => !existentes.has(chaveDe(a)))]);
+      const existing = new Set(value.map(keyOf));
+      onChange?.([...value, ...accepted.filter((a) => !existing.has(keyOf(a)))]);
     }
   };
 
-  const remover = (a: Attachment) => {
-    setMexido(true);
-    aoMudar?.(valor.filter((x) => chaveDe(x) !== chaveDe(a)));
+  const remove = (a: Attachment) => {
+    setTouched(true);
+    onChange?.(value.filter((x) => keyOf(x) !== keyOf(a)));
   };
 
-  const aoSoltar = (e: DragEvent) => {
+  const onDrop = (e: DragEvent) => {
     e.preventDefault();
-    setSobre(false);
-    adicionar(e.dataTransfer.files);
+    setOver(false);
+    add(e.dataTransfer.files);
   };
 
-  const faltam = minimo > 0 && valor.length < minimo && (mexido || tentativas > 0);
-  const erroFinal =
-    erro ||
-    recusados ||
-    (faltam ? pluralize(idioma, minimo, t.anexo.minimo) : undefined);
+  const missing = min > 0 && value.length < min && (touched || attempts > 0);
+  const finalError =
+    error ||
+    rejected ||
+    (missing ? pluralize(language, min, t.attachment.minFiles) : undefined);
 
   return (
     <Field
-      label={rotulo}
-      tooltip={dica}
-      error={erroFinal}
-      warning={aviso}
-      required={minimo > 0}
+      label={label}
+      tooltip={tooltip}
+      error={finalError}
+      warning={warning}
+      required={min > 0}
       className={className}
       htmlFor={id}
       msgId={msgId}
     >
       <div
-        className={cx('kl-attachment-zone', sobre && 'is-sobre', erroFinal && 'is-invalid', disabled && 'is-disabled')}
+        className={cx('kl-attachment-zone', over && 'is-over', finalError && 'is-invalid', disabled && 'is-disabled')}
         onClick={() => input.current?.click()}
         onDragOver={(e) => {
           e.preventDefault();
-          if (!disabled) setSobre(true);
+          if (!disabled) setOver(true);
         }}
-        onDragLeave={() => setSobre(false)}
-        onDrop={aoSoltar}
+        onDragLeave={() => setOver(false)}
+        onDrop={onDrop}
       >
         <Icon icon="cloud-upload" />
         <span>
-          <strong>{t.anexo.escolher}</strong> {multiple ? t.anexo.arrasteVarios : t.anexo.arrasteUm}
+          <strong>{t.attachment.choose}</strong> {multiple ? t.attachment.dragMany : t.attachment.dragOne}
         </span>
-        {maxTamanho > 0 && <small>{interpolate(t.anexo.ateTamanho, { tamanho: formatBytes(maxTamanho) })}</small>}
+        {maxSize > 0 && <small>{interpolate(t.attachment.maxSize, { size: formatBytes(maxSize) })}</small>}
         <input
           ref={input}
           id={id}
@@ -149,21 +149,21 @@ export const AttachmentField = forwardRef<AttachmentFieldRef, AttachmentFieldPro
           accept={accept}
           multiple={multiple}
           disabled={disabled}
-          aria-describedby={erroFinal || aviso || dica ? msgId : undefined}
-          aria-invalid={erroFinal ? true : undefined}
+          aria-describedby={finalError || warning || tooltip ? msgId : undefined}
+          aria-invalid={finalError ? true : undefined}
           onClick={(e) => e.stopPropagation()}
           onChange={(e) => {
-            adicionar(e.target.files);
+            add(e.target.files);
             e.target.value = '';
           }}
         />
       </div>
 
-      {valor.length > 0 && (
+      {value.length > 0 && (
         <ul className="kl-attachment-list">
-          {valor.map((a, i) => (
-            <li key={chaveDe(a)} className="kl-attachment-item">
-              <button type="button" className="kl-attachment-open" onClick={() => setVisualizando(i)} title={interpolate(t.anexo.visualizar, { nome: a.name })}>
+          {value.map((a, i) => (
+            <li key={keyOf(a)} className="kl-attachment-item">
+              <button type="button" className="kl-attachment-open" onClick={() => setViewing(i)} title={interpolate(t.attachment.view, { name: a.name })}>
                 <span className="kl-attachment-thumb">
                   {fileKind(a.type, a.name) === 'image' && a.url ? (
                     <img src={a.thumbnail ?? a.url} alt="" />
@@ -176,18 +176,18 @@ export const AttachmentField = forwardRef<AttachmentFieldRef, AttachmentFieldPro
                   <span className="kl-attachment-size">{formatBytes(a.size)}</span>
                 </span>
               </button>
-              {!disabled && <RowAction icon="x" label={interpolate(t.anexo.removerNome, { nome: a.name })} severity="danger" onClick={() => remover(a)} />}
+              {!disabled && <RowAction icon="x" label={interpolate(t.attachment.removeName, { name: a.name })} severity="danger" onClick={() => remove(a)} />}
             </li>
           ))}
         </ul>
       )}
 
       <FileDialog
-        open={visualizando !== null}
-        onClose={() => setVisualizando(null)}
-        files={valor}
-        index={visualizando ?? 0}
-        onIndexChange={setVisualizando}
+        open={viewing !== null}
+        onClose={() => setViewing(null)}
+        files={value}
+        index={viewing ?? 0}
+        onIndexChange={setViewing}
       />
     </Field>
   );

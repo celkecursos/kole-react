@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Button, AttachmentField, useToast, type Attachment, type AttachmentFieldRef } from '../../../../src';
 
 // attachment already saved on the server: comes with a url (the viewer opens the image)
-const SALVOS: Attachment[] = [
+const SAVED: Attachment[] = [
   {
     name: 'logo-loja.svg',
     size: 1_840,
@@ -12,15 +12,15 @@ const SALVOS: Attachment[] = [
   { name: 'contrato-social.pdf', size: 482_000, type: 'application/pdf' },
 ];
 
-export default function Exemplo() {
+export default function Example() {
   const toast = useToast();
   const ref = useRef<AttachmentFieldRef>(null);
-  const [anexos, setAnexos] = useState<Attachment[]>(SALVOS);
+  const [attachments, setAttachments] = useState<Attachment[]>(SAVED);
 
-  const enviar = () => {
+  const send = () => {
     // the real File (for upload) comes out through ref.getFile(attachment); already saved ones return null
-    const novos = anexos.filter((a) => ref.current?.getFile(a));
-    toast.info('Upload simulado', `${novos.length} arquivo(s) novo(s)`);
+    const updated = attachments.filter((a) => ref.current?.getFile(a));
+    toast.info('Upload simulado', `${updated.length} arquivo(s) novo(s)`);
   };
 
   return (
@@ -31,11 +31,11 @@ export default function Exemplo() {
         accept="image/*,.pdf"
         maxSize={5 * 1024 * 1024}
         tooltip="Imagens ou PDF, até 5 MB cada."
-        value={anexos}
-        onChange={setAnexos}
+        value={attachments}
+        onChange={setAttachments}
       />
       <div className="demo-linha">
-        <Button label="Enviar" icon="upload" severity="secondary" onClick={enviar} />
+        <Button label="Enviar" icon="upload" severity="secondary" onClick={send} />
       </div>
     </div>
   );

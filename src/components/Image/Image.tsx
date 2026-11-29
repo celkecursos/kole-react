@@ -25,31 +25,31 @@ export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'a
 
 /** Responsive image with corners, thumbnail, crop and alignment. */
 export function Image({
-  responsive: responsiva = true,
-  corners: cantos = 'square',
-  thumbnail: miniatura = false,
-  align: alinhamento,
-  ratio: proporcao,
-  width: largura,
+  responsive: responsive = true,
+  corners: corners = 'square',
+  thumbnail: thumbnail = false,
+  align,
+  ratio,
+  width,
   loading = 'lazy',
   className,
   style,
-  ...resto
+  ...rest
 }: ImageProps) {
   return (
     <img
       loading={loading}
       className={cx(
         'kl-img',
-        responsiva && 'kl-img--responsive',
-        cantos !== 'square' && `kl-img--${cantos}`,
-        miniatura && 'kl-img--thumbnail',
-        alinhamento && `kl-img--${alinhamento}`,
-        proporcao && 'kl-img--crop',
+        responsive && 'kl-img--responsive',
+        corners !== 'square' && `kl-img--${corners}`,
+        thumbnail && 'kl-img--thumbnail',
+        align && `kl-img--${align}`,
+        ratio && 'kl-img--crop',
         className,
       )}
-      style={{ aspectRatio: proporcao, width: largura, ...style }}
-      {...resto}
+      style={{ aspectRatio: ratio, width, ...style }}
+      {...rest}
     />
   );
 }
@@ -75,20 +75,20 @@ export interface FigureProps {
 export function Figure({
   src,
   alt,
-  legend: legenda,
-  legendAlign: alinhamentoLegenda = 'start',
-  corners: cantos = 'rounded',
-  thumbnail: miniatura,
-  ratio: proporcao,
-  align: alinhamento,
-  width: largura,
+  legend,
+  legendAlign: legendAlign = 'start',
+  corners: corners = 'rounded',
+  thumbnail,
+  ratio,
+  align,
+  width,
   className,
   style,
 }: FigureProps) {
   return (
-    <figure className={cx('kl-figure', alinhamento && `kl-figure--${alinhamento}`, className)} style={{ width: largura, ...style }}>
-      <Image src={src} alt={alt} corners={cantos} thumbnail={miniatura} ratio={proporcao} width="100%" />
-      {legenda && <figcaption className={cx('kl-figure-legend', alinhamentoLegenda !== 'start' && `kl-figure-legend--${alinhamentoLegenda}`)}>{legenda}</figcaption>}
+    <figure className={cx('kl-figure', align && `kl-figure--${align}`, className)} style={{ width, ...style }}>
+      <Image src={src} alt={alt} corners={corners} thumbnail={thumbnail} ratio={ratio} width="100%" />
+      {legend && <figcaption className={cx('kl-figure-legend', legendAlign !== 'start' && `kl-figure-legend--${legendAlign}`)}>{legend}</figcaption>}
     </figure>
   );
 }

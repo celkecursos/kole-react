@@ -5,7 +5,7 @@
   transition: grid-template-rows 0.25s ease, visibility 0.25s;
   visibility: hidden;
 }
-.kl-collapsible.is-aberto {
+.kl-collapsible.is-open {
   grid-template-rows: 1fr;
   visibility: visible;
 }
@@ -14,7 +14,7 @@
   grid-template-columns: 0fr;
   transition: grid-template-columns 0.25s ease, visibility 0.25s;
 }
-.kl-collapsible--horizontal.is-aberto {
+.kl-collapsible--horizontal.is-open {
   grid-template-columns: 1fr;
 }
 .kl-collapsible-inner {

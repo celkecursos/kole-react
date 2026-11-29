@@ -1,7 +1,7 @@
 import { useState, type PointerEvent, type ReactNode } from 'react';
 import type { Column } from '../Table/Table';
-import { dominioDoEixo, escalaLinear, formatarPasso, formatarValor, larguraTexto, lerNumero, linearRegression } from './scales';
-import { CaixaDetalhes, MolduraGrafico, textoDetalhe, usePontoAtivo, useSeriesOcultas, useTextosGrafico, type ItemLegenda, type LinhaDetalhe } from './ChartFrame';
+import { axisDomain, linearScale, formatStep, formatValue, textWidth, readNumber, linearRegression } from './scales';
+import { DetailsBox, ChartFrame, detailText, useActiveDot, useHiddenSeries, useChartMessages, type LegendItem, type DetailRow } from './ChartFrame';
 import type { ChartDatum, ChartAxis, ChartBaseProps } from './types';
 import './ScatterChart.css';
 import { useLanguage, useMessages } from '../../i18n/context';
@@ -30,13 +30,13 @@ export interface ScatterChartProps extends ChartBaseProps {
 
 
 /** "Vendas (mil R$)" · "Vendas" · "mil R$". */
-function tituloDoEixo(eixo?: ChartAxis): string {
-  if (!eixo) return '';
-  if (eixo.label && eixo.unit) return `${eixo.label} (${eixo.unit})`;
-  return eixo.label ?? eixo.unit ?? '';
+function axisTitle(axis?: ChartAxis): string {
+  if (!axis) return '';
+  if (axis.label && axis.unit) return `${axis.label} (${axis.unit})`;
+  return axis.label ?? axis.unit ?? '';
 }
 
-interface Ponto {
+interface Dot {
   index: number;
   x: number;
   y: number;
@@ -46,207 +46,207 @@ interface Ponto {
 
 /** Two measures crossed, one point per item, with an optional regression line. */
 export function ScatterChart(props: ScatterChartProps) {
-  const { data: dados, xKey: chaveX, yKey: chaveY, labelKey: chaveRotulo, accentKey: chaveDestaque, regression: regressao, xAxis: eixoX, yAxis: eixoY } = props;
-  const tg = useTextosGrafico();
+  const { data, xKey, yKey, labelKey, accentKey, regression, xAxis, yAxis } = props;
+  const tg = useChartMessages();
   const txt = useMessages();
-  const { pointsLabel: rotuloPontos = tg.pontos, accentLabel: rotuloDestaque = tg.destaque, regressionLabel: rotuloRegressao = tg.tendencia } = props;
-  const [ocultas, alternar] = useSeriesOcultas();
+  const { pointsLabel: pointsLabel = tg.points, accentLabel: accentLabel = tg.highlight, regressionLabel: regressionLabel = tg.trend } = props;
+  const [hiddenSeries, toggle] = useHiddenSeries();
 
-  const itens: ItemLegenda[] = [
-    { key: 'pontos', label: rotuloPontos, color: 'var(--chart-1)', shape: 'point', visible: !ocultas.has('pontos') },
-    ...(chaveDestaque ? [{ key: 'destaque', label: rotuloDestaque, color: 'var(--chart-2)', shape: 'point' as const, visible: !ocultas.has('destaque') }] : []),
-    ...(regressao ? [{ key: 'regressao', label: rotuloRegressao, color: 'var(--chart-text)', shape: 'line' as const, dashed: true, visible: !ocultas.has('regressao') }] : []),
+  const items: LegendItem[] = [
+    { key: 'pontos', label: pointsLabel, color: 'var(--chart-1)', shape: 'point', visible: !hiddenSeries.has('pontos') },
+    ...(accentKey ? [{ key: 'destaque', label: accentLabel, color: 'var(--chart-2)', shape: 'point' as const, visible: !hiddenSeries.has('destaque') }] : []),
+    ...(regression ? [{ key: 'regressao', label: regressionLabel, color: 'var(--chart-text)', shape: 'line' as const, dashed: true, visible: !hiddenSeries.has('regressao') }] : []),
   ];
 
-  const tabela = () => {
-    const colunas: Column<ChartDatum>[] = [
-      ...(chaveRotulo ? [{ field: chaveRotulo, label: tg.ponto }] : []),
-      { field: chaveX, label: tituloDoEixo(eixoX) || chaveX, align: 'right', format: (v) => formatarValor(lerNumero(v), { ...eixoX, unit: undefined }) },
-      { field: chaveY, label: tituloDoEixo(eixoY) || chaveY, align: 'right', format: (v) => formatarValor(lerNumero(v), { ...eixoY, unit: undefined }) },
-      ...(chaveDestaque ? [{ field: chaveDestaque, label: rotuloDestaque, format: (v: unknown) => (v ? txt.comum.sim : txt.comum.nao) }] : []),
+  const table = () => {
+    const columns: Column<ChartDatum>[] = [
+      ...(labelKey ? [{ field: labelKey, label: tg.point }] : []),
+      { field: xKey, label: axisTitle(xAxis) || xKey, align: 'right', format: (v) => formatValue(readNumber(v), { ...xAxis, unit: undefined }) },
+      { field: yKey, label: axisTitle(yAxis) || yKey, align: 'right', format: (v) => formatValue(readNumber(v), { ...yAxis, unit: undefined }) },
+      ...(accentKey ? [{ field: accentKey, label: accentLabel, format: (v: unknown) => (v ? txt.common.yes : txt.common.no) }] : []),
     ];
-    return { columns: colunas, rows: dados };
+    return { columns, rows: data };
   };
 
   return (
-    <MolduraGrafico {...props} semDados={dados.length === 0} itensLegenda={itens} aoAlternarSerie={(c) => alternar(c, itens.length)} table={tabela}>
-      {(largura) => <PlanoDispersao {...props} width={largura} ocultas={ocultas} />}
-    </MolduraGrafico>
+    <ChartFrame {...props} withoutData={data.length === 0} legendItems={items} onSeriesToggle={(c) => toggle(c, items.length)} table={table}>
+      {(width) => <ScatterPlot {...props} width={width} hiddenSeries={hiddenSeries} />}
+    </ChartFrame>
   );
 }
 
-function PlanoDispersao({
-  title: titulo,
-  description: descricao,
-  height: altura = 280,
-  data: dados,
-  xAxis: eixoX,
-  yAxis: eixoY,
-  xKey: chaveX,
-  yKey: chaveY,
-  labelKey: chaveRotulo,
-  accentKey: chaveDestaque,
-  regression: regressao,
-  animation: animacao,
-  width: largura,
-  ocultas,
-}: ScatterChartProps & { width: number; ocultas: ReadonlySet<string> }) {
-  const idioma = useLanguage();
-  const tgp = useTextosGrafico();
-  const todos: Ponto[] = [];
-  dados.forEach((d, indice) => {
-    const x = lerNumero(d[chaveX]);
-    const y = lerNumero(d[chaveY]);
+function ScatterPlot({
+  title,
+  description,
+  height: height = 280,
+  data,
+  xAxis,
+  yAxis,
+  xKey,
+  yKey,
+  labelKey,
+  accentKey,
+  regression,
+  animation,
+  width,
+  hiddenSeries,
+}: ScatterChartProps & { width: number; hiddenSeries: ReadonlySet<string> }) {
+  const language = useLanguage();
+  const tgp = useChartMessages();
+  const all: Dot[] = [];
+  data.forEach((d, index) => {
+    const x = readNumber(d[xKey]);
+    const y = readNumber(d[yKey]);
     if (x === null || y === null) return;
-    todos.push({ index: indice, x, y, featured: !!(chaveDestaque && d[chaveDestaque]), label: chaveRotulo ? String(d[chaveRotulo] ?? '') : interpolate(tgp.pontoN, { n: indice + 1 }) });
+    all.push({ index, x, y, featured: !!(accentKey && d[accentKey]), label: labelKey ? String(d[labelKey] ?? '') : interpolate(tgp.pointN, { n: index + 1 }) });
   });
   // the keyboard walks from left to right
-  todos.sort((a, b) => a.x - b.x || a.y - b.y);
-  const visiveis = todos.filter((p) => !ocultas.has(p.featured ? 'destaque' : 'pontos'));
-  const { ativo, setAtivo, aoTeclar } = usePontoAtivo(visiveis.length);
-  const [focado, setFocado] = useState(false);
-  const reta = regressao ? linearRegression(todos) : null;
+  all.sort((a, b) => a.x - b.x || a.y - b.y);
+  const visible = all.filter((p) => !hiddenSeries.has(p.featured ? 'destaque' : 'pontos'));
+  const { active, setActive, onKeyDown } = useActiveDot(visible.length);
+  const [focused, setFocused] = useState(false);
+  const fitLine = regression ? linearRegression(all) : null;
 
-  const tituloX = tituloDoEixo(eixoX);
-  const tituloY = tituloDoEixo(eixoY);
-  const topo = tituloY ? 24 : 10;
-  const baixo = tituloX ? 42 : 26;
-  const y0 = topo;
-  const y1 = altura - baixo;
-  const domY = dominioDoEixo(
-    todos.map((p) => p.y),
-    eixoY,
+  const xTitle = axisTitle(xAxis);
+  const yTitle = axisTitle(yAxis);
+  const top = yTitle ? 24 : 10;
+  const down = xTitle ? 42 : 26;
+  const y0 = top;
+  const y1 = height - down;
+  const domY = axisDomain(
+    all.map((p) => p.y),
+    yAxis,
     Math.max(2, Math.round((y1 - y0) / 50)),
     false,
   );
-  const rotulosY = domY.passos.map((p) => formatarPasso(p, eixoY));
-  const x0 = Math.max(28, Math.max(...rotulosY.map((r) => larguraTexto(r))) + 12);
-  const x1 = largura - 12;
-  const domX = dominioDoEixo(
-    todos.map((p) => p.x),
-    eixoX,
+  const yLabels = domY.steps.map((p) => formatStep(p, yAxis));
+  const x0 = Math.max(28, Math.max(...yLabels.map((r) => textWidth(r))) + 12);
+  const x1 = width - 12;
+  const domX = axisDomain(
+    all.map((p) => p.x),
+    xAxis,
     Math.max(2, Math.floor((x1 - x0) / 80)),
     false,
   );
-  const escX = escalaLinear(domX, x0, x1);
-  const escY = escalaLinear(domY, y1, y0);
+  const xScale = linearScale(domX, x0, x1);
+  const yScale = linearScale(domY, y1, y0);
 
-  const detalhe = (p: Ponto): LinhaDetalhe[] => [
-    { key: 'x', label: eixoX?.label ?? chaveX, color: p.featured ? 'var(--chart-2)' : 'var(--chart-1)', shape: 'point', value: formatarValor(p.x, eixoX) },
-    { key: 'y', label: eixoY?.label ?? chaveY, color: p.featured ? 'var(--chart-2)' : 'var(--chart-1)', shape: 'point', value: formatarValor(p.y, eixoY) },
+  const detail = (p: Dot): DetailRow[] => [
+    { key: 'x', label: xAxis?.label ?? xKey, color: p.featured ? 'var(--chart-2)' : 'var(--chart-1)', shape: 'point', value: formatValue(p.x, xAxis) },
+    { key: 'y', label: yAxis?.label ?? yKey, color: p.featured ? 'var(--chart-2)' : 'var(--chart-1)', shape: 'point', value: formatValue(p.y, yAxis) },
   ];
 
-  const maisPerto = (e: PointerEvent<HTMLDivElement>): number | null => {
+  const nearest = (e: PointerEvent<HTMLDivElement>): number | null => {
     const r = e.currentTarget.getBoundingClientRect();
     const px = e.clientX - r.left;
     const py = e.clientY - r.top;
-    let melhor: number | null = null;
+    let best: number | null = null;
     let dist = 32 * 32;
-    visiveis.forEach((p, i) => {
-      const d = (escX(p.x) - px) ** 2 + (escY(p.y) - py) ** 2;
+    visible.forEach((p, i) => {
+      const d = (xScale(p.x) - px) ** 2 + (yScale(p.y) - py) ** 2;
       if (d < dist) {
         dist = d;
-        melhor = i;
+        best = i;
       }
     });
-    return melhor;
+    return best;
   };
 
   // line clipped to the chart rectangle
-  let segmento: [number, number, number, number] | null = null;
-  if (reta && !ocultas.has('regressao')) {
-    const yDe = (x: number) => reta.slope * x + reta.intercept;
-    const xDe = (y: number) => (y - reta.intercept) / reta.slope;
+  let segment: [number, number, number, number] | null = null;
+  if (fitLine && !hiddenSeries.has('regressao')) {
+    const yDe = (x: number) => fitLine.slope * x + fitLine.intercept;
+    const xDe = (y: number) => (y - fitLine.intercept) / fitLine.slope;
     let xa = domX.from;
     let xb = domX.until;
-    if (reta.slope !== 0) {
+    if (fitLine.slope !== 0) {
       const xMin = xDe(domY.from);
       const xMax = xDe(domY.until);
       xa = Math.max(xa, Math.min(xMin, xMax));
       xb = Math.min(xb, Math.max(xMin, xMax));
     }
-    if (xb > xa) segmento = [escX(xa), escY(yDe(xa)), escX(xb), escY(yDe(xb))];
+    if (xb > xa) segment = [xScale(xa), yScale(yDe(xa)), xScale(xb), yScale(yDe(xb))];
   }
-  const duas = (v: number) => numberFormat(idioma, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
-  const estat = reta ? `r = ${duas(reta.r)} · r² = ${duas(reta.r2)} · n = ${reta.n}` : '';
-  const p = ativo === null ? null : visiveis[ativo];
+  const twoDecimals = (v: number) => numberFormat(language, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+  const stats = fitLine ? `r = ${twoDecimals(fitLine.r)} · r² = ${twoDecimals(fitLine.r2)} · n = ${fitLine.n}` : '';
+  const p = active === null ? null : visible[active];
 
   return (
     <>
       <div
         className="kl-chart-plot"
         role="img"
-        aria-label={[titulo, descricao, estat].filter(Boolean).join('. ')}
+        aria-label={[title, description, stats].filter(Boolean).join('. ')}
         tabIndex={0}
-        onPointerMove={(e) => setAtivo(maisPerto(e))}
-        onPointerDown={(e) => setAtivo(maisPerto(e))}
-        onPointerLeave={() => !focado && setAtivo(null)}
-        onKeyDown={aoTeclar}
+        onPointerMove={(e) => setActive(nearest(e))}
+        onPointerDown={(e) => setActive(nearest(e))}
+        onPointerLeave={() => !focused && setActive(null)}
+        onKeyDown={onKeyDown}
         onFocus={() => {
-          setFocado(true);
-          if (ativo === null && visiveis.length) setAtivo(0);
+          setFocused(true);
+          if (active === null && visible.length) setActive(0);
         }}
         onBlur={() => {
-          setFocado(false);
-          setAtivo(null);
+          setFocused(false);
+          setActive(null);
         }}
       >
-        <svg className="kl-chart-svg" width={largura} height={altura} aria-hidden="true">
-          {domY.passos.map((v, i) => (
+        <svg className="kl-chart-svg" width={width} height={height} aria-hidden="true">
+          {domY.steps.map((v, i) => (
             <g key={`y${v}`}>
-              <line className="kl-chart-grid" x1={x0} x2={x1} y1={escY(v)} y2={escY(v)} />
-              <text className="kl-chart-text" x={x0 - 6} y={escY(v) + 4} textAnchor="end">
-                {rotulosY[i]}
+              <line className="kl-chart-grid" x1={x0} x2={x1} y1={yScale(v)} y2={yScale(v)} />
+              <text className="kl-chart-text" x={x0 - 6} y={yScale(v) + 4} textAnchor="end">
+                {yLabels[i]}
               </text>
             </g>
           ))}
-          {domX.passos.map((v, i) => {
-            const texto = formatarPasso(v, eixoX);
+          {domX.steps.map((v, i) => {
+            const textValue = formatStep(v, xAxis);
             return (
               <g key={`x${v}`}>
-                <line className="kl-chart-grid" x1={escX(v)} x2={escX(v)} y1={y0} y2={y1} />
-                <text className="kl-chart-text" x={escX(v)} y={y1 + 17} textAnchor={i === domX.passos.length - 1 ? 'end' : 'middle'}>
-                  {texto}
+                <line className="kl-chart-grid" x1={xScale(v)} x2={xScale(v)} y1={y0} y2={y1} />
+                <text className="kl-chart-text" x={xScale(v)} y={y1 + 17} textAnchor={i === domX.steps.length - 1 ? 'end' : 'middle'}>
+                  {textValue}
                 </text>
               </g>
             );
           })}
           <line className="kl-chart-axis" x1={x0} x2={x1} y1={y1} y2={y1} />
           <line className="kl-chart-axis" x1={x0} x2={x0} y1={y0} y2={y1} />
-          {domY.from < 0 && domY.until > 0 && <line className="kl-chart-zero" x1={x0} x2={x1} y1={escY(0)} y2={escY(0)} />}
-          {tituloY && (
+          {domY.from < 0 && domY.until > 0 && <line className="kl-chart-zero" x1={x0} x2={x1} y1={yScale(0)} y2={yScale(0)} />}
+          {yTitle && (
             <text className="kl-chart-text kl-chart-text--axis" x={0} y={12}>
-              {tituloY}
+              {yTitle}
             </text>
           )}
-          {tituloX && (
-            <text className="kl-chart-text kl-chart-text--axis" x={x1} y={altura - 4} textAnchor="end">
-              {tituloX}
+          {xTitle && (
+            <text className="kl-chart-text kl-chart-text--axis" x={x1} y={height - 4} textAnchor="end">
+              {xTitle}
             </text>
           )}
-          {segmento && <line className="kl-chart-ref kl-chart-regression kl-chart-after" x1={segmento[0]} y1={segmento[1]} x2={segmento[2]} y2={segmento[3]} />}
-          {visiveis.map((v, i) => (
+          {segment && <line className="kl-chart-ref kl-chart-regression kl-chart-after" x1={segment[0]} y1={segment[1]} x2={segment[2]} y2={segment[3]} />}
+          {visible.map((v, i) => (
             <circle
               key={v.index}
               className="kl-chart-dot kl-chart-dot-scatter"
               // on the animated entrance, points appear from left to right
-              style={animacao ? { animationDelay: `${Math.round((i / Math.max(1, visiveis.length - 1)) * 350)}ms` } : undefined}
-              cx={escX(v.x)}
-              cy={escY(v.y)}
-              r={i === ativo ? 6 : v.featured ? 5 : 4.5}
+              style={animation ? { animationDelay: `${Math.round((i / Math.max(1, visible.length - 1)) * 350)}ms` } : undefined}
+              cx={xScale(v.x)}
+              cy={yScale(v.y)}
+              r={i === active ? 6 : v.featured ? 5 : 4.5}
               fill={v.featured ? 'var(--chart-2)' : 'var(--chart-1)'}
             />
           ))}
-          {estat && !ocultas.has('regressao') && (
+          {stats && !hiddenSeries.has('regressao') && (
             <text className="kl-chart-stats kl-chart-after" x={x1 - 4} y={y0 + 14} textAnchor="end">
-              {estat}
+              {stats}
             </text>
           )}
         </svg>
-        {p && <CaixaDetalhes x={escX(p.x)} y={Math.max(4, Math.min(altura - 80, escY(p.y) - 30))} width={largura} title={p.label} rows={detalhe(p)} />}
+        {p && <DetailsBox x={xScale(p.x)} y={Math.max(4, Math.min(height - 80, yScale(p.y) - 30))} width={width} title={p.label} rows={detail(p)} />}
       </div>
       <div className="kl-sr" aria-live="polite">
-        {p ? textoDetalhe(p.label, detalhe(p)) : ''}
+        {p ? detailText(p.label, detail(p)) : ''}
       </div>
     </>
   );

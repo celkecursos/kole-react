@@ -27,42 +27,42 @@ export interface HeroSectionProps {
   className?: string;
 }
 
-function comRealce(titulo: string, realce?: string): ReactNode {
-  const i = realce ? titulo.indexOf(realce) : -1;
-  if (!realce || i < 0) return titulo;
+function withHighlight(title: string, highlight?: string): ReactNode {
+  const i = highlight ? title.indexOf(highlight) : -1;
+  if (!highlight || i < 0) return title;
   return (
     <>
-      {titulo.slice(0, i)}
-      <span className="kl-hero-highlight">{realce}</span>
-      {titulo.slice(i + realce.length)}
+      {title.slice(0, i)}
+      <span className="kl-hero-highlight">{highlight}</span>
+      {title.slice(i + highlight.length)}
     </>
   );
 }
 
 /** Navy opening strip (hero): badge, title with highlight, text, search and a free column. */
-export function HeroSection({ top: topo, title: titulo, highlight: realce, eyebrowBadge: selo, eyebrow: sobretitulo, description: descricao, children, appearance: aparencia = 'dark', aside: lateral, media: midia, level: nivel = 1, className }: HeroSectionProps) {
-  const Titulo = nivel === 1 ? 'h1' : 'h2';
-  const claro = aparencia === 'light';
+export function HeroSection({ top, title, highlight, eyebrowBadge: badge, eyebrow, description, children, appearance: appearance = 'dark', aside: side, media, level: level = 1, className }: HeroSectionProps) {
+  const Title = level === 1 ? 'h1' : 'h2';
+  const light = appearance === 'light';
   return (
-    <section className={cx('kl-hero', claro && 'kl-hero--light', className)}>
+    <section className={cx('kl-hero', light && 'kl-hero--light', className)}>
       <div className="kl-hero-glow" aria-hidden="true" />
-      <div className={cx('kl-hero-in', !claro && !!lateral && 'kl-hero-in--side')}>
+      <div className={cx('kl-hero-in', !light && !!side && 'kl-hero-in--side')}>
         <div className="kl-hero-text">
-          {topo}
-          {selo && (
+          {top}
+          {badge && (
             <div className="kl-hero-badge">
               <span className="kl-hero-badge-dot" aria-hidden="true" />
-              {selo}
+              {badge}
             </div>
           )}
-          {sobretitulo && <div className="kl-hero-over">{sobretitulo}</div>}
-          <Titulo className="kl-hero-title">{comRealce(titulo, realce)}</Titulo>
-          {descricao && <p className="kl-hero-desc">{descricao}</p>}
+          {eyebrow && <div className="kl-hero-over">{eyebrow}</div>}
+          <Title className="kl-hero-title">{withHighlight(title, highlight)}</Title>
+          {description && <p className="kl-hero-desc">{description}</p>}
           {children}
         </div>
-        {!claro && lateral && <div className="kl-hero-side">{lateral}</div>}
+        {!light && side && <div className="kl-hero-side">{side}</div>}
       </div>
-      {claro && midia && <div className="kl-hero-media">{midia}</div>}
+      {light && media && <div className="kl-hero-media">{media}</div>}
     </section>
   );
 }

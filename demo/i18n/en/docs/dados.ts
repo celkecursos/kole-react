@@ -104,7 +104,7 @@ export const docsDados: TextosDemoParciais<typeof Pt> = {
     textos: {
       resumo: 'Money value with sign and color for in and out, numbers aligned in columns and the “hide values” of finance apps. Currency and percentage formatters come along.',
       guardeOsValoresSempre: 'Always store values as positive and state the direction with `type`: `income` comes out green with `+`, `expense` red with `−`, `neutral` (transfer) without color. Without `type`, `colorize` colors by the number\'s sign.',
-      todoValorDentroDe: 'Every `Money` inside a `AmountsProvider` obeys `HideAmountsButton`. With `key`, the choice is remembered in the browser. For text outside the component (an `Stat`, a chart axis), read `useHiddenAmounts().ocultos`.',
+      todoValorDentroDe: 'Every `Money` inside a `AmountsProvider` obeys `HideAmountsButton`. With `storageKey`, the choice is remembered in the browser. For text outside the component (an `Stat`, a chart axis), read `useHiddenAmounts().hidden`.',
       formatarmoedaUsaOSinal: '`formatCurrency` uses the typographic minus sign (`−R$ 80,00`), a non-breaking space after `R$` and never shows `−0,00`. `splitInstallments` closes the cents (the difference goes to the first installment) and `sumCurrency` adds in cents, without floating-point error.',
       descricao: 'Currency with sign, color and hide values',
     },

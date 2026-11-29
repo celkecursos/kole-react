@@ -28,20 +28,20 @@ export const MINUS_SIGN = '−';
  * `1234.5` → `R$ 1.234,50` · `-80` → `−R$ 80,00` · with `sign`: `+R$ 10,00`.
  * The space after `R$` is non-breaking (the line doesn't break in the middle of the value).
  */
-export function formatCurrency(valor: number, opcoes: CurrencyOptions = {}): string {
-  const { currency: moeda = 'BRL', sign: sinal, compact: compacto, cents: centavos = true, noSymbol: semSimbolo, language: idioma = activeLanguage() } = opcoes;
-  const casas = compacto ? undefined : centavos ? 2 : 0;
-  const f = numberFormat(idioma, {
-    ...(semSimbolo ? {} : { style: 'currency', currency: moeda }),
-    ...(compacto ? { notation: 'compact', maximumFractionDigits: 1 } : { minimumFractionDigits: casas, maximumFractionDigits: casas }),
+export function formatCurrency(value: number, options: CurrencyOptions = {}): string {
+  const { currency: currency = 'BRL', sign, compact, cents: cents = true, noSymbol: withoutSymbol, language: language = activeLanguage() } = options;
+  const decimals = compact ? undefined : cents ? 2 : 0;
+  const f = numberFormat(language, {
+    ...(withoutSymbol ? {} : { style: 'currency', currency }),
+    ...(compact ? { notation: 'compact', maximumFractionDigits: 1 } : { minimumFractionDigits: decimals, maximumFractionDigits: decimals }),
   });
-  const v = Object.is(valor, -0) ? 0 : valor;
-  const texto = f.format(Math.abs(v));
+  const v = Object.is(value, -0) ? 0 : value;
+  const text = f.format(Math.abs(v));
   // `−0,00` doesn't exist: whatever rounds to zero comes out without a sign
   const zero = Number(f.format(Math.abs(v)).replace(/[^\d]/g, '')) === 0;
-  if (v < 0 && !zero) return `${MINUS_SIGN}${texto}`;
-  if (sinal && v > 0 && !zero) return `+${texto}`;
-  return texto;
+  if (v < 0 && !zero) return `${MINUS_SIGN}${text}`;
+  if (sign && v > 0 && !zero) return `+${text}`;
+  return text;
 }
 
 export interface PercentOptions {
@@ -56,21 +56,21 @@ export interface PercentOptions {
 }
 
 /** `12.5` → `12,5%` · `-3` → `−3,0%` · with `fraction`: `0.125` → `12,5%`. */
-export function formatPercent(valor: number, opcoes: PercentOptions = {}): string {
-  const { decimals: casas = 1, sign: sinal, fraction: fracao, language: idioma = activeLanguage() } = opcoes;
-  const f = numberFormat(idioma, { minimumFractionDigits: casas, maximumFractionDigits: casas });
-  const pontos = fracao ? valor * 100 : valor;
-  const texto = `${f.format(Math.abs(pontos))}%`;
-  const zero = Number(f.format(Math.abs(pontos)).replace(/[^\d]/g, '')) === 0;
-  if (pontos < 0 && !zero) return `${MINUS_SIGN}${texto}`;
-  if (sinal && pontos > 0 && !zero) return `+${texto}`;
-  return texto;
+export function formatPercent(value: number, options: PercentOptions = {}): string {
+  const { decimals: decimals = 1, sign, fraction, language: language = activeLanguage() } = options;
+  const f = numberFormat(language, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  const points = fraction ? value * 100 : value;
+  const text = `${f.format(Math.abs(points))}%`;
+  const zero = Number(f.format(Math.abs(points)).replace(/[^\d]/g, '')) === 0;
+  if (points < 0 && !zero) return `${MINUS_SIGN}${text}`;
+  if (sign && points > 0 && !zero) return `+${text}`;
+  return text;
 }
 
 /** Change from `anterior` to `atual`, in points (`10 → 12` = `20`). `null` when `anterior` is zero. */
-export function percentChange(atual: number, anterior: number): number | null {
-  if (!anterior) return null;
-  return ((atual - anterior) / Math.abs(anterior)) * 100;
+export function percentChange(current: number, previous: number): number | null {
+  if (!previous) return null;
+  return ((current - previous) / Math.abs(previous)) * 100;
 }
 
 /**
@@ -79,13 +79,13 @@ export function percentChange(atual: number, anterior: number): number | null {
  */
 export function splitInstallments(total: number, n: number): number[] {
   if (n < 1) return [];
-  const centavos = Math.round(total * 100);
-  const base = Math.trunc(centavos / n);
-  const resto = centavos - base * n;
-  return Array.from({ length: n }, (_, i) => (base + (i === 0 ? resto : 0)) / 100);
+  const cents = Math.round(total * 100);
+  const base = Math.trunc(cents / n);
+  const rest = cents - base * n;
+  return Array.from({ length: n }, (_, i) => (base + (i === 0 ? rest : 0)) / 100);
 }
 
 /** Sum without the floating-point error (`0.1 + 0.2` = `0.3`), rounding to cents. */
-export function sumCurrency(valores: readonly number[]): number {
-  return valores.reduce((s, v) => s + Math.round(v * 100), 0) / 100;
+export function sumCurrency(values: readonly number[]): number {
+  return values.reduce((s, v) => s + Math.round(v * 100), 0) / 100;
 }

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Alert, Button } from '../../../../src';
 
-export default function Exemplo() {
-  const [visivel, setVisivel] = useState(true);
+export default function Example() {
+  const [visible, setVisible] = useState(true);
 
   return (
     <div className="demo-pilha-p">
@@ -13,10 +13,10 @@ export default function Exemplo() {
         actions={<Button label="Renovar" severity="warning" size="small" />}
         dismissible
       />
-      {visivel ? (
-        <Alert severity="info" message="Controlado pelo app: o × chama onClose." onClose={() => setVisivel(false)} />
+      {visible ? (
+        <Alert severity="info" message="Controlado pelo app: o × chama onClose." onClose={() => setVisible(false)} />
       ) : (
-        <Button label="Mostrar o alerta de novo" appearance="text" onClick={() => setVisivel(true)} />
+        <Button label="Mostrar o alerta de novo" appearance="text" onClick={() => setVisible(true)} />
       )}
     </div>
   );

@@ -151,7 +151,7 @@
   background: var(--border-2);
   box-shadow: 0 0 0 0.125rem var(--surface);
 }
-.kl-progress-milestone.is-atingido {
+.kl-progress-milestone.is-reached {
   background: var(--pg-background);
 }
 .kl-progress--with-popover {

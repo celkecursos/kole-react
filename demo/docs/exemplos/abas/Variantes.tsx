@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Tab, Tabs } from '../../../../src';
 
-export default function Exemplo() {
-  const [aba, setAba] = useState('mes');
+export default function Example() {
+  const [tab, setTab] = useState('mes');
 
   return (
     <div className="demo-pilha">
-      <Tabs label="Período" variant="pills" active={aba} onChange={setAba}>
+      <Tabs label="Período" variant="pills" active={tab} onChange={setTab}>
         <Tab value="dia" label="Hoje">Pedidos de hoje.</Tab>
         <Tab value="semana" label="Semana">Pedidos da semana.</Tab>
         <Tab value="mes" label="Mês">Pedidos do mês.</Tab>

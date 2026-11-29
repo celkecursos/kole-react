@@ -52,7 +52,7 @@
   flex: none;
   fill: currentColor;
 }
-.kl-rating.is-ocupado .kl-rating-stars {
+.kl-rating.is-busy .kl-rating-stars {
   opacity: 0.55;
   cursor: progress;
 }

@@ -8,44 +8,44 @@
  */
 export type Mask = string | string[];
 
-const CORINGAS: Record<string, RegExp> = {
+const WILDCARDS: Record<string, RegExp> = {
   '0': /\d/,
   A: /[a-zA-Z]/,
   S: /[a-zA-Z0-9]/,
   '*': /./,
 };
 
-function capacidade(padrao: string): number {
-  return [...padrao].filter((c) => c in CORINGAS).length;
+function capacity(fallback: string): number {
+  return [...fallback].filter((c) => c in WILDCARDS).length;
 }
 
 /** Removes the mask's literals, leaving only what the user typed. */
-export function unmask(valor: string): string {
-  return valor.replace(/[^a-zA-Z0-9]/g, '');
+export function unmask(value: string): string {
+  return value.replace(/[^a-zA-Z0-9]/g, '');
 }
 
-export function applyMask(valor: string, mascara: Mask): string {
-  const padroes = (Array.isArray(mascara) ? mascara : [mascara])
+export function applyMask(value: string, mask: Mask): string {
+  const defaults = (Array.isArray(mask) ? mask : [mask])
     .slice()
-    .sort((a, b) => capacidade(a) - capacidade(b));
-  const cru = unmask(valor);
-  const padrao = padroes.find((p) => capacidade(p) >= cru.length) ?? padroes[padroes.length - 1];
+    .sort((a, b) => capacity(a) - capacity(b));
+  const raw = unmask(value);
+  const fallback = defaults.find((p) => capacity(p) >= raw.length) ?? defaults[defaults.length - 1];
 
-  let saida = '';
+  let result = '';
   let i = 0;
-  for (const c of padrao) {
-    if (i >= cru.length) break;
-    const coringa = CORINGAS[c];
-    if (coringa) {
+  for (const c of fallback) {
+    if (i >= raw.length) break;
+    const wildcard = WILDCARDS[c];
+    if (wildcard) {
       // discards what doesn't match the wildcard until it finds a valid character
-      while (i < cru.length && !coringa.test(cru[i])) i++;
-      if (i >= cru.length) break;
-      saida += cru[i++];
+      while (i < raw.length && !wildcard.test(raw[i])) i++;
+      if (i >= raw.length) break;
+      result += raw[i++];
     } else {
-      saida += c;
+      result += c;
     }
   }
-  return saida;
+  return result;
 }
 
 export const MASKS = {

@@ -1,6 +1,6 @@
 import { Badge } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <div className="demo-pilha-p">
       <div className="demo-linha">

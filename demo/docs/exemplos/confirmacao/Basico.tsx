@@ -1,27 +1,27 @@
 import { Button, useConfirm, useToast } from '../../../../src';
 
-export default function Exemplo() {
-  const confirmar = useConfirm();
+export default function Example() {
+  const confirm = useConfirm();
   const toast = useToast();
 
   // each call returns a Promise: true (accepted) or false (declined/closed)
-  const enviar = async () => {
-    const ok = await confirmar({ title: 'Enviar pedido?', message: 'O cliente recebe a confirmação por e-mail.', acceptLabel: 'Enviar' });
+  const send = async () => {
+    const ok = await confirm({ title: 'Enviar pedido?', message: 'O cliente recebe a confirmação por e-mail.', acceptLabel: 'Enviar' });
     if (ok) toast.success('Pedido enviado');
   };
 
-  const excluir = async () => {
-    const ok = await confirmar.remove({ title: 'Excluir pedido?', message: 'O pedido PED-2026-0042 será removido definitivamente.' });
+  const remove = async () => {
+    const ok = await confirm.remove({ title: 'Excluir pedido?', message: 'O pedido PED-2026-0042 será removido definitivamente.' });
     if (ok) toast.success('Pedido excluído');
   };
 
-  const avisar = () => confirmar.notify({ title: 'Limite atingido', message: 'Este plano permite até 5 usuários.', severity: 'warning' });
+  const notify = () => confirm.notify({ title: 'Limite atingido', message: 'Este plano permite até 5 usuários.', severity: 'warning' });
 
   return (
     <div className="demo-linha">
-      <Button label="Confirmar" onClick={enviar} />
-      <Button label="Remover" severity="danger" appearance="outline" onClick={excluir} />
-      <Button label="Só avisar" severity="warning" appearance="outline" onClick={avisar} />
+      <Button label="Confirmar" onClick={send} />
+      <Button label="Remover" severity="danger" appearance="outline" onClick={remove} />
+      <Button label="Só avisar" severity="warning" appearance="outline" onClick={notify} />
     </div>
   );
 }

@@ -3,9 +3,10 @@
 ## 1.0.0
 
 The API moves to English: components, props, prop values, CSS classes,
-tokens, files and the key saved in the browser. Behavior and visuals don't
-change (the visual test compares the same screens as 0.7). The texts the
-library shows remain in three languages, and the default is still `en`.
+tokens, files, the text keys and the key saved in the browser. Behavior
+doesn't change, and visuals only change in the header of form pages (see
+below). The texts the library shows remain in three languages, and the default
+is still `en`.
 
 **How to migrate:** with the app working on 0.7, on a clean branch, run in the
 app's root (it reads the 0.7 types to know what belongs to kole):
@@ -35,8 +36,11 @@ Changes that may affect those already using the library:
   (`--pri` → `--primary`, `--graf-1` → `--chart-1`, `--site-escuro-ink` →
   `--site-dark-ink`; 175 in total) and so are the `data-*` attributes
   (`data-cor` → `data-color`, `data-estado` → `data-state`, with English
-  values). App CSS targeting kole classes or tokens needs the same change
-  (`kole-migrate` does it in `.css`, `className`, `style` and selectors).
+  values). So are the state classes kole adds next to its own (`is-aberto` →
+  `is-open`, `is-ativo` → `is-active`, `tem-icone` → `has-icon`; 72 in total).
+  App CSS targeting kole classes or tokens needs the same change
+  (`kole-migrate` does it in `.css`, `className`, `style` and selectors; a
+  state class only when it sits next to a kole class).
 - The package CSS is `@celke/kole-react/styles.css`. `estilos.css` remains
   as an alias in 1.x.
 - Theme, density and language are stored in `kl-preferences` (it was
@@ -64,9 +68,26 @@ Changes that may affect those already using the library:
   `success`… and `chart-1` to `chart-6`.
 - Files and folders in `src/` in English (`components/Button/Button.tsx`).
   Only affects those importing the package's internal paths.
-- The keys of the text dictionaries (`messages`, type `Messages`) stay the
-  same as in 0.7 (`messages.kanban`, `t.tabela.rotulo`…): whoever passes
-  `messages` to `PreferencesProvider` doesn't need to change them.
+- Library texts (`messages`, type `Messages`): sections and keys in English
+  (`tabela.rotulo` → `table.label`, `conversa.nova` → `chat.newChat`,
+  `kanban.prioridadeBaixa` → `kanban.priorityLow`), and so are the
+  placeholders (`{nome}` → `{name}`, `{valor}` → `{value}`). Whoever passes
+  `messages` to `PreferencesProvider` or reads `useMessages()` needs the
+  change; `kole-migrate` does it by each key's path (the same 0.7 key can
+  change differently per section) and renames the placeholders in the texts
+  the app passes.
+- Hook results: `useHiddenAmounts()` returns `{ hidden, toggle, set }` (it was
+  `{ ocultos, alternar, definir }`), `useFieldValidation()` returns
+  `onInteract`/`onLeave` (they were `aoInteragir`/`aoSair`) and
+  `useAsyncSearch()` returns `{ term, setTerm, results, loading }`.
+  `periodLabel(p, { short })` (it was `curto`).
+- Parameter and internal component names in English too: the editor's
+  autocomplete shows `onChange?: (value: string) => void` and React DevTools
+  shows `Button`, `TextField` (before: `valor`, `Botao`, `CampoTexto`).
+- Header of `Form` pages and of `Tabs` with `page`: the same card as the
+  listings' `PageHeader` (icon in a square, title, breadcrumb), instead of the
+  bar fixed at the top. The title is now an `<h1>`. The header scrolls with the
+  page, and the form's side menu sticks to the top.
 
 What `kole-migrate` doesn't solve on its own (check by hand):
 
@@ -76,6 +97,8 @@ What `kole-migrate` doesn't solve on its own (check by hand):
   (`'lp-btn--' + cor`): the script warns, but the value depends on the app.
 - Values kept in a loose variable, without a kole type: the 1.0 typecheck
   points them out.
+- Placeholders (`{nome}`) in texts that don't go straight through `messages`
+  (built elsewhere and passed along later).
 
 New:
 

@@ -1,4 +1,4 @@
-import { Cartesiano } from './Cartesian';
+import { Cartesian } from './Cartesian';
 import type { ChartDatum, ChartAxis, ChartXAxis, ChartBand, ChartBaseProps, ChartReference, ChartSeries } from './types';
 
 export interface LineChartProps extends ChartBaseProps {
@@ -19,5 +19,5 @@ export interface LineChartProps extends ChartBaseProps {
 
 /** Series along the X axis (time, category or number). `null` leaves a gap in the line. */
 export function LineChart({ series, ...props }: LineChartProps) {
-  return <Cartesiano {...props} series={series.map((s) => ({ ...s, type: 'line' as const, axis: undefined }))} />;
+  return <Cartesian {...props} series={series.map((s) => ({ ...s, type: 'line' as const, axis: undefined }))} />;
 }

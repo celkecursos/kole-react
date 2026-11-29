@@ -152,7 +152,7 @@ import { cx } from './cx';
  * Only these go into the package; the app registers others with `registerIcons`
  * or passes the component directly: `icon={<Rocket />}`.
  */
-const ICONES: Record<string, LucideIcon> = {
+const ICONS: Record<string, LucideIcon> = {
   'thumbs-up': ThumbsUp,
   'thumbs-down': ThumbsDown,
   'square-pen': SquarePen,
@@ -299,14 +299,14 @@ const ICONES: Record<string, LucideIcon> = {
 };
 
 /** Registered icon name (or any other, after `registerIcons`). */
-export type IconName = keyof typeof ICONES | (string & {});
+export type IconName = keyof typeof ICONS | (string & {});
 
 /** Icon accepted by the components: a Lucide name (`'save'`) or a React node (`<Rocket />`). */
 export type IconProp = IconName | ReactNode;
 
 /** Adds icons to the registry: `registerIcons({ rocket: Rocket })`. */
-export function registerIcons(icones: Record<string, LucideIcon>) {
-  Object.assign(ICONES, icones);
+export function registerIcons(icons: Record<string, LucideIcon>) {
+  Object.assign(ICONS, icons);
 }
 
 // the APP's bundler replaces `process.env.NODE_ENV` (the library convention);
@@ -319,10 +319,10 @@ try {
   DEV = false;
 }
 
-const avisados = new Set<string>();
-function avisar(msg: string) {
-  if (avisados.has(msg) || !DEV) return;
-  avisados.add(msg);
+const warned = new Set<string>();
+function notify(msg: string) {
+  if (warned.has(msg) || !DEV) return;
+  warned.add(msg);
   console.warn(`[@celke/kole-react] ${msg}`);
 }
 
@@ -333,20 +333,20 @@ export interface IconProps {
   rotate?: boolean;
 }
 
-export function Icon({ icon: icone, className, rotate: girar }: IconProps) {
-  if (icone === undefined || icone === null || icone === false || icone === '') return null;
-  if (typeof icone === 'string') {
-    const nome = icone.trim();
-    const C = ICONES[nome];
+export function Icon({ icon, className, rotate }: IconProps) {
+  if (icon === undefined || icon === null || icon === false || icon === '') return null;
+  if (typeof icon === 'string') {
+    const name = icon.trim();
+    const C = ICONS[name];
     if (!C) {
-      avisar(`Ícone "${nome}" não registrado. Use registrarIcones({ '${nome}': Componente }) ou passe o componente do lucide-react.`);
+      notify(`Ícone "${name}" não registrado. Use registrarIcones({ '${name}': Componente }) ou passe o componente do lucide-react.`);
       return null;
     }
-    return <C className={cx('kl-ic', girar && 'kl-ic--rotate', className)} size="1em" strokeWidth={2} aria-hidden="true" focusable="false" />;
+    return <C className={cx('kl-ic', rotate && 'kl-ic--rotate', className)} size="1em" strokeWidth={2} aria-hidden="true" focusable="false" />;
   }
   return (
-    <span className={cx('kl-icon', girar && 'kl-ic--rotate', className)} aria-hidden="true">
-      {icone}
+    <span className={cx('kl-icon', rotate && 'kl-ic--rotate', className)} aria-hidden="true">
+      {icon}
     </span>
   );
 }

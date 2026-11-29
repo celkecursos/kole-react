@@ -1,7 +1,7 @@
 import type { JSX, ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import type { IconProp } from '../../utils/Icon';
-import { Button, PadroesBotaoCtx, type ButtonProps, type ButtonDefaults } from '../Button/Button';
+import { Button, ButtonDefaultsCtx, type ButtonProps, type ButtonDefaults } from '../Button/Button';
 import './ButtonGroup.css';
 
 export interface ButtonGroupProps extends ButtonDefaults {
@@ -16,13 +16,13 @@ export interface ButtonGroupProps extends ButtonDefaults {
  * Buttons joined in a single block. `severity`, `appearance`, `format` and
  * `size` become the default of the buttons inside (each one can override).
  */
-export function ButtonGroup({ children, orientation: orientacao = 'horizontal', label: rotulo, className, ...padroes }: ButtonGroupProps) {
+export function ButtonGroup({ children, orientation: orientation = 'horizontal', label, className, ...defaults }: ButtonGroupProps) {
   return (
-    <PadroesBotaoCtx.Provider value={padroes}>
-      <div role="group" aria-label={rotulo} className={cx('kl-btn-group', orientacao === 'vertical' && 'kl-btn-group--vertical', className)}>
+    <ButtonDefaultsCtx.Provider value={defaults}>
+      <div role="group" aria-label={label} className={cx('kl-btn-group', orientation === 'vertical' && 'kl-btn-group--vertical', className)}>
         {children}
       </div>
-    </PadroesBotaoCtx.Provider>
+    </ButtonDefaultsCtx.Provider>
   );
 }
 
@@ -35,46 +35,46 @@ export interface ToggleOption<V> {
   disabled?: boolean;
 }
 
-interface BaseAlternancia<V> extends Omit<ButtonGroupProps, 'children'> {
+interface ToggleBase<V> extends Omit<ButtonGroupProps, 'children'> {
   options: ToggleOption<V>[];
   /** Appearance of unselected options (selected ones are solid). Default: `outline`. */
   appearance?: ButtonProps['appearance'];
 }
 
-export interface GrupoAlternanciaUnicoProps<V> extends BaseAlternancia<V> {
+export interface SingleToggleGroupProps<V> extends ToggleBase<V> {
   multiple?: false;
   value?: V | null;
-  onChange?: (valor: V) => void;
+  onChange?: (value: V) => void;
 }
 
-export interface GrupoAlternanciaMultiploProps<V> extends BaseAlternancia<V> {
+export interface MultiToggleGroupProps<V> extends ToggleBase<V> {
   multiple: true;
   value?: V[];
-  onChange?: (valor: V[]) => void;
+  onChange?: (value: V[]) => void;
 }
 
-export type ToggleGroupProps<V> = GrupoAlternanciaUnicoProps<V> | GrupoAlternanciaMultiploProps<V>;
+export type ToggleGroupProps<V> = SingleToggleGroupProps<V> | MultiToggleGroupProps<V>;
 
 /**
  * Group of selection buttons: single (like radio) or multiple (like
  * checkboxes). Each option is a toggle button (`aria-pressed`).
  */
-export function ToggleGroup<V = string>(props: GrupoAlternanciaMultiploProps<V>): JSX.Element;
-export function ToggleGroup<V = string>(props: GrupoAlternanciaUnicoProps<V>): JSX.Element;
+export function ToggleGroup<V = string>(props: MultiToggleGroupProps<V>): JSX.Element;
+export function ToggleGroup<V = string>(props: SingleToggleGroupProps<V>): JSX.Element;
 export function ToggleGroup<V = string>(props: ToggleGroupProps<V>): JSX.Element {
-  const { options: opcoes, appearance: aparencia = 'outline', ...grupo } = props;
-  const marcados: V[] = props.multiple ? (props.value ?? []) : props.value == null ? [] : [props.value];
-  const marcado = (v: V) => marcados.some((m) => Object.is(m, v));
+  const { options, appearance: appearance = 'outline', ...group } = props;
+  const checked: V[] = props.multiple ? (props.value ?? []) : props.value == null ? [] : [props.value];
+  const isChecked = (v: V) => checked.some((m) => Object.is(m, v));
 
-  const alternar = (v: V) => {
-    if (props.multiple) props.onChange?.(marcado(v) ? marcados.filter((m) => !Object.is(m, v)) : [...marcados, v]);
+  const toggle = (v: V) => {
+    if (props.multiple) props.onChange?.(isChecked(v) ? checked.filter((m) => !Object.is(m, v)) : [...checked, v]);
     else props.onChange?.(v);
   };
 
-  const { multiple: _m, value: _v, onChange: _a, ...resto } = grupo as ToggleGroupProps<V>;
+  const { multiple: _m, value: _v, onChange: _a, ...rest } = group as ToggleGroupProps<V>;
   return (
-    <ButtonGroup {...resto}>
-      {opcoes.map((o, i) => (
+    <ButtonGroup {...rest}>
+      {options.map((o, i) => (
         <Button
           key={i}
           label={o.label}
@@ -82,9 +82,9 @@ export function ToggleGroup<V = string>(props: ToggleGroupProps<V>): JSX.Element
           tooltip={o.tooltip}
           aria-label={o.label ? undefined : o.tooltip}
           disabled={o.disabled}
-          appearance={marcado(o.value) ? 'solid' : aparencia}
-          pressed={marcado(o.value)}
-          onClick={() => alternar(o.value)}
+          appearance={isChecked(o.value) ? 'solid' : appearance}
+          pressed={isChecked(o.value)}
+          onClick={() => toggle(o.value)}
         />
       ))}
     </ButtonGroup>
@@ -101,9 +101,9 @@ export interface ButtonToolbarProps {
 }
 
 /** Toolbar: several groups (and fields) side by side. */
-export function ButtonToolbar({ children, label: rotulo, distribution: distribuicao = 'start', className }: ButtonToolbarProps) {
+export function ButtonToolbar({ children, label, distribution: distribution = 'start', className }: ButtonToolbarProps) {
   return (
-    <div role="toolbar" aria-label={rotulo} className={cx('kl-toolbar-btn', distribuicao === 'between' && 'kl-toolbar-btn--between', className)}>
+    <div role="toolbar" aria-label={label} className={cx('kl-toolbar-btn', distribution === 'between' && 'kl-toolbar-btn--between', className)}>
       {children}
     </div>
   );

@@ -29,7 +29,7 @@
   text-decoration: line-through;
   opacity: 0.6;
 }
-.kl-money.is-oculto {
+.kl-money.is-hidden {
   color: var(--t3);
   letter-spacing: 0.08em;
 }

@@ -22,28 +22,28 @@ export interface AvatarGroupProps {
 }
 
 /** Overlapping avatars with "+N" at the end (assignees, members, participants). */
-export function AvatarGroup({ people: pessoas, max = 3, size: tamanho = '1.75rem', label: rotuloProp, className }: AvatarGroupProps) {
+export function AvatarGroup({ people, max = 3, size: size = '1.75rem', label: labelProp, className }: AvatarGroupProps) {
   const t = useMessages();
-  const idioma = useLanguage();
-  const rotulo = rotuloProp ?? t.avatares.rotulo;
-  if (!pessoas.length) return null;
-  const visiveis = pessoas.slice(0, max);
-  const resto = pessoas.slice(max);
-  const nomes = joinList(pessoas.map((p) => p.name), idioma);
+  const language = useLanguage();
+  const label = labelProp ?? t.avatarGroup.label;
+  if (!people.length) return null;
+  const visible = people.slice(0, max);
+  const rest = people.slice(max);
+  const names = joinList(people.map((p) => p.name), language);
   return (
     <span
       className={cx('kl-avatar-group', className)}
-      style={{ '--av-size': tamanho } as CSSProperties}
+      style={{ '--av-size': size } as CSSProperties}
       role="img"
-      aria-label={`${rotulo}: ${nomes}`}
-      title={nomes}
+      aria-label={`${label}: ${names}`}
+      title={names}
     >
-      {visiveis.map((p, i) => (
-        <Avatar key={`${p.name}-${i}`} name={p.name} photo={p.photo} size={tamanho} />
+      {visible.map((p, i) => (
+        <Avatar key={`${p.name}-${i}`} name={p.name} photo={p.photo} size={size} />
       ))}
-      {resto.length > 0 && (
+      {rest.length > 0 && (
         <span className="kl-avatar kl-avatar--circle kl-avatar--light kl-avatar-group-more" aria-hidden="true">
-          <span className="kl-avatar-initials">+{resto.length}</span>
+          <span className="kl-avatar-initials">+{rest.length}</span>
         </span>
       )}
     </span>

@@ -183,6 +183,11 @@ const tabela = {
   tokens: Object.fromEntries(tokens.filter((c) => c.pt !== c.en).map((c) => [c.pt, c.en])),
   dataAttr: Object.fromEntries(dataAttr.filter((c) => c.pt !== c.en).map((c) => [c.pt, c.en])),
   arquivos: Object.fromEntries(arquivos.map((c) => [c.pt, c.en])),
+  // text dictionary (messages): by path, since the same key can change differently per section
+  mensagens: Object.fromEntries(lerTsv(join(PASTA, 'mensagens.tsv')).map(([pt, en]) => [pt, en])),
+  placeholders: Object.fromEntries(lerTsv(join(PASTA, 'placeholders.tsv')).map(([pt, en]) => [pt, en])),
+  // state classes kole adds next to its own (is-aberto → is-open)
+  estados: Object.fromEntries(lerTsv(join(PASTA, 'estados.tsv')).map(([pt, en]) => [pt, en])),
 };
 writeFileSync(join(PASTA, 'migracao-1.0.json'), JSON.stringify(tabela, null, 2) + '\n');
 

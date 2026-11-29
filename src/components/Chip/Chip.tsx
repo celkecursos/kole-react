@@ -15,19 +15,19 @@ export interface ChipProps {
   className?: string;
 }
 
-export function Chip({ label: rotulo, field: campo, onRemove: aoRemover, focusable: focavel = true, className }: ChipProps) {
+export function Chip({ label, field, onRemove, focusable: focusable = true, className }: ChipProps) {
   const t = useMessages();
   return (
     <span className={cx('kl-chip', className)}>
-      {campo && <span className="kl-chip-field">{campo}:</span>}
-      <span className="kl-chip-label">{rotulo}</span>
-      {aoRemover && (
+      {field && <span className="kl-chip-field">{field}:</span>}
+      <span className="kl-chip-label">{label}</span>
+      {onRemove && (
         <button
           type="button"
           className="kl-chip-remove"
-          tabIndex={focavel ? undefined : -1}
-          aria-label={interpolate(t.filtros.removerChip, { nome: `${campo ? `${campo}: ` : ''}${rotulo}` })}
-          onClick={aoRemover}
+          tabIndex={focusable ? undefined : -1}
+          aria-label={interpolate(t.filterBar.removeChip, { name: `${field ? `${field}: ` : ''}${label}` })}
+          onClick={onRemove}
         >
           <Icon icon="x" />
         </button>

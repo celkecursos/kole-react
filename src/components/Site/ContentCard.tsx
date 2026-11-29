@@ -30,29 +30,29 @@ export interface ContentCardProps {
 }
 
 /** Site card for a post, news item, product or person, in five formats. */
-export function ContentCard({ title: titulo, format: formato = 'vertical', summary: resumo, tags: etiquetas, media: midia, footer: rodape, aside: lateral, href, onClick: aoClicar, level: nivel = 3, className }: ContentCardProps) {
+export function ContentCard({ title, format: format = 'vertical', summary, tags, media, footer, aside: side, href, onClick, level: level = 3, className }: ContentCardProps) {
   const link = useLinkSite();
-  const Titulo = `h${nivel}` as 'h2' | 'h3' | 'h4';
-  const acionavel = !!href || !!aoClicar;
-  const textoTitulo = href ? (
-    link(href, titulo, 'kl-content-card-link', { onClick: aoClicar })
-  ) : aoClicar ? (
-    <button type="button" className="kl-content-card-link" onClick={aoClicar}>
-      {titulo}
+  const Title = `h${level}` as 'h2' | 'h3' | 'h4';
+  const actionable = !!href || !!onClick;
+  const titleText = href ? (
+    link(href, title, 'kl-content-card-link', { onClick })
+  ) : onClick ? (
+    <button type="button" className="kl-content-card-link" onClick={onClick}>
+      {title}
     </button>
   ) : (
-    titulo
+    title
   );
   return (
-    <article className={cx('kl-content-card', `kl-content-card--${formato}`, acionavel && 'kl-content-card--actionable', className)}>
-      {midia && <div className="kl-content-card-media">{midia}</div>}
+    <article className={cx('kl-content-card', `kl-content-card--${format}`, actionable && 'kl-content-card--actionable', className)}>
+      {media && <div className="kl-content-card-media">{media}</div>}
       <div className="kl-content-card-body">
-        {etiquetas && <div className="kl-content-card-tags">{etiquetas}</div>}
-        <Titulo className="kl-content-card-title">{textoTitulo}</Titulo>
-        {resumo && <p className="kl-content-card-summary">{resumo}</p>}
-        {rodape && <div className="kl-content-card-footer">{rodape}</div>}
+        {tags && <div className="kl-content-card-tags">{tags}</div>}
+        <Title className="kl-content-card-title">{titleText}</Title>
+        {summary && <p className="kl-content-card-summary">{summary}</p>}
+        {footer && <div className="kl-content-card-footer">{footer}</div>}
       </div>
-      {lateral && formato === 'row' && <div className="kl-content-card-side">{lateral}</div>}
+      {side && format === 'row' && <div className="kl-content-card-side">{side}</div>}
     </article>
   );
 }

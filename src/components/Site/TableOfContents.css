@@ -32,7 +32,7 @@
 .kl-toc-link:hover {
   color: var(--ink);
 }
-.kl-toc-link.is-atual {
+.kl-toc-link.is-current {
   border-left-color: var(--brand);
   color: var(--primary-ink);
 }

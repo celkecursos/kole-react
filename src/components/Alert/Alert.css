@@ -46,7 +46,7 @@
   font-weight: 600;
   line-height: var(--alert-row);
 }
-.kl-alert.tem-titulo .kl-alert-text {
+.kl-alert.has-title .kl-alert-text {
   font-weight: 500;
 }
 .kl-alert-text a {

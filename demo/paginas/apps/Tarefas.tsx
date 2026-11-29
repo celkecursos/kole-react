@@ -127,7 +127,7 @@ export function PaginaTarefas() {
     const ativo = JSON.stringify(v) === JSON.stringify(visao);
     return (
       <li key={rotulo}>
-        <button type="button" className={`demo-tarefas-visao${ativo ? ' is-ativo' : ''}`} aria-current={ativo ? 'page' : undefined} onClick={() => setVisao(v)}>
+        <button type="button" className={`demo-tarefas-visao${ativo ? ' is-active' : ''}`} aria-current={ativo ? 'page' : undefined} onClick={() => setVisao(v)}>
           {cor ? <span className={`demo-tarefas-ponto kl-kanban-color--${cor}`} aria-hidden="true" /> : <Icon icon={icone} className="demo-tarefas-ic" />}
           <span className="demo-tarefas-visao-rotulo">{rotulo}</span>
           {n > 0 && <Badge color="neutral" appearance="soft" format="pill" label={String(n)} />}
@@ -157,7 +157,7 @@ export function PaginaTarefas() {
               <button
                 key={e.id}
                 type="button"
-                className={`demo-tarefas-etiqueta${ativo ? ' is-ativo' : ''}`}
+                className={`demo-tarefas-etiqueta${ativo ? ' is-active' : ''}`}
                 aria-pressed={ativo}
                 onClick={() => setVisao(ativo ? { tipo: 'todas' } : { tipo: 'etiqueta', id: e.id })}
               >

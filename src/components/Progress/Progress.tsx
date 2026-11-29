@@ -41,62 +41,62 @@ export interface ProgressProps {
   /** Accessible name (e.g. "Envio do arquivo"). */
   label?: string;
   /** Formats the displayed value (default: percentage). */
-  format?: (valor: number, max: number) => string;
+  format?: (value: number, max: number) => string;
   className?: string;
 }
 
 const pct = (v: number, max: number) => Math.max(0, Math.min(100, (v / max) * 100));
-const PADRAO = (v: number, max: number) => `${Math.round(pct(v, max))}%`;
+const DEFAULT = (v: number, max: number) => `${Math.round(pct(v, max))}%`;
 
 /** Progress bar: simple, striped, gradient, with milestones, a value popover or several bars. */
 export function Progress({
-  value: valor = 0,
+  value: value = 0,
   max = 100,
-  segments: segmentos,
-  color: cor = 'primary',
-  appearance: aparencia = 'solid',
-  animated: animado = false,
-  animateIn: entrada = false,
-  height: altura = 'md',
-  showValue: mostrarValor = 'none',
-  marker: marcador = false,
-  milestones: marcos,
-  coloredTrack: trilhaColorida = false,
-  tag: etiqueta,
-  label: rotulo,
-  format: formatar = PADRAO,
+  segments,
+  color: color = 'primary',
+  appearance: appearance = 'solid',
+  animated: animated = false,
+  animateIn: entry = false,
+  height: height = 'md',
+  showValue: showValue = 'none',
+  marker: marker = false,
+  milestones,
+  coloredTrack: coloredTrack = false,
+  tag,
+  label,
+  format: format = DEFAULT,
   className,
 }: ProgressProps) {
-  const p = pct(valor, max);
-  const texto = formatar(valor, max);
-  const classeBarra = (c: ProgressColor) =>
+  const p = pct(value, max);
+  const text = format(value, max);
+  const barClass = (c: ProgressColor) =>
     cx(
       'kl-progress-bar',
       // always explicit: in a `primary` segment inside a bar of another color
       `kl-progress--${c}`,
-      aparencia !== 'solid' && `kl-progress-bar--${aparencia}`,
-      animado && 'kl-progress-bar--animated',
-      entrada && 'kl-progress-bar--income',
+      appearance !== 'solid' && `kl-progress-bar--${appearance}`,
+      animated && 'kl-progress-bar--animated',
+      entry && 'kl-progress-bar--income',
     );
 
   return (
     <div
       className={cx(
         'kl-progress',
-        cor !== 'primary' && `kl-progress--${cor}`,
-        `kl-progress--${altura}`,
-        trilhaColorida && 'kl-progress--breadcrumb-colored',
-        mostrarValor === 'popover' && 'kl-progress--with-popover',
+        color !== 'primary' && `kl-progress--${color}`,
+        `kl-progress--${height}`,
+        coloredTrack && 'kl-progress--breadcrumb-colored',
+        showValue === 'popover' && 'kl-progress--with-popover',
         className,
       )}
     >
-      {etiqueta && <span className="kl-progress-tag">{etiqueta}</span>}
-      {segmentos ? (
-        <div className="kl-progress-breadcrumb" role="group" aria-label={rotulo}>
-          {segmentos.map((s, i) => (
+      {tag && <span className="kl-progress-tag">{tag}</span>}
+      {segments ? (
+        <div className="kl-progress-breadcrumb" role="group" aria-label={label}>
+          {segments.map((s, i) => (
             <div
               key={i}
-              className={classeBarra(s.color ?? cor)}
+              className={barClass(s.color ?? color)}
               style={{ width: `${pct(s.value, max)}%` }}
               role="progressbar"
               aria-label={s.label}
@@ -104,7 +104,7 @@ export function Progress({
               aria-valuemin={0}
               aria-valuemax={max}
             >
-              {mostrarValor === 'inside' && <span className="kl-progress-text">{formatar(s.value, max)}</span>}
+              {showValue === 'inside' && <span className="kl-progress-text">{format(s.value, max)}</span>}
             </div>
           ))}
         </div>
@@ -112,35 +112,35 @@ export function Progress({
         <div
           className="kl-progress-breadcrumb"
           role="progressbar"
-          aria-label={rotulo ?? etiqueta}
-          aria-valuenow={valor}
+          aria-label={label ?? tag}
+          aria-valuenow={value}
           aria-valuemin={0}
           aria-valuemax={max}
-          aria-valuetext={texto}
+          aria-valuetext={text}
           style={{ '--prog-pct': `${p}%` } as CSSProperties}
         >
-          <div className={classeBarra(cor)} style={{ width: `${p}%` }}>
-            {mostrarValor === 'inside' && <span className="kl-progress-text">{texto}</span>}
+          <div className={barClass(color)} style={{ width: `${p}%` }}>
+            {showValue === 'inside' && <span className="kl-progress-text">{text}</span>}
           </div>
-          {marcos?.map((m) => (
-            <span key={m} className={cx('kl-progress-milestone', m <= valor && 'is-atingido')} style={{ left: `${pct(m, max)}%` }} aria-hidden="true" />
+          {milestones?.map((m) => (
+            <span key={m} className={cx('kl-progress-milestone', m <= value && 'is-reached')} style={{ left: `${pct(m, max)}%` }} aria-hidden="true" />
           ))}
-          {marcador && <span className="kl-progress-marker" aria-hidden="true" />}
-          {mostrarValor === 'popover' && (
+          {marker && <span className="kl-progress-marker" aria-hidden="true" />}
+          {showValue === 'popover' && (
             <span className="kl-progress-popover" aria-hidden="true">
-              {texto}
+              {text}
             </span>
           )}
-          {mostrarValor === 'pill' && (
+          {showValue === 'pill' && (
             <span className="kl-progress-pill" aria-hidden="true">
-              {texto}
+              {text}
             </span>
           )}
         </div>
       )}
-      {mostrarValor === 'end' && (
+      {showValue === 'end' && (
         <span className="kl-progress-value" aria-hidden="true">
-          {segmentos ? formatar(segmentos.reduce((t, s) => t + s.value, 0), max) : texto}
+          {segments ? format(segments.reduce((t, s) => t + s.value, 0), max) : text}
         </span>
       )}
     </div>

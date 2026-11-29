@@ -1,37 +1,37 @@
 import { useState } from 'react';
 import { Card, DragBoard, type DragColumn } from '../../../../src';
 
-interface Tarefa {
+interface Task {
   id: string;
-  nome: string;
-  responsavel: string;
+  name: string;
+  assignee: string;
 }
 
-const INICIAL: DragColumn<Tarefa>[] = [
+const INITIAL: DragColumn<Task>[] = [
   {
     id: 'fazer',
     title: 'A fazer',
     items: [
-      { id: '1', nome: 'Conferir estoque', responsavel: 'Ana' },
-      { id: '2', nome: 'Emitir notas do dia', responsavel: 'Carlos' },
+      { id: '1', name: 'Conferir estoque', assignee: 'Ana' },
+      { id: '2', name: 'Emitir notas do dia', assignee: 'Carlos' },
     ],
   },
-  { id: 'andamento', title: 'Em andamento', items: [{ id: '3', nome: 'Responder clientes', responsavel: 'Beatriz' }] },
+  { id: 'andamento', title: 'Em andamento', items: [{ id: '3', name: 'Responder clientes', assignee: 'Beatriz' }] },
   { id: 'feito', title: 'Feito', items: [] },
 ];
 
-export default function Exemplo() {
-  const [colunas, setColunas] = useState(INICIAL);
+export default function Example() {
+  const [columns, setColumns] = useState(INITIAL);
 
   return (
     <DragBoard
-      columns={colunas}
-      onChange={setColunas}
-      itemName={(t) => t.nome}
+      columns={columns}
+      onChange={setColumns}
+      itemName={(t) => t.name}
       // handle = the drag button; put it wherever you want in the item
-      renderItem={(t, alca) => (
-        <Card title={t.nome} tools={alca}>
-          {t.responsavel}
+      renderItem={(t, handleNode) => (
+        <Card title={t.name} tools={handleNode}>
+          {t.assignee}
         </Card>
       )}
     />

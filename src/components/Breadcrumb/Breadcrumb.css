@@ -80,11 +80,11 @@
 
 /* narrow screen: only the link to the level above ("‹ Pedidos") */
 @media (max-width: 40rem) {
-  .kl-breadcrumb-item:not(.is-pai) {
+  .kl-breadcrumb-item:not(.is-parent) {
     display: none;
   }
-  .kl-breadcrumb-item.is-pai .kl-breadcrumb-sep,
-  .kl-breadcrumb-item.is-pai .kl-breadcrumb-icon {
+  .kl-breadcrumb-item.is-parent .kl-breadcrumb-sep,
+  .kl-breadcrumb-item.is-parent .kl-breadcrumb-icon {
     display: none;
   }
   .kl-breadcrumb-back {

@@ -37,89 +37,89 @@ export interface CarouselProps {
   className?: string;
 }
 
-const prefereMenosMovimento = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Image carousel with captions, arrows, indicators and autoplay. */
 export function Carousel({
   slides,
-  label: rotulo,
-  autoplay: automatico = true,
-  range: intervalo = 5000,
-  controls: controles = false,
-  indicators: indicadores = false,
-  transition: transicao = 'slide',
-  dark: escuro = false,
-  drag: arrastar = true,
-  ratio: proporcao = '16 / 10',
+  label,
+  autoplay: autoplay = true,
+  range: range = 5000,
+  controls: controls = false,
+  indicators: indicators = false,
+  transition: transition = 'slide',
+  dark: dark = false,
+  drag: drag = true,
+  ratio: ratio = '16 / 10',
   className,
 }: CarouselProps) {
   const t = useMessages();
   const n = slides.length;
-  const [atual, setAtual] = useState(0);
-  const [pausadoUsuario, setPausadoUsuario] = useState(() => prefereMenosMovimento());
-  const [pausadoHover, setPausadoHover] = useState(false);
-  const inicioArraste = useRef<number | null>(null);
+  const [current, setCurrent] = useState(0);
+  const [userPaused, setUserPaused] = useState(() => prefersReducedMotion());
+  const [hoverPaused, setHoverPaused] = useState(false);
+  const dragStart = useRef<number | null>(null);
 
-  const ir = useCallback((i: number) => setAtual(((i % n) + n) % n), [n]);
+  const go = useCallback((i: number) => setCurrent(((i % n) + n) % n), [n]);
   // from the latest state: rapid clicks don't use a stale index
-  const proximo = useCallback(() => setAtual((a) => (a + 1) % n), [n]);
-  const anterior = () => setAtual((a) => (a - 1 + n) % n);
+  const next = useCallback(() => setCurrent((a) => (a + 1) % n), [n]);
+  const previous = () => setCurrent((a) => (a - 1 + n) % n);
 
-  const rodando = automatico && !pausadoUsuario && !pausadoHover && n > 1;
+  const running = autoplay && !userPaused && !hoverPaused && n > 1;
   useEffect(() => {
-    if (!rodando) return;
-    const t = window.setTimeout(proximo, slides[atual]?.range ?? intervalo);
+    if (!running) return;
+    const t = window.setTimeout(next, slides[current]?.range ?? range);
     return () => window.clearTimeout(t);
-  }, [rodando, proximo, atual, slides, intervalo]);
+  }, [running, next, current, slides, range]);
 
-  const aoTeclar = (e: KeyboardEvent) => {
-    if (e.key === 'ArrowRight') proximo();
-    else if (e.key === 'ArrowLeft') anterior();
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'ArrowRight') next();
+    else if (e.key === 'ArrowLeft') previous();
     else return;
     e.preventDefault();
   };
 
-  const aoPressionar = (e: PointerEvent) => {
-    if (arrastar) inicioArraste.current = e.clientX;
+  const onPress = (e: PointerEvent) => {
+    if (drag) dragStart.current = e.clientX;
   };
-  const aoSoltar = (e: PointerEvent) => {
-    const x0 = inicioArraste.current;
-    inicioArraste.current = null;
+  const onDrop = (e: PointerEvent) => {
+    const x0 = dragStart.current;
+    dragStart.current = null;
     if (x0 === null) return;
     const dx = e.clientX - x0;
-    if (dx < -40) proximo();
-    else if (dx > 40) anterior();
+    if (dx < -40) next();
+    else if (dx > 40) previous();
   };
 
   return (
     <section
-      className={cx('kl-carousel', `kl-carousel--${transicao}`, escuro && 'kl-carousel--dark', !arrastar && 'kl-carousel--no-drag', className)}
+      className={cx('kl-carousel', `kl-carousel--${transition}`, dark && 'kl-carousel--dark', !drag && 'kl-carousel--no-drag', className)}
       aria-roledescription="carrossel"
-      aria-label={rotulo}
-      onMouseEnter={() => setPausadoHover(true)}
-      onMouseLeave={() => setPausadoHover(false)}
-      onFocus={() => setPausadoHover(true)}
-      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setPausadoHover(false)}
-      onKeyDown={aoTeclar}
+      aria-label={label}
+      onMouseEnter={() => setHoverPaused(true)}
+      onMouseLeave={() => setHoverPaused(false)}
+      onFocus={() => setHoverPaused(true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHoverPaused(false)}
+      onKeyDown={onKeyDown}
     >
       <div
         className="kl-carousel-viewport"
-        style={{ aspectRatio: proporcao }}
+        style={{ aspectRatio: ratio }}
         // announce only when the change comes from the user: with autoplay, silence
-        aria-live={rodando ? 'off' : 'polite'}
-        onPointerDown={aoPressionar}
-        onPointerUp={aoSoltar}
-        onPointerCancel={() => (inicioArraste.current = null)}
+        aria-live={running ? 'off' : 'polite'}
+        onPointerDown={onPress}
+        onPointerUp={onDrop}
+        onPointerCancel={() => (dragStart.current = null)}
       >
-        <div className="kl-carousel-track" style={transicao === 'slide' ? { transform: `translateX(${-atual * 100}%)` } : undefined}>
+        <div className="kl-carousel-track" style={transition === 'slide' ? { transform: `translateX(${-current * 100}%)` } : undefined}>
           {slides.map((s, i) => (
             <div
               key={i}
-              className={cx('kl-carousel-slide', i === atual && 'is-atual')}
+              className={cx('kl-carousel-slide', i === current && 'is-current')}
               role="group"
               aria-roledescription="slide"
-              aria-label={interpolate(t.carrossel.posicao, { n: i + 1, total: n })}
-              inert={i !== atual}
+              aria-label={interpolate(t.carousel.position, { n: i + 1, total: n })}
+              inert={i !== current}
             >
               <img src={s.image} alt={s.alt} draggable={false} />
               {(s.title || s.description) && (
@@ -133,38 +133,38 @@ export function Carousel({
         </div>
       </div>
 
-      {controles && n > 1 && (
+      {controls && n > 1 && (
         <>
-          <button type="button" className="kl-carousel-arrow kl-carousel-arrow--prev" aria-label={t.carrossel.anterior} onClick={anterior}>
+          <button type="button" className="kl-carousel-arrow kl-carousel-arrow--prev" aria-label={t.carousel.previous} onClick={previous}>
             <Icon icon="chevron-left" />
           </button>
-          <button type="button" className="kl-carousel-arrow kl-carousel-arrow--next" aria-label={t.carrossel.proximo} onClick={proximo}>
+          <button type="button" className="kl-carousel-arrow kl-carousel-arrow--next" aria-label={t.carousel.next} onClick={next}>
             <Icon icon="chevron-right" />
           </button>
         </>
       )}
-      {indicadores && n > 1 && (
+      {indicators && n > 1 && (
         <div className="kl-carousel-indicators">
           {slides.map((_, i) => (
             <button
               key={i}
               type="button"
-              className={cx('kl-carousel-indicator', i === atual && 'is-atual')}
-              aria-label={interpolate(t.carrossel.irPara, { n: i + 1 })}
-              aria-current={i === atual ? 'true' : undefined}
-              onClick={() => ir(i)}
+              className={cx('kl-carousel-indicator', i === current && 'is-current')}
+              aria-label={interpolate(t.carousel.goTo, { n: i + 1 })}
+              aria-current={i === current ? 'true' : undefined}
+              onClick={() => go(i)}
             />
           ))}
         </div>
       )}
-      {automatico && n > 1 && (
+      {autoplay && n > 1 && (
         <button
           type="button"
           className="kl-carousel-pause"
-          aria-label={pausadoUsuario ? t.carrossel.retomar : t.carrossel.pausar}
-          onClick={() => setPausadoUsuario((p) => !p)}
+          aria-label={userPaused ? t.carousel.resume : t.carousel.pause}
+          onClick={() => setUserPaused((p) => !p)}
         >
-          <Icon icon={pausadoUsuario ? 'play' : 'pause'} />
+          <Icon icon={userPaused ? 'play' : 'pause'} />
         </button>
       )}
     </section>

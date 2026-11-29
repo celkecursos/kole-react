@@ -21,21 +21,21 @@ export interface PageHeaderProps {
   className?: string;
 }
 
-export function PageHeader({ title: titulo, icon: icone, category: categoria, breadcrumb: trilha, actions: acoes, children, className }: PageHeaderProps) {
+export function PageHeader({ title, icon, category, breadcrumb, actions, children, className }: PageHeaderProps) {
   return (
     <header className={cx('kl-header', className)}>
       <div className="kl-header-top">
-        {icone && (
+        {icon && (
           <span className="kl-header-tile">
-            <Icon icon={icone} />
+            <Icon icon={icon} />
           </span>
         )}
         <div className="kl-header-titles">
-          {categoria && <p className="kl-header-category">{categoria}</p>}
-          <h1 className="kl-header-title">{titulo}</h1>
-          {trilha && <Breadcrumb extras={Array.isArray(trilha) ? trilha : undefined} className="kl-header-breadcrumb" />}
+          {category && <p className="kl-header-category">{category}</p>}
+          <h1 className="kl-header-title">{title}</h1>
+          {breadcrumb && <Breadcrumb extras={Array.isArray(breadcrumb) ? breadcrumb : undefined} className="kl-header-breadcrumb" />}
         </div>
-        {acoes && <div className="kl-header-actions">{acoes}</div>}
+        {actions && <div className="kl-header-actions">{actions}</div>}
       </div>
       {children && <div className="kl-header-description">{children}</div>}
     </header>

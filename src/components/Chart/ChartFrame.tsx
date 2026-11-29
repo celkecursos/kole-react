@@ -4,66 +4,66 @@ import { Button } from '../Button/Button';
 import { Skeleton } from '../Skeleton/Skeleton';
 import { Table, type Column } from '../Table/Table';
 import { EmptyState } from '../EmptyState/EmptyState';
-import { usarIdiomaGrafico } from './scales';
+import { useChartLanguage } from './scales';
 import type { ChartDatum, ChartBaseProps } from './types';
 import './ChartFrame.css';
 import { useLanguage, useMessages } from '../../i18n/context';
 import { interpolate } from '../../i18n/languages';
 
-export type FormaLegenda = 'line' | 'bar' | 'point';
+export type LegendShape = 'line' | 'bar' | 'point';
 
-export interface ItemLegenda {
+export interface LegendItem {
   key: string;
   label: string;
   color: string;
-  shape: FormaLegenda;
+  shape: LegendShape;
   dashed?: boolean;
   visible: boolean;
 }
 
-export interface TabelaGrafico {
+export interface ChartTable {
   columns: Column<ChartDatum>[];
   rows: ChartDatum[];
 }
 
-interface MolduraGraficoProps extends ChartBaseProps {
-  semDados: boolean;
-  itensLegenda?: ItemLegenda[];
-  aoAlternarSerie?: (chave: string) => void;
+interface ChartFrameProps extends ChartBaseProps {
+  withoutData: boolean;
+  legendItems?: LegendItem[];
+  onSeriesToggle?: (key: string) => void;
   /** Mounted only when the person asks for the table. */
-  table: () => TabelaGrafico;
+  table: () => ChartTable;
   /** Text below the chart (e.g. a statistic computed by the app). */
   rating?: ReactNode;
   /** The chart itself, drawn at the container's width. */
-  children: (largura: number) => ReactNode;
+  children: (width: number) => ReactNode;
 }
 
 /** Element width, following the container (the SVG is redrawn, not stretched). */
-export function useLargura<T extends HTMLElement>() {
+export function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
-  const [largura, setLargura] = useState(0);
+  const [width, setWidth] = useState(0);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const medir = () => setLargura(Math.floor(el.clientWidth));
-    medir();
-    const ro = new ResizeObserver(medir);
+    const measure = () => setWidth(Math.floor(el.clientWidth));
+    measure();
+    const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  return [ref, largura] as const;
+  return [ref, width] as const;
 }
 
 /** Legend and details-box swatch: stroke (line), square (bar) or circle (point). */
-export function Amostra({ color: cor, forma, dashed: tracejada }: { color: string; forma: FormaLegenda; dashed?: boolean }) {
+export function Swatch({ color, shape, dashed }: { color: string; shape: LegendShape; dashed?: boolean }) {
   return (
     <svg className="kl-chart-swatch" width="16" height="10" viewBox="0 0 16 10" aria-hidden="true">
-      {forma === 'line' ? (
-        <line x1="1" y1="5" x2="15" y2="5" stroke={cor} strokeWidth="2.5" strokeLinecap="round" strokeDasharray={tracejada ? '3 3' : undefined} />
-      ) : forma === 'point' ? (
-        <circle cx="8" cy="5" r="4" fill={cor} />
+      {shape === 'line' ? (
+        <line x1="1" y1="5" x2="15" y2="5" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeDasharray={dashed ? '3 3' : undefined} />
+      ) : shape === 'point' ? (
+        <circle cx="8" cy="5" r="4" fill={color} />
       ) : (
-        <rect x="3" y="0" width="10" height="10" rx="2" fill={cor} />
+        <rect x="3" y="0" width="10" height="10" rx="2" fill={color} />
       )}
     </svg>
   );
@@ -73,142 +73,142 @@ export function Amostra({ color: cor, forma, dashed: tracejada }: { color: strin
  * Internal: chart texts in the active language. Also records the language
  * for the pure functions in `scales.ts` (axis numbers and dates).
  */
-export function useTextosGrafico() {
-  usarIdiomaGrafico(useLanguage());
-  return useMessages().grafico;
+export function useChartMessages() {
+  useChartLanguage(useLanguage());
+  return useMessages().chart;
 }
 
 /** Shared chart skeleton: title, legend, view data, loading and empty. */
-export function MolduraGrafico({
-  title: titulo,
-  height: altura = 280,
-  legend: legenda = true,
-  loading: carregando,
-  emptyText: textoVazioProp,
-  viewData: verDados = true,
-  animation: animacao,
+export function ChartFrame({
+  title,
+  height: height = 280,
+  legend: legend = true,
+  loading,
+  emptyText: emptyTextProp,
+  viewData: viewData = true,
+  animation,
   className,
-  semDados,
-  itensLegenda = [],
-  aoAlternarSerie,
-  table: tabela,
-  rating: nota,
+  withoutData,
+  legendItems: legendItems = [],
+  onSeriesToggle,
+  table,
+  rating: note,
   children,
-}: MolduraGraficoProps) {
-  const tg = useTextosGrafico();
-  const textoVazio = textoVazioProp ?? tg.semDados;
-  const [comoTabela, setComoTabela] = useState(false);
-  const [area, largura] = useLargura<HTMLDivElement>();
-  const mostrarLegenda = legenda && itensLegenda.length > 1 && !carregando && !semDados && !comoTabela;
-  const t = comoTabela && !carregando && !semDados ? tabela() : null;
+}: ChartFrameProps) {
+  const tg = useChartMessages();
+  const emptyText = emptyTextProp ?? tg.empty;
+  const [asTable, setAsTable] = useState(false);
+  const [area, width] = useWidth<HTMLDivElement>();
+  const showLegend = legend && legendItems.length > 1 && !loading && !withoutData && !asTable;
+  const t = asTable && !loading && !withoutData ? table() : null;
 
   return (
-    <figure className={cx('kl-chart', animacao && 'kl-chart--animated', className)}>
+    <figure className={cx('kl-chart', animation && 'kl-chart--animated', className)}>
       <div className="kl-chart-top">
-        <figcaption className="kl-chart-title">{titulo}</figcaption>
-        {verDados && !carregando && !semDados && (
+        <figcaption className="kl-chart-title">{title}</figcaption>
+        {viewData && !loading && !withoutData && (
           <Button
-            label={comoTabela ? tg.verGrafico : tg.verDados}
-            icon={comoTabela ? 'chart-column' : 'table'}
+            label={asTable ? tg.viewChart : tg.viewData}
+            icon={asTable ? 'chart-column' : 'table'}
             appearance="text"
             severity="secondary"
             size="small"
-            pressed={comoTabela}
-            onClick={() => setComoTabela((v) => !v)}
+            pressed={asTable}
+            onClick={() => setAsTable((v) => !v)}
           />
         )}
       </div>
-      {mostrarLegenda && (
-        <div className="kl-chart-legend" role="group" aria-label={interpolate(tg.series, { titulo })}>
-          {itensLegenda.map((item) => (
+      {showLegend && (
+        <div className="kl-chart-legend" role="group" aria-label={interpolate(tg.series, { title })}>
+          {legendItems.map((item) => (
             <button
               key={item.key}
               type="button"
-              className={cx('kl-chart-legend-item', !item.visible && 'is-oculta')}
+              className={cx('kl-chart-legend-item', !item.visible && 'is-hidden')}
               aria-pressed={item.visible}
-              title={item.visible ? tg.esconderSerie : tg.mostrarSerie}
-              onClick={() => aoAlternarSerie?.(item.key)}
+              title={item.visible ? tg.hideSeries : tg.showSeries}
+              onClick={() => onSeriesToggle?.(item.key)}
             >
-              <Amostra color={item.color} forma={item.shape} dashed={item.dashed} />
+              <Swatch color={item.color} shape={item.shape} dashed={item.dashed} />
               {item.label}
             </button>
           ))}
         </div>
       )}
       <div ref={area} className="kl-chart-area">
-        {carregando ? (
-          <Skeleton height={`${altura}px`} />
-        ) : semDados ? (
-          <EmptyState title={textoVazio} icon="chart-column" />
+        {loading ? (
+          <Skeleton height={`${height}px`} />
+        ) : withoutData ? (
+          <EmptyState title={emptyText} icon="chart-column" />
         ) : t ? (
-          <Table label={titulo} columns={t.columns} rows={t.rows} appearance="grid" />
+          <Table label={title} columns={t.columns} rows={t.rows} appearance="grid" />
         ) : (
-          largura > 0 && children(largura)
+          width > 0 && children(width)
         )}
       </div>
-      {nota && !carregando && !semDados && <p className="kl-chart-note">{nota}</p>}
+      {note && !loading && !withoutData && <p className="kl-chart-note">{note}</p>}
     </figure>
   );
 }
 
 /** Legend: hides/shows a series, but never the last visible one (the chart would be blank). */
-export function useSeriesOcultas() {
-  const [ocultas, setOcultas] = useState<ReadonlySet<string>>(new Set());
-  const alternar = useCallback((chave: string, total: number) => {
-    setOcultas((atual) => {
-      const nova = new Set(atual);
-      if (nova.has(chave)) nova.delete(chave);
-      else if (total - nova.size > 1) nova.add(chave);
-      return nova;
+export function useHiddenSeries() {
+  const [hiddenSeries, setHiddenSeries] = useState<ReadonlySet<string>>(new Set());
+  const toggle = useCallback((key: string, total: number) => {
+    setHiddenSeries((current) => {
+      const next = new Set(current);
+      if (next.has(key)) next.delete(key);
+      else if (total - next.size > 1) next.add(key);
+      return next;
     });
   }, []);
-  return [ocultas, alternar] as const;
+  return [hiddenSeries, toggle] as const;
 }
 
 /** Active point of the details box: mouse, touch and keyboard arrows walk through the items. */
-export function usePontoAtivo(total: number) {
-  const [ativo, setAtivo] = useState<number | null>(null);
-  const aoTeclar = (e: KeyboardEvent) => {
+export function useActiveDot(total: number) {
+  const [active, setActive] = useState<number | null>(null);
+  const onKeyDown = (e: KeyboardEvent) => {
     if (!total) return;
-    const atual = ativo ?? -1;
-    const proximo =
+    const current = active ?? -1;
+    const next =
       e.key === 'ArrowRight' || e.key === 'ArrowDown'
-        ? Math.min(total - 1, atual + 1)
+        ? Math.min(total - 1, current + 1)
         : e.key === 'ArrowLeft' || e.key === 'ArrowUp'
-          ? Math.max(0, atual < 0 ? 0 : atual - 1)
+          ? Math.max(0, current < 0 ? 0 : current - 1)
           : e.key === 'Home'
             ? 0
             : e.key === 'End'
               ? total - 1
               : null;
     if (e.key === 'Escape') {
-      setAtivo(null);
+      setActive(null);
       return;
     }
-    if (proximo === null) return;
+    if (next === null) return;
     e.preventDefault();
-    setAtivo(proximo);
+    setActive(next);
   };
-  return { ativo: ativo !== null && ativo < total ? ativo : null, setAtivo, aoTeclar };
+  return { active: active !== null && active < total ? active : null, setActive, onKeyDown };
 }
 
-export interface LinhaDetalhe {
+export interface DetailRow {
   key: string;
   label: string;
   color: string;
-  shape: FormaLegenda;
+  shape: LegendShape;
   value: string;
 }
 
 /** Details box, next to position `x` (flips to the left on the right half). */
-export function CaixaDetalhes({ x, y = 8, width: largura, title: titulo, rows: linhas }: { x: number; y?: number; width: number; title: string; rows: LinhaDetalhe[] }) {
-  const aDireita = x <= largura / 2;
+export function DetailsBox({ x, y = 8, width, title, rows }: { x: number; y?: number; width: number; title: string; rows: DetailRow[] }) {
+  const toRight = x <= width / 2;
   return (
-    <div className="kl-chart-box" style={aDireita ? { left: x + 12, top: y } : { right: largura - x + 12, top: y }} aria-hidden="true">
-      <div className="kl-chart-box-title">{titulo}</div>
-      {linhas.map((l) => (
+    <div className="kl-chart-box" style={toRight ? { left: x + 12, top: y } : { right: width - x + 12, top: y }} aria-hidden="true">
+      <div className="kl-chart-box-title">{title}</div>
+      {rows.map((l) => (
         <div key={l.key} className="kl-chart-box-row">
-          <Amostra color={l.color} forma={l.shape} />
+          <Swatch color={l.color} shape={l.shape} />
           <span className="kl-chart-box-label">{l.label}</span>
           <span className="kl-chart-box-value">{l.value}</span>
         </div>
@@ -218,8 +218,8 @@ export function CaixaDetalhes({ x, y = 8, width: largura, title: titulo, rows: l
 }
 
 /** Details-box text for screen readers (the visual box is hidden from them). */
-export function textoDetalhe(titulo: string, linhas: LinhaDetalhe[]): string {
-  return [titulo, ...linhas.map((l) => `${l.label}: ${l.value}`)].join('. ');
+export function detailText(title: string, rows: DetailRow[]): string {
+  return [title, ...rows.map((l) => `${l.label}: ${l.value}`)].join('. ');
 }
 
 /**
@@ -227,15 +227,15 @@ export function textoDetalhe(titulo: string, linhas: LinhaDetalhe[]): string {
  * (lines, areas and points). The rectangle covers the whole SVG: at the end of the
  * animation, it clips nothing.
  */
-export function useRevelacao(animacao: boolean | undefined, largura: number, altura: number) {
+export function useReveal(animation: boolean | undefined, width: number, height: number) {
   const id = `kl-chart-rev-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
-  if (!animacao) return { recorte: undefined, definicao: null };
+  if (!animation) return { clip: undefined, definition: null };
   return {
-    recorte: `url(#${id})`,
-    definicao: (
+    clip: `url(#${id})`,
+    definition: (
       <defs>
         <clipPath id={id}>
-          <rect className="kl-chart-reveal" x={0} y={-20} width={largura} height={altura + 40} />
+          <rect className="kl-chart-reveal" x={0} y={-20} width={width} height={height + 40} />
         </clipPath>
       </defs>
     ),
@@ -243,6 +243,6 @@ export function useRevelacao(animacao: boolean | undefined, largura: number, alt
 }
 
 /** Default series color by position: `--chart-1`, `--chart-2`… */
-export function corDaSerie(indice: number, cor?: string): string {
-  return cor ?? `var(--chart-${(indice % 6) + 1})`;
+export function seriesColor(index: number, color?: string): string {
+  return color ?? `var(--chart-${(index % 6) + 1})`;
 }

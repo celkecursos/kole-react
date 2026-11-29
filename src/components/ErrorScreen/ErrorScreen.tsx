@@ -26,47 +26,47 @@ export interface ErrorScreenProps {
 }
 
 /** Error page (401, 404, 500…) with a prominent code and ways out. */
-export function ErrorScreen({ code: codigo, title: titulo, description: descricao, icon: icone, color: cor = 'primary', actions: acoes, detail: detalhe, brand: marca, fullScreen: tela = 'full', className }: ErrorScreenProps) {
+export function ErrorScreen({ code, title, description, icon, color: color = 'primary', actions, detail, brand, fullScreen: screen = 'full', className }: ErrorScreenProps) {
   return (
-    <div className={cx('kl-error-screen', `kl-error-screen--${tela}`, cor !== 'primary' && `kl-error-screen--${cor}`, className)}>
+    <div className={cx('kl-error-screen', `kl-error-screen--${screen}`, color !== 'primary' && `kl-error-screen--${color}`, className)}>
       <div className="kl-error-screen-background" aria-hidden="true">
         <span className="kl-error-screen-blob kl-error-screen-blob--1" />
         <span className="kl-error-screen-blob kl-error-screen-blob--2" />
         <span className="kl-error-screen-grid" />
       </div>
 
-      {marca && tela === 'full' && (
+      {brand && screen === 'full' && (
         <header className="kl-error-screen-head">
-          {marca.logo ? (
-            <img className="kl-error-screen-logo" src={marca.logo} alt="" />
+          {brand.logo ? (
+            <img className="kl-error-screen-logo" src={brand.logo} alt="" />
           ) : (
             <span className="kl-error-screen-shield" aria-hidden="true">
               <Icon icon="shield" />
             </span>
           )}
           <span className="kl-error-screen-brand">
-            <strong>{marca.name}</strong>
-            {marca.subtitle && <span>{marca.subtitle}</span>}
+            <strong>{brand.name}</strong>
+            {brand.subtitle && <span>{brand.subtitle}</span>}
           </span>
         </header>
       )}
 
       <main className="kl-error-screen-main">
-        {icone && (
+        {icon && (
           <span className="kl-error-screen-badge" aria-hidden="true">
-            <Icon icon={icone} />
+            <Icon icon={icon} />
           </span>
         )}
         <p className="kl-error-screen-code" aria-hidden="true">
-          {codigo}
+          {code}
         </p>
         <h1 className="kl-error-screen-title">
-          <span className="kl-sr">Erro {codigo}: </span>
-          {titulo}
+          <span className="kl-sr">Erro {code}: </span>
+          {title}
         </h1>
-        {descricao && <div className="kl-error-screen-desc">{descricao}</div>}
-        {acoes && <div className="kl-error-screen-actions">{acoes}</div>}
-        {detalhe && <div className="kl-error-screen-detail">{detalhe}</div>}
+        {description && <div className="kl-error-screen-desc">{description}</div>}
+        {actions && <div className="kl-error-screen-actions">{actions}</div>}
+        {detail && <div className="kl-error-screen-detail">{detail}</div>}
       </main>
     </div>
   );

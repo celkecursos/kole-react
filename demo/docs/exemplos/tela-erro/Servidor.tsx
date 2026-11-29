@@ -1,6 +1,6 @@
 import { Button, ErrorScreen } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <ErrorScreen
       fullScreen="contained"

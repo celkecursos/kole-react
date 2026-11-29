@@ -1,6 +1,6 @@
 import { Details, Status } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <div className="demo-pilha">
       <div className="demo-grade">

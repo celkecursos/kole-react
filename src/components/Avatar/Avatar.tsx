@@ -14,24 +14,24 @@ export interface AvatarProps {
   className?: string;
 }
 
-function iniciaisDe(nome = '') {
-  const partes = nome.trim().split(/\s+/).filter(Boolean);
-  if (!partes.length) return '';
-  const primeira = partes[0][0];
-  const ultima = partes.length > 1 ? partes[partes.length - 1][0] : '';
-  return (primeira + ultima).toUpperCase();
+function initialsOf(name = '') {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return '';
+  const first = parts[0][0];
+  const last = parts.length > 1 ? parts[parts.length - 1][0] : '';
+  return (first + last).toUpperCase();
 }
 
-export function Avatar({ photo: foto, name: nome, initials: iniciais, tone: tom = 'light', format: formato = 'circle', size: tamanho, className }: AvatarProps) {
-  const [falhou, setFalhou] = useState(false);
-  const estilo = tamanho ? ({ '--av-size': tamanho } as CSSProperties) : undefined;
+export function Avatar({ photo, name, initials, tone: tone = 'light', format: format = 'circle', size, className }: AvatarProps) {
+  const [failed, setFailed] = useState(false);
+  const style = size ? ({ '--av-size': size } as CSSProperties) : undefined;
   return (
-    <span className={cx('kl-avatar', `kl-avatar--${formato}`, `kl-avatar--${tom}`, className)} style={estilo} title={nome}>
-      {foto && !falhou ? (
-        <img src={foto} alt="" loading="lazy" onError={() => setFalhou(true)} />
+    <span className={cx('kl-avatar', `kl-avatar--${format}`, `kl-avatar--${tone}`, className)} style={style} title={name}>
+      {photo && !failed ? (
+        <img src={photo} alt="" loading="lazy" onError={() => setFailed(true)} />
       ) : (
         <span className="kl-avatar-initials" aria-hidden="true">
-          {iniciais ?? iniciaisDe(nome)}
+          {initials ?? initialsOf(name)}
         </span>
       )}
     </span>

@@ -18,7 +18,7 @@
   line-height: 1.15;
 }
 .kl-context-trigger:hover,
-.kl-context-trigger.is-aberto {
+.kl-context-trigger.is-open {
   background: var(--surf-2);
 }
 .kl-context-trigger:focus-visible {

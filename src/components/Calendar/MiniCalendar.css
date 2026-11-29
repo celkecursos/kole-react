@@ -65,33 +65,33 @@
   outline: 0.125rem solid var(--primary);
   outline-offset: 0.0625rem;
 }
-.kl-minical-day.is-fora .kl-minical-num {
+.kl-minical-day.is-outside .kl-minical-num {
   color: var(--t4);
 }
-.kl-minical-day.is-hoje .kl-minical-num {
+.kl-minical-day.is-today .kl-minical-num {
   color: var(--primary);
   font-weight: 800;
 }
 /* range (e.g. the week visible in the large calendar) */
-.kl-minical-day.is-faixa {
+.kl-minical-day.is-range {
   background: var(--primary-bg);
 }
-.kl-minical-day.is-faixa-ini {
+.kl-minical-day.is-range-start {
   border-radius: var(--r-pill) 0 0 var(--r-pill);
 }
-.kl-minical-day.is-faixa-fim {
+.kl-minical-day.is-range-end {
   border-radius: 0 var(--r-pill) var(--r-pill) 0;
 }
-.kl-minical-day.is-faixa-ini.is-faixa-fim {
+.kl-minical-day.is-range-start.is-range-end {
   border-radius: var(--r-pill);
 }
-.kl-minical-day.is-escolhido .kl-minical-num {
+.kl-minical-day.is-chosen .kl-minical-num {
   background: var(--primary);
   color: var(--on-primary);
   font-weight: 700;
 }
 /* dot on days with events */
-.kl-minical-day.is-marcado::after {
+.kl-minical-day.is-checked::after {
   content: '';
   position: absolute;
   bottom: 0.125rem;

@@ -24,30 +24,30 @@ export function isoDate(d: Date): string {
 }
 
 /** The month, quarter or year containing `date` (default: today). */
-export function periodOf(tipo: Exclude<PeriodType, 'custom'>, data: Date | string = new Date()): Period {
+export function periodOf(type: Exclude<PeriodType, 'custom'>, data: Date | string = new Date()): Period {
   const d = toDate(data);
-  const ano = d.getFullYear();
-  const mes = tipo === 'year' ? 0 : tipo === 'quarter' ? Math.floor(d.getMonth() / 3) * 3 : d.getMonth();
-  const meses = tipo === 'year' ? 12 : tipo === 'quarter' ? 3 : 1;
-  return { type: tipo, from: isoDate(new Date(ano, mes, 1)), until: isoDate(new Date(ano, mes + meses, 0)) };
+  const year = d.getFullYear();
+  const month = type === 'year' ? 0 : type === 'quarter' ? Math.floor(d.getMonth() / 3) * 3 : d.getMonth();
+  const months = type === 'year' ? 12 : type === 'quarter' ? 3 : 1;
+  return { type, from: isoDate(new Date(year, month, 1)), until: isoDate(new Date(year, month + months, 0)) };
 }
 
 /**
  * Moves `passos` periods forward (or backward, if negative). A
  * custom one moves by its own size: 10 days become the next 10.
  */
-export function shiftPeriod(p: Period, passos: number): Period {
+export function shiftPeriod(p: Period, steps: number): Period {
   if (p.type === 'custom') {
     const de = toDate(p.from);
-    const ate = toDate(p.until);
-    const dias = Math.round((Date.UTC(ate.getFullYear(), ate.getMonth(), ate.getDate()) - Date.UTC(de.getFullYear(), de.getMonth(), de.getDate())) / 86_400_000) + 1;
-    const novoDe = new Date(de.getFullYear(), de.getMonth(), de.getDate() + dias * passos);
-    const novoAte = new Date(novoDe.getFullYear(), novoDe.getMonth(), novoDe.getDate() + dias - 1);
-    return { type: 'custom', from: isoDate(novoDe), until: isoDate(novoAte) };
+    const until = toDate(p.until);
+    const days = Math.round((Date.UTC(until.getFullYear(), until.getMonth(), until.getDate()) - Date.UTC(de.getFullYear(), de.getMonth(), de.getDate())) / 86_400_000) + 1;
+    const newFrom = new Date(de.getFullYear(), de.getMonth(), de.getDate() + days * steps);
+    const newUntil = new Date(newFrom.getFullYear(), newFrom.getMonth(), newFrom.getDate() + days - 1);
+    return { type: 'custom', from: isoDate(newFrom), until: isoDate(newUntil) };
   }
   const d = toDate(p.from);
-  const meses = p.type === 'year' ? 12 : p.type === 'quarter' ? 3 : 1;
-  return periodOf(p.type, new Date(d.getFullYear(), d.getMonth() + meses * passos, 1));
+  const months = p.type === 'year' ? 12 : p.type === 'quarter' ? 3 : 1;
+  return periodOf(p.type, new Date(d.getFullYear(), d.getMonth() + months * steps, 1));
 }
 
 /** `date` falls within the period (the ends count). */
@@ -61,31 +61,31 @@ export function inPeriod(data: Date | string, p: Period): boolean {
  * `curto` drops the year from month and quarter when it's `now`'s year.
  * `language` (default: the app's active language, `en` outside the provider): "November 2026", "Q3 2026", "Nov 5 – Nov 14, 2026".
  */
-export function periodLabel(p: Period, opcoes: { curto?: boolean; now?: Date; language?: Language } = {}): string {
-  const idioma = opcoes.language ?? activeLanguage();
-  const t = getMessages(idioma).periodo;
-  const mes = (d: Date) => dateFormat(idioma, { month: 'long' }).format(d);
-  const diaMes = (d: Date) => dateFormat(idioma, { day: 'numeric', month: 'short' }).format(d);
+export function periodLabel(p: Period, options: { short?: boolean; now?: Date; language?: Language } = {}): string {
+  const language = options.language ?? activeLanguage();
+  const t = getMessages(language).period;
+  const month = (d: Date) => dateFormat(language, { month: 'long' }).format(d);
+  const dayMonth = (d: Date) => dateFormat(language, { day: 'numeric', month: 'short' }).format(d);
   const de = toDate(p.from);
-  const ate = toDate(p.until);
-  const ano = de.getFullYear();
-  const mesmoAno = !!opcoes.curto && ano === (opcoes.now ?? new Date()).getFullYear();
-  if (p.type === 'year') return String(ano);
-  if (p.type === 'month') return mesmoAno ? mes(de) : interpolate(t.mesAno, { mes: mes(de), ano });
+  const until = toDate(p.until);
+  const year = de.getFullYear();
+  const sameYear = !!options.short && year === (options.now ?? new Date()).getFullYear();
+  if (p.type === 'year') return String(year);
+  if (p.type === 'month') return sameYear ? month(de) : interpolate(t.monthYear, { month: month(de), year });
   if (p.type === 'quarter') {
     const n = Math.floor(de.getMonth() / 3) + 1;
-    return interpolate(mesmoAno ? t.trimestreN : t.trimestreAno, { n, ano });
+    return interpolate(sameYear ? t.quarterN : t.quarterYear, { n, year });
   }
-  const comAno = (d: Date) => interpolate(t.diaAno, { dia: diaMes(d), ano: d.getFullYear() });
-  if (p.from === p.until) return comAno(de);
-  return interpolate(t.intervalo, { de: ano === ate.getFullYear() ? diaMes(de) : comAno(de), ate: comAno(ate) });
+  const withYear = (d: Date) => interpolate(t.dayYear, { day: dayMonth(d), year: d.getFullYear() });
+  if (p.from === p.until) return withYear(de);
+  return interpolate(t.range, { from: year === until.getFullYear() ? dayMonth(de) : withYear(de), until: withYear(until) });
 }
 
 /** Each month of the period, as its first day (`YYYY-MM-01`): the X axis of a monthly chart. */
 export function monthsInPeriod(p: Period): string[] {
   const de = toDate(p.from);
-  const ate = toDate(p.until);
-  const lista: string[] = [];
-  for (let d = new Date(de.getFullYear(), de.getMonth(), 1); d <= ate; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) lista.push(isoDate(d));
-  return lista;
+  const until = toDate(p.until);
+  const list: string[] = [];
+  for (let d = new Date(de.getFullYear(), de.getMonth(), 1); d <= until; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) list.push(isoDate(d));
+  return list;
 }

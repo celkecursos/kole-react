@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { splitInstallments, formatCurrency, formatPercent, sumCurrency, percentChange } from '../../../../src';
 
 // inside the component: the utilities use the provider's language, which only exists while rendering
-const linhas = (): [string, string][] => [
+const rows = (): [string, string][] => [
   ["formatarMoeda(1234.5)", formatCurrency(1234.5)],
   ["formatarMoeda(-80)", formatCurrency(-80)],
   ["formatarMoeda(10, { sinal: true })", formatCurrency(10, { sign: true })],
@@ -14,10 +14,10 @@ const linhas = (): [string, string][] => [
   ["somarMoeda([0.1, 0.2])", String(sumCurrency([0.1, 0.2]))],
 ];
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <div className="demo-util">
-      {linhas().map(([codigo, res]) => (
+      {rows().map(([codigo, res]) => (
         <Fragment key={codigo}>
           <code>{codigo}</code>
           <div className="demo-util-res">{res}</div>

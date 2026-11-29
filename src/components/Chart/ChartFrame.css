@@ -43,11 +43,11 @@
   outline: 0.125rem solid var(--primary);
   outline-offset: 0.0625rem;
 }
-.kl-chart-legend-item.is-oculta {
+.kl-chart-legend-item.is-hidden {
   color: var(--t5);
   text-decoration: line-through;
 }
-.kl-chart-legend-item.is-oculta .kl-chart-swatch {
+.kl-chart-legend-item.is-hidden .kl-chart-swatch {
   opacity: 0.35;
 }
 .kl-chart-swatch {

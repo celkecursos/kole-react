@@ -23,24 +23,24 @@ export interface QuoteProps {
 }
 
 /** Quote (blockquote) with author and source. */
-export function Quote({ children, author: autor, source: fonte, color: cor = 'primary', appearance: aparencia = 'simple', align: alinhamento = 'start', icon: icone = 'info', className }: QuoteProps) {
+export function Quote({ children, author, source, color: color = 'primary', appearance: appearance = 'simple', align: align = 'start', icon: icon = 'info', className }: QuoteProps) {
   const t = useMessages();
   return (
     <figure
       className={cx(
         'kl-quote',
-        cor !== 'primary' && `kl-quote--${cor}`,
-        `kl-quote--${aparencia}`,
-        alinhamento !== 'start' && `kl-quote--${alinhamento}`,
+        color !== 'primary' && `kl-quote--${color}`,
+        `kl-quote--${appearance}`,
+        align !== 'start' && `kl-quote--${align}`,
         className,
       )}
     >
-      {aparencia === 'card' && <Icon icon={icone} className="kl-quote-icon" />}
+      {appearance === 'card' && <Icon icon={icon} className="kl-quote-icon" />}
       <blockquote className="kl-quote-text">{children}</blockquote>
-      {(autor || fonte) && (
+      {(author || source) && (
         <figcaption className="kl-quote-author">
-          — {autor}
-          {fonte && <> {autor && `${t.citacao.em} `}<cite>{fonte}</cite></>}
+          — {author}
+          {source && <> {author && `${t.quote.in} `}<cite>{source}</cite></>}
         </figcaption>
       )}
     </figure>

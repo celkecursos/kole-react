@@ -5,13 +5,13 @@ import { Button, type ButtonProps } from '../Button/Button';
 import './Money.css';
 import { useLanguage, useMessages } from '../../i18n/context';
 
-interface ContextoValores {
-  ocultos: boolean;
-  alternar: () => void;
-  definir: (ocultos: boolean) => void;
+interface AmountsContext {
+  hidden: boolean;
+  toggle: () => void;
+  set: (hidden: boolean) => void;
 }
 
-const Contexto = createContext<ContextoValores | null>(null);
+const Context = createContext<AmountsContext | null>(null);
 
 export interface AmountsProviderProps {
   children: ReactNode;
@@ -25,52 +25,52 @@ export interface AmountsProviderProps {
 }
 
 /** Holds the "hide amounts" state of an area: every `Money` inside it obeys `HideAmountsButton`. */
-export function AmountsProvider({ children, defaultHidden: ocultosInicial = false, storageKey: chave }: AmountsProviderProps) {
-  const [ocultos, setOcultos] = useState(() => {
-    if (!chave) return ocultosInicial;
+export function AmountsProvider({ children, defaultHidden: defaultHidden = false, storageKey: key }: AmountsProviderProps) {
+  const [hidden, setHidden] = useState(() => {
+    if (!key) return defaultHidden;
     try {
-      const salvo = localStorage.getItem(chave);
-      return salvo === null ? ocultosInicial : salvo === '1';
+      const saved = localStorage.getItem(key);
+      return saved === null ? defaultHidden : saved === '1';
     } catch {
-      return ocultosInicial;
+      return defaultHidden;
     }
   });
   useEffect(() => {
-    if (!chave) return;
+    if (!key) return;
     try {
-      localStorage.setItem(chave, ocultos ? '1' : '0');
+      localStorage.setItem(key, hidden ? '1' : '0');
     } catch {
       /* navegação privada: vale só nesta sessão */
     }
-  }, [chave, ocultos]);
-  const alternar = useCallback(() => setOcultos((v) => !v), []);
-  const valor = useMemo(() => ({ ocultos, alternar, definir: setOcultos }), [ocultos, alternar]);
-  return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
+  }, [key, hidden]);
+  const toggle = useCallback(() => setHidden((v) => !v), []);
+  const value = useMemo(() => ({ hidden, toggle, set: setHidden }), [hidden, toggle]);
+  return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 
 /** `{ ocultos, alternar, definir }` of the nearest `AmountsProvider` (outside one, nothing is hidden). */
-export function useHiddenAmounts(): ContextoValores {
-  return useContext(Contexto) ?? { ocultos: false, alternar: () => {}, definir: () => {} };
+export function useHiddenAmounts(): AmountsContext {
+  return useContext(Context) ?? { hidden: false, toggle: () => {}, set: () => {} };
 }
 
 export type HideAmountsButtonProps = Omit<ButtonProps, 'onClick' | 'icon' | 'pressed' | 'children'>;
 
 /** Eye that hides and shows the `AmountsProvider`'s amounts. */
-export function HideAmountsButton({ label: rotulo, appearance: aparencia = 'text', severity: severidade = 'secondary', ...resto }: HideAmountsButtonProps) {
-  const { ocultos, alternar } = useHiddenAmounts();
+export function HideAmountsButton({ label, appearance: appearance = 'text', severity: severity = 'secondary', ...rest }: HideAmountsButtonProps) {
+  const { hidden, toggle } = useHiddenAmounts();
   const t = useMessages();
-  const texto = ocultos ? t.valor.mostrar : t.valor.ocultar;
+  const text = hidden ? t.money.show : t.money.hide;
   return (
     <Button
-      {...resto}
-      label={rotulo}
-      aria-label={rotulo ? undefined : texto}
-      tooltip={rotulo ? undefined : texto}
-      icon={ocultos ? 'eye-off' : 'eye'}
-      appearance={aparencia}
-      severity={severidade}
-      pressed={ocultos}
-      onClick={alternar}
+      {...rest}
+      label={label}
+      aria-label={label ? undefined : text}
+      tooltip={label ? undefined : text}
+      icon={hidden ? 'eye-off' : 'eye'}
+      appearance={appearance}
+      severity={severity}
+      pressed={hidden}
+      onClick={toggle}
     />
   );
 }
@@ -99,30 +99,30 @@ export interface MoneyProps extends CurrencyOptions {
  * "hide amounts" of finance apps. Digits have a fixed width
  * (they line up in a column).
  */
-export function Money({ value: valor, colorize: colorir, type: tipo, hidden: oculto, size: tamanho = 'normal', strong: forte, strikethrough: riscado, className, sign: sinal, ...opcoes }: MoneyProps) {
+export function Money({ value, colorize, type, hidden, size: size = 'normal', strong, strikethrough, className, sign, ...options }: MoneyProps) {
   const ctx = useHiddenAmounts();
-  const escondido = oculto ?? ctx.ocultos;
+  const isHidden = hidden ?? ctx.hidden;
   // with a type, the number counts as absolute and the sign comes from the type
-  const numero = tipo === 'expense' ? -Math.abs(valor) : tipo === 'income' ? Math.abs(valor) : valor;
-  const idioma = useLanguage();
+  const number = type === 'expense' ? -Math.abs(value) : type === 'income' ? Math.abs(value) : value;
+  const language = useLanguage();
   const t = useMessages();
-  const texto = formatCurrency(numero, { language: idioma, ...opcoes, sign: sinal ?? (tipo === 'income' || undefined) });
+  const text = formatCurrency(number, { language, ...options, sign: sign ?? (type === 'income' || undefined) });
   // with `type`, colors by default (turn it off with colorir={false})
-  const comCor = tipo !== 'neutral' && (colorir ?? !!tipo);
-  const sentido = !comCor ? null : numero > 0 ? 'entrada' : numero < 0 ? 'saida' : null;
-  const cheio = opcoes.compact ? formatCurrency(numero, { language: idioma, ...opcoes, compact: false }) : undefined;
+  const withColor = type !== 'neutral' && (colorize ?? !!type);
+  const direction = !withColor ? null : number > 0 ? 'entrada' : number < 0 ? 'saida' : null;
+  const full = options.compact ? formatCurrency(number, { language, ...options, compact: false }) : undefined;
   return (
     <span
-      className={cx('kl-money', `kl-money--${tamanho}`, sentido && `kl-money--${sentido}`, forte && 'kl-money--strong', riscado && 'kl-money--strikethrough', escondido && 'is-oculto', className)}
-      title={escondido ? undefined : cheio}
+      className={cx('kl-money', `kl-money--${size}`, direction && `kl-money--${direction}`, strong && 'kl-money--strong', strikethrough && 'kl-money--strikethrough', isHidden && 'is-hidden', className)}
+      title={isHidden ? undefined : full}
     >
-      {escondido ? (
+      {isHidden ? (
         <>
-          <span aria-hidden="true">{opcoes.noSymbol ? '' : 'R$ '}••••</span>
-          <span className="kl-sr">{t.valor.oculto}</span>
+          <span aria-hidden="true">{options.noSymbol ? '' : 'R$ '}••••</span>
+          <span className="kl-sr">{t.money.hidden}</span>
         </>
       ) : (
-        texto
+        text
       )}
     </span>
   );

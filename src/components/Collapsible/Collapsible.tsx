@@ -15,9 +15,9 @@ export interface CollapsibleProps {
  * Shows/hides content with animation. When closed, the content leaves the focus
  * order and the screen reader (`inert`).
  */
-export function Collapsible({ open: aberto, children, orientation: orientacao = 'vertical', id, className }: CollapsibleProps) {
+export function Collapsible({ open, children, orientation: orientation = 'vertical', id, className }: CollapsibleProps) {
   return (
-    <div id={id} className={cx('kl-collapsible', orientacao === 'horizontal' && 'kl-collapsible--horizontal', aberto && 'is-aberto', className)} inert={!aberto}>
+    <div id={id} className={cx('kl-collapsible', orientation === 'horizontal' && 'kl-collapsible--horizontal', open && 'is-open', className)} inert={!open}>
       <div className="kl-collapsible-inner">{children}</div>
     </div>
   );

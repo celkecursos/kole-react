@@ -36,10 +36,10 @@ export const RevealFieldsCtx = createContext(0);
 /** The default text in pt-BR (fields use the active language's). */
 export const REQUIRED_MESSAGE = 'Campo obrigatório';
 
-interface OpcoesValidacao {
+interface ValidationOptions {
   value: string;
   /** Field format rule: message, or `''` if valid. */
-  validate?: (valor: string) => string;
+  validate?: (value: string) => string;
   required?: boolean;
   /** Error coming from the app — always wins. */
   error?: string;
@@ -53,42 +53,42 @@ interface OpcoesValidacao {
  * - a value received from outside (record load) that doesn't match the format
  *   is NOT reformatted nor rejected: it becomes a non-blocking amber warning.
  */
-export function useFieldValidation({ value: valor, validate: validar, required: obrigatorio, error: erro, warning: aviso }: OpcoesValidacao) {
+export function useFieldValidation({ value, validate, required, error, warning }: ValidationOptions) {
   const t = useMessages();
-  const tentativas = useContext(RevealFieldsCtx);
-  const [mexido, setMexido] = useState(false);
-  const [revelado, setRevelado] = useState(false);
+  const attempts = useContext(RevealFieldsCtx);
+  const [touched, setTouched] = useState(false);
+  const [revealed, setRevealed] = useState(false);
 
-  const vazio = !valor?.trim();
-  const formato = !vazio && validar ? validar(valor) : '';
-  const visivel = revelado || tentativas > 0;
+  const empty = !value?.trim();
+  const format = !empty && validate ? validate(value) : '';
+  const visible = revealed || attempts > 0;
 
-  let erroFinal = erro;
-  let avisoFinal = aviso;
-  if (!erroFinal) {
-    if (vazio && obrigatorio && visivel) erroFinal = t.comum.campoObrigatorio;
-    else if (formato && mexido && visivel) erroFinal = formato;
-    else if (formato && !mexido && !avisoFinal) avisoFinal = interpolate(t.validacao.mantido, { mensagem: formato });
+  let finalError = error;
+  let finalWarning = warning;
+  if (!finalError) {
+    if (empty && required && visible) finalError = t.common.requiredField;
+    else if (format && touched && visible) finalError = format;
+    else if (format && !touched && !finalWarning) finalWarning = interpolate(t.validation.kept, { message: format });
   }
 
   return {
-    erro: erroFinal || undefined,
-    aviso: avisoFinal || undefined,
+    error: finalError || undefined,
+    warning: finalWarning || undefined,
     /** Call it on the user's real typing/gesture event. */
-    aoInteragir: () => setMexido(true),
+    onInteract: () => setTouched(true),
     /** Call it on the control's blur. */
-    aoSair: () => mexido && setRevelado(true),
+    onLeave: () => touched && setRevealed(true),
   };
 }
 
 /** Stable ids of the field and its associated message (aria-describedby). */
-export function useFieldIds(idExterno?: string) {
-  const gerado = useId();
-  const id = idExterno ?? `kl-${gerado.replace(/:/g, '')}`;
+export function useFieldIds(externalId?: string) {
+  const generated = useId();
+  const id = externalId ?? `kl-${generated.replace(/:/g, '')}`;
   return { id, msgId: `${id}-msg` };
 }
 
-export function descricaoDe(p: Pick<FieldBaseProps, 'error' | 'warning' | 'tooltip'>, msgId: string) {
+export function descriptionOf(p: Pick<FieldBaseProps, 'error' | 'warning' | 'tooltip'>, msgId: string) {
   return p.error || p.warning || p.tooltip ? msgId : undefined;
 }
 
@@ -97,78 +97,78 @@ export function descricaoDe(p: Pick<FieldBaseProps, 'error' | 'warning' | 'toolt
  * Wraps any control — the library's fields already use it inside.
  */
 export function Field({
-  label: rotulo,
-  tooltip: dica,
-  error: erro,
-  warning: aviso,
-  required: obrigatorio,
-  variant: variante = 'field',
+  label: labelText,
+  tooltip,
+  error,
+  warning,
+  required,
+  variant: variant = 'field',
   className,
   htmlFor,
   msgId,
   children,
 }: FieldProps) {
-  const inline = variante === 'inline';
-  const rotuloRef = useRef<HTMLLabelElement>(null);
-  const [rotuloW, setRotuloW] = useState(0);
+  const inline = variant === 'inline';
+  const labelRef = useRef<HTMLLabelElement>(null);
+  const [labelWidth, setLabelWidth] = useState(0);
 
   // inline, the label overlaps: the value is indented by its measured width
   useLayoutEffect(() => {
-    if (!inline || !rotuloRef.current) return;
-    const el = rotuloRef.current;
-    const medir = () => setRotuloW(el.offsetWidth);
-    medir();
-    const ro = new ResizeObserver(medir);
+    if (!inline || !labelRef.current) return;
+    const el = labelRef.current;
+    const measure = () => setLabelWidth(el.offsetWidth);
+    measure();
+    const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [inline, rotulo]);
+  }, [inline, labelText]);
 
-  const estilo = inline ? ({ '--rotulo-w': `${rotuloW}px` } as CSSProperties) : undefined;
+  const style = inline ? ({ '--rotulo-w': `${labelWidth}px` } as CSSProperties) : undefined;
 
   return (
     <div
-      className={cx('kl-field', inline && 'kl-field--inline', inline && erro && 'is-invalid', className)}
-      style={estilo}
-      title={inline ? erro || aviso || undefined : undefined}
+      className={cx('kl-field', inline && 'kl-field--inline', inline && error && 'is-invalid', className)}
+      style={style}
+      title={inline ? error || warning || undefined : undefined}
     >
-      {rotulo &&
+      {labelText &&
         (inline ? (
-          <label ref={rotuloRef} className="kl-field-label-inline" htmlFor={htmlFor}>
-            {rotulo}
-            {obrigatorio && <span className="kl-field-required" aria-hidden="true">*</span>}:
+          <label ref={labelRef} className="kl-field-label-inline" htmlFor={htmlFor}>
+            {labelText}
+            {required && <span className="kl-field-required" aria-hidden="true">*</span>}:
           </label>
         ) : (
           <label className="kl-field-label" htmlFor={htmlFor}>
-            <span className="kl-field-label-text">{rotulo}</span>
-            {obrigatorio && <span className="kl-field-required" aria-hidden="true">*</span>}
+            <span className="kl-field-label-text">{labelText}</span>
+            {required && <span className="kl-field-required" aria-hidden="true">*</span>}
           </label>
         ))}
 
       <div className="kl-field-ctl">{children}</div>
 
       {inline ? (
-        erro ? (
+        error ? (
           <>
             <Icon icon="circle-alert" className="kl-field-icon-danger" />
-            <span className="kl-sr" role="alert" id={msgId}>{erro}</span>
+            <span className="kl-sr" role="alert" id={msgId}>{error}</span>
           </>
-        ) : aviso ? (
+        ) : warning ? (
           <>
             <Icon icon="triangle-alert" className="kl-field-icon-warning" />
-            <span className="kl-sr" id={msgId}>{aviso}</span>
+            <span className="kl-sr" id={msgId}>{warning}</span>
           </>
-        ) : dica ? (
-          <span className="kl-sr" id={msgId}>{dica}</span>
+        ) : tooltip ? (
+          <span className="kl-sr" id={msgId}>{tooltip}</span>
         ) : null
-      ) : erro ? (
-        <span className="kl-field-msg kl-field-msg--danger" role="alert" id={msgId}>{erro}</span>
-      ) : aviso ? (
+      ) : error ? (
+        <span className="kl-field-msg kl-field-msg--danger" role="alert" id={msgId}>{error}</span>
+      ) : warning ? (
         <span className="kl-field-msg kl-field-msg--warning" id={msgId}>
           <Icon icon="triangle-alert" />
-          <span>{aviso}</span>
+          <span>{warning}</span>
         </span>
-      ) : dica ? (
-        <span className="kl-field-msg kl-field-msg--tooltip" id={msgId}>{dica}</span>
+      ) : tooltip ? (
+        <span className="kl-field-msg kl-field-msg--tooltip" id={msgId}>{tooltip}</span>
       ) : null}
     </div>
   );

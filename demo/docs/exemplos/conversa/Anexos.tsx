@@ -3,25 +3,25 @@ import { MessageInput, DropdownMenu, useToast, type MessageAttachment } from '..
 
 let id = 0;
 
-export default function Exemplo() {
+export default function Example() {
   const toast = useToast();
-  const [texto, setTexto] = useState('');
-  const [anexos, setAnexos] = useState<MessageAttachment[]>([
+  const [text, setText] = useState('');
+  const [attachments, setAttachments] = useState<MessageAttachment[]>([
     { id: 'a', name: 'contrato-transportadora.pdf', size: 482_000, type: 'application/pdf' },
     { id: 'b', name: 'planilha-de-fretes.xlsx', size: 96_000, progress: 60 },
     { id: 'c', name: 'video-da-reuniao.mp4', error: 'Maior que 20 MB' },
   ]);
   // dragging onto the field or pasting (Ctrl+V) also calls onFilesAdd
-  const adicionar = (arquivos: File[]) => setAnexos((l) => [...l, ...arquivos.map((f) => ({ id: ++id, name: f.name, size: f.size, type: f.type }))]);
+  const add = (files: File[]) => setAttachments((l) => [...l, ...files.map((f) => ({ id: ++id, name: f.name, size: f.size, type: f.type }))]);
 
   return (
     <MessageInput
-      value={texto}
-      onChange={setTexto}
-      onSend={(t) => toast.info('Enviar', `${t || '(só anexos)'} · ${anexos.length} anexo(s)`)}
-      attachments={anexos}
-      onAttachmentRemove={(idAnexo) => setAnexos((l) => l.filter((a) => a.id !== idAnexo))}
-      onFilesAdd={adicionar}
+      value={text}
+      onChange={setText}
+      onSend={(t) => toast.info('Enviar', `${t || '(só anexos)'} · ${attachments.length} anexo(s)`)}
+      attachments={attachments}
+      onAttachmentRemove={(attachmentId) => setAttachments((l) => l.filter((a) => a.id !== attachmentId))}
+      onFilesAdd={add}
       extraActions={
         <DropdownMenu
           icon="plus"
@@ -35,7 +35,7 @@ export default function Exemplo() {
             { id: 'anexar', label: 'Anexar arquivo', icon: 'paperclip' },
             { id: 'docs', label: 'Buscar nos documentos', icon: 'file-search' },
           ]}
-          onSelect={(opcao) => toast.info('Escolheu', opcao)}
+          onSelect={(option) => toast.info('Escolheu', option)}
         />
       }
     />

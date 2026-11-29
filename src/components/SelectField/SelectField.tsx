@@ -4,9 +4,9 @@ import { portal } from '../../utils/portal';
 import { cx } from '../../utils/cx';
 import { normalize } from '../../utils/text';
 import type { Option } from '../../utils/types';
-import { useCliqueFora } from '../../utils/useClickOutside';
-import { usePosicaoFlutuante } from '../../utils/useFloatingPosition';
-import { Field, descricaoDe, useFieldIds, type FieldBaseProps } from '../Field/Field';
+import { useClickOutside } from '../../utils/useClickOutside';
+import { useFloatingPosition } from '../../utils/useFloatingPosition';
+import { Field, descriptionOf, useFieldIds, type FieldBaseProps } from '../Field/Field';
 import './SelectField.css';
 import { useMessages } from '../../i18n/context';
 
@@ -23,225 +23,225 @@ interface BaseSelectProps<V> extends FieldBaseProps {
 
 export interface SelectFieldProps<V = string> extends BaseSelectProps<V> {
   value?: V | null;
-  onChange?: (valor: V | null) => void;
+  onChange?: (value: V | null) => void;
 }
 
 export interface MultiSelectFieldProps<V = string> extends BaseSelectProps<V> {
   value?: V[];
-  onChange?: (valor: V[]) => void;
+  onChange?: (value: V[]) => void;
 }
 
 
-interface InternoProps<V> extends BaseSelectProps<V> {
+interface InnerProps<V> extends BaseSelectProps<V> {
   multiple: boolean;
   selected: V[];
-  alternar: (o: Option<V>) => void;
-  limpar: () => void;
+  toggle: (o: Option<V>) => void;
+  clear: () => void;
 }
 
-function SelectInterno<V>({
-  label: rotulo,
-  tooltip: dica,
-  error: erro,
-  warning: aviso,
-  required: obrigatorio,
-  variant: variante = 'field',
+function InnerSelect<V>({
+  label,
+  tooltip,
+  error,
+  warning,
+  required,
+  variant: variant = 'field',
   className,
-  id: idExterno,
-  options: opcoes,
+  id: externalId,
+  options,
   placeholder: placeholderProp,
-  withSearch: comBusca = false,
-  clearButton: botaoLimpar = false,
+  withSearch: withSearch = false,
+  clearButton: clearButton = false,
   disabled = false,
-  multiple: multiplo,
-  selected: selecionados,
-  alternar,
-  limpar,
-}: InternoProps<V>) {
+  multiple: multi,
+  selected,
+  toggle,
+  clear,
+}: InnerProps<V>) {
   const t = useMessages();
-  const placeholder = placeholderProp ?? t.comum.selecione;
-  const { id, msgId } = useFieldIds(idExterno);
-  const listaId = `${id}-lista`;
-  const inline = variante === 'inline';
+  const placeholder = placeholderProp ?? t.common.select;
+  const { id, msgId } = useFieldIds(externalId);
+  const listId = `${id}-lista`;
+  const inline = variant === 'inline';
 
-  const moldura = useRef<HTMLDivElement>(null);
-  const painel = useRef<HTMLDivElement>(null);
-  const gatilho = useRef<HTMLDivElement & HTMLInputElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLDivElement & HTMLInputElement>(null);
 
-  const [aberto, setAberto] = useState(false);
-  const [ativo, setAtivo] = useState(-1);
-  const [termo, setTermo] = useState('');
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const [term, setTerm] = useState('');
 
-  const pos = usePosicaoFlutuante(moldura, aberto);
-  const estaSel = (o: Option<V>) => selecionados.some((v) => Object.is(v, o.value));
+  const pos = useFloatingPosition(frame, open);
+  const isSelected = (o: Option<V>) => selected.some((v) => Object.is(v, o.value));
 
-  const visiveis = comBusca && termo.trim()
-    ? opcoes.filter((o) => normalize(o.label).includes(normalize(termo.trim())))
-    : opcoes;
+  const visible = withSearch && term.trim()
+    ? options.filter((o) => normalize(o.label).includes(normalize(term.trim())))
+    : options;
 
-  const rotuloSelecao = opcoes
-    .filter(estaSel)
+  const selectionLabel = options
+    .filter(isSelected)
     .map((o) => o.label)
     .join(', ');
 
-  const fechar = useCallback(() => {
-    setAberto(false);
-    setTermo('');
-    setAtivo(-1);
+  const close = useCallback(() => {
+    setOpen(false);
+    setTerm('');
+    setActive(-1);
   }, []);
 
-  const abrir = () => {
+  const openList = () => {
     if (disabled) return;
-    const idx = opcoes.findIndex(estaSel);
-    setAtivo(idx >= 0 ? idx : 0);
-    setAberto(true);
+    const idx = options.findIndex(isSelected);
+    setActive(idx >= 0 ? idx : 0);
+    setOpen(true);
   };
 
-  useCliqueFora([moldura, painel], aberto, fechar);
+  useClickOutside([frame, panel], open, close);
 
   // keeps the active option visible while navigating by keyboard
   useEffect(() => {
-    if (aberto && ativo >= 0) document.getElementById(`${id}-op-${ativo}`)?.scrollIntoView({ block: 'nearest' });
-  }, [aberto, ativo, id]);
+    if (open && active >= 0) document.getElementById(`${id}-op-${active}`)?.scrollIntoView({ block: 'nearest' });
+  }, [open, active, id]);
 
-  const mover = (passo: number) => {
-    if (!visiveis.length) return;
-    let i = ativo;
-    for (let n = 0; n < visiveis.length; n++) {
-      i = (i + passo + visiveis.length) % visiveis.length;
-      if (!visiveis[i].disabled) break;
+  const move = (step: number) => {
+    if (!visible.length) return;
+    let i = active;
+    for (let n = 0; n < visible.length; n++) {
+      i = (i + step + visible.length) % visible.length;
+      if (!visible[i].disabled) break;
     }
-    setAtivo(i);
+    setActive(i);
   };
 
-  const escolher = (o: Option<V>) => {
+  const select = (o: Option<V>) => {
     if (o.disabled) return;
-    alternar(o);
-    if (!multiplo) {
-      fechar();
-      gatilho.current?.focus();
+    toggle(o);
+    if (!multi) {
+      close();
+      trigger.current?.focus();
     } else {
-      setTermo('');
+      setTerm('');
     }
   };
 
-  const aoTeclar = (e: KeyboardEvent) => {
+  const onKeyDown = (e: KeyboardEvent) => {
     switch (e.key) {
       case 'ArrowDown':
         e.preventDefault();
-        if (aberto) mover(1);
-        else abrir();
+        if (open) move(1);
+        else openList();
         break;
       case 'ArrowUp':
         e.preventDefault();
-        if (aberto) mover(-1);
-        else abrir();
+        if (open) move(-1);
+        else openList();
         break;
       case 'Home':
-        if (aberto) {
+        if (open) {
           e.preventDefault();
-          setAtivo(0);
+          setActive(0);
         }
         break;
       case 'End':
-        if (aberto) {
+        if (open) {
           e.preventDefault();
-          setAtivo(visiveis.length - 1);
+          setActive(visible.length - 1);
         }
         break;
       case 'Enter':
         e.preventDefault();
-        if (aberto && visiveis[ativo]) escolher(visiveis[ativo]);
-        else if (!aberto) abrir();
+        if (open && visible[active]) select(visible[active]);
+        else if (!open) openList();
         break;
       case ' ':
-        if (comBusca) break;
+        if (withSearch) break;
         e.preventDefault();
-        if (aberto && visiveis[ativo]) escolher(visiveis[ativo]);
-        else abrir();
+        if (open && visible[active]) select(visible[active]);
+        else openList();
         break;
       case 'Escape':
-        if (aberto) {
+        if (open) {
           e.preventDefault();
           e.stopPropagation();
-          fechar();
+          close();
         }
         break;
       case 'Tab':
-        if (aberto) fechar();
+        if (open) close();
         break;
     }
   };
 
-  const ariaComum = {
+  const sharedAria = {
     id,
     role: 'combobox',
-    'aria-expanded': aberto,
-    'aria-controls': listaId,
+    'aria-expanded': open,
+    'aria-controls': listId,
     'aria-haspopup': 'listbox' as const,
-    'aria-activedescendant': aberto && ativo >= 0 ? `${id}-op-${ativo}` : undefined,
-    'aria-required': obrigatorio || undefined,
-    'aria-invalid': erro ? true : undefined,
-    'aria-describedby': descricaoDe({ error: erro, warning: aviso, tooltip: dica }, msgId),
+    'aria-activedescendant': open && active >= 0 ? `${id}-op-${active}` : undefined,
+    'aria-required': required || undefined,
+    'aria-invalid': error ? true : undefined,
+    'aria-describedby': descriptionOf({ error, warning, tooltip }, msgId),
     'aria-disabled': disabled || undefined,
-    onKeyDown: aoTeclar,
+    onKeyDown,
   };
 
   return (
     <Field
-      label={rotulo}
-      tooltip={dica}
-      error={erro}
-      warning={aviso}
-      required={obrigatorio}
-      variant={variante}
+      label={label}
+      tooltip={tooltip}
+      error={error}
+      warning={warning}
+      required={required}
+      variant={variant}
       className={className}
       htmlFor={id}
       msgId={msgId}
     >
       <div
-        ref={moldura}
-        className={cx('kl-select', 'kl-select--list', !inline && 'kl-ctl-frame', erro && 'is-invalid', disabled && 'is-disabled')}
+        ref={frame}
+        className={cx('kl-select', 'kl-select--list', !inline && 'kl-ctl-frame', error && 'is-invalid', disabled && 'is-disabled')}
         // a click on the inner border (outside the text, arrow and clear) also opens/closes
         onClick={(e) => {
           if (e.target !== e.currentTarget || disabled) return;
-          if (aberto) fechar();
+          if (open) close();
           else {
-            abrir();
-            gatilho.current?.focus();
+            openList();
+            trigger.current?.focus();
           }
         }}
       >
-        {comBusca ? (
+        {withSearch ? (
           <input
-            ref={gatilho}
-            {...ariaComum}
+            ref={trigger}
+            {...sharedAria}
             className="kl-input kl-input--bare kl-select-input"
             aria-autocomplete="list"
             autoComplete="off"
             disabled={disabled}
-            placeholder={rotuloSelecao || placeholder}
-            value={aberto ? termo : rotuloSelecao}
+            placeholder={selectionLabel || placeholder}
+            value={open ? term : selectionLabel}
             onChange={(e) => {
-              setTermo(e.target.value);
-              setAtivo(0);
-              if (!aberto) setAberto(true);
+              setTerm(e.target.value);
+              setActive(0);
+              if (!open) setOpen(true);
             }}
-            onClick={() => !aberto && abrir()}
+            onClick={() => !open && openList()}
           />
         ) : (
           <div
-            ref={gatilho}
-            {...ariaComum}
+            ref={trigger}
+            {...sharedAria}
             tabIndex={disabled ? -1 : 0}
             className="kl-select-trigger"
-            onClick={() => (aberto ? fechar() : abrir())}
+            onClick={() => (open ? close() : openList())}
           >
-            <span className={cx('kl-select-text', !rotuloSelecao && 'kl-select-placeholder')}>{rotuloSelecao || placeholder}</span>
+            <span className={cx('kl-select-text', !selectionLabel && 'kl-select-placeholder')}>{selectionLabel || placeholder}</span>
           </div>
         )}
-        {botaoLimpar && selecionados.length > 0 && !disabled && (
-          <button type="button" className="kl-ctl-suffix" aria-label={t.comum.limparSelecao} onClick={limpar}>
+        {clearButton && selected.length > 0 && !disabled && (
+          <button type="button" className="kl-ctl-suffix" aria-label={t.common.clearSelection} onClick={clear}>
             <Icon icon="x" />
           </button>
         )}
@@ -252,33 +252,33 @@ function SelectInterno<V>({
           aria-hidden="true"
           disabled={disabled}
           onClick={() => {
-            if (aberto) fechar();
+            if (open) close();
             else {
-              abrir();
-              gatilho.current?.focus();
+              openList();
+              trigger.current?.focus();
             }
           }}
         >
-          <Icon icon={aberto ? 'chevron-up' : 'chevron-down'} />
+          <Icon icon={open ? 'chevron-up' : 'chevron-down'} />
         </button>
       </div>
 
-      {aberto &&
+      {open &&
         pos &&
         portal(
           <div
-            ref={painel}
+            ref={panel}
             className="kl-select-panel"
             style={{
               top: pos.top,
               left: pos.left,
               width: pos.width,
-              transform: pos.acima ? 'translateY(-100%)' : undefined,
+              transform: pos.above ? 'translateY(-100%)' : undefined,
             }}
           >
-            <ul id={listaId} role="listbox" className="kl-select-list" aria-multiselectable={multiplo || undefined}>
-              {visiveis.map((o, i) => {
-                const sel = estaSel(o);
+            <ul id={listId} role="listbox" className="kl-select-list" aria-multiselectable={multi || undefined}>
+              {visible.map((o, i) => {
+                const sel = isSelected(o);
                 return (
                   <li
                     key={i}
@@ -286,21 +286,21 @@ function SelectInterno<V>({
                     role="option"
                     aria-selected={sel}
                     aria-disabled={o.disabled || undefined}
-                    data-active={i === ativo || undefined}
+                    data-active={i === active || undefined}
                     className="kl-select-option"
                     onMouseDown={(e) => e.preventDefault()}
-                    onMouseEnter={() => setAtivo(i)}
-                    onClick={() => escolher(o)}
+                    onMouseEnter={() => setActive(i)}
+                    onClick={() => select(o)}
                   >
-                    {multiplo && <span className="kl-select-check" aria-hidden="true" />}
+                    {multi && <span className="kl-select-check" aria-hidden="true" />}
                     {o.label}
                   </li>
                 );
               })}
             </ul>
-            {!visiveis.length && (
+            {!visible.length && (
               <div className="kl-select-none" role="status">
-                {t.busca.nenhumResultado}
+                {t.search.noResults}
               </div>
             )}
           </div>,
@@ -310,30 +310,30 @@ function SelectInterno<V>({
 }
 
 /** Single-option select. */
-export function SelectField<V = string>({ value: valor, onChange: aoMudar, ...p }: SelectFieldProps<V>) {
-  const temValor = valor !== null && valor !== undefined;
+export function SelectField<V = string>({ value, onChange, ...p }: SelectFieldProps<V>) {
+  const hasValue = value !== null && value !== undefined;
   return (
-    <SelectInterno<V>
+    <InnerSelect<V>
       {...p}
       multiple={false}
-      selected={temValor ? [valor] : []}
-      alternar={(o) => aoMudar?.(o.value)}
-      limpar={() => aoMudar?.(null)}
+      selected={hasValue ? [value] : []}
+      toggle={(o) => onChange?.(o.value)}
+      clear={() => onChange?.(null)}
     />
   );
 }
 
 /** Multiple-option select (with checkboxes). */
-export function MultiSelectField<V = string>({ value: valor = [], onChange: aoMudar, ...p }: MultiSelectFieldProps<V>) {
+export function MultiSelectField<V = string>({ value: value = [], onChange, ...p }: MultiSelectFieldProps<V>) {
   return (
-    <SelectInterno<V>
+    <InnerSelect<V>
       {...p}
       multiple
-      selected={valor}
-      alternar={(o) =>
-        aoMudar?.(valor.some((v) => Object.is(v, o.value)) ? valor.filter((v) => !Object.is(v, o.value)) : [...valor, o.value])
+      selected={value}
+      toggle={(o) =>
+        onChange?.(value.some((v) => Object.is(v, o.value)) ? value.filter((v) => !Object.is(v, o.value)) : [...value, o.value])
       }
-      limpar={() => aoMudar?.([])}
+      clear={() => onChange?.([])}
     />
   );
 }

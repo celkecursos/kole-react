@@ -66,7 +66,7 @@
 .kl-chat-list-item:hover {
   background: var(--surf-2);
 }
-.kl-chat-list-item.is-ativo {
+.kl-chat-list-item.is-active {
   background: var(--primary-bg);
 }
 .kl-chat-list-open {
@@ -85,7 +85,7 @@
   text-align: left;
   cursor: pointer;
 }
-.kl-chat-list-item.is-ativo .kl-chat-list-open {
+.kl-chat-list-item.is-active .kl-chat-list-open {
   color: var(--primary-ink);
   font-weight: 600;
 }
@@ -111,7 +111,7 @@
   opacity: 0;
 }
 .kl-chat-list-item:hover .kl-chat-list-menu,
-.kl-chat-list-item.is-ativo .kl-chat-list-menu,
+.kl-chat-list-item.is-active .kl-chat-list-menu,
 .kl-chat-list-menu:focus-within,
 .kl-chat-list-menu:has([aria-expanded='true']) {
   opacity: 1;

@@ -11,7 +11,7 @@
 .kl-btn-group > * + * {
   margin-inline-start: calc(-1 * var(--hairline));
 }
-.kl-btn-group .kl-btn:is(:hover, :focus-visible, .is-pressionado) {
+.kl-btn-group .kl-btn:is(:hover, :focus-visible, .is-pressed) {
   position: relative;
   z-index: 1;
 }

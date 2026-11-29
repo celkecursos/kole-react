@@ -24,28 +24,28 @@ export interface BreadcrumbStyle {
   appearance?: 'simple' | 'background';
 }
 
-interface CtxTrilha {
+interface BreadcrumbCtx {
   /** Path of the current page, computed from the menu (already with "Home"). */
   items: BreadcrumbItem[];
   /** Renders a link through the same path as the menu links (renderLink/onNavigate). */
-  link: (rota: string, conteudo: ReactNode, className: string) => ReactNode;
+  link: (route: string, content: ReactNode, className: string) => ReactNode;
   /** System default style. */
   variant?: BreadcrumbStyle;
 }
 
-const TrilhaCtx = createContext<CtxTrilha | null>(null);
-export const ProvedorTrilha = TrilhaCtx.Provider;
+const BreadcrumbCtxValue = createContext<BreadcrumbCtx | null>(null);
+export const BreadcrumbProvider = BreadcrumbCtxValue.Provider;
 
 /** Path computed by `AppShell` for the current route (empty outside it). */
 export function useBreadcrumb(): BreadcrumbItem[] {
-  return useContext(TrilhaCtx)?.items ?? [];
+  return useContext(BreadcrumbCtxValue)?.items ?? [];
 }
 
-interface NoMenu {
+interface MenuNode {
   label: string;
   route?: string;
   icon?: IconProp;
-  children?: NoMenu[];
+  children?: MenuNode[];
 }
 
 /**
@@ -54,25 +54,25 @@ interface NoMenu {
  * wins over "Pedidos").
  */
 export function menuPath(
-  secoes: { label?: string; items: NoMenu[] }[],
-  ativo: (rota?: string) => boolean,
+  sections: { label?: string; items: MenuNode[] }[],
+  active: (route?: string) => boolean,
 ): BreadcrumbItem[] {
-  let melhor: BreadcrumbItem[] = [];
-  let tamanho = -1;
-  const visitar = (itens: NoMenu[], pais: BreadcrumbItem[]) => {
-    for (const item of itens) {
-      if (item.route && ativo(item.route) && item.route.length > tamanho) {
-        melhor = [...pais, { label: item.label, route: item.route, icon: item.icon }];
-        tamanho = item.route.length;
+  let best: BreadcrumbItem[] = [];
+  let size = -1;
+  const visit = (items: MenuNode[], parents: BreadcrumbItem[]) => {
+    for (const item of items) {
+      if (item.route && active(item.route) && item.route.length > size) {
+        best = [...parents, { label: item.label, route: item.route, icon: item.icon }];
+        size = item.route.length;
       }
-      if (item.children) visitar(item.children, [...pais, { label: item.label, icon: item.icon }]);
+      if (item.children) visit(item.children, [...parents, { label: item.label, icon: item.icon }]);
     }
   };
-  for (const s of secoes) visitar(s.items, s.label ? [{ label: s.label }] : []);
-  return melhor;
+  for (const s of sections) visit(s.items, s.label ? [{ label: s.label }] : []);
+  return best;
 }
 
-const SEPARADORES: Record<string, ReactNode> = {
+const SEPARATORS: Record<string, ReactNode> = {
   chevron: <Icon icon="chevron-right" />,
   bar: '/',
   double: '»',
@@ -95,63 +95,63 @@ export interface BreadcrumbProps extends BreadcrumbStyle {
  * Navigation trail (breadcrumb). The last step is the current page; the
  * middle ones with a route are links. On a narrow screen it becomes just "‹ level above".
  */
-export function Breadcrumb({ items: explicitos, extras = [], showSingle: mostrarUnico = false, separator: separador, icons: icones, appearance: aparencia, className }: BreadcrumbProps) {
+export function Breadcrumb({ items: explicitItems, extras = [], showSingle: showSingle = false, separator, icons, appearance, className }: BreadcrumbProps) {
   const t = useMessages();
-  const ctx = useContext(TrilhaCtx);
-  const itens = [...(explicitos ?? ctx?.items ?? []), ...extras];
-  if (!itens.length || (itens.length < 2 && !mostrarUnico)) return null;
+  const ctx = useContext(BreadcrumbCtxValue);
+  const items = [...(explicitItems ?? ctx?.items ?? []), ...extras];
+  if (!items.length || (items.length < 2 && !showSingle)) return null;
 
-  const modelo = ctx?.variant ?? {};
-  const sep = separador ?? modelo.separator ?? 'chevron';
-  const modoIcones = icones ?? modelo.icons ?? 'start';
-  const aparenciaFinal = aparencia ?? modelo.appearance ?? 'simple';
-  const marcaSep = typeof sep === 'string' && sep in SEPARADORES ? SEPARADORES[sep] : sep;
+  const template = ctx?.variant ?? {};
+  const sep = separator ?? template.separator ?? 'chevron';
+  const iconsMode = icons ?? template.icons ?? 'start';
+  const finalAppearance = appearance ?? template.appearance ?? 'simple';
+  const separatorNode = typeof sep === 'string' && sep in SEPARATORS ? SEPARATORS[sep] : sep;
 
-  const ultimo = itens.length - 1;
-  const desenharLink = (it: BreadcrumbItem, conteudo: ReactNode, classe: string) =>
-    ctx ? ctx.link(it.route!, conteudo, classe) : <a href={it.route} className={classe}>{conteudo}</a>;
+  const last = items.length - 1;
+  const drawLink = (it: BreadcrumbItem, content: ReactNode, cls: string) =>
+    ctx ? ctx.link(it.route!, content, cls) : <a href={it.route} className={cls}>{content}</a>;
   // level above with a destination: the only step shown on a narrow screen
-  let pai = -1;
-  for (let i = ultimo - 1; i >= 0; i--)
-    if (itens[i].route) {
-      pai = i;
+  let parent = -1;
+  for (let i = last - 1; i >= 0; i--)
+    if (items[i].route) {
+      parent = i;
       break;
     }
 
   return (
-    <nav className={cx('kl-breadcrumb', `kl-breadcrumb--${aparenciaFinal}`, className)} aria-label={t.trilha.rotulo}>
+    <nav className={cx('kl-breadcrumb', `kl-breadcrumb--${finalAppearance}`, className)} aria-label={t.breadcrumb.label}>
       <ol className="kl-breadcrumb-list">
-        {itens.map((it, i) => {
-          const comIcone = !!it.icon && (modoIcones === 'all' || (modoIcones === 'start' && i === 0));
-          const conteudo = (
+        {items.map((it, i) => {
+          const withIcon = !!it.icon && (iconsMode === 'all' || (iconsMode === 'start' && i === 0));
+          const content = (
             <Fragment>
-              {comIcone && <Icon icon={it.icon} className="kl-breadcrumb-icon" />}
+              {withIcon && <Icon icon={it.icon} className="kl-breadcrumb-icon" />}
               <span className="kl-breadcrumb-label">{it.label}</span>
             </Fragment>
           );
           return (
-            <li key={`${i}-${it.label}`} className={cx('kl-breadcrumb-item', i === pai && 'is-pai')}>
+            <li key={`${i}-${it.label}`} className={cx('kl-breadcrumb-item', i === parent && 'is-parent')}>
               {i > 0 && (
                 <span className="kl-breadcrumb-sep" aria-hidden="true">
-                  {marcaSep}
+                  {separatorNode}
                 </span>
               )}
-              {i === ultimo ? (
+              {i === last ? (
                 <span className="kl-breadcrumb-current" aria-current="page" title={it.label}>
-                  {conteudo}
+                  {content}
                 </span>
               ) : it.route ? (
-                desenharLink(
+                drawLink(
                   it,
                   <>
                     <Icon icon="chevron-left" className="kl-breadcrumb-back" />
-                    {conteudo}
+                    {content}
                   </>,
                   'kl-breadcrumb-link',
                 )
               ) : (
                 <span className="kl-breadcrumb-group" title={it.label}>
-                  {conteudo}
+                  {content}
                 </span>
               )}
             </li>

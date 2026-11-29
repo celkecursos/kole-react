@@ -1,13 +1,13 @@
 import { useRef, type KeyboardEvent } from 'react';
 import { cx } from '../../utils/cx';
 import type { Option } from '../../utils/types';
-import { Field, descricaoDe, useFieldIds, type FieldBaseProps } from '../Field/Field';
+import { Field, descriptionOf, useFieldIds, type FieldBaseProps } from '../Field/Field';
 import './ChoiceGroup.css';
 
 export interface ChoiceGroupProps<V = string> extends Omit<FieldBaseProps, 'variant' | 'warning'> {
   options: Option<V>[];
   value?: V | null;
-  onChange?: (valor: V) => void;
+  onChange?: (value: V) => void;
   /** `segmented` = joined buttons · `radio` = list of dots. */
   appearance?: 'segmented' | 'radio';
   disabled?: boolean;
@@ -17,51 +17,51 @@ export interface ChoiceGroupProps<V = string> extends Omit<FieldBaseProps, 'vari
 
 /** Single choice among a few options (radiogroup). */
 export function ChoiceGroup<V = string>({
-  label: rotulo,
-  tooltip: dica,
-  error: erro,
-  required: obrigatorio,
+  label,
+  tooltip,
+  error,
+  required,
   className,
-  options: opcoes,
-  value: valor,
-  onChange: aoMudar,
-  appearance: aparencia = 'segmented',
+  options,
+  value,
+  onChange,
+  appearance: appearance = 'segmented',
   disabled = false,
   ariaLabel,
-  id: idExterno,
+  id: externalId,
 }: ChoiceGroupProps<V>) {
-  const { id, msgId } = useFieldIds(idExterno);
-  const grupo = useRef<HTMLDivElement>(null);
-  const idxSel = opcoes.findIndex((o) => Object.is(o.value, valor));
-  const idxFoco = idxSel >= 0 ? idxSel : 0;
+  const { id, msgId } = useFieldIds(externalId);
+  const group = useRef<HTMLDivElement>(null);
+  const selectedIdx = options.findIndex((o) => Object.is(o.value, value));
+  const focusIdx = selectedIdx >= 0 ? selectedIdx : 0;
 
-  const aoTeclar = (e: KeyboardEvent, i: number) => {
-    const passo = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
-    if (!passo) return;
+  const onKeyDown = (e: KeyboardEvent, i: number) => {
+    const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+    if (!step) return;
     e.preventDefault();
     let j = i;
-    for (let n = 0; n < opcoes.length; n++) {
-      j = (j + passo + opcoes.length) % opcoes.length;
-      if (!opcoes[j].disabled) break;
+    for (let n = 0; n < options.length; n++) {
+      j = (j + step + options.length) % options.length;
+      if (!options[j].disabled) break;
     }
-    aoMudar?.(opcoes[j].value);
-    grupo.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[j]?.focus();
+    onChange?.(options[j].value);
+    group.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[j]?.focus();
   };
 
   return (
-    <Field label={rotulo} tooltip={dica} error={erro} required={obrigatorio} className={cx('kl-choice-field', className)} msgId={msgId}>
+    <Field label={label} tooltip={tooltip} error={error} required={required} className={cx('kl-choice-field', className)} msgId={msgId}>
       <div
-        ref={grupo}
+        ref={group}
         id={id}
         role="radiogroup"
-        className={cx('kl-choice', aparencia === 'radio' && 'kl-choice--radio')}
-        aria-label={rotulo ?? ariaLabel}
-        aria-required={obrigatorio || undefined}
-        aria-invalid={erro ? true : undefined}
-        aria-describedby={descricaoDe({ error: erro, tooltip: dica }, msgId)}
+        className={cx('kl-choice', appearance === 'radio' && 'kl-choice--radio')}
+        aria-label={label ?? ariaLabel}
+        aria-required={required || undefined}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={descriptionOf({ error, tooltip }, msgId)}
       >
-        {opcoes.map((o, i) => {
-          const on = i === idxSel;
+        {options.map((o, i) => {
+          const on = i === selectedIdx;
           return (
             <button
               key={i}
@@ -69,12 +69,12 @@ export function ChoiceGroup<V = string>({
               role="radio"
               aria-checked={on}
               className={cx('kl-choice-option', on && 'is-on')}
-              tabIndex={i === idxFoco ? 0 : -1}
+              tabIndex={i === focusIdx ? 0 : -1}
               disabled={disabled || o.disabled}
-              onClick={() => aoMudar?.(o.value)}
-              onKeyDown={(e) => aoTeclar(e, i)}
+              onClick={() => onChange?.(o.value)}
+              onKeyDown={(e) => onKeyDown(e, i)}
             >
-              {aparencia === 'radio' && <span className="kl-choice-dot" aria-hidden="true" />}
+              {appearance === 'radio' && <span className="kl-choice-dot" aria-hidden="true" />}
               {o.label}
             </button>
           );

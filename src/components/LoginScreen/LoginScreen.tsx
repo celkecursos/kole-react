@@ -50,9 +50,9 @@ export interface LoginScreenProps {
   identifier?: 'cpf' | 'email' | 'user';
   title?: string;
   description?: string;
-  onLogin: (credenciais: LoginCredentials) => Promise<LoginResult> | LoginResult;
+  onLogin: (credentials: LoginCredentials) => Promise<LoginResult> | LoginResult;
   /** Confirms the 6-digit code; return `{ error }` to keep the dialog open. */
-  onCodeConfirm?: (codigo: string, confiarDispositivo: boolean) => Promise<void | { error: string }> | void | { error: string };
+  onCodeConfirm?: (code: string, trustDevice: boolean) => Promise<void | { error: string }> | void | { error: string };
   /** Shows "Confiar neste dispositivo" in the code dialog (default: yes). */
   trustDevice?: boolean;
   /** Where the user finds the code (e.g. "Abra o aplicativo autenticador no celular…"). */
@@ -65,88 +65,88 @@ export interface LoginScreenProps {
   className?: string;
 }
 
-const TAMANHO_CODIGO = 6;
+const CODE_LENGTH = 6;
 
 /** Institutional login screen: image + panel with identification, password and 2FA. */
 export function LoginScreen({
-  brand: marca,
-  variant: modelo = 'content',
-  intro: apresentacao,
-  environment: ambiente,
-  identifier: identificador = 'cpf',
-  title: tituloProp,
-  description: descricaoProp,
-  onLogin: aoEntrar,
-  onCodeConfirm: aoConfirmarCodigo,
-  trustDevice: confiarDispositivo = true,
-  codeInstruction: instrucaoCodigoProp,
-  passwordLink: linkSenha,
-  actions: acoes,
-  footer: rodape,
+  brand,
+  variant: template = 'content',
+  intro,
+  environment,
+  identifier: identifier = 'cpf',
+  title: titleProp,
+  description: descriptionProp,
+  onLogin,
+  onCodeConfirm,
+  trustDevice: trustDevice = true,
+  codeInstruction: codeInstructionsProp,
+  passwordLink,
+  actions,
+  footer,
   className,
 }: LoginScreenProps) {
   const t = useMessages();
-  const titulo = tituloProp ?? t.login.titulo;
-  const descricao = descricaoProp ?? t.login.subtitulo;
-  const instrucaoCodigo = instrucaoCodigoProp ?? t.login.codigoInstrucao;
-  const [usuario, setUsuario] = useState('');
-  const [senha, setSenha] = useState('');
-  const [entrando, setEntrando] = useState(false);
-  const [erro, setErro] = useState('');
-  const [tentou, setTentou] = useState(false);
-  const [pedindoCodigo, setPedindoCodigo] = useState(false);
-  const [codigo, setCodigo] = useState('');
-  const [confiar, setConfiar] = useState(false);
-  const [erroCodigo, setErroCodigo] = useState('');
-  const [confirmando, setConfirmando] = useState(false);
+  const title = titleProp ?? t.login.title;
+  const description = descriptionProp ?? t.login.subtitle;
+  const codeInstructions = codeInstructionsProp ?? t.login.codeInstructions;
+  const [user, setUser] = useState('');
+  const [password, setPassword] = useState('');
+  const [signingIn, setSigningIn] = useState(false);
+  const [error, setError] = useState('');
+  const [attempted, setAttempted] = useState(false);
+  const [askingCode, setAskingCode] = useState(false);
+  const [code, setCode] = useState('');
+  const [trust, setTrust] = useState(false);
+  const [codeError, setCodeError] = useState('');
+  const [confirming, setConfirming] = useState(false);
   const prefs = useOptionalPreferences();
-  const tituloId = useId();
-  const comConteudo = modelo === 'content' && !!apresentacao;
+  const titleId = useId();
+  const withContent = template === 'content' && !!intro;
 
-  const entrar = async (e: FormEvent) => {
+  const signIn = async (e: FormEvent) => {
     e.preventDefault();
-    setTentou(true);
-    if (!usuario.trim() || !senha) return;
-    setErro('');
-    setEntrando(true);
+    setAttempted(true);
+    if (!user.trim() || !password) return;
+    setError('');
+    setSigningIn(true);
     try {
-      const r = await aoEntrar({ user: usuario, password: senha });
+      const r = await onLogin({ user, password });
       if (r === 'code') {
-        setCodigo('');
-        setConfiar(false);
-        setErroCodigo('');
-        setPedindoCodigo(true);
-      } else if (r && typeof r === 'object') setErro(r.error);
+        setCode('');
+        setTrust(false);
+        setCodeError('');
+        setAskingCode(true);
+      } else if (r && typeof r === 'object') setError(r.error);
     } catch {
-      setErro(t.login.erroEntrar);
+      setError(t.login.signInError);
     } finally {
-      setEntrando(false);
+      setSigningIn(false);
     }
   };
 
-  const confirmar = async (e?: FormEvent) => {
+  const confirm = async (e?: FormEvent) => {
     e?.preventDefault();
-    if (codigo.length !== TAMANHO_CODIGO) {
-      setErroCodigo(interpolate(t.login.informeDigitos, { n: TAMANHO_CODIGO }));
+    if (code.length !== CODE_LENGTH) {
+      setCodeError(interpolate(t.login.enterDigits, { n: CODE_LENGTH }));
       return;
     }
-    setConfirmando(true);
+    setConfirming(true);
     try {
-      const r = await aoConfirmarCodigo?.(codigo, confiar);
-      if (r && typeof r === 'object') setErroCodigo(r.error);
-      else setPedindoCodigo(false);
+      const r = await onCodeConfirm?.(code, trust);
+      if (r && typeof r === 'object') setCodeError(r.error);
+      else setAskingCode(false);
     } catch {
-      setErroCodigo(t.login.erroCodigo);
+      setCodeError(t.login.codeError);
     } finally {
-      setConfirmando(false);
+      setConfirming(false);
     }
   };
 
-  const obrig = (v: string) => (tentou && !v.trim() ? t.comum.campoObrigatorio : undefined);
-  const propsUsuario = { value: usuario, onChange: setUsuario, required: true, error: obrig(usuario), autoFocus: true };
+  const req = (v: string) => (attempted && !v.trim() ? t.common.requiredField : undefined);
+  const userProps = { value: user, onChange: setUser, required: true, error: req(user), autoFocus: true };
 
   return (
-    <div className={cx('kl-login', comConteudo ? 'kl-login--content' : 'kl-login--form', className)}>
+    <div className={cx('kl-login', withContent ? 'kl-login--content' : 'kl-login--form', className)}>
       {/* decorative background: two blurred blobs + a grid that fades at the edges */}
       <div className="kl-login-background" aria-hidden="true">
         <span className="kl-login-blob kl-login-blob--1" />
@@ -156,22 +156,22 @@ export function LoginScreen({
 
       <header className="kl-login-head">
         <div className="kl-login-brand">
-          {marca.logo ? (
-            <img src={marca.logo} alt="" className="kl-login-logo" />
+          {brand.logo ? (
+            <img src={brand.logo} alt="" className="kl-login-logo" />
           ) : (
             <span className="kl-login-shield" aria-hidden="true">
               <Icon icon="shield" />
             </span>
           )}
           <div>
-            <div className="kl-login-name">{marca.name}</div>
-            {marca.subtitle && <div className="kl-login-sub">{marca.subtitle}</div>}
+            <div className="kl-login-name">{brand.name}</div>
+            {brand.subtitle && <div className="kl-login-sub">{brand.subtitle}</div>}
           </div>
-          {ambiente?.label && ambiente.label !== '#' && <Status label={ambiente.label} severity={ambiente.severity ?? 'danger'} />}
+          {environment?.label && environment.label !== '#' && <Status label={environment.label} severity={environment.severity ?? 'danger'} />}
         </div>
         {prefs && (
-          <Tooltip text={prefs.dark ? t.comum.temaClaro : t.comum.temaEscuro}>
-            <button type="button" className="kl-login-theme" aria-label={prefs.dark ? t.comum.temaClaro : t.comum.temaEscuro} onClick={prefs.toggleTheme}>
+          <Tooltip text={prefs.dark ? t.common.lightTheme : t.common.darkTheme}>
+            <button type="button" className="kl-login-theme" aria-label={prefs.dark ? t.common.lightTheme : t.common.darkTheme} onClick={prefs.toggleTheme}>
               <Icon icon={prefs.dark ? 'sun' : 'moon'} />
             </button>
           </Tooltip>
@@ -179,14 +179,14 @@ export function LoginScreen({
       </header>
 
       <main className="kl-login-main">
-        {comConteudo && apresentacao && (
-          <section className="kl-login-intro" aria-label={t.login.sobre}>
-            {apresentacao.tagline && <p className="kl-login-cta">{apresentacao.tagline}</p>}
-            <h2 className="kl-login-intro-title">{apresentacao.title}</h2>
-            {apresentacao.description && <p className="kl-login-intro-desc">{apresentacao.description}</p>}
-            {!!apresentacao.highlights?.length && (
+        {withContent && intro && (
+          <section className="kl-login-intro" aria-label={t.login.about}>
+            {intro.tagline && <p className="kl-login-cta">{intro.tagline}</p>}
+            <h2 className="kl-login-intro-title">{intro.title}</h2>
+            {intro.description && <p className="kl-login-intro-desc">{intro.description}</p>}
+            {!!intro.highlights?.length && (
               <ul className="kl-login-highlights">
-                {apresentacao.highlights.map((d) => (
+                {intro.highlights.map((d) => (
                   <li key={d.text}>
                     <span className="kl-login-accent-icon" aria-hidden="true">
                       <Icon icon={d.icon} />
@@ -196,78 +196,78 @@ export function LoginScreen({
                 ))}
               </ul>
             )}
-            {apresentacao.extra && <div className="kl-login-extra">{apresentacao.extra}</div>}
+            {intro.extra && <div className="kl-login-extra">{intro.extra}</div>}
           </section>
         )}
 
-        <section className="kl-login-card density-cozy" aria-labelledby={tituloId}>
+        <section className="kl-login-card density-cozy" aria-labelledby={titleId}>
           <div className="kl-login-card-head">
             <span className="kl-login-stripe" aria-hidden="true" />
-            <h1 className="kl-login-title" id={tituloId}>
-              {titulo}
+            <h1 className="kl-login-title" id={titleId}>
+              {title}
             </h1>
-            {descricao && <p className="kl-login-desc">{descricao}</p>}
+            {description && <p className="kl-login-desc">{description}</p>}
           </div>
 
-          {erro && <Alert severity="danger" message={erro} />}
+          {error && <Alert severity="danger" message={error} />}
 
-          <form className="kl-login-form" onSubmit={entrar} noValidate>
-            {identificador === 'cpf' ? (
-              <CpfField label={t.login.cpf} autoComplete="username" {...propsUsuario} />
-            ) : identificador === 'email' ? (
-              <EmailField label={t.login.email} autoComplete="username" placeholder={t.login.emailPlaceholder} {...propsUsuario} />
+          <form className="kl-login-form" onSubmit={signIn} noValidate>
+            {identifier === 'cpf' ? (
+              <CpfField label={t.login.cpf} autoComplete="username" {...userProps} />
+            ) : identifier === 'email' ? (
+              <EmailField label={t.login.email} autoComplete="username" placeholder={t.login.emailPlaceholder} {...userProps} />
             ) : (
-              <TextField label={t.login.usuario} autoComplete="username" icon="user" {...propsUsuario} />
+              <TextField label={t.login.username} autoComplete="username" icon="user" {...userProps} />
             )}
             <div className="kl-login-password">
-              <PasswordField label={t.login.senha} placeholder="••••••••" value={senha} onChange={setSenha} required error={obrig(senha)} />
-              {linkSenha && <div className="kl-login-link-password">{linkSenha}</div>}
+              <PasswordField label={t.login.password} placeholder="••••••••" value={password} onChange={setPassword} required error={req(password)} />
+              {passwordLink && <div className="kl-login-link-password">{passwordLink}</div>}
             </div>
-            <Button type="submit" label={entrando ? t.login.entrando : t.login.entrar} icon="log-in" block loading={entrando} />
+            <Button type="submit" label={signingIn ? t.login.signingIn : t.login.signIn} icon="log-in" block loading={signingIn} />
           </form>
 
-          {acoes && <div className="kl-login-actions">{acoes}</div>}
-          {rodape && <div className="kl-login-footer">{rodape}</div>}
+          {actions && <div className="kl-login-actions">{actions}</div>}
+          {footer && <div className="kl-login-footer">{footer}</div>}
         </section>
       </main>
 
       <Dialog
-        open={pedindoCodigo}
-        onClose={() => setPedindoCodigo(false)}
-        title={t.login.doisFatoresTitulo}
-        subtitle={t.login.doisFatoresSubtitulo}
+        open={askingCode}
+        onClose={() => setAskingCode(false)}
+        title={t.login.twoFactorTitle}
+        subtitle={t.login.twoFactorSubtitle}
         icon="lock"
         size="small"
-        dismissible={!confirmando}
+        dismissible={!confirming}
         footer={
           <>
-            <Button label={t.comum.cancelar} severity="secondary" disabled={confirmando} onClick={() => setPedindoCodigo(false)} />
-            <Button label={t.comum.confirmar} icon="check" loading={confirmando} onClick={() => confirmar()} />
+            <Button label={t.common.cancel} severity="secondary" disabled={confirming} onClick={() => setAskingCode(false)} />
+            <Button label={t.common.confirm} icon="check" loading={confirming} onClick={() => confirm()} />
           </>
         }
       >
-        <form className="kl-login-otp" onSubmit={confirmar} noValidate>
-          <p className="kl-login-desc">{instrucaoCodigo}</p>
+        <form className="kl-login-otp" onSubmit={confirm} noValidate>
+          <p className="kl-login-desc">{codeInstructions}</p>
           <TextField
-            label={t.login.codigo}
+            label={t.login.code}
             className="kl-login-otp-field"
             mask="000000"
             inputMode="numeric"
             autoComplete="one-time-code"
             data-foco-inicial
-            value={codigo}
+            value={code}
             onChange={(v) => {
-              setCodigo(v);
-              setErroCodigo('');
+              setCode(v);
+              setCodeError('');
             }}
-            error={erroCodigo || undefined}
+            error={codeError || undefined}
           />
-          {confiarDispositivo && (
+          {trustDevice && (
             <CheckboxField
-              label={t.login.confiar}
-              tooltip={t.login.confiarDica}
-              value={confiar}
-              onChange={setConfiar}
+              label={t.login.trustDevice}
+              tooltip={t.login.trustDeviceHint}
+              value={trust}
+              onChange={setTrust}
             />
           )}
         </form>

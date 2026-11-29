@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { Icon, type IconProp } from '../../utils/Icon';
-import { Sobreposicao } from './Overlay';
+import { Overlay } from './Overlay';
 import './Dialog.css';
 import { useMessages } from '../../i18n/context';
 
@@ -55,67 +55,67 @@ export interface DialogProps {
 }
 
 export function Dialog({
-  open: aberto,
-  onClose: aoFechar,
-  title: titulo,
-  subtitle: subtitulo,
-  icon: icone,
-  size: tamanho = 'medium',
-  fullScreenBelow: telaCheiaAbaixo,
-  appearance: aparencia = 'central',
-  position: posicao = 'center',
-  scroll: rolagem = 'body',
-  animation: animacao = 'default',
-  tone: tom = 'light',
-  dismissible: dispensavel = true,
-  footer: rodape,
+  open,
+  onClose,
+  title,
+  subtitle,
+  icon,
+  size: size = 'medium',
+  fullScreenBelow,
+  appearance: appearance = 'central',
+  position: position = 'center',
+  scroll: scroll = 'body',
+  animation: animation = 'default',
+  tone: tone = 'light',
+  dismissible: dismissible = true,
+  footer,
   children,
   className,
 }: DialogProps) {
   const t = useMessages();
-  const tituloId = useId();
-  if (!aberto) return null;
-  const lateral = aparencia === 'side';
+  const titleId = useId();
+  if (!open) return null;
+  const side = appearance === 'side';
   return (
-    <Sobreposicao
-      aoDispensar={aoFechar}
-      dismissible={dispensavel}
-      rotuloId={tituloId}
-      classeMascara={cx(
-        lateral && 'kl-overlay--side',
-        !lateral && posicao === 'top' && 'kl-overlay--top',
-        !lateral && rolagem === 'page' && 'kl-overlay--scroll',
-        telaCheiaAbaixo && `kl-overlay--full-${telaCheiaAbaixo}`,
+    <Overlay
+      onDismiss={onClose}
+      dismissible={dismissible}
+      labelId={titleId}
+      maskClass={cx(
+        side && 'kl-overlay--side',
+        !side && position === 'top' && 'kl-overlay--top',
+        !side && scroll === 'page' && 'kl-overlay--scroll',
+        fullScreenBelow && `kl-overlay--full-${fullScreenBelow}`,
       )}
       className={cx(
         'kl-dialog',
-        `kl-dialog--${lateral && tamanho === 'full' ? 'large' : tamanho}`,
-        lateral && 'kl-dialog--side',
-        !lateral && rolagem === 'page' && 'kl-dialog--scroll-page',
-        !lateral && animacao !== 'default' && `kl-dialog--anim-${animacao}`,
-        telaCheiaAbaixo && `kl-dialog--full-${telaCheiaAbaixo}`,
-        tom === 'dark' && 'kl-dialog--dark',
+        `kl-dialog--${side && size === 'full' ? 'large' : size}`,
+        side && 'kl-dialog--side',
+        !side && scroll === 'page' && 'kl-dialog--scroll-page',
+        !side && animation !== 'default' && `kl-dialog--anim-${animation}`,
+        fullScreenBelow && `kl-dialog--full-${fullScreenBelow}`,
+        tone === 'dark' && 'kl-dialog--dark',
         className,
       )}
     >
       <div className="kl-dialog-head">
-        {icone && (
+        {icon && (
           <span className="kl-dialog-icon">
-            <Icon icon={icone} />
+            <Icon icon={icon} />
           </span>
         )}
         <div className="kl-dialog-titles">
-          <span className="kl-dialog-title" id={tituloId}>
-            {titulo}
+          <span className="kl-dialog-title" id={titleId}>
+            {title}
           </span>
-          {subtitulo && <span className="kl-dialog-sub">{subtitulo}</span>}
+          {subtitle && <span className="kl-dialog-sub">{subtitle}</span>}
         </div>
-        <button type="button" className="kl-dialog-close" aria-label={t.comum.fechar} title={t.comum.fechar} onClick={aoFechar}>
+        <button type="button" className="kl-dialog-close" aria-label={t.common.close} title={t.common.close} onClick={onClose}>
           <Icon icon="x" />
         </button>
       </div>
       <div className="kl-dialog-body">{children}</div>
-      {rodape && <div className="kl-dialog-footer">{rodape}</div>}
-    </Sobreposicao>
+      {footer && <div className="kl-dialog-footer">{footer}</div>}
+    </Overlay>
   );
 }

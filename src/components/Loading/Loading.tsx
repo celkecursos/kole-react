@@ -14,31 +14,31 @@ export interface LoadingProps {
 }
 
 /** Waiting indicator for a section/page. For lists, prefer Skeleton. */
-export function Loading({ message: mensagemProp, logo, blocking: bloqueante = false, className }: LoadingProps) {
+export function Loading({ message: messageProp, logo, blocking: blocking = false, className }: LoadingProps) {
   const t = useMessages();
-  const mensagem = mensagemProp ?? t.comum.carregando;
-  const painel = useRef<HTMLDivElement>(null);
+  const message = messageProp ?? t.common.loading;
+  const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!bloqueante) return;
-    const anterior = document.activeElement as HTMLElement | null;
-    painel.current?.focus();
-    return () => anterior?.focus?.();
-  }, [bloqueante]);
+    if (!blocking) return;
+    const previous = document.activeElement as HTMLElement | null;
+    panel.current?.focus();
+    return () => previous?.focus?.();
+  }, [blocking]);
 
-  const conteudo = (
+  const content = (
     <div
-      className={cx('kl-loading', bloqueante && 'kl-loading--overlay', className)}
+      className={cx('kl-loading', blocking && 'kl-loading--overlay', className)}
       role="status"
-      aria-busy={bloqueante || undefined}
-      onKeyDown={bloqueante ? (e) => e.key === 'Tab' && e.preventDefault() : undefined}
+      aria-busy={blocking || undefined}
+      onKeyDown={blocking ? (e) => e.key === 'Tab' && e.preventDefault() : undefined}
     >
-      <div className="kl-loading-panel" ref={painel} tabIndex={-1}>
+      <div className="kl-loading-panel" ref={panel} tabIndex={-1}>
         <span className="kl-loading-stack">
           {logo ? <img className="kl-loading-logo" src={logo} alt="" aria-hidden="true" /> : <span className="kl-loading-ring" aria-hidden="true" />}
           <span className="kl-loading-dash" aria-hidden="true" />
           <span className="kl-loading-text">
-            <span>{mensagem}</span>
+            <span>{message}</span>
             <span className="kl-loading-points" aria-hidden="true">
               <span />
               <span />
@@ -50,5 +50,5 @@ export function Loading({ message: mensagemProp, logo, blocking: bloqueante = fa
     </div>
   );
 
-  return bloqueante ? portal(conteudo) : conteudo;
+  return blocking ? portal(content) : content;
 }

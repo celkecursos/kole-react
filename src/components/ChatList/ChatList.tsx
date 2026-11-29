@@ -28,11 +28,11 @@ export interface ChatListProps {
   /** Shows the "Nova conversa" button. */
   onNew?: () => void;
   /** Turns on "Renomear" in the item menu (inline edit: Enter saves, Esc cancels). */
-  onRename?: (id: ChatItem['id'], titulo: string) => void;
+  onRename?: (id: ChatItem['id'], title: string) => void;
   /** Turns on "Excluir" in the item menu. Confirmation, if any, is up to the app. */
   onDelete?: (id: ChatItem['id']) => void;
   /** Turns on "Fixar"/"Desafixar" in the item menu. */
-  onPin?: (id: ChatItem['id'], fixada: boolean) => void;
+  onPin?: (id: ChatItem['id'], pinned: boolean) => void;
   /** Search field by title (accent- and case-insensitive). Default: `true`. */
   search?: boolean;
   loading?: boolean;
@@ -47,16 +47,16 @@ export interface ChatListProps {
   className?: string;
 }
 
-const meiaNoite = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 
 /** Date group: Today, Yesterday, Last 7 days, Last 30 days or the month ("September 2026"). */
-function grupoDe(data: Date, hoje: Date, t: Messages, idioma: Language): string {
-  const dias = Math.round((meiaNoite(hoje) - meiaNoite(data)) / 86400000);
-  if (dias <= 0) return t.comum.hoje;
-  if (dias === 1) return t.comum.ontem;
-  if (dias < 7) return t.conversa.ultimos7;
-  if (dias < 30) return t.conversa.ultimos30;
-  const m = dateFormat(idioma, { month: 'long', year: 'numeric' }).format(data);
+function groupOf(data: Date, today: Date, t: Messages, language: Language): string {
+  const days = Math.round((startOfDay(today) - startOfDay(data)) / 86400000);
+  if (days <= 0) return t.common.today;
+  if (days === 1) return t.common.yesterday;
+  if (days < 7) return t.chat.last7Days;
+  if (days < 30) return t.chat.last30Days;
+  const m = dateFormat(language, { month: 'long', year: 'numeric' }).format(data);
   return m.charAt(0).toUpperCase() + m.slice(1);
 }
 
@@ -65,83 +65,83 @@ function grupoDe(data: Date, hoje: Date, t: Messages, idioma: Language): string 
  * date, with rename, pin and delete. The app stores the history; the list shows it and reports.
  */
 export function ChatList({
-  items: itens,
-  active: ativa,
-  onSelect: aoEscolher,
-  onNew: aoNova,
-  onRename: aoRenomear,
-  onDelete: aoExcluir,
-  onPin: aoFixar,
-  search: busca = true,
-  loading: carregando,
-  emptyText: textoVazioProp,
+  items,
+  active,
+  onSelect,
+  onNew,
+  onRename,
+  onDelete,
+  onPin,
+  search: search = true,
+  loading,
+  emptyText: emptyTextProp,
   extra,
-  label: rotuloProp,
-  newLabel: rotuloNovaProp,
-  today: hojeProp,
+  label: labelProp,
+  newLabel: newLabelProp,
+  today: todayProp,
   className,
 }: ChatListProps) {
   const tx = useMessages();
-  const idioma = useLanguage();
-  const FIXADAS = tx.conversa.fixadas;
-  const textoVazio = textoVazioProp ?? tx.conversa.vazia;
-  const rotulo = rotuloProp ?? tx.conversa.lista;
-  const rotuloNova = rotuloNovaProp ?? tx.conversa.nova;
-  const [termo, setTermo] = useState('');
-  const [editando, setEditando] = useState<ChatItem['id'] | null>(null);
-  const hoje = hojeProp ?? new Date();
-  const chaveHoje = meiaNoite(hoje);
+  const language = useLanguage();
+  const PINNED = tx.chat.pinned;
+  const emptyText = emptyTextProp ?? tx.chat.emptyList;
+  const label = labelProp ?? tx.chat.list;
+  const newLabel = newLabelProp ?? tx.chat.newChat;
+  const [term, setTerm] = useState('');
+  const [editing, setEditing] = useState<ChatItem['id'] | null>(null);
+  const today = todayProp ?? new Date();
+  const todayKey = startOfDay(today);
 
-  const grupos = useMemo(() => {
-    const t = normalize(termo.trim());
-    const filtrados = itens.filter((i) => !t || normalize(i.title).includes(t)).sort((a, b) => b.date.getTime() - a.date.getTime());
-    const mapa = new Map<string, ChatItem[]>();
-    for (const i of filtrados) {
-      const g = i.pinned ? FIXADAS : grupoDe(i.date, new Date(chaveHoje), tx, idioma);
-      if (!mapa.has(g)) mapa.set(g, []);
-      mapa.get(g)!.push(i);
+  const groups = useMemo(() => {
+    const t = normalize(term.trim());
+    const filtered = items.filter((i) => !t || normalize(i.title).includes(t)).sort((a, b) => b.date.getTime() - a.date.getTime());
+    const map = new Map<string, ChatItem[]>();
+    for (const i of filtered) {
+      const g = i.pinned ? PINNED : groupOf(i.date, new Date(todayKey), tx, language);
+      if (!map.has(g)) map.set(g, []);
+      map.get(g)!.push(i);
     }
     // "Pinned" always on top; the others already come in date order
-    return [...mapa.entries()].sort(([a], [b]) => Number(b === FIXADAS) - Number(a === FIXADAS));
-  }, [itens, termo, chaveHoje, tx, idioma, FIXADAS]);
+    return [...map.entries()].sort(([a], [b]) => Number(b === PINNED) - Number(a === PINNED));
+  }, [items, term, todayKey, tx, language, PINNED]);
 
   return (
-    <nav className={cx('kl-chat-list', className)} aria-label={rotulo}>
-      {(aoNova || busca) && (
+    <nav className={cx('kl-chat-list', className)} aria-label={label}>
+      {(onNew || search) && (
         <div className="kl-chat-list-top">
-          {aoNova && <Button className="kl-chat-list-new" label={rotuloNova} icon="square-pen" severity="secondary" appearance="outline" onClick={aoNova} />}
-          {busca && <TextField className="kl-chat-list-search" icon="search" type="search" placeholder={tx.conversa.buscar} aria-label={tx.conversa.buscar} value={termo} onChange={setTermo} />}
+          {onNew && <Button className="kl-chat-list-new" label={newLabel} icon="square-pen" severity="secondary" appearance="outline" onClick={onNew} />}
+          {search && <TextField className="kl-chat-list-search" icon="search" type="search" placeholder={tx.chat.search} aria-label={tx.chat.search} value={term} onChange={setTerm} />}
         </div>
       )}
       {extra}
       <div className="kl-chat-list-scroll">
-        {carregando ? (
+        {loading ? (
           <div className="kl-chat-list-loading" aria-busy="true">
             {Array.from({ length: 6 }, (_, i) => (
               <Skeleton key={i} height="2rem" />
             ))}
           </div>
-        ) : grupos.length === 0 ? (
-          <p className="kl-chat-list-empty">{termo.trim() ? interpolate(tx.conversa.nadaEncontrado, { termo: termo.trim() }) : textoVazio}</p>
+        ) : groups.length === 0 ? (
+          <p className="kl-chat-list-empty">{term.trim() ? interpolate(tx.chat.nothingFound, { term: term.trim() }) : emptyText}</p>
         ) : (
-          grupos.map(([grupo, lista]) => (
-            <section key={grupo} className="kl-chat-list-group" aria-label={grupo}>
-              <h3 className="kl-chat-list-group-title">{grupo}</h3>
+          groups.map(([group, list]) => (
+            <section key={group} className="kl-chat-list-group" aria-label={group}>
+              <h3 className="kl-chat-list-group-title">{group}</h3>
               <ul className="kl-chat-list-items">
-                {lista.map((item) => (
+                {list.map((item) => (
                   <Item
                     key={item.id}
                     item={item}
-                    active={item.id === ativa}
-                    editando={editando === item.id}
-                    onSelect={() => aoEscolher(item.id)}
-                    aoComecarRenomear={aoRenomear ? () => setEditando(item.id) : undefined}
-                    onRename={(titulo) => {
-                      setEditando(null);
-                      if (titulo && titulo !== item.title) aoRenomear?.(item.id, titulo);
+                    active={item.id === active}
+                    editing={editing === item.id}
+                    onSelect={() => onSelect(item.id)}
+                    onRenameStart={onRename ? () => setEditing(item.id) : undefined}
+                    onRename={(title) => {
+                      setEditing(null);
+                      if (title && title !== item.title) onRename?.(item.id, title);
                     }}
-                    onDelete={aoExcluir && (() => aoExcluir(item.id))}
-                    onPin={aoFixar && (() => aoFixar(item.id, !item.pinned))}
+                    onDelete={onDelete && (() => onDelete(item.id))}
+                    onPin={onPin && (() => onPin(item.id, !item.pinned))}
                   />
                 ))}
               </ul>
@@ -156,88 +156,88 @@ export function ChatList({
 interface ItemProps {
   item: ChatItem;
   active: boolean;
-  editando: boolean;
+  editing: boolean;
   onSelect: () => void;
-  aoComecarRenomear?: () => void;
+  onRenameStart?: () => void;
   /** New title (trimmed), or `''` to cancel. */
-  onRename: (titulo: string) => void;
+  onRename: (title: string) => void;
   onDelete?: () => void;
   onPin?: () => void;
 }
 
-function Item({ item, active: ativo, editando, onSelect: aoEscolher, aoComecarRenomear, onRename: aoRenomear, onDelete: aoExcluir, onPin: aoFixar }: ItemProps) {
+function Item({ item, active, editing, onSelect, onRenameStart, onRename, onDelete, onPin }: ItemProps) {
   const tx = useMessages();
-  const [rascunho, setRascunho] = useState(item.title);
-  const campo = useRef<HTMLInputElement>(null);
-  const botao = useRef<HTMLButtonElement>(null);
-  const voltarFoco = useRef(false);
+  const [draft, setDraft] = useState(item.title);
+  const field = useRef<HTMLInputElement>(null);
+  const buttonNode = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
 
   useEffect(() => {
-    if (editando) {
-      setRascunho(item.title);
-      campo.current?.focus();
-      campo.current?.select();
-    } else if (voltarFoco.current) {
-      voltarFoco.current = false;
-      botao.current?.focus();
+    if (editing) {
+      setDraft(item.title);
+      field.current?.focus();
+      field.current?.select();
+    } else if (restoreFocus.current) {
+      restoreFocus.current = false;
+      buttonNode.current?.focus();
     }
-  }, [editando]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [editing]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const terminar = (salvar: boolean) => {
-    voltarFoco.current = true;
-    aoRenomear(salvar ? rascunho.trim() : '');
+  const finish = (save: boolean) => {
+    restoreFocus.current = true;
+    onRename(save ? draft.trim() : '');
   };
-  const teclar = (e: KeyboardEvent<HTMLInputElement>) => {
+  const keyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      terminar(true);
+      finish(true);
     } else if (e.key === 'Escape') {
       e.preventDefault();
       e.stopPropagation();
-      terminar(false);
+      finish(false);
     }
   };
 
-  const acoes = [
-    aoComecarRenomear && { id: 'renomear', rotulo: tx.comum.renomear, icone: 'pencil' },
-    aoFixar && { id: 'fixar', rotulo: item.pinned ? tx.conversa.desafixar : tx.conversa.fixar, icone: 'pin' },
-    aoExcluir && { id: 'excluir', rotulo: tx.comum.excluir, icone: 'trash-2', destrutivo: true },
+  const actions = [
+    onRenameStart && { id: 'renomear', label: tx.common.rename, icon: 'pencil' },
+    onPin && { id: 'fixar', label: item.pinned ? tx.chat.unpin : tx.chat.pin, icon: 'pin' },
+    onDelete && { id: 'excluir', label: tx.common.delete, icon: 'trash-2', destructive: true },
   ].filter((a): a is NonNullable<typeof a> => !!a);
 
   return (
-    <li className={cx('kl-chat-list-item', ativo && 'is-ativo', editando && 'is-editando')}>
-      {editando ? (
+    <li className={cx('kl-chat-list-item', active && 'is-active', editing && 'is-editing')}>
+      {editing ? (
         <input
-          ref={campo}
+          ref={field}
           className="kl-chat-list-rename"
-          value={rascunho}
-          aria-label={interpolate(tx.conversa.novoNome, { nome: item.title })}
-          onChange={(e) => setRascunho(e.target.value)}
-          onKeyDown={teclar}
-          onBlur={() => terminar(true)}
+          value={draft}
+          aria-label={interpolate(tx.chat.newName, { name: item.title })}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={keyDown}
+          onBlur={() => finish(true)}
         />
       ) : (
-        <button ref={botao} type="button" className="kl-chat-list-open" aria-current={ativo ? 'page' : undefined} onClick={aoEscolher} title={item.title}>
+        <button ref={buttonNode} type="button" className="kl-chat-list-open" aria-current={active ? 'page' : undefined} onClick={onSelect} title={item.title}>
           {item.pinned && <Icon icon="pin" className="kl-chat-list-pin" />}
           <span className="kl-chat-list-title">{item.title}</span>
         </button>
       )}
-      {!editando && acoes.length > 0 && (
+      {!editing && actions.length > 0 && (
         <DropdownMenu
           className="kl-chat-list-menu"
           icon="ellipsis"
-          aria-label={interpolate(tx.comum.opcoesDe, { nome: item.title })}
-          tooltip={tx.comum.opcoes}
+          aria-label={interpolate(tx.common.optionsFor, { name: item.title })}
+          tooltip={tx.common.options}
           severity="secondary"
           appearance="text"
           size="small"
           noArrow
           align="end"
-          items={acoes}
+          items={actions}
           onSelect={(id) => {
-            if (id === 'renomear') aoComecarRenomear?.();
-            else if (id === 'fixar') aoFixar?.();
-            else if (id === 'excluir') aoExcluir?.();
+            if (id === 'renomear') onRenameStart?.();
+            else if (id === 'fixar') onPin?.();
+            else if (id === 'excluir') onDelete?.();
           }}
         />
       )}

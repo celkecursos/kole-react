@@ -22,30 +22,30 @@ export interface PasswordStrength {
 export const DEFAULT_PASSWORD_POLICY: PasswordPolicy = { min: 8 };
 
 const CLASSES = {
-  minuscula: /[a-z]/,
-  maiuscula: /[A-Z]/,
-  digito: /\d/,
-  simbolo: /[^a-zA-Z0-9]/,
+  lowercase: /[a-z]/,
+  uppercase: /[A-Z]/,
+  digit: /\d/,
+  symbol: /[^a-zA-Z0-9]/,
 };
 
 /** First broken rule (length → lowercase → uppercase → digit → symbol), or `''`. */
-export function validatePassword(senha: string, politica: PasswordPolicy = DEFAULT_PASSWORD_POLICY, idioma: Language = activeLanguage()): string {
-  if (!senha) return '';
-  const t = getMessages(idioma).senha;
-  if (senha.length < politica.min) return interpolate(t.minimo, { n: politica.min });
-  if (politica.requireLowercase && !CLASSES.minuscula.test(senha)) return t.minuscula;
-  if (politica.requireUppercase && !CLASSES.maiuscula.test(senha)) return t.maiuscula;
-  if (politica.requireDigit && !CLASSES.digito.test(senha)) return t.digito;
-  if (politica.requireSymbol && !CLASSES.simbolo.test(senha)) return t.simbolo;
+export function validatePassword(password: string, policy: PasswordPolicy = DEFAULT_PASSWORD_POLICY, language: Language = activeLanguage()): string {
+  if (!password) return '';
+  const t = getMessages(language).password;
+  if (password.length < policy.min) return interpolate(t.minLength, { n: policy.min });
+  if (policy.requireLowercase && !CLASSES.lowercase.test(password)) return t.lowercase;
+  if (policy.requireUppercase && !CLASSES.uppercase.test(password)) return t.uppercase;
+  if (policy.requireDigit && !CLASSES.digit.test(password)) return t.digit;
+  if (policy.requireSymbol && !CLASSES.symbol.test(password)) return t.symbol;
   return '';
 }
 
 /** Cheap heuristic: +1 per character class, +1 with a length of `min + 4`. */
-export function passwordStrength(senha: string, politica: PasswordPolicy = DEFAULT_PASSWORD_POLICY): PasswordStrength {
-  if (!senha) return { score: 0, level: 'empty' };
-  if (senha.length < politica.min) return { score: 1, level: 'weak' };
-  let score = Object.values(CLASSES).filter((re) => re.test(senha)).length;
-  if (senha.length >= politica.min + 4) score++;
+export function passwordStrength(password: string, policy: PasswordPolicy = DEFAULT_PASSWORD_POLICY): PasswordStrength {
+  if (!password) return { score: 0, level: 'empty' };
+  if (password.length < policy.min) return { score: 1, level: 'weak' };
+  let score = Object.values(CLASSES).filter((re) => re.test(password)).length;
+  if (password.length >= policy.min + 4) score++;
   score = Math.max(1, Math.min(4, score));
   return { score, level: score >= 3 ? 'strong' : score === 2 ? 'medium' : 'weak' };
 }

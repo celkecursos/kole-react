@@ -165,8 +165,8 @@
 }
 
 /* keyboard-navigable option (menu and app content with data-search-option) */
-.kl-cmd-palette-item.is-ativa,
-.kl-search [data-search-option].is-ativa {
+.kl-cmd-palette-item.is-active,
+.kl-search [data-search-option].is-active {
   background: var(--surf-raised-2);
   box-shadow: inset 0.1875rem 0 0 var(--brand-light);
 }

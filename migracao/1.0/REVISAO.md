@@ -35,7 +35,7 @@ corrija nos `.tsv` desta pasta e gere de novo. A tabela final, que o script de m
 | Tipo | Nomes que mudam |
 |---|---|
 | exports | 494 |
-| campos | 511 |
+| campos | 520 |
 | literais | 206 |
 | classes | 1379 |
 | tokens | 175 |
@@ -1212,6 +1212,15 @@ Conflitos (dois nomes antigos virando o mesmo novo): exports 0, campos no mesmo 
 | `warn` | `warning` | ApiToast |
 | `telefone` | `phone` |  |
 | `placa` | `licensePlate` |  |
+| `ocultos` | `hidden` |  |
+| `alternar` | `toggle` |  |
+| `definir` | `set` |  |
+| `aoInteragir` | `onInteract` |  |
+| `aoSair` | `onLeave` |  |
+| `termo` | `term` |  |
+| `setTermo` | `setTerm` |  |
+| `resultados` | `results` |  |
+| `curto` | `short` |  |
 
 ### Valores de prop
 

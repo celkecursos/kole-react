@@ -621,10 +621,10 @@ diga o `type` (`income` em verde com `+`, `expense` em vermelho com `−`,
 ```tsx
 import { HideAmountsButton, PeriodNavigator, AmountsProvider, Money, periodOf } from '@celke/kole-react';
 
-const [period, setPeriodo] = useState(() => periodOf('month')); // { type, from: 'AAAA-MM-DD', until }
+const [period, setPeriod] = useState(() => periodOf('month')); // { type, from: 'AAAA-MM-DD', until }
 
-<AmountsProvider key="financas-ocultos">
-  <PeriodNavigator value={period} onChange={setPeriodo} /> {/* ‹ Novembro from 2026 › */}
+<AmountsProvider storageKey="finance-hidden-amounts">
+  <PeriodNavigator value={period} onChange={setPeriod} /> {/* ‹ novembro de 2026 › */}
   <HideAmountsButton />
   <Money value={2200} type="expense" strong /> {/* −R$ 2.200,00 */}
 </AmountsProvider>

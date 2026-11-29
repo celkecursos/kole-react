@@ -13,16 +13,16 @@ export interface CloseButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEl
 }
 
 /** The closing × (notices, dialogs, panels), with an accessible name. */
-export function CloseButton({ variant: variante = 'default', size: tamanho = 'medium', label: rotuloProp, className, type = 'button', ...resto }: CloseButtonProps) {
+export function CloseButton({ variant: variant = 'default', size: size = 'medium', label: labelProp, className, type = 'button', ...rest }: CloseButtonProps) {
   const t = useMessages();
-  const rotulo = rotuloProp ?? t.comum.fechar;
+  const label = labelProp ?? t.common.close;
   return (
     <button
       type={type}
-      className={cx('kl-close', variante === 'light' && 'kl-close--light', tamanho === 'small' && 'kl-close--small', className)}
-      aria-label={rotulo}
-      title={rotulo}
-      {...resto}
+      className={cx('kl-close', variant === 'light' && 'kl-close--light', size === 'small' && 'kl-close--small', className)}
+      aria-label={label}
+      title={label}
+      {...rest}
     >
       <Icon icon="x" />
     </button>

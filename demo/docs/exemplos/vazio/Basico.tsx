@@ -1,6 +1,6 @@
 import { Button, EmptyState } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <div className="demo-grade-2">
       <EmptyState title="Nenhum pedido ainda" description="Os pedidos cadastrados aparecem aqui.">

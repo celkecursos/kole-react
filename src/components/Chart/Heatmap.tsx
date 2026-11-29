@@ -1,8 +1,8 @@
 import { useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { cx } from '../../utils/cx';
 import type { Column } from '../Table/Table';
-import { formatarValor, larguraTexto } from './scales';
-import { MolduraGrafico, useTextosGrafico } from './ChartFrame';
+import { formatValue, textWidth } from './scales';
+import { ChartFrame, useChartMessages } from './ChartFrame';
 import type { ChartDatum, ChartBaseProps, ChartValue } from './types';
 import './Heatmap.css';
 
@@ -22,7 +22,7 @@ export interface HeatmapProps extends Omit<ChartBaseProps, 'legend'> {
   min?: number;
   /** Default: the largest value. */
   max?: number;
-  format?: (valor: number) => string;
+  format?: (value: number) => string;
   unit?: string;
   /** Default `true`: bar with the color scale below the grid. */
   scaleLegend?: boolean;
@@ -30,129 +30,129 @@ export interface HeatmapProps extends Omit<ChartBaseProps, 'legend'> {
   rowsLabel?: string;
 }
 
-const PASSOS = 5;
-const chave = (l: string | number, c: string | number) => `${l}\u0000${c}`;
+const STEPS = 5;
+const key = (l: string | number, c: string | number) => `${l}\u0000${c}`;
 
 /** Grid of cells colored by the sequential scale (`--chart-seq-1` to `--chart-seq-5`). */
 export function Heatmap(props: HeatmapProps) {
-  const tg = useTextosGrafico();
-  const { rows: linhas, columns: colunas, values: valores, format: formatar, unit: unidade, rowsLabel: rotuloLinhas = tg.linha } = props;
-  const mapa = new Map(valores.map((v) => [chave(v.row, v.column), v.value]));
-  const eixo = { format: formatar, unit: unidade };
+  const tg = useChartMessages();
+  const { rows, columns, values, format, unit, rowsLabel: rowsLabel = tg.row } = props;
+  const map = new Map(values.map((v) => [key(v.row, v.column), v.value]));
+  const axis = { format, unit };
 
-  const tabela = () => {
+  const table = () => {
     const cols: Column<ChartDatum>[] = [
-      { field: '__linha', label: rotuloLinhas },
-      ...colunas.map((c, i) => ({
+      { field: '__row', label: rowsLabel },
+      ...columns.map((c, i) => ({
         field: `c${i}`,
         label: String(c),
         align: 'right' as const,
-        format: (v: unknown) => formatarValor(typeof v === 'number' ? v : null, { format: formatar }),
+        format: (v: unknown) => formatValue(typeof v === 'number' ? v : null, { format }),
       })),
     ];
-    const registros = linhas.map((l) => {
-      const r: ChartDatum = { __linha: String(l) };
-      colunas.forEach((c, i) => (r[`c${i}`] = mapa.get(chave(l, c)) ?? null));
+    const records = rows.map((l) => {
+      const r: ChartDatum = { __row: String(l) };
+      columns.forEach((c, i) => (r[`c${i}`] = map.get(key(l, c)) ?? null));
       return r;
     });
-    return { columns: cols, rows: registros };
+    return { columns: cols, rows: records };
   };
 
   return (
-    <MolduraGrafico {...props} legend={false} semDados={!linhas.length || !colunas.length} table={tabela}>
-      {(largura) => <GradeCalor {...props} width={largura} mapa={mapa} axis={eixo} />}
-    </MolduraGrafico>
+    <ChartFrame {...props} legend={false} withoutData={!rows.length || !columns.length} table={table}>
+      {(width) => <HeatGrid {...props} width={width} map={map} axis={axis} />}
+    </ChartFrame>
   );
 }
 
-function GradeCalor({
-  title: titulo,
-  description: descricao,
-  height: altura = 280,
-  rows: linhas,
-  columns: colunas,
-  min: minimo,
-  max: maximo,
-  scaleLegend: legendaEscala = true,
-  animation: animacao,
-  width: largura,
-  mapa,
-  axis: eixo,
-}: HeatmapProps & { width: number; mapa: Map<string, ChartValue>; axis: { format?: (v: number) => string; unit?: string } }) {
-  const [ativo, setAtivo] = useState<[number, number] | null>(null);
-  const numeros = [...mapa.values()].filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
-  const min = minimo ?? (numeros.length ? Math.min(...numeros) : 0);
-  const max = maximo ?? (numeros.length ? Math.max(...numeros) : 1);
-  const temFalha = linhas.some((l) => colunas.some((c) => {
-    const v = mapa.get(chave(l, c));
+function HeatGrid({
+  title,
+  description,
+  height: height = 280,
+  rows,
+  columns,
+  min: minValue,
+  max: maxValue,
+  scaleLegend: scaleLegend = true,
+  animation,
+  width,
+  map,
+  axis,
+}: HeatmapProps & { width: number; map: Map<string, ChartValue>; axis: { format?: (v: number) => string; unit?: string } }) {
+  const [active, setActive] = useState<[number, number] | null>(null);
+  const numbers = [...map.values()].filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+  const min = minValue ?? (numbers.length ? Math.min(...numbers) : 0);
+  const max = maxValue ?? (numbers.length ? Math.max(...numbers) : 1);
+  const hasGap = rows.some((l) => columns.some((c) => {
+    const v = map.get(key(l, c));
     return v === null || v === undefined;
   }));
-  const passo = (v: number) => (max === min ? PASSOS : Math.min(PASSOS, Math.max(1, Math.floor(((v - min) / (max - min)) * PASSOS) + 1)));
-  const valorEm = (i: number, j: number): ChartValue => mapa.get(chave(linhas[i], colunas[j])) ?? null;
-  const detalhe = ativo ? `${linhas[ativo[0]]} · ${colunas[ativo[1]]}: ${formatarValor(valorEm(ativo[0], ativo[1]), eixo)}` : '';
+  const step = (v: number) => (max === min ? STEPS : Math.min(STEPS, Math.max(1, Math.floor(((v - min) / (max - min)) * STEPS) + 1)));
+  const valueAt = (i: number, j: number): ChartValue => map.get(key(rows[i], columns[j])) ?? null;
+  const detail = active ? `${rows[active[0]]} · ${columns[active[1]]}: ${formatValue(valueAt(active[0], active[1]), axis)}` : '';
 
-  const aoTeclar = (e: KeyboardEvent) => {
-    const [i, j] = ativo ?? [0, 0];
-    const mover: Record<string, [number, number]> = {
+  const onKeyDown = (e: KeyboardEvent) => {
+    const [i, j] = active ?? [0, 0];
+    const move: Record<string, [number, number]> = {
       ArrowUp: [i - 1, j],
       ArrowDown: [i + 1, j],
       ArrowLeft: [i, j - 1],
       ArrowRight: [i, j + 1],
       Home: [i, 0],
-      End: [i, colunas.length - 1],
+      End: [i, columns.length - 1],
     };
-    if (e.key === 'Escape') return setAtivo(null);
-    const alvo = mover[e.key];
-    if (!alvo) return;
+    if (e.key === 'Escape') return setActive(null);
+    const target = move[e.key];
+    if (!target) return;
     e.preventDefault();
-    setAtivo([Math.min(linhas.length - 1, Math.max(0, alvo[0])), Math.min(colunas.length - 1, Math.max(0, alvo[1]))]);
+    setActive([Math.min(rows.length - 1, Math.max(0, target[0])), Math.min(columns.length - 1, Math.max(0, target[1]))]);
   };
 
   // column labels that don't fit: one every N, without overlapping
-  const larguraRotulos = Math.max(...linhas.map((l) => larguraTexto(String(l)))) + 8;
-  const larguraColuna = (largura - larguraRotulos) / Math.max(1, colunas.length);
-  const maiorColuna = Math.max(...colunas.map((c) => larguraTexto(String(c))));
-  const cadaN = Math.max(1, Math.ceil((maiorColuna + 4) / Math.max(1, larguraColuna)));
+  const labelsWidth = Math.max(...rows.map((l) => textWidth(String(l)))) + 8;
+  const columnWidth = (width - labelsWidth) / Math.max(1, columns.length);
+  const widestColumn = Math.max(...columns.map((c) => textWidth(String(c))));
+  const everyN = Math.max(1, Math.ceil((widestColumn + 4) / Math.max(1, columnWidth)));
 
-  const estilo = { '--mapa-colunas': colunas.length, maxHeight: `${altura}px` } as CSSProperties;
+  const style = { '--mapa-colunas': columns.length, maxHeight: `${height}px` } as CSSProperties;
 
   return (
     <div className="kl-chart-map">
       <div
         className="kl-chart-map-scroll"
-        style={estilo}
+        style={style}
         role="img"
-        aria-label={descricao ? `${titulo}. ${descricao}` : titulo}
+        aria-label={description ? `${title}. ${description}` : title}
         tabIndex={0}
-        onKeyDown={aoTeclar}
-        onFocus={() => !ativo && setAtivo([0, 0])}
-        onBlur={() => setAtivo(null)}
-        onPointerLeave={() => setAtivo(null)}
+        onKeyDown={onKeyDown}
+        onFocus={() => !active && setActive([0, 0])}
+        onBlur={() => setActive(null)}
+        onPointerLeave={() => setActive(null)}
       >
         <div className="kl-chart-map-grid" aria-hidden="true">
           <div className="kl-chart-map-corner" />
-          {colunas.map((c, j) => (
+          {columns.map((c, j) => (
             <div key={`c${c}`} className="kl-chart-map-col">
-              {j % cadaN === 0 ? c : ''}
+              {j % everyN === 0 ? c : ''}
             </div>
           ))}
-          {linhas.map((l, i) => (
+          {rows.map((l, i) => (
             <div key={`l${l}`} className="kl-chart-map-row">
               <div className="kl-chart-map-label">{l}</div>
-              {colunas.map((c, j) => {
-                const v = valorEm(i, j);
+              {columns.map((c, j) => {
+                const v = valueAt(i, j);
                 const sem = v === null;
                 return (
                   <div
                     key={`${l}-${c}`}
-                    className={cx('kl-chart-map-cell', sem && 'is-sem-dado', ativo?.[0] === i && ativo?.[1] === j && 'is-ativa')}
+                    className={cx('kl-chart-map-cell', sem && 'is-no-data', active?.[0] === i && active?.[1] === j && 'is-active')}
                     style={{
-                      ...(sem ? undefined : { background: `var(--chart-seq-${passo(v)})` }),
+                      ...(sem ? undefined : { background: `var(--chart-seq-${step(v)})` }),
                       // on the animated entrance, rows appear from top to bottom
-                      ...(animacao ? { animationDelay: `${Math.min(i * 25, 450)}ms` } : undefined),
+                      ...(animation ? { animationDelay: `${Math.min(i * 25, 450)}ms` } : undefined),
                     }}
-                    onPointerEnter={() => setAtivo([i, j])}
-                    onPointerDown={() => setAtivo([i, j])}
+                    onPointerEnter={() => setActive([i, j])}
+                    onPointerDown={() => setActive([i, j])}
                   />
                 );
               })}
@@ -162,20 +162,20 @@ function GradeCalor({
       </div>
       <div className="kl-chart-map-footer">
         <span className="kl-chart-map-detail" aria-live="polite">
-          {detalhe}
+          {detail}
         </span>
-        {legendaEscala && (
+        {scaleLegend && (
           <span className="kl-chart-map-scale">
-            <span>{formatarValor(min, eixo)}</span>
+            <span>{formatValue(min, axis)}</span>
             <span className="kl-chart-map-colors" aria-hidden="true">
-              {Array.from({ length: PASSOS }, (_, k) => (
+              {Array.from({ length: STEPS }, (_, k) => (
                 <span key={k} style={{ background: `var(--chart-seq-${k + 1})` }} />
               ))}
             </span>
-            <span>{formatarValor(max, eixo)}</span>
-            {temFalha && (
+            <span>{formatValue(max, axis)}</span>
+            {hasGap && (
               <span className="kl-chart-map-error">
-                <span className="kl-chart-map-cell is-sem-dado" aria-hidden="true" />
+                <span className="kl-chart-map-cell is-no-data" aria-hidden="true" />
                 sem dado
               </span>
             )}

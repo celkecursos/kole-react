@@ -51,87 +51,87 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick
 }
 
 export function Card({
-  media: midia,
-  mediaPosition: posicaoMidia = 'top',
-  title: titulo,
-  subtitle: subtitulo,
-  tools: ferramentas,
-  collapsible: recolhivel = false,
-  defaultCollapsed: recolhidoInicial = false,
-  dismissible: dispensavel = false,
-  onClose: aoFechar,
-  fullScreen: telaCheia = false,
-  actions: acoes,
-  footer: rodape,
-  color: cor,
-  border: borda,
-  align: alinhamento,
-  noBodyPadding: corpoSemEspaco = false,
-  details: detalhes,
-  onClick: aoClicar,
+  media,
+  mediaPosition: mediaPosition = 'top',
+  title,
+  subtitle,
+  tools,
+  collapsible: collapsible = false,
+  defaultCollapsed: initialCollapsed = false,
+  dismissible: dismissible = false,
+  onClose,
+  fullScreen: fullScreen = false,
+  actions,
+  footer,
+  color,
+  border,
+  align,
+  noBodyPadding: bodyInPadding = false,
+  details,
+  onClick,
   children,
   className,
-  ...resto
+  ...rest
 }: CardProps) {
   const t = useMessages();
-  const [recolhido, setRecolhido] = useState(recolhidoInicial);
-  const [fechado, setFechado] = useState(false);
-  const [cheio, setCheio] = useState(false);
-  const corpoId = useId();
+  const [collapsed, setCollapsed] = useState(initialCollapsed);
+  const [closed, setClosed] = useState(false);
+  const [full, setFull] = useState(false);
+  const bodyId = useId();
 
   // full screen: Esc goes back and the page behind doesn't scroll
   useEffect(() => {
-    if (!cheio) return;
-    const h = (e: globalThis.KeyboardEvent) => e.key === 'Escape' && setCheio(false);
+    if (!full) return;
+    const h = (e: globalThis.KeyboardEvent) => e.key === 'Escape' && setFull(false);
     document.addEventListener('keydown', h);
-    const antes = document.body.style.overflow;
+    const before = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.removeEventListener('keydown', h);
-      document.body.style.overflow = antes;
+      document.body.style.overflow = before;
     };
-  }, [cheio]);
+  }, [full]);
 
-  if (fechado) return null;
+  if (closed) return null;
 
-  const interativo = !!aoClicar;
-  const aoTeclar = (e: KeyboardEvent<HTMLDivElement>) => {
+  const interactive = !!onClick;
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.target !== e.currentTarget) return;
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      aoClicar?.();
+      onClick?.();
     }
   };
 
-  const comFerramentas = recolhivel || dispensavel || telaCheia || !!ferramentas;
-  const cabecalho = (titulo || subtitulo || comFerramentas) && (
+  const withTools = collapsible || dismissible || fullScreen || !!tools;
+  const header = (title || subtitle || withTools) && (
     <div className="kl-card-head">
       <div className="kl-card-titles">
-        {titulo && <div className="kl-card-title">{titulo}</div>}
-        {subtitulo && <div className="kl-card-subtitle">{subtitulo}</div>}
+        {title && <div className="kl-card-title">{title}</div>}
+        {subtitle && <div className="kl-card-subtitle">{subtitle}</div>}
       </div>
-      {comFerramentas && (
+      {withTools && (
         <div className="kl-card-tools" onClick={(e) => e.stopPropagation()}>
-          {ferramentas}
-          {recolhivel && (
-            <button type="button" className="kl-card-tool" aria-expanded={!recolhido} aria-controls={corpoId} aria-label={recolhido ? t.comum.expandir : t.comum.recolher} title={recolhido ? t.comum.expandir : t.comum.recolher} onClick={() => setRecolhido((x) => !x)}>
-              <Icon icon={recolhido ? 'chevron-down' : 'chevron-up'} />
+          {tools}
+          {collapsible && (
+            <button type="button" className="kl-card-tool" aria-expanded={!collapsed} aria-controls={bodyId} aria-label={collapsed ? t.common.expand : t.common.collapse} title={collapsed ? t.common.expand : t.common.collapse} onClick={() => setCollapsed((x) => !x)}>
+              <Icon icon={collapsed ? 'chevron-down' : 'chevron-up'} />
             </button>
           )}
-          {telaCheia && (
-            <button type="button" className="kl-card-tool" aria-pressed={cheio} aria-label={cheio ? t.card.sairTelaCheia : t.card.telaCheia} title={cheio ? t.card.sairTelaCheia : t.card.telaCheia} onClick={() => setCheio((x) => !x)}>
-              <Icon icon={cheio ? 'minimize' : 'maximize'} />
+          {fullScreen && (
+            <button type="button" className="kl-card-tool" aria-pressed={full} aria-label={full ? t.card.exitFullScreen : t.card.fullScreen} title={full ? t.card.exitFullScreen : t.card.fullScreen} onClick={() => setFull((x) => !x)}>
+              <Icon icon={full ? 'minimize' : 'maximize'} />
             </button>
           )}
-          {dispensavel && (
+          {dismissible && (
             <button
               type="button"
               className="kl-card-tool"
-              aria-label={t.comum.fechar}
-              title={t.comum.fechar}
+              aria-label={t.common.close}
+              title={t.common.close}
               onClick={() => {
-                aoFechar?.();
-                setFechado(true);
+                onClose?.();
+                setClosed(true);
               }}
             >
               <Icon icon="x" />
@@ -142,15 +142,15 @@ export function Card({
     </div>
   );
 
-  const fundo = posicaoMidia === 'background';
-  const horizontal = posicaoMidia === 'left' || posicaoMidia === 'right';
-  const conteudo = (
+  const background = mediaPosition === 'background';
+  const horizontal = mediaPosition === 'left' || mediaPosition === 'right';
+  const content = (
     <>
-      {cabecalho}
-      <div id={corpoId} className={cx('kl-card-body', corpoSemEspaco && 'kl-card-body--no-spacing')} hidden={recolhido}>
+      {header}
+      <div id={bodyId} className={cx('kl-card-body', bodyInPadding && 'kl-card-body--no-spacing')} hidden={collapsed}>
         {children}
       </div>
-      {rodape && !recolhido && <div className="kl-card-footer">{rodape}</div>}
+      {footer && !collapsed && <div className="kl-card-footer">{footer}</div>}
     </>
   );
 
@@ -158,32 +158,32 @@ export function Card({
     <div
       className={cx(
         'kl-card',
-        interativo && 'kl-card--interactive',
-        !!midia && `kl-card--media-${posicaoMidia}`,
-        cor && 'kl-card--color',
-        borda && 'kl-card--border',
-        alinhamento && alinhamento !== 'left' && `kl-card--${alinhamento}`,
-        cheio && 'kl-card--full',
+        interactive && 'kl-card--interactive',
+        !!media && `kl-card--media-${mediaPosition}`,
+        color && 'kl-card--color',
+        border && 'kl-card--border',
+        align && align !== 'left' && `kl-card--${align}`,
+        full && 'kl-card--full',
         className,
       )}
-      data-color={cor ?? borda}
-      role={interativo ? 'button' : undefined}
-      tabIndex={interativo ? 0 : undefined}
-      onClick={aoClicar}
-      onKeyDown={interativo ? aoTeclar : undefined}
-      {...resto}
+      data-color={color ?? border}
+      role={interactive ? 'button' : undefined}
+      tabIndex={interactive ? 0 : undefined}
+      onClick={onClick}
+      onKeyDown={interactive ? onKeyDown : undefined}
+      {...rest}
     >
-      {acoes && (
+      {actions && (
         <div className="kl-card-actions" onClick={(e) => e.stopPropagation()}>
-          {acoes}
+          {actions}
         </div>
       )}
-      {midia && posicaoMidia !== 'base' && posicaoMidia !== 'right' && <div className="kl-card-media">{midia}</div>}
-      {horizontal || fundo ? <div className="kl-card-content">{conteudo}</div> : conteudo}
-      {midia && (posicaoMidia === 'base' || posicaoMidia === 'right') && <div className="kl-card-media">{midia}</div>}
-      {detalhes && (
-        <div className="kl-card-details" tabIndex={0} role="group" aria-label={t.comum.detalhes}>
-          {detalhes}
+      {media && mediaPosition !== 'base' && mediaPosition !== 'right' && <div className="kl-card-media">{media}</div>}
+      {horizontal || background ? <div className="kl-card-content">{content}</div> : content}
+      {media && (mediaPosition === 'base' || mediaPosition === 'right') && <div className="kl-card-media">{media}</div>}
+      {details && (
+        <div className="kl-card-details" tabIndex={0} role="group" aria-label={t.common.details}>
+          {details}
         </div>
       )}
     </div>

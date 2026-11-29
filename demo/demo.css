@@ -402,7 +402,7 @@
   color: var(--t3);
   font-size: 0.9375rem;
 }
-.is-ativo .demo-lista-caixa {
+.is-active .demo-lista-caixa {
   background: color-mix(in srgb, currentColor 18%, transparent);
   color: inherit;
 }
@@ -952,7 +952,7 @@
   background: none;
   cursor: pointer;
 }
-.demo-wid-transfer-pessoas button.is-atual { border-color: var(--primary); }
+.demo-wid-transfer-pessoas button.is-current { border-color: var(--primary); }
 .demo-wid-transfer-pessoas button:focus-visible { outline: 0.125rem solid var(--primary); outline-offset: 0.125rem; }
 .demo-wid-barras { display: block; width: 100%; height: auto; margin-bottom: 0.5rem; }
 .demo-wid-grade { stroke: var(--border); stroke-width: 1; }

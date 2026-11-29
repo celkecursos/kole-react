@@ -24,14 +24,14 @@ export interface NumberedListProps {
 }
 
 /** Numbered list (01, 02…) with orange numbers: most read, ranking, steps of a process. */
-export function NumberedList({ items: itens, size: tamanho = 'default', label: rotulo, className }: NumberedListProps) {
+export function NumberedList({ items, size: size = 'default', label, className }: NumberedListProps) {
   const link = useLinkSite();
   return (
-    <ol className={cx('kl-numbered-list', `kl-numbered-list--${tamanho}`, className)} aria-label={rotulo}>
-      {itens.map((item, i) => (
+    <ol className={cx('kl-numbered-list', `kl-numbered-list--${size}`, className)} aria-label={label}>
+      {items.map((item, i) => (
         <li key={item.id ?? item.title} className="kl-numbered-list-item">
           <span className="kl-numbered-list-n" aria-hidden="true">
-            {tamanho === 'compact' ? i + 1 : String(i + 1).padStart(2, '0')}
+            {size === 'compact' ? i + 1 : String(i + 1).padStart(2, '0')}
           </span>
           <span className="kl-numbered-list-text">
             {item.href ? link(item.href, item.title, 'kl-numbered-list-title kl-numbered-list-title--link') : <span className="kl-numbered-list-title">{item.title}</span>}

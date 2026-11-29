@@ -1,6 +1,6 @@
 import { Button, Toast } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     // the toast card directly on the page, as a fixed notice
     <Toast

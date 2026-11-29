@@ -1,6 +1,6 @@
 import { Popover, Button } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <div className="demo-linha">
       <Popover title="Frete grátis" content="Pedidos acima de R$ 300 em Curitiba e região metropolitana.">

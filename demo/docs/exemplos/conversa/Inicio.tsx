@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { MessageInput, Chat, ChatWelcome, useToast } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   const toast = useToast();
-  const [texto, setTexto] = useState('');
+  const [text, setText] = useState('');
   return (
     <div style={{ height: '28rem' }}>
       <Chat
@@ -17,10 +17,10 @@ export default function Exemplo() {
               { title: 'Listar pedidos atrasados', description: 'Com dias de atraso', icon: 'truck' },
             ]}
             // here the app sends the question (or just puts the text in the field)
-            onSelect={(s) => setTexto(s.text ?? s.title)}
+            onSelect={(s) => setText(s.text ?? s.title)}
           />
         }
-        field={<MessageInput value={texto} onChange={setTexto} onSend={(t) => toast.info('Enviar', t)} />}
+        field={<MessageInput value={text} onChange={setText} onSend={(t) => toast.info('Enviar', t)} />}
       />
     </div>
   );

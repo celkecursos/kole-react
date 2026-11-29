@@ -15,15 +15,15 @@ export interface CtaBannerProps {
 }
 
 /** Call-to-action strip ("Ready to start?"), with buttons. */
-export function CtaBanner({ title: titulo, description: descricao, actions: acoes, color: cor = 'primary', level: nivel = 2, className }: CtaBannerProps) {
-  const Titulo = `h${nivel}` as 'h2' | 'h3';
+export function CtaBanner({ title, description, actions, color: color = 'primary', level: level = 2, className }: CtaBannerProps) {
+  const Title = `h${level}` as 'h2' | 'h3';
   return (
-    <div className={cx('kl-cta-banner', `kl-cta-banner--${cor}`, className)}>
+    <div className={cx('kl-cta-banner', `kl-cta-banner--${color}`, className)}>
       <div className="kl-cta-banner-text">
-        <Titulo className="kl-cta-banner-title">{titulo}</Titulo>
-        {descricao && <p className="kl-cta-banner-desc">{descricao}</p>}
+        <Title className="kl-cta-banner-title">{title}</Title>
+        {description && <p className="kl-cta-banner-desc">{description}</p>}
       </div>
-      {acoes && <div className="kl-cta-banner-actions">{acoes}</div>}
+      {actions && <div className="kl-cta-banner-actions">{actions}</div>}
     </div>
   );
 }

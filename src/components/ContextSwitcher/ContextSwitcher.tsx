@@ -33,17 +33,17 @@ export interface ContextSwitcherProps {
 }
 
 const TOKENS = new Set(['primary', 'success', 'warning', 'danger', 'info']);
-function corDoQuadro(cor?: string) {
-  if (!cor) return undefined;
-  if (TOKENS.has(cor)) return `var(--${cor === 'primary' ? 'primary' : `${cor}-solid`})`;
-  if (/^chart-\d$/.test(cor)) return `var(--${cor})`;
-  return cor;
+function boardColor(color?: string) {
+  if (!color) return undefined;
+  if (TOKENS.has(color)) return `var(--${color === 'primary' ? 'primary' : `${color}-solid`})`;
+  if (/^chart-\d$/.test(color)) return `var(--${color})`;
+  return color;
 }
 
-function Quadro({ opcao }: { opcao: ContextOption }) {
+function Board({ option }: { option: ContextOption }) {
   return (
-    <span className="kl-context-board" style={{ background: corDoQuadro(opcao.color) }} aria-hidden="true">
-      {opcao.icon ? <Icon icon={opcao.icon} /> : initials(opcao.name)}
+    <span className="kl-context-board" style={{ background: boardColor(option.color) }} aria-hidden="true">
+      {option.icon ? <Icon icon={option.icon} /> : initials(option.name)}
     </span>
   );
 }
@@ -53,35 +53,35 @@ function Quadro({ opcao }: { opcao: ContextOption }) {
  * the branch, the school. Sits at the top (`AppShell`'s `context` prop) or wherever the
  * app wants.
  */
-export function ContextSwitcher({ options: opcoes, value: valor, onChange: aoMudar, label: rotuloProp, actions: acoes, onActionSelect: aoEscolherAcao, compact: compacto, className }: ContextSwitcherProps) {
+export function ContextSwitcher({ options, value, onChange, label: labelProp, actions, onActionSelect, compact, className }: ContextSwitcherProps) {
   const t = useMessages();
-  const rotulo = rotuloProp ?? t.contexto.trocar;
-  const atual = opcoes.find((o) => o.id === valor) ?? opcoes[0];
-  const ids = new Set(opcoes.map((o) => o.id));
-  const itens: DropdownMenuItem[] = [
-    { type: 'title', label: rotulo },
-    ...opcoes.map((o) => ({ id: o.id, label: o.name, extra: o.description, icon: o.icon, active: o.id === atual?.id })),
-    ...(acoes?.length ? [{ type: 'divider' as const }, ...acoes] : []),
+  const label = labelProp ?? t.contextSwitcher.switch;
+  const current = options.find((o) => o.id === value) ?? options[0];
+  const ids = new Set(options.map((o) => o.id));
+  const items: DropdownMenuItem[] = [
+    { type: 'title', label },
+    ...options.map((o) => ({ id: o.id, label: o.name, extra: o.description, icon: o.icon, active: o.id === current?.id })),
+    ...(actions?.length ? [{ type: 'divider' as const }, ...actions] : []),
   ];
-  if (!atual) return null;
+  if (!current) return null;
 
   return (
     <DropdownMenu
-      className={cx('kl-context', compacto && 'kl-context--compact', className)}
-      items={itens}
+      className={cx('kl-context', compact && 'kl-context--compact', className)}
+      items={items}
       menuWidth="15rem"
-      onSelect={(id) => (ids.has(id) ? id !== atual.id && aoMudar(id) : aoEscolherAcao?.(id))}
-      trigger={(props, aberto) => (
+      onSelect={(id) => (ids.has(id) ? id !== current.id && onChange(id) : onActionSelect?.(id))}
+      trigger={(props, open) => (
         <button
           type="button"
           {...props}
-          className={cx('kl-context-trigger', aberto && 'is-aberto')}
-          aria-label={interpolate(t.contexto.atual, { rotulo, nome: `${atual.name}${atual.description ? `, ${atual.description}` : ''}` })}
+          className={cx('kl-context-trigger', open && 'is-open')}
+          aria-label={interpolate(t.contextSwitcher.current, { label, name: `${current.name}${current.description ? `, ${current.description}` : ''}` })}
         >
-          <Quadro opcao={atual} />
+          <Board option={current} />
           <span className="kl-context-texts">
-            <span className="kl-context-name">{atual.name}</span>
-            {atual.description && <span className="kl-context-desc">{atual.description}</span>}
+            <span className="kl-context-name">{current.name}</span>
+            {current.description && <span className="kl-context-desc">{current.description}</span>}
           </span>
           <Icon icon="chevron-down" className="kl-context-arrow" />
         </button>

@@ -21,7 +21,7 @@
   cursor: pointer;
 }
 .kl-language-trigger:not(.kl-tb-icon):hover,
-.kl-language-trigger.is-aberto {
+.kl-language-trigger.is-open {
   background: var(--surf-2);
 }
 .kl-language-trigger:focus-visible {

@@ -9,9 +9,9 @@ const p2 = (n: number) => String(n).padStart(2, '0');
 export function parseBrDate(s: string): Date | null {
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec((s ?? '').trim());
   if (!m) return null;
-  const [d, mes, a] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  const dt = new Date(a, mes - 1, d);
-  return dt.getFullYear() === a && dt.getMonth() === mes - 1 && dt.getDate() === d ? dt : null;
+  const [d, month, a] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const dt = new Date(a, month - 1, d);
+  return dt.getFullYear() === a && dt.getMonth() === month - 1 && dt.getDate() === d ? dt : null;
 }
 
 export function formatBrDate(d: Date): string {
@@ -33,11 +33,11 @@ export function formatBrTime(d: Date): string {
 
 /** `dd/mm/yyyy[ HH:mm]` → `Date` (no time = 00:00). */
 export function parseBrDateTime(s: string): Date | null {
-  const [data, hora] = (s ?? '').trim().split(/\s+/);
+  const [data, time] = (s ?? '').trim().split(/\s+/);
   const d = parseBrDate(data ?? '');
   if (!d) return null;
-  if (hora) {
-    const h = parseBrTime(hora);
+  if (time) {
+    const h = parseBrTime(time);
     if (!h) return null;
     d.setHours(h.getHours(), h.getMinutes(), 0, 0);
   }

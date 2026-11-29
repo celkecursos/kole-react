@@ -1,17 +1,17 @@
 import { useState } from 'react';
 import { Calendar, type CalendarEvent } from '../../../../src';
-import { eventosExemplo } from './eventos';
+import { sampleEvents } from './eventos';
 
-export default function Exemplo() {
-  const [eventos, setEventos] = useState(eventosExemplo);
+export default function Example() {
+  const [events, setEvents] = useState(sampleEvents);
   return (
     <Calendar
       label="Agenda editável"
-      events={eventos}
+      events={events}
       defaultView="week"
       // drag to another day or time, or resize by the bottom edge
-      onEventChange={(evento: CalendarEvent, { start: inicio, end: fim }) =>
-        setEventos((lista) => lista.map((e) => (e.id === evento.id ? { ...e, start: inicio, end: fim } : e)))
+      onEventChange={(event: CalendarEvent, { start, end }) =>
+        setEvents((list) => list.map((e) => (e.id === event.id ? { ...e, start, end } : e)))
       }
     />
   );

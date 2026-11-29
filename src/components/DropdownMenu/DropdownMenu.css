@@ -11,7 +11,7 @@
   align-items: center;
   gap: 0.375rem;
 }
-.kl-dropdown .kl-btn.is-aberto .kl-dropdown-arrow {
+.kl-dropdown .kl-btn.is-open .kl-dropdown-arrow {
   opacity: 1;
 }
 /* split-button arrow: narrower than a regular icon button */
@@ -104,22 +104,22 @@
 .kl-dropdown-item:focus-visible {
   box-shadow: inset 0 0 0 0.125rem var(--primary);
 }
-.kl-dropdown-item.is-ativo {
+.kl-dropdown-item.is-active {
   background: var(--mn-halo);
   color: var(--mn-color);
 }
-.kl-dropdown-item.is-ativo :is(.kl-ic, .kl-icon) {
+.kl-dropdown-item.is-active :is(.kl-ic, .kl-icon) {
   color: inherit;
 }
 .kl-dropdown-item[aria-disabled='true'] {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.kl-dropdown-item.is-destrutivo,
-.kl-dropdown-item.is-destrutivo :is(.kl-ic, .kl-icon) {
+.kl-dropdown-item.is-destructive,
+.kl-dropdown-item.is-destructive :is(.kl-ic, .kl-icon) {
   color: var(--danger-fg);
 }
-.kl-dropdown-item.is-destrutivo:is(:hover, :focus-visible) {
+.kl-dropdown-item.is-destructive:is(:hover, :focus-visible) {
   background: var(--danger-bg);
   color: var(--danger-fg);
 }
@@ -145,11 +145,11 @@
 }
 
 /* ---- colored panel: focused and active item in the chosen color ---- */
-.kl-dropdown-panel--colored .kl-dropdown-item:is(:hover, :focus-visible, .is-ativo):not([aria-disabled='true']) {
+.kl-dropdown-panel--colored .kl-dropdown-item:is(:hover, :focus-visible, .is-active):not([aria-disabled='true']) {
   background: var(--mn-background);
   color: var(--mn-tint);
 }
-.kl-dropdown-panel--colored .kl-dropdown-item:is(:hover, :focus-visible, .is-ativo):not([aria-disabled='true']) :is(.kl-ic, .kl-icon, .kl-dropdown-extra) {
+.kl-dropdown-panel--colored .kl-dropdown-item:is(:hover, :focus-visible, .is-active):not([aria-disabled='true']) :is(.kl-ic, .kl-icon, .kl-dropdown-extra) {
   color: inherit;
 }
 .kl-dropdown-panel--colored .kl-dropdown-item:focus-visible {

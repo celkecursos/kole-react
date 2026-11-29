@@ -10,8 +10,8 @@ export interface PaginationProps {
   page: number;
   size: number;
   optionsSize?: number[];
-  onPageChange: (pagina: number) => void;
-  onSizeChange?: (tamanho: number) => void;
+  onPageChange: (page: number) => void;
+  onSizeChange?: (size: number) => void;
   /** No border of its own (inside the table's card). */
   embedded?: boolean;
   className?: string;
@@ -19,45 +19,45 @@ export interface PaginationProps {
 
 type Item = number | '…';
 
-function listaPaginas(atual: number, total: number): Item[] {
+function pageList(current: number, total: number): Item[] {
   if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
-  if (atual <= 4) return [1, 2, 3, 4, 5, '…', total];
-  if (atual >= total - 3) return [1, '…', total - 4, total - 3, total - 2, total - 1, total];
-  return [1, '…', atual - 1, atual, atual + 1, '…', total];
+  if (current <= 4) return [1, 2, 3, 4, 5, '…', total];
+  if (current >= total - 3) return [1, '…', total - 4, total - 3, total - 2, total - 1, total];
+  return [1, '…', current - 1, current, current + 1, '…', total];
 }
 
 export function Pagination({
   total,
-  page: pagina,
-  size: tamanho,
-  optionsSize: tamanhoOpcoes = [10, 20, 50, 100],
-  onPageChange: aoMudarPagina,
-  onSizeChange: aoMudarTamanho,
-  embedded: embutida,
+  page,
+  size,
+  optionsSize: sizeOptions = [10, 20, 50, 100],
+  onPageChange,
+  onSizeChange,
+  embedded,
   className,
 }: PaginationProps) {
   const t = useMessages();
   // "Showing " and " of 33" around the bold range
-  const exibindo = interpolate(t.paginacao.exibindo, { total }).split('{faixa}');
-  const totalPaginas = Math.max(1, Math.ceil(total / tamanho));
-  const atual = Math.min(Math.max(1, pagina), totalPaginas);
-  const ini = total ? (atual - 1) * tamanho + 1 : 0;
-  const fim = Math.min(atual * tamanho, total);
-  const ir = (p: number) => p >= 1 && p <= totalPaginas && p !== atual && aoMudarPagina(p);
+  const showing = interpolate(t.pagination.showing, { total }).split('{range}');
+  const totalPages = Math.max(1, Math.ceil(total / size));
+  const current = Math.min(Math.max(1, page), totalPages);
+  const start = total ? (current - 1) * size + 1 : 0;
+  const end = Math.min(current * size, total);
+  const go = (p: number) => p >= 1 && p <= totalPages && p !== current && onPageChange(p);
 
   return (
-    <nav className={cx('kl-pagination', embutida && 'kl-pagination--embedded', className)} aria-label={t.paginacao.rotulo}>
+    <nav className={cx('kl-pagination', embedded && 'kl-pagination--embedded', className)} aria-label={t.pagination.label}>
       <span className="kl-pagination-showing">
-        {exibindo[0]}
-        <strong>{total ? `${ini}–${fim}` : '0'}</strong>
-        {exibindo[1]}
+        {showing[0]}
+        <strong>{total ? `${start}–${end}` : '0'}</strong>
+        {showing[1]}
       </span>
       <div className="kl-pagination-right">
-        {aoMudarTamanho && tamanhoOpcoes.length > 0 && (
+        {onSizeChange && sizeOptions.length > 0 && (
           <label className="kl-pagination-per">
-            {t.paginacao.porPagina}
-            <select className="kl-pagination-select" value={tamanho} onChange={(e) => aoMudarTamanho(Number(e.target.value))}>
-              {tamanhoOpcoes.map((n) => (
+            {t.pagination.perPage}
+            <select className="kl-pagination-select" value={size} onChange={(e) => onSizeChange(Number(e.target.value))}>
+              {sizeOptions.map((n) => (
                 <option key={n} value={n}>
                   {n}
                 </option>
@@ -66,10 +66,10 @@ export function Pagination({
           </label>
         )}
         <div className="kl-pagination-pages">
-          <button type="button" className="kl-pagination-btn" aria-label={t.paginacao.anterior} disabled={atual === 1} onClick={() => ir(atual - 1)}>
+          <button type="button" className="kl-pagination-btn" aria-label={t.pagination.previous} disabled={current === 1} onClick={() => go(current - 1)}>
             <Icon icon="chevron-left" />
           </button>
-          {listaPaginas(atual, totalPaginas).map((p, i) =>
+          {pageList(current, totalPages).map((p, i) =>
             p === '…' ? (
               <span key={`g${i}`} className="kl-pagination-btn kl-pagination-gap" aria-hidden="true">
                 …
@@ -78,9 +78,9 @@ export function Pagination({
               <button
                 key={p}
                 type="button"
-                className={cx('kl-pagination-btn', p === atual && 'is-on')}
-                aria-current={p === atual ? 'page' : undefined}
-                onClick={() => ir(p)}
+                className={cx('kl-pagination-btn', p === current && 'is-on')}
+                aria-current={p === current ? 'page' : undefined}
+                onClick={() => go(p)}
               >
                 {p}
               </button>
@@ -89,9 +89,9 @@ export function Pagination({
           <button
             type="button"
             className="kl-pagination-btn"
-            aria-label={t.paginacao.proxima}
-            disabled={atual === totalPaginas}
-            onClick={() => ir(atual + 1)}
+            aria-label={t.pagination.next}
+            disabled={current === totalPages}
+            onClick={() => go(current + 1)}
           >
             <Icon icon="chevron-right" />
           </button>

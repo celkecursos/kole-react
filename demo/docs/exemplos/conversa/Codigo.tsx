@@ -1,7 +1,7 @@
 import { CodeBlock, Message } from '../../../../src';
 
 // the Markdown answer is rendered by the app; CodeBlock takes the place of `code`
-export default function Exemplo() {
+export default function Example() {
   return (
     <Message author="assistant" name="Assistente" avatar copyable copyText="Faturamento por região">
       <p>

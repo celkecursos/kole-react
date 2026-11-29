@@ -19,16 +19,16 @@ export interface SectionHeaderProps {
 }
 
 /** Site section or page title, with an eyebrow and an action. */
-export function SectionHeader({ title: titulo, eyebrow: sobretitulo, description: descricao, action: acao, level: nivel = 2, size: tamanho = 'section', align: alinhamento = 'start', className }: SectionHeaderProps) {
-  const Titulo = `h${nivel}` as 'h1' | 'h2' | 'h3';
+export function SectionHeader({ title, eyebrow, description, action, level: level = 2, size: size = 'section', align: align = 'start', className }: SectionHeaderProps) {
+  const Title = `h${level}` as 'h1' | 'h2' | 'h3';
   return (
-    <div className={cx('kl-header-section', `kl-header-section--${tamanho}`, alinhamento === 'center' && 'kl-header-section--center', className)}>
+    <div className={cx('kl-header-section', `kl-header-section--${size}`, align === 'center' && 'kl-header-section--center', className)}>
       <div className="kl-header-section-text">
-        {sobretitulo && <div className="kl-header-section-over">{sobretitulo}</div>}
-        <Titulo className="kl-header-section-title">{titulo}</Titulo>
-        {descricao && <p className="kl-header-section-desc">{descricao}</p>}
+        {eyebrow && <div className="kl-header-section-over">{eyebrow}</div>}
+        <Title className="kl-header-section-title">{title}</Title>
+        {description && <p className="kl-header-section-desc">{description}</p>}
       </div>
-      {acao && <div className="kl-header-section-action">{acao}</div>}
+      {action && <div className="kl-header-section-action">{action}</div>}
     </div>
   );
 }

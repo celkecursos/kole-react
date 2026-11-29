@@ -1,53 +1,53 @@
 import { forwardRef, type ChangeEvent, type TextareaHTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
-import { Field, descricaoDe, useFieldIds, type FieldBaseProps } from '../Field/Field';
+import { Field, descriptionOf, useFieldIds, type FieldBaseProps } from '../Field/Field';
 import './TextareaField.css';
 
-type TextareaNativo = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'value' | 'className' | 'onChange'>;
+type NativeTextarea = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'value' | 'className' | 'onChange'>;
 
-export interface TextareaFieldProps extends Omit<FieldBaseProps, 'variant'>, TextareaNativo {
+export interface TextareaFieldProps extends Omit<FieldBaseProps, 'variant'>, NativeTextarea {
   value?: string;
-  onChange?: (valor: string) => void;
+  onChange?: (value: string) => void;
   /** With `maxLength`, shows the `n/máx` counter in the corner. */
   counter?: boolean;
 }
 
-export const TextareaField = forwardRef<HTMLTextAreaElement, TextareaFieldProps>(function CampoTextarea(
-  { label: rotulo, tooltip: dica, error: erro, warning: aviso, required: obrigatorio, className, id: idExterno, value: valor, onChange: aoMudar, maxLength, counter: contador = true, rows = 3, ...resto },
+export const TextareaField = forwardRef<HTMLTextAreaElement, TextareaFieldProps>(function TextareaField(
+  { label, tooltip, error, warning, required, className, id: externalId, value, onChange, maxLength, counter: counter = true, rows = 3, ...rest },
   ref,
 ) {
-  const { id, msgId } = useFieldIds(idExterno);
-  const comContador = contador && !!maxLength;
-  const tamanho = valor?.length ?? 0;
-  const pct = maxLength ? tamanho / maxLength : 0;
+  const { id, msgId } = useFieldIds(externalId);
+  const withCounter = counter && !!maxLength;
+  const size = value?.length ?? 0;
+  const pct = maxLength ? size / maxLength : 0;
 
-  const aoDigitar = (e: ChangeEvent<HTMLTextAreaElement>) => {
-    aoMudar?.(e.target.value);
+  const onType = (e: ChangeEvent<HTMLTextAreaElement>) => {
+    onChange?.(e.target.value);
   };
 
   return (
-    <Field label={rotulo} tooltip={dica} error={erro} warning={aviso} required={obrigatorio} className={className} htmlFor={id} msgId={msgId}>
+    <Field label={label} tooltip={tooltip} error={error} warning={warning} required={required} className={className} htmlFor={id} msgId={msgId}>
       <div className="kl-textarea">
         <textarea
           ref={ref}
           id={id}
           rows={rows}
-          className={cx('kl-input', comContador && 'kl-textarea--counter')}
-          value={valor}
-          onChange={aoDigitar}
+          className={cx('kl-input', withCounter && 'kl-textarea--counter')}
+          value={value}
+          onChange={onType}
           maxLength={maxLength}
-          required={obrigatorio}
-          aria-required={obrigatorio || undefined}
-          aria-invalid={erro ? true : undefined}
-          aria-describedby={descricaoDe({ error: erro, warning: aviso, tooltip: dica }, msgId)}
-          {...resto}
+          required={required}
+          aria-required={required || undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={descriptionOf({ error, warning, tooltip }, msgId)}
+          {...rest}
         />
-        {comContador && (
+        {withCounter && (
           <span
-            className={cx('kl-textarea-counter', pct >= 1 ? 'is-err' : pct >= 0.9 && 'is-warn')}
+            className={cx('kl-textarea-counter', pct >= 1 ? 'is-danger' : pct >= 0.9 && 'is-warning')}
             aria-hidden="true"
           >
-            {tamanho}/{maxLength}
+            {size}/{maxLength}
           </span>
         )}
       </div>

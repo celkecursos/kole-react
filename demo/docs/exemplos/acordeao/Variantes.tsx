@@ -1,6 +1,6 @@
 import { Accordion, AccordionItem } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <div className="demo-grade-2">
       {/* multiple: several open at the same time */}

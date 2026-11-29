@@ -3,7 +3,7 @@ export const SEVERITIES = ['primary', 'success', 'warning', 'danger', 'info', 'n
 
 export type FullSeverity = (typeof SEVERITIES)[number];
 
-const CORES: Record<FullSeverity, string> = {
+const COLORS: Record<FullSeverity, string> = {
   primary: 'var(--primary)',
   success: 'var(--success-solid)',
   warning: 'var(--warning-solid)',
@@ -14,10 +14,10 @@ const CORES: Record<FullSeverity, string> = {
 
 /** SOLID severity color (`var(--token)`) — for a rule, tile or marker outside a badge. */
 export function severityColor(sev: FullSeverity): string {
-  return CORES[sev];
+  return COLORS[sev];
 }
 
 /** Is the text one of the severity names? */
-export function isSeverity(valor: string): valor is FullSeverity {
-  return (SEVERITIES as readonly string[]).includes(valor);
+export function isSeverity(value: string): value is FullSeverity {
+  return (SEVERITIES as readonly string[]).includes(value);
 }

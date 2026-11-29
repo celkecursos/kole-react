@@ -2,22 +2,22 @@ import { useMemo, useState } from 'react';
 import { Calendar, MiniCalendar, expandRecurrence, type CalendarPeriod } from '../../../../src';
 
 // the series lives in the app: the base event and the rule
-const hoje = new Date();
-const reuniao = {
-  base: { id: 'reuniao', title: 'Reunião de vendas', start: new Date(hoje.getFullYear(), hoje.getMonth(), 1, 9), end: new Date(hoje.getFullYear(), hoje.getMonth(), 1, 10) },
-  regra: { frequency: 'weekly' as const, weekdays: [1, 4] },
+const today = new Date();
+const meeting = {
+  base: { id: 'reuniao', title: 'Reunião de vendas', start: new Date(today.getFullYear(), today.getMonth(), 1, 9), end: new Date(today.getFullYear(), today.getMonth(), 1, 10) },
+  rule: { frequency: 'weekly' as const, weekdays: [1, 4] },
 };
 
-export default function Exemplo() {
-  const [periodo, setPeriodo] = useState<CalendarPeriod | null>(null);
-  const [dia, setDia] = useState(hoje);
+export default function Example() {
+  const [period, setPeriod] = useState<CalendarPeriod | null>(null);
+  const [day, setDay] = useState(today);
   // only the occurrences of the visible period
-  const eventos = useMemo(() => (periodo ? expandRecurrence(reuniao.base, reuniao.regra, periodo) : []), [periodo]);
+  const events = useMemo(() => (period ? expandRecurrence(meeting.base, meeting.rule, period) : []), [period]);
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-start' }}>
-      <MiniCalendar value={dia} onSelect={setDia} featured={periodo?.view === 'week' ? periodo : null} />
+      <MiniCalendar value={day} onSelect={setDay} featured={period?.view === 'week' ? period : null} />
       <div style={{ flex: '1 1 30rem', minWidth: 0 }}>
-        <Calendar label="Reuniões" events={eventos} defaultView="week" date={dia} onPeriodChange={setPeriodo} />
+        <Calendar label="Reuniões" events={events} defaultView="week" date={day} onPeriodChange={setPeriod} />
       </div>
     </div>
   );

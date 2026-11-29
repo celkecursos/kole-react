@@ -1,6 +1,6 @@
 import { SectionHeader, FeatureCard, StatsBar, SiteSection } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <SiteSection background="surface" spacing="compact" label="Recursos">
       <SectionHeader eyebrow="Recursos" title="Tudo o que a loja precisa" align="center" />

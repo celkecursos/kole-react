@@ -12,12 +12,12 @@ import { interpolate } from '../../i18n/languages';
 export interface PeriodShortcut {
   label: string;
   /** The period, or a function of "now" (e.g. last month). */
-  period: Period | ((agora: Date) => Period);
+  period: Period | ((now: Date) => Period);
 }
 
 export interface PeriodNavigatorProps {
   value: Period;
-  onChange: (periodo: Period) => void;
+  onChange: (period: Period) => void;
   /** Panel shortcuts. Default: this month, last month, this quarter, this year and last year. */
   shortcuts?: PeriodShortcut[];
   /** Free range (from/to) in the panel. Default `true`. */
@@ -39,61 +39,61 @@ export const PERIOD_SHORTCUTS: PeriodShortcut[] = [
   { label: 'Ano passado', period: (a) => shiftPeriod(periodOf('year', a), -1) },
 ];
 
-function atalhosDoIdioma(t: Messages['periodo']): PeriodShortcut[] {
-  const r = [t.esteMes, t.mesPassado, t.esteTrimestre, t.esteAno, t.anoPassado];
+function languageShortcuts(t: Messages['period']): PeriodShortcut[] {
+  const r = [t.thisMonth, t.lastMonth, t.thisQuarter, t.thisYear, t.lastYear];
   return PERIOD_SHORTCUTS.map((a, i) => ({ ...a, label: r[i] }));
 }
 
-const igual = (a: Period, b: Period) => a.type === b.type && a.from === b.from && a.until === b.until;
+const equal = (a: Period, b: Period) => a.type === b.type && a.from === b.from && a.until === b.until;
 
 /**
  * "‹ novembro de 2026 ›": steps month by month (or quarter, year, range)
  * with the arrows, and the label opens the shortcuts and the custom range.
  */
-export function PeriodNavigator({ value: valor, onChange: aoMudar, shortcuts: atalhosProp, custom: personalizado = true, now: agora, label: rotuloProp, size: tamanho, className }: PeriodNavigatorProps) {
-  const tp = useMessages().periodo;
-  const idioma = useLanguage();
-  const rotulo = rotuloProp ?? tp.rotulo;
-  const atalhos = atalhosProp ?? atalhosDoIdioma(tp);
-  const hoje = agora ?? new Date();
-  const tipo: PeriodType = valor.type;
-  const anterior = shiftPeriod(valor, -1);
-  const proximo = shiftPeriod(valor, 1);
-  const t = periodLabel(valor, { language: idioma });
-  const texto = t[0].toUpperCase() + t.slice(1);
+export function PeriodNavigator({ value, onChange, shortcuts: shortcutsProp, custom: custom = true, now, label: labelProp, size, className }: PeriodNavigatorProps) {
+  const tp = useMessages().period;
+  const language = useLanguage();
+  const label = labelProp ?? tp.label;
+  const shortcuts = shortcutsProp ?? languageShortcuts(tp);
+  const today = now ?? new Date();
+  const type: PeriodType = value.type;
+  const previous = shiftPeriod(value, -1);
+  const next = shiftPeriod(value, 1);
+  const t = periodLabel(value, { language });
+  const text = t[0].toUpperCase() + t.slice(1);
 
   return (
-    <div className={cx('kl-period', className)} role="group" aria-label={rotulo}>
+    <div className={cx('kl-period', className)} role="group" aria-label={label}>
       <Button
         icon="chevron-left"
         appearance="outline"
         severity="secondary"
-        size={tamanho}
-        aria-label={`${tp.anterior[tipo]}: ${periodLabel(anterior, { language: idioma })}`}
-        tooltip={tp.anterior[tipo]}
-        onClick={() => aoMudar(anterior)}
+        size={size}
+        aria-label={`${tp.previous[type]}: ${periodLabel(previous, { language })}`}
+        tooltip={tp.previous[type]}
+        onClick={() => onChange(previous)}
       />
       <DropdownMenu
-        label={texto}
+        label={text}
         icon="calendar"
         appearance="outline"
         severity="secondary"
-        size={tamanho}
+        size={size}
         noArrow
         align="center"
         closeOn="outside"
         className="kl-period-menu"
-        aria-label={interpolate(tp.escolher, { rotulo, periodo: texto })}
+        aria-label={interpolate(tp.choose, { label, period: text })}
       >
-        {(fechar) => (
-          <PainelPeriodo
-            value={valor}
-            shortcuts={atalhos}
-            custom={personalizado}
-            now={hoje}
+        {(close) => (
+          <PeriodPanel
+            value={value}
+            shortcuts={shortcuts}
+            custom={custom}
+            now={today}
             onSelect={(p) => {
-              aoMudar(p);
-              fechar();
+              onChange(p);
+              close();
             }}
           />
         )}
@@ -102,21 +102,21 @@ export function PeriodNavigator({ value: valor, onChange: aoMudar, shortcuts: at
         icon="chevron-right"
         appearance="outline"
         severity="secondary"
-        size={tamanho}
-        aria-label={`${tp.proximo[tipo]}: ${periodLabel(proximo, { language: idioma })}`}
-        tooltip={tp.proximo[tipo]}
-        onClick={() => aoMudar(proximo)}
+        size={size}
+        aria-label={`${tp.next[type]}: ${periodLabel(next, { language })}`}
+        tooltip={tp.next[type]}
+        onClick={() => onChange(next)}
       />
     </div>
   );
 }
 
-function PainelPeriodo({
-  value: valor,
-  shortcuts: atalhos,
-  custom: personalizado,
-  now: agora,
-  onSelect: aoEscolher,
+function PeriodPanel({
+  value,
+  shortcuts,
+  custom,
+  now,
+  onSelect,
 }: {
   value: Period;
   shortcuts: PeriodShortcut[];
@@ -125,40 +125,40 @@ function PainelPeriodo({
   onSelect: (p: Period) => void;
 }) {
   const tx = useMessages();
-  const idioma = useLanguage();
-  const [de, setDe] = useState(valor.from);
-  const [ate, setAte] = useState(valor.until);
-  const invertido = !!de && !!ate && de > ate;
-  const valido = !!de && !!ate && !invertido;
+  const language = useLanguage();
+  const [de, setFrom] = useState(value.from);
+  const [until, setUntil] = useState(value.until);
+  const inverted = !!de && !!until && de > until;
+  const valid = !!de && !!until && !inverted;
 
   return (
     <div className="kl-period-panel">
       <div className="kl-period-shortcuts">
-        {atalhos.map((a) => {
-          const p = typeof a.period === 'function' ? a.period(agora) : a.period;
-          const atual = igual(p, valor);
+        {shortcuts.map((a) => {
+          const p = typeof a.period === 'function' ? a.period(now) : a.period;
+          const current = equal(p, value);
           return (
-            <button key={a.label} type="button" className={cx('kl-period-shortcut', atual && 'is-atual')} aria-current={atual || undefined} onClick={() => aoEscolher(p)}>
+            <button key={a.label} type="button" className={cx('kl-period-shortcut', current && 'is-current')} aria-current={current || undefined} onClick={() => onSelect(p)}>
               {a.label}
-              <span>{periodLabel(p, { curto: true, now: agora, language: idioma })}</span>
+              <span>{periodLabel(p, { short: true, now, language })}</span>
             </button>
           );
         })}
       </div>
-      {personalizado && (
+      {custom && (
         <form
           className="kl-period-custom"
           onSubmit={(e) => {
             e.preventDefault();
-            if (valido) aoEscolher({ type: 'custom', from: de, until: ate });
+            if (valid) onSelect({ type: 'custom', from: de, until });
           }}
         >
-          <strong>{tx.periodo.livre}</strong>
+          <strong>{tx.period.custom}</strong>
           <div className="kl-period-dates">
-            <DateField label={tx.periodo.de} value={de} onChange={setDe} max={ate || undefined} />
-            <DateField label={tx.periodo.ate} value={ate} onChange={setAte} min={de || undefined} error={invertido ? tx.periodo.antesDoInicio : undefined} />
+            <DateField label={tx.period.from} value={de} onChange={setFrom} max={until || undefined} />
+            <DateField label={tx.period.until} value={until} onChange={setUntil} min={de || undefined} error={inverted ? tx.period.beforeStart : undefined} />
           </div>
-          <Button type="submit" label={tx.comum.aplicar} size="small" disabled={!valido} />
+          <Button type="submit" label={tx.common.apply} size="small" disabled={!valid} />
         </form>
       )}
     </div>

@@ -3,9 +3,10 @@
 ## 1.0.0
 
 A API passa para o inglês: componentes, props, valores de prop, classes CSS,
-tokens, arquivos e a chave salva no navegador. O comportamento e o visual não
-mudam (o teste visual compara as mesmas telas da 0.7). Os textos que a
-biblioteca mostra continuam nos três idiomas, e o padrão segue `en`.
+tokens, arquivos, as chaves dos textos e a chave salva no navegador. O
+comportamento não muda, e o visual só muda no cabeçalho das páginas de
+formulário (veja abaixo). Os textos que a biblioteca mostra continuam nos três
+idiomas, e o padrão segue `en`.
 
 **Como migrar:** com o app funcionando na 0.7, numa branch limpa, rode na raiz
 do app (ele lê os tipos da 0.7 para saber o que é do kole):
@@ -35,8 +36,11 @@ Mudanças que podem alterar quem já usa a biblioteca:
   (`--pri` → `--primary`, `--graf-1` → `--chart-1`, `--site-escuro-ink` →
   `--site-dark-ink`; 175 no total) e os atributos `data-*` também
   (`data-cor` → `data-color`, `data-estado` → `data-state`, com os valores em
-  inglês). CSS do app que mira classes ou tokens do kole precisa da mesma
-  troca (o `kole-migrate` faz em `.css`, `className`, `style` e seletores).
+  inglês). As classes de estado que o kole põe ao lado das dele também
+  (`is-aberto` → `is-open`, `is-ativo` → `is-active`, `tem-icone` →
+  `has-icon`; 72 no total). CSS do app que mira classes ou tokens do kole
+  precisa da mesma troca (o `kole-migrate` faz em `.css`, `className`, `style`
+  e seletores; classe de estado só quando está junto de uma classe do kole).
 - O CSS do pacote é `@celke/kole-react/styles.css`. `estilos.css` continua
   como apelido na 1.x.
 - Tema, densidade e idioma ficam em `kl-preferences` (era `lp-preferencias`),
@@ -64,9 +68,26 @@ Mudanças que podem alterar quem já usa a biblioteca:
   `success`… e `chart-1` a `chart-6`.
 - Arquivos e pastas de `src/` em inglês (`components/Button/Button.tsx`). Só
   afeta quem importava caminhos internos do pacote.
-- As chaves dos dicionários de textos (`messages`, tipo `Messages`) continuam
-  as mesmas da 0.7 (`messages.kanban`, `t.tabela.rotulo`…): quem passa
-  `messages` ao `PreferencesProvider` não precisa mudar nada nelas.
+- Textos da biblioteca (`messages`, tipo `Messages`): seções e chaves em
+  inglês (`tabela.rotulo` → `table.label`, `conversa.nova` → `chat.newChat`,
+  `kanban.prioridadeBaixa` → `kanban.priorityLow`), e os marcadores dos textos
+  também (`{nome}` → `{name}`, `{valor}` → `{value}`). Quem passa `messages` ao
+  `PreferencesProvider` ou lê `useMessages()` precisa da troca; o
+  `kole-migrate` faz pelo caminho de cada chave (a mesma chave da 0.7 pode
+  mudar diferente conforme a seção) e troca os marcadores nos textos que o app
+  passa.
+- Retornos de hooks: `useHiddenAmounts()` devolve `{ hidden, toggle, set }`
+  (era `{ ocultos, alternar, definir }`), `useFieldValidation()` devolve
+  `onInteract`/`onLeave` (eram `aoInteragir`/`aoSair`) e `useAsyncSearch()`
+  devolve `{ term, setTerm, results, loading }`. `periodLabel(p, { short })`
+  (era `curto`).
+- Nomes de parâmetros e de componentes internos também em inglês: o
+  autocompletar do editor mostra `onChange?: (value: string) => void` e o React
+  DevTools mostra `Button`, `TextField` (antes `valor`, `Botao`, `CampoTexto`).
+- Cabeçalho das páginas de `Form` e de `Tabs` com `page`: o mesmo cartão do
+  `PageHeader` das listagens (ícone em quadrado, título, trilha), em vez da faixa
+  fixa no topo. O título virou `<h1>`. O cabeçalho rola junto com a página, e o
+  menu lateral do formulário fica preso no topo.
 
 O que o `kole-migrate` não resolve sozinho (confira à mão):
 
@@ -76,6 +97,8 @@ O que o `kole-migrate` não resolve sozinho (confira à mão):
   execução (`'lp-btn--' + cor`): o script avisa, mas o valor depende do app.
 - Valores guardados em variável solta, sem tipo do kole: o typecheck da 1.0
   aponta.
+- Marcadores (`{nome}`) em textos que não passam direto por `messages` (montados
+  em outro lugar e repassados depois).
 
 Novidades:
 

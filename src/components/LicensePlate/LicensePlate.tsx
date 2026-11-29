@@ -10,8 +10,8 @@ export interface LicensePlateProps {
 }
 
 /** Vehicle license plate art (BRASIL/state strip + number), read only. */
-export function LicensePlate({ number: numero, uf = 'PR', className }: LicensePlateProps) {
-  const n = (numero ?? '').toUpperCase();
+export function LicensePlate({ number, uf = 'PR', className }: LicensePlateProps) {
+  const n = (number ?? '').toUpperCase();
   const u = (uf ?? '').toUpperCase();
   return (
     <span className={cx('kl-plate', className)} role="img" aria-label={`Placa ${n}${u ? `, ${u}` : ''}`}>

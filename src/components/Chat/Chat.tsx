@@ -21,7 +21,7 @@ export interface ChatProps {
 }
 
 /** distance from the end (px) that still counts as "at the end" */
-const LIMIAR = 24;
+const THRESHOLD = 24;
 
 /**
  * Scrollable area of a conversation. Follows the end when messages arrive or the
@@ -30,93 +30,93 @@ const LIMIAR = 24;
  */
 export function Chat({
   children,
-  empty: vazio,
-  field: campo,
-  maxWidth: larguraMaxima,
-  label: rotuloProp,
-  goToEndLabel: rotuloIrParaFimProp,
+  empty,
+  field,
+  maxWidth,
+  label: labelProp,
+  goToEndLabel: goToEndLabelProp,
   className,
 }: ChatProps) {
   const t = useMessages();
-  const rotulo = rotuloProp ?? t.conversa.rotulo;
-  const rotuloIrParaFim = rotuloIrParaFimProp ?? t.conversa.irFim;
-  const rolagem = useRef<HTMLDivElement>(null);
-  const lista = useRef<HTMLDivElement>(null);
+  const label = labelProp ?? t.chat.label;
+  const goToEndLabel = goToEndLabelProp ?? t.chat.goToEnd;
+  const scroll = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
   // ref for the logic (the ResizeObserver doesn't see new state); state for the button
-  const noFim = useRef(true);
-  const [longe, setLonge] = useState(false);
-  const filhos = Children.toArray(children);
-  const semMensagens = filhos.length === 0;
-  const quantas = useRef(filhos.length);
+  const atEnd = useRef(true);
+  const [away, setAway] = useState(false);
+  const childList = Children.toArray(children);
+  const withoutMessages = childList.length === 0;
+  const renderedCount = useRef(childList.length);
   // a message the person just sent always scrolls to the end
-  const novaDoUsuario =
-    filhos.length > quantas.current &&
-    filhos.slice(quantas.current).some((f) => isValidElement<{ author?: string }>(f) && f.props.author === 'user');
+  const newFromUser =
+    childList.length > renderedCount.current &&
+    childList.slice(renderedCount.current).some((f) => isValidElement<{ author?: string }>(f) && f.props.author === 'user');
 
-  const irParaFim = useCallback(() => {
-    const el = rolagem.current;
+  const goToEnd = useCallback(() => {
+    const el = scroll.current;
     if (!el) return;
     el.scrollTop = el.scrollHeight;
-    noFim.current = true;
-    setLonge(false);
+    atEnd.current = true;
+    setAway(false);
   }, []);
 
   // content or box changed size: if it was at the end, it stays at the end
   useLayoutEffect(() => {
-    const el = rolagem.current;
-    const ls = lista.current;
+    const el = scroll.current;
+    const ls = list.current;
     if (!el || !ls) return;
-    irParaFim();
+    goToEnd();
     const ro = new ResizeObserver(() => {
-      if (noFim.current) el.scrollTop = el.scrollHeight;
+      if (atEnd.current) el.scrollTop = el.scrollHeight;
     });
     ro.observe(el);
     ro.observe(ls);
     return () => ro.disconnect();
-  }, [irParaFim, semMensagens]);
+  }, [goToEnd, withoutMessages]);
 
   useLayoutEffect(() => {
-    quantas.current = filhos.length;
-    if (novaDoUsuario) irParaFim();
+    renderedCount.current = childList.length;
+    if (newFromUser) goToEnd();
   });
 
-  const aoRolar = () => {
-    const el = rolagem.current;
+  const onScroll = () => {
+    const el = scroll.current;
     if (!el) return;
-    const fim = el.scrollHeight - el.scrollTop - el.clientHeight <= LIMIAR;
-    noFim.current = fim;
-    setLonge(!fim);
+    const end = el.scrollHeight - el.scrollTop - el.clientHeight <= THRESHOLD;
+    atEnd.current = end;
+    setAway(!end);
   };
 
-  const estilo = larguraMaxima ? ({ '--chat-width': larguraMaxima } as CSSProperties) : undefined;
+  const style = maxWidth ? ({ '--chat-width': maxWidth } as CSSProperties) : undefined;
 
   return (
-    <div className={cx('kl-chat', className)} style={estilo}>
+    <div className={cx('kl-chat', className)} style={style}>
       <div className="kl-chat-area">
-        <div ref={rolagem} className="kl-chat-scroll" tabIndex={0} aria-label={rotulo} onScroll={aoRolar}>
-          <div ref={lista} className="kl-chat-messages" role="log" aria-live="polite">
-            {semMensagens ? (
+        <div ref={scroll} className="kl-chat-scroll" tabIndex={0} aria-label={label} onScroll={onScroll}>
+          <div ref={list} className="kl-chat-messages" role="log" aria-live="polite">
+            {withoutMessages ? (
               <div className="kl-chat-empty">
-                {vazio ?? <EmptyState title={t.conversa.vazioTitulo} description={t.conversa.vazioDescricao} icon="message-square" />}
+                {empty ?? <EmptyState title={t.chat.emptyTitle} description={t.chat.emptyDescription} icon="message-square" />}
               </div>
             ) : (
               children
             )}
           </div>
         </div>
-        {longe && !semMensagens && (
+        {away && !withoutMessages && (
           <Button
             className="kl-chat-end"
-            label={rotuloIrParaFim}
+            label={goToEndLabel}
             icon="arrow-down"
             severity="secondary"
             size="small"
             shadow="medium"
-            onClick={irParaFim}
+            onClick={goToEnd}
           />
         )}
       </div>
-      {campo && <div className="kl-chat-field">{campo}</div>}
+      {field && <div className="kl-chat-field">{field}</div>}
     </div>
   );
 }

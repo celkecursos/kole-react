@@ -103,3 +103,12 @@ renderItem	renderItem	padrão do React: render…
 renderLink	renderLink	padrão do React: render…
 telefone	phone	chave de MASKS
 placa	licensePlate	chave de MASKS
+ocultos	hidden	retorno de useHiddenAmounts
+alternar	toggle	retorno de useHiddenAmounts
+definir	set	retorno de useHiddenAmounts
+aoInteragir	onInteract	retorno de useFieldValidation
+aoSair	onLeave	retorno de useFieldValidation
+termo	term	retorno de useAsyncSearch
+setTermo	setTerm	retorno de useAsyncSearch
+resultados	results	retorno de useAsyncSearch
+curto	short	opção de periodLabel

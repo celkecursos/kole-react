@@ -10,7 +10,7 @@ export interface SkeletonProps {
 }
 
 /** Loading silhouette. */
-export function Skeleton({ width: largura = '100%', height: altura = '1rem', format: formato = 'rectangle', className }: SkeletonProps) {
-  const estilo: CSSProperties = { width: largura, height: altura };
-  return <div className={cx('kl-skeleton', formato === 'circle' && 'kl-skeleton--circle', className)} style={estilo} aria-hidden="true" />;
+export function Skeleton({ width: width = '100%', height: height = '1rem', format: format = 'rectangle', className }: SkeletonProps) {
+  const style: CSSProperties = { width, height };
+  return <div className={cx('kl-skeleton', format === 'circle' && 'kl-skeleton--circle', className)} style={style} aria-hidden="true" />;
 }

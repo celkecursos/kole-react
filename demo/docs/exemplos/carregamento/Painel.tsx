@@ -1,6 +1,6 @@
 import { Spinner, Stat, StatGroup } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <div className="demo-pilha">
       {/* each card loads on its own: the panel appears little by little */}

@@ -18,7 +18,7 @@ export interface ButtonDefaults {
   format?: 'pill' | 'rectangle';
   size?: 'small' | 'medium' | 'large';
 }
-export const PadroesBotaoCtx = createContext<ButtonDefaults>({});
+export const ButtonDefaultsCtx = createContext<ButtonDefaults>({});
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   label?: string;
@@ -44,79 +44,79 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   children?: ReactNode;
 }
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Botao(
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
-    label: rotulo,
-    icon: icone,
-    iconPosition: posicaoIcone = 'left',
-    severity: severidadeProp,
-    appearance: aparenciaProp,
-    loading: carregando = false,
-    block: bloco = false,
-    format: formatoProp,
-    size: tamanhoProp,
-    shadow: sombra,
-    highlightedIcon: iconeDestacado = false,
-    pressed: pressionado,
-    tooltip: dica,
+    label,
+    icon,
+    iconPosition: iconPosition = 'left',
+    severity: severityProp,
+    appearance: appearanceProp,
+    loading: loading = false,
+    block: block = false,
+    format: formatProp,
+    size: sizeProp,
+    shadow,
+    highlightedIcon: highlightedIcon = false,
+    pressed,
+    tooltip,
     children,
     className,
     type = 'button',
     onClick,
-    ...resto
+    ...rest
   },
   ref,
 ) {
-  const padroes = useContext(PadroesBotaoCtx);
-  const severidade = severidadeProp ?? padroes.severity ?? 'primary';
-  const aparencia = aparenciaProp ?? padroes.appearance ?? 'solid';
-  const formato = formatoProp ?? padroes.format ?? 'pill';
-  const tamanho = tamanhoProp ?? padroes.size ?? 'medium';
-  const texto = children ?? rotulo;
-  const soIcone = !texto && !!icone;
+  const defaults = useContext(ButtonDefaultsCtx);
+  const severity = severityProp ?? defaults.severity ?? 'primary';
+  const appearance = appearanceProp ?? defaults.appearance ?? 'solid';
+  const format = formatProp ?? defaults.format ?? 'pill';
+  const size = sizeProp ?? defaults.size ?? 'medium';
+  const text = children ?? label;
+  const iconOnly = !text && !!icon;
 
-  const aoClicar = (e: MouseEvent<HTMLButtonElement>) => {
-    if (carregando) {
+  const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
+    if (loading) {
       e.preventDefault();
       return;
     }
     onClick?.(e);
   };
 
-  const botao = (
+  const buttonNode = (
     <button
       ref={ref}
       type={type}
       className={cx(
         'kl-btn',
-        `kl-btn--${aparencia}`,
-        severidade !== 'primary' && `kl-btn--${severidade}`,
-        soIcone && 'kl-btn--icon',
-        posicaoIcone === 'right' && 'kl-btn--icon-right',
-        bloco && 'kl-btn--block',
-        formato === 'rectangle' && 'kl-btn--rectangle',
-        tamanho !== 'medium' && `kl-btn--${tamanho}`,
-        sombra && `kl-btn--shadow-${sombra}`,
-        iconeDestacado && !soIcone && 'kl-btn--icon-highlighted',
-        pressionado && 'is-pressionado',
+        `kl-btn--${appearance}`,
+        severity !== 'primary' && `kl-btn--${severity}`,
+        iconOnly && 'kl-btn--icon',
+        iconPosition === 'right' && 'kl-btn--icon-right',
+        block && 'kl-btn--block',
+        format === 'rectangle' && 'kl-btn--rectangle',
+        size !== 'medium' && `kl-btn--${size}`,
+        shadow && `kl-btn--shadow-${shadow}`,
+        highlightedIcon && !iconOnly && 'kl-btn--icon-highlighted',
+        pressed && 'is-pressed',
         className,
       )}
-      aria-pressed={pressionado}
-      aria-disabled={carregando || undefined}
-      aria-busy={carregando || undefined}
-      onClick={aoClicar}
-      {...resto}
+      aria-pressed={pressed}
+      aria-disabled={loading || undefined}
+      aria-busy={loading || undefined}
+      onClick={handleClick}
+      {...rest}
     >
-      {iconeDestacado && !soIcone && (icone || carregando) ? (
-        <span className="kl-btn-segment">{carregando ? <Icon icon="loader-circle" rotate /> : <Icon icon={icone} />}</span>
-      ) : carregando ? (
+      {highlightedIcon && !iconOnly && (icon || loading) ? (
+        <span className="kl-btn-segment">{loading ? <Icon icon="loader-circle" rotate /> : <Icon icon={icon} />}</span>
+      ) : loading ? (
         <Icon icon="loader-circle" rotate />
       ) : (
-        <Icon icon={icone} />
+        <Icon icon={icon} />
       )}
-      {texto && <span className="kl-btn-label">{texto}</span>}
+      {text && <span className="kl-btn-label">{text}</span>}
     </button>
   );
 
-  return dica ? <Tooltip text={dica}>{botao}</Tooltip> : botao;
+  return tooltip ? <Tooltip text={tooltip}>{buttonNode}</Tooltip> : buttonNode;
 });

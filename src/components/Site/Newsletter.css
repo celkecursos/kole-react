@@ -73,7 +73,7 @@
   font-size: var(--fs-body-2);
   color: var(--site-dark-t2);
 }
-.kl-newsletter-msg.is-erro {
+.kl-newsletter-msg.is-error {
   color: var(--brand-soft);
 }
 

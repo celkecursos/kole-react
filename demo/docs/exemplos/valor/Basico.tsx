@@ -1,6 +1,6 @@
 import { HideAmountsButton, AmountsProvider, Money } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     // everything inside the provider obeys the eye
     <AmountsProvider>

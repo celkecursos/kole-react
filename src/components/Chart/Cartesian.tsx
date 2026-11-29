@@ -1,31 +1,31 @@
 import { useState, type PointerEvent, type ReactNode } from 'react';
 import type { Column } from '../Table/Table';
 import {
-  dominioDoEixo,
-  dominioRedondo,
-  escalaBanda,
-  escalaLinear,
-  formatarPasso,
-  formatarValor,
-  larguraTexto,
-  lerNumero,
-  posicaoX,
-  rotulosACadaN,
-  rotulosDoEixoX,
-  rotulosQueCabem,
-  type EscalaLinear,
+  axisDomain,
+  roundDomain,
+  bandScale,
+  linearScale,
+  formatStep,
+  formatValue,
+  textWidth,
+  readNumber,
+  xPosition,
+  everyNthLabel,
+  xAxisLabels,
+  fittingLabels,
+  type LinearScale,
 } from './scales';
 import {
-  CaixaDetalhes,
-  MolduraGrafico,
-  corDaSerie,
-  textoDetalhe,
-  usePontoAtivo,
-  useRevelacao,
-  useSeriesOcultas,
-  type ItemLegenda,
-  type LinhaDetalhe,
-  useTextosGrafico,
+  DetailsBox,
+  ChartFrame,
+  seriesColor,
+  detailText,
+  useActiveDot,
+  useReveal,
+  useHiddenSeries,
+  type LegendItem,
+  type DetailRow,
+  useChartMessages,
 } from './ChartFrame';
 import type {
   ChartDatum,
@@ -40,16 +40,16 @@ import type {
 import { useLanguage } from '../../i18n/context';
 import { numberFormat, interpolate } from '../../i18n/languages';
 
-export interface SerieCartesiana extends ChartSeries {
+export interface CartesianSeries extends ChartSeries {
   type: 'line' | 'bar';
 }
 
-export interface CartesianoProps extends ChartBaseProps {
+export interface CartesianProps extends ChartBaseProps {
   data: ChartDatum[];
   xAxis: ChartXAxis;
   yAxis?: ChartAxis;
   rightYAxis?: ChartAxis;
-  series: SerieCartesiana[];
+  series: CartesianSeries[];
   orientation?: 'vertical' | 'horizontal';
   points?: boolean;
   area?: boolean;
@@ -59,72 +59,72 @@ export interface CartesianoProps extends ChartBaseProps {
   labelsOnBars?: boolean;
 }
 
-type Lado = 'left' | 'right';
+type Side = 'left' | 'right';
 
 
 /** "Vendas (mil R$)" · "Vendas" · "mil R$". */
-function tituloDoEixo(eixo?: ChartAxis): string {
-  if (!eixo) return '';
-  if (eixo.label && eixo.unit) return `${eixo.label} (${eixo.unit})`;
-  return eixo.label ?? eixo.unit ?? '';
+function axisTitle(axis?: ChartAxis): string {
+  if (!axis) return '';
+  if (axis.label && axis.unit) return `${axis.label} (${axis.unit})`;
+  return axis.label ?? axis.unit ?? '';
 }
 
 /** SVG path with gaps at `null`s: each continuous stretch starts with an `M`. */
-function caminho(pontos: Array<[number, number] | null>): string {
+function pathData(points: Array<[number, number] | null>): string {
   let d = '';
-  let novo = true;
-  for (const p of pontos) {
+  let next = true;
+  for (const p of points) {
     if (!p) {
-      novo = true;
+      next = true;
       continue;
     }
-    d += `${novo ? 'M' : 'L'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
-    novo = false;
+    d += `${next ? 'M' : 'L'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+    next = false;
   }
   return d;
 }
 
 /** Continuous stretches (no `null`), for the area and for isolated points. */
-function trechos(pontos: Array<[number, number] | null>): Array<Array<[number, number]>> {
-  const lista: Array<Array<[number, number]>> = [];
-  let atual: Array<[number, number]> = [];
-  for (const p of pontos) {
-    if (p) atual.push(p);
-    else if (atual.length) {
-      lista.push(atual);
-      atual = [];
+function segments(points: Array<[number, number] | null>): Array<Array<[number, number]>> {
+  const list: Array<Array<[number, number]>> = [];
+  let current: Array<[number, number]> = [];
+  for (const p of points) {
+    if (p) current.push(p);
+    else if (current.length) {
+      list.push(current);
+      current = [];
     }
   }
-  if (atual.length) lista.push(atual);
-  return lista;
+  if (current.length) list.push(current);
+  return list;
 }
 
 /**
  * Category label in up to two lines of at most `max` px, breaking at
  * words. Only truncates (with "…") what doesn't fit even in two lines.
  */
-function quebrarRotulo(texto: string, maximo: number): string[] {
-  if (larguraTexto(texto) <= maximo) return [texto];
-  const cabe = Math.max(2, Math.floor(maximo / larguraTexto('m')));
-  const palavras = texto.split(' ');
-  let primeira = '';
-  while (palavras.length && larguraTexto(primeira ? `${primeira} ${palavras[0]}` : palavras[0]) <= maximo) {
-    primeira = primeira ? `${primeira} ${palavras.shift()}` : (palavras.shift() ?? '');
+function wrapLabel(text: string, max: number): string[] {
+  if (textWidth(text) <= max) return [text];
+  const fits = Math.max(2, Math.floor(max / textWidth('m')));
+  const words = text.split(' ');
+  let first = '';
+  while (words.length && textWidth(first ? `${first} ${words[0]}` : words[0]) <= max) {
+    first = first ? `${first} ${words.shift()}` : (words.shift() ?? '');
   }
-  if (!primeira) {
-    const palavra = palavras.shift() ?? '';
-    primeira = palavra.length > cabe ? `${palavra.slice(0, cabe - 1)}…` : palavra;
+  if (!first) {
+    const word = words.shift() ?? '';
+    first = word.length > fits ? `${word.slice(0, fits - 1)}…` : word;
   }
-  const resto = palavras.join(' ');
-  if (!resto) return [primeira];
-  return [primeira, resto.length > cabe ? `${resto.slice(0, cabe - 1)}…` : resto];
+  const rest = words.join(' ');
+  if (!rest) return [first];
+  return [first, rest.length > fits ? `${rest.slice(0, fits - 1)}…` : rest];
 }
 
 /** X-axis text that doesn't leave the SVG at the ends. */
-function ancoraNaBorda(x: number, texto: string, largura: number): 'start' | 'middle' | 'end' {
-  const meia = larguraTexto(texto) / 2;
-  if (x - meia < 0) return 'start';
-  if (x + meia > largura) return 'end';
+function edgeAnchor(x: number, text: string, width: number): 'start' | 'middle' | 'end' {
+  const half = textWidth(text) / 2;
+  if (x - half < 0) return 'start';
+  if (x + half > width) return 'end';
   return 'middle';
 }
 
@@ -132,249 +132,249 @@ function ancoraNaBorda(x: number, texto: string, largura: number): 'start' | 'mi
  * Shared engine of `LineChart`, `BarChart` and `ComboChart`: X axis by
  * category (bands), date or number, one or two Y axes, grouped bars and lines.
  */
-export function Cartesiano(props: CartesianoProps) {
-  const { data: dados, xAxis: eixoX, yAxis: eixoY, rightYAxis: eixoYDireito, series } = props;
-  const tg = useTextosGrafico();
-  const [ocultas, alternar] = useSeriesOcultas();
-  const temDireito = !!eixoYDireito;
-  const ladoDe = (s: SerieCartesiana): Lado => (!temDireito ? 'left' : (s.axis ?? (s.type === 'bar' ? 'left' : 'right')));
-  const eixoDe = (lado: Lado) => (lado === 'right' ? eixoYDireito : eixoY);
-  const { completos } = rotulosDoEixoX(
-    dados.map((d) => d[eixoX.key]),
-    eixoX,
+export function Cartesian(props: CartesianProps) {
+  const { data, xAxis, yAxis, rightYAxis, series } = props;
+  const tg = useChartMessages();
+  const [hiddenSeries, toggle] = useHiddenSeries();
+  const hasRight = !!rightYAxis;
+  const sideOf = (s: CartesianSeries): Side => (!hasRight ? 'left' : (s.axis ?? (s.type === 'bar' ? 'left' : 'right')));
+  const axisOf = (side: Side) => (side === 'right' ? rightYAxis : yAxis);
+  const { complete } = xAxisLabels(
+    data.map((d) => d[xAxis.key]),
+    xAxis,
   );
 
-  const itensLegenda: ItemLegenda[] = series.map((s, i) => {
-    const lado = ladoDe(s);
-    const unidade = eixoDe(lado)?.unit;
-    const sufixo = temDireito ? ` (${unidade ? `${unidade}, ` : ''}${interpolate(tg.eixo, { lado: lado === 'right' ? tg.eixoDireito : tg.eixoEsquerdo })})` : '';
+  const legendItems: LegendItem[] = series.map((s, i) => {
+    const side = sideOf(s);
+    const unit = axisOf(side)?.unit;
+    const suffix = hasRight ? ` (${unit ? `${unit}, ` : ''}${interpolate(tg.axis, { side: side === 'right' ? tg.rightAxis : tg.leftAxis })})` : '';
     return {
       key: s.key,
-      label: s.label + sufixo,
-      color: props.diverging && s.type === 'bar' ? 'var(--chart-pos)' : corDaSerie(i, s.color),
+      label: s.label + suffix,
+      color: props.diverging && s.type === 'bar' ? 'var(--chart-pos)' : seriesColor(i, s.color),
       shape: s.type === 'bar' ? 'bar' : 'line',
       dashed: s.dashed,
-      visible: !ocultas.has(s.key),
+      visible: !hiddenSeries.has(s.key),
     };
   });
 
-  const tabela = () => {
-    const colunas: Column<ChartDatum>[] = [
-      { field: '__x', label: eixoX.label ?? (eixoX.type === 'category' ? tg.categoria : eixoX.type === 'date' ? tg.data : tg.valor) },
+  const table = () => {
+    const columns: Column<ChartDatum>[] = [
+      { field: '__x', label: xAxis.label ?? (xAxis.type === 'category' ? tg.category : xAxis.type === 'date' ? tg.date : tg.value) },
       ...series.map((s) => {
-        const eixo = eixoDe(ladoDe(s));
+        const axis = axisOf(sideOf(s));
         return {
           field: s.key,
-          label: eixo?.unit ? `${s.label} (${eixo.unit})` : s.label,
+          label: axis?.unit ? `${s.label} (${axis.unit})` : s.label,
           align: 'right' as const,
-          format: (v: unknown) => formatarValor(lerNumero(v), { ...eixo, unit: undefined }),
+          format: (v: unknown) => formatValue(readNumber(v), { ...axis, unit: undefined }),
         };
       }),
     ];
-    return { columns: colunas, rows: dados.map((d, i) => ({ ...d, __x: completos[i] })) };
+    return { columns, rows: data.map((d, i) => ({ ...d, __x: complete[i] })) };
   };
 
   return (
-    <MolduraGrafico
+    <ChartFrame
       {...props}
-      semDados={dados.length === 0 || series.length === 0}
-      itensLegenda={itensLegenda}
-      aoAlternarSerie={(chave) => alternar(chave, series.length)}
-      table={tabela}
+      withoutData={data.length === 0 || series.length === 0}
+      legendItems={legendItems}
+      onSeriesToggle={(key) => toggle(key, series.length)}
+      table={table}
     >
-      {(largura) => <Plano {...props} width={largura} ocultas={ocultas} ladoDe={ladoDe} completos={completos} />}
-    </MolduraGrafico>
+      {(width) => <Plot {...props} width={width} hiddenSeries={hiddenSeries} sideOf={sideOf} complete={complete} />}
+    </ChartFrame>
   );
 }
 
-interface PlanoProps extends CartesianoProps {
+interface PlotProps extends CartesianProps {
   width: number;
-  ocultas: ReadonlySet<string>;
-  ladoDe: (s: SerieCartesiana) => Lado;
-  completos: string[];
+  hiddenSeries: ReadonlySet<string>;
+  sideOf: (s: CartesianSeries) => Side;
+  complete: string[];
 }
 
-function Plano({
-  title: titulo,
-  description: descricao,
-  height: alturaPedida = 280,
-  data: dados,
-  xAxis: eixoX,
-  yAxis: eixoY,
-  rightYAxis: eixoYDireito,
+function Plot({
+  title,
+  description,
+  height: requestedHeight = 280,
+  data,
+  xAxis,
+  yAxis,
+  rightYAxis,
   series,
-  orientation: orientacao = 'vertical',
-  points: pontos,
+  orientation: orientation = 'vertical',
+  points,
   area,
-  references: referencias = [],
-  bands: faixas = [],
-  diverging: divergente,
-  labelsOnBars: rotulosNasBarras,
-  animation: animacao,
-  width: largura,
-  ocultas,
-  ladoDe,
-  completos,
-}: PlanoProps) {
-  const idioma = useLanguage();
-  const n = dados.length;
-  const { ativo, setAtivo, aoTeclar } = usePontoAtivo(n);
-  const [focado, setFocado] = useState(false);
-  const horizontal = orientacao === 'horizontal';
-  const indiceCor = new Map(series.map((s, i) => [s.key, i]));
-  const visiveis = series.filter((s) => !ocultas.has(s.key));
-  const barras = visiveis.filter((s) => s.type === 'bar');
-  const linhas = visiveis.filter((s) => s.type === 'line');
-  const usaBanda = horizontal || series.some((s) => s.type === 'bar') || eixoX.type === 'category';
-  const eixoDe = (lado: Lado) => (lado === 'right' ? eixoYDireito : eixoY);
-  const valor = (s: ChartSeries, i: number): ChartValue => lerNumero(dados[i][s.key]);
-  const corDe = (s: SerieCartesiana, v?: ChartValue) =>
-    divergente && s.type === 'bar' ? (v !== null && v !== undefined && v < 0 ? 'var(--chart-neg)' : 'var(--chart-pos)') : corDaSerie(indiceCor.get(s.key) ?? 0, s.color);
-  const { curtos } = rotulosDoEixoX(
-    dados.map((d) => d[eixoX.key]),
-    eixoX,
+  references: references = [],
+  bands: bands = [],
+  diverging,
+  labelsOnBars,
+  animation,
+  width,
+  hiddenSeries,
+  sideOf,
+  complete,
+}: PlotProps) {
+  const language = useLanguage();
+  const n = data.length;
+  const { active, setActive, onKeyDown } = useActiveDot(n);
+  const [focused, setFocused] = useState(false);
+  const horizontal = orientation === 'horizontal';
+  const colorIndex = new Map(series.map((s, i) => [s.key, i]));
+  const visible = series.filter((s) => !hiddenSeries.has(s.key));
+  const bars = visible.filter((s) => s.type === 'bar');
+  const rows = visible.filter((s) => s.type === 'line');
+  const usesBand = horizontal || series.some((s) => s.type === 'bar') || xAxis.type === 'category';
+  const axisOf = (side: Side) => (side === 'right' ? rightYAxis : yAxis);
+  const value = (s: ChartSeries, i: number): ChartValue => readNumber(data[i][s.key]);
+  const colorOf = (s: CartesianSeries, v?: ChartValue) =>
+    diverging && s.type === 'bar' ? (v !== null && v !== undefined && v < 0 ? 'var(--chart-neg)' : 'var(--chart-pos)') : seriesColor(colorIndex.get(s.key) ?? 0, s.color);
+  const { short } = xAxisLabels(
+    data.map((d) => d[xAxis.key]),
+    xAxis,
   );
 
   // ---- value axis domains ----
-  const valoresDo = (lado: Lado) => {
+  const valuesOf = (side: Side) => {
     const v: number[] = [];
-    for (const s of visiveis) {
-      if (ladoDe(s) !== lado) continue;
+    for (const s of visible) {
+      if (sideOf(s) !== side) continue;
       for (let i = 0; i < n; i++) {
-        const x = valor(s, i);
+        const x = value(s, i);
         if (x !== null) v.push(x);
       }
     }
-    for (const r of referencias) if ((r.axis ?? 'left') === lado) v.push(r.value);
+    for (const r of references) if ((r.axis ?? 'left') === side) v.push(r.value);
     return v;
   };
-  const primeiraLinha = linhas[0];
-  const comZero = (lado: Lado) => barras.some((s) => ladoDe(s) === lado) || (!!area && !!primeiraLinha && ladoDe(primeiraLinha) === lado);
+  const firstRow = rows[0];
+  const withZero = (side: Side) => bars.some((s) => sideOf(s) === side) || (!!area && !!firstRow && sideOf(firstRow) === side);
 
-  const tituloEsq = tituloDoEixo(eixoY);
-  const tituloDir = tituloDoEixo(eixoYDireito);
-  const topo = tituloEsq || tituloDir ? 24 : 10;
+  const leftTitle = axisTitle(yAxis);
+  const rightTitle = axisTitle(rightYAxis);
+  const top = leftTitle || rightTitle ? 24 : 10;
   // categories on the X axis: a name that doesn't fit on one line wraps to two, instead of
   // disappearing (skipping names hides which category each bar is); dates and numbers skip
-  const passoEstimado = (largura - 90) / Math.max(1, n);
-  const quebrados =
-    !horizontal && eixoX.type === 'category' && curtos.some((c) => larguraTexto(c) > passoEstimado - 6)
-      ? curtos.map((c) => quebrarRotulo(c, passoEstimado - 6))
+  const estimatedStep = (width - 90) / Math.max(1, n);
+  const wrapped =
+    !horizontal && xAxis.type === 'category' && short.some((c) => textWidth(c) > estimatedStep - 6)
+      ? short.map((c) => wrapLabel(c, estimatedStep - 6))
       : null;
   // below ~3 letters per band, not even abbreviated is readable: then skip names, as with dates
-  const quebraCabe = !!quebrados && passoEstimado >= larguraTexto('mmm') + 6;
-  const baixo = quebraCabe ? 40 : 26;
+  const wrapFits = !!wrapped && estimatedStep >= textWidth('mmm') + 6;
+  const down = wrapFits ? 40 : 26;
   // ranking: a long label wraps to two lines, and the band grows to fit
-  const limiteRotulo = largura * 0.5 - 12;
-  const rotulosCat = horizontal ? curtos.map((c) => quebrarRotulo(c, limiteRotulo)) : [];
-  const quebrou = rotulosCat.some((r) => r.length > 1);
-  const altura = horizontal ? Math.max(alturaPedida, n * (quebrou ? 36 : 24) + topo + baixo) : alturaPedida;
-  const alvoY = Math.max(2, Math.round((altura - topo - baixo) / 50));
+  const labelLimit = width * 0.5 - 12;
+  const catLabels = horizontal ? short.map((c) => wrapLabel(c, labelLimit)) : [];
+  const didWrap = catLabels.some((r) => r.length > 1);
+  const height = horizontal ? Math.max(requestedHeight, n * (didWrap ? 36 : 24) + top + down) : requestedHeight;
+  const yTarget = Math.max(2, Math.round((height - top - down) / 50));
 
   let x0: number;
   let x1: number;
-  const y0 = topo;
-  const y1 = altura - baixo;
-  let escE: EscalaLinear;
-  let escD: EscalaLinear | null = null;
-  const rotuloE: string[] = [];
+  const y0 = top;
+  const y1 = height - down;
+  let leftScale: LinearScale;
+  let rightScale: LinearScale | null = null;
+  const leftLabel: string[] = [];
 
   if (horizontal) {
-    const maiorCat = Math.max(0, ...rotulosCat.flat().map((c) => larguraTexto(c)));
-    x0 = Math.min(maiorCat + 12, largura * 0.5);
-    const valores = valoresDo('left');
-    const maiorValor = rotulosNasBarras ? Math.max(0, ...valores.map((v) => larguraTexto(formatarValor(v, { ...eixoY, unit: undefined })))) + 8 : 0;
-    x1 = largura - Math.max(14, maiorValor);
+    const widestCategory = Math.max(0, ...catLabels.flat().map((c) => textWidth(c)));
+    x0 = Math.min(widestCategory + 12, width * 0.5);
+    const values = valuesOf('left');
+    const maxValue = labelsOnBars ? Math.max(0, ...values.map((v) => textWidth(formatValue(v, { ...yAxis, unit: undefined })))) + 8 : 0;
+    x1 = width - Math.max(14, maxValue);
     // fewer steps when the labels (e.g. "R$ 40.000") don't fit between them
-    let alvo = Math.max(2, Math.floor((x1 - x0) / 60));
-    let dom = dominioDoEixo(valores, eixoY, alvo, true);
-    const largo = (d: typeof dom) => Math.max(...d.passos.map((p) => larguraTexto(formatarPasso(p, eixoY))));
-    while (alvo > 2 && (x1 - x0) / Math.max(1, dom.passos.length - 1) < largo(dom) + 16) dom = dominioDoEixo(valores, eixoY, --alvo, true);
-    escE = escalaLinear(dom, x0, x1);
+    let target = Math.max(2, Math.floor((x1 - x0) / 60));
+    let dom = axisDomain(values, yAxis, target, true);
+    const wide = (d: typeof dom) => Math.max(...d.steps.map((p) => textWidth(formatStep(p, yAxis))));
+    while (target > 2 && (x1 - x0) / Math.max(1, dom.steps.length - 1) < wide(dom) + 16) dom = axisDomain(values, yAxis, --target, true);
+    leftScale = linearScale(dom, x0, x1);
   } else {
-    const domE = dominioDoEixo(valoresDo('left'), eixoY, alvoY, comZero('left'));
-    domE.passos.forEach((p) => rotuloE.push(formatarPasso(p, eixoY)));
-    x0 = Math.max(28, Math.max(...rotuloE.map((r) => larguraTexto(r))) + 12);
-    if (eixoYDireito) {
-      const domD = dominioDoEixo(valoresDo('right'), eixoYDireito, alvoY, comZero('right'));
-      const maior = Math.max(...domD.passos.map((p) => larguraTexto(formatarPasso(p, eixoYDireito))));
-      x1 = largura - Math.max(28, maior + 12);
-      escD = escalaLinear(domD, y1, y0);
+    const domE = axisDomain(valuesOf('left'), yAxis, yTarget, withZero('left'));
+    domE.steps.forEach((p) => leftLabel.push(formatStep(p, yAxis)));
+    x0 = Math.max(28, Math.max(...leftLabel.map((r) => textWidth(r))) + 12);
+    if (rightYAxis) {
+      const domD = axisDomain(valuesOf('right'), rightYAxis, yTarget, withZero('right'));
+      const largest = Math.max(...domD.steps.map((p) => textWidth(formatStep(p, rightYAxis))));
+      x1 = width - Math.max(28, largest + 12);
+      rightScale = linearScale(domD, y1, y0);
     } else {
-      x1 = largura - 12;
+      x1 = width - 12;
     }
-    escE = escalaLinear(domE, y1, y0);
+    leftScale = linearScale(domE, y1, y0);
   }
-  const escalaDo = (lado: Lado) => (lado === 'right' && escD ? escD : escE);
+  const scaleOf = (side: Side) => (side === 'right' && rightScale ? rightScale : leftScale);
   /** Value 0 clamped to the domain: base of bars and area. */
-  const base = (esc: EscalaLinear) => esc(Math.min(esc.until, Math.max(esc.from, 0)));
+  const base = (esc: LinearScale) => esc(Math.min(esc.until, Math.max(esc.from, 0)));
 
   // ---- category axis (X when vertical, Y when horizontal) ----
-  const banda = horizontal ? escalaBanda(n, y0, y1, 0.25) : escalaBanda(n, x0, x1, barras.length ? 0.2 : 0);
-  const xsLineares = !usaBanda ? dados.map((d) => posicaoX(d[eixoX.key], eixoX.type)) : [];
-  const xsValidos = xsLineares.filter((v): v is number => v !== null);
-  const escX = !usaBanda && xsValidos.length ? escalaLinear({ from: Math.min(...xsValidos), until: Math.max(...xsValidos), passos: [] }, x0, x1) : null;
+  const band = horizontal ? bandScale(n, y0, y1, 0.25) : bandScale(n, x0, x1, bars.length ? 0.2 : 0);
+  const linearXs = !usesBand ? data.map((d) => xPosition(d[xAxis.key], xAxis.type)) : [];
+  const validXs = linearXs.filter((v): v is number => v !== null);
+  const xScale = !usesBand && validXs.length ? linearScale({ from: Math.min(...validXs), until: Math.max(...validXs), steps: [] }, x0, x1) : null;
   const posX = (i: number): number | null => {
-    if (usaBanda) return banda.center(i);
-    const v = xsLineares[i];
-    return v === null || !escX ? null : escX.from === escX.until ? (x0 + x1) / 2 : escX(v);
+    if (usesBand) return band.center(i);
+    const v = linearXs[i];
+    return v === null || !xScale ? null : xScale.from === xScale.until ? (x0 + x1) / 2 : xScale(v);
   };
 
-  const marcasX: Array<{ x: number; text: string; rows?: string[] }> = [];
+  const xTicks: Array<{ x: number; text: string; rows?: string[] }> = [];
   if (!horizontal) {
-    if (quebraCabe && quebrados) {
-      quebrados.forEach((l, i) => marcasX.push({ x: banda.center(i), text: curtos[i], rows: l }));
-    } else if (usaBanda) {
-      for (const i of rotulosACadaN(banda.step, curtos)) marcasX.push({ x: banda.center(i), text: curtos[i] });
-    } else if (eixoX.type === 'number' && escX && !eixoX.format) {
-      const passos = dominioRedondo(escX.from, escX.until, Math.max(2, Math.floor((x1 - x0) / 80))).passos.filter((p) => p >= escX.from && p <= escX.until);
-      for (const p of passos) marcasX.push({ x: escX(p), text: numberFormat(idioma, { maximumFractionDigits: 2 }).format(p) });
+    if (wrapFits && wrapped) {
+      wrapped.forEach((l, i) => xTicks.push({ x: band.center(i), text: short[i], rows: l }));
+    } else if (usesBand) {
+      for (const i of everyNthLabel(band.step, short)) xTicks.push({ x: band.center(i), text: short[i] });
+    } else if (xAxis.type === 'number' && xScale && !xAxis.format) {
+      const steps = roundDomain(xScale.from, xScale.until, Math.max(2, Math.floor((x1 - x0) / 80))).steps.filter((p) => p >= xScale.from && p <= xScale.until);
+      for (const p of steps) xTicks.push({ x: xScale(p), text: numberFormat(language, { maximumFractionDigits: 2 }).format(p) });
     } else {
-      const pos = dados.map((_, i) => posX(i) ?? -Infinity);
-      for (const i of rotulosQueCabem(pos, curtos)) marcasX.push({ x: pos[i], text: curtos[i] });
+      const pos = data.map((_, i) => posX(i) ?? -Infinity);
+      for (const i of fittingLabels(pos, short)) xTicks.push({ x: pos[i], text: short[i] });
     }
   }
 
   // ---- shaded bands on the X axis ----
-  const indicePorValor = (v: string | number) => dados.findIndex((d) => String(d[eixoX.key]) === String(v));
-  const retFaixas = horizontal
+  const indexByValue = (v: string | number) => data.findIndex((d) => String(d[xAxis.key]) === String(v));
+  const bandsRect = horizontal
     ? []
-    : faixas.flatMap((f) => {
+    : bands.flatMap((f) => {
         let a: number | null;
         let b: number | null;
-        if (usaBanda) {
-          const i = indicePorValor(f.from);
-          const j = indicePorValor(f.until);
+        if (usesBand) {
+          const i = indexByValue(f.from);
+          const j = indexByValue(f.until);
           if (i < 0 || j < 0) return [];
-          a = banda.center(Math.min(i, j)) - banda.step / 2;
-          b = banda.center(Math.max(i, j)) + banda.step / 2;
+          a = band.center(Math.min(i, j)) - band.step / 2;
+          b = band.center(Math.max(i, j)) + band.step / 2;
         } else {
-          const pa = posicaoX(f.from, eixoX.type);
-          const pb = posicaoX(f.until, eixoX.type);
-          if (pa === null || pb === null || !escX) return [];
-          a = Math.max(x0, Math.min(escX(pa), escX(pb)));
-          b = Math.min(x1, Math.max(escX(pa), escX(pb)));
+          const pa = xPosition(f.from, xAxis.type);
+          const pb = xPosition(f.until, xAxis.type);
+          if (pa === null || pb === null || !xScale) return [];
+          a = Math.max(x0, Math.min(xScale(pa), xScale(pb)));
+          b = Math.min(x1, Math.max(xScale(pa), xScale(pb)));
           if (b <= a) return [];
         }
         return [{ x: a, w: b - a, rotulo: f.label }];
       });
 
   // ---- details box ----
-  const linhasDetalhe = (i: number): LinhaDetalhe[] =>
-    visiveis.map((s) => {
-      const v = valor(s, i);
-      return { key: s.key, label: s.label, color: corDe(s, v), shape: s.type === 'bar' ? 'bar' : 'line', value: formatarValor(v, eixoDe(ladoDe(s))) };
+  const detailRows = (i: number): DetailRow[] =>
+    visible.map((s) => {
+      const v = value(s, i);
+      return { key: s.key, label: s.label, color: colorOf(s, v), shape: s.type === 'bar' ? 'bar' : 'line', value: formatValue(v, axisOf(sideOf(s))) };
     });
 
-  const indiceNoPonteiro = (e: PointerEvent<HTMLDivElement>): number | null => {
+  const indexAtPointer = (e: PointerEvent<HTMLDivElement>): number | null => {
     if (!n) return null;
     const r = e.currentTarget.getBoundingClientRect();
     const px = e.clientX - r.left;
     const py = e.clientY - r.top;
-    if (horizontal) return py < y0 || py > y1 ? null : banda.index(py);
+    if (horizontal) return py < y0 || py > y1 ? null : band.index(py);
     if (px < x0 - 4 || px > x1 + 4) return null;
-    if (usaBanda) return banda.index(px);
-    let melhor = -1;
+    if (usesBand) return band.index(px);
+    let best = -1;
     let dist = Infinity;
     for (let i = 0; i < n; i++) {
       const x = posX(i);
@@ -382,64 +382,64 @@ function Plano({
       const d = Math.abs(x - px);
       if (d < dist) {
         dist = d;
-        melhor = i;
+        best = i;
       }
     }
-    return melhor < 0 ? null : melhor;
+    return best < 0 ? null : best;
   };
 
   // horizontal value axis: on narrow screens, only the labels that fit (the grid stays whole)
-  const passosVisiveis = new Set(
+  const visibleSteps = new Set(
     horizontal
-      ? rotulosQueCabem(
-          escE.passos.map((p) => escE(p)),
-          escE.passos.map((p) => formatarPasso(p, eixoY)),
+      ? fittingLabels(
+          leftScale.steps.map((p) => leftScale(p)),
+          leftScale.steps.map((p) => formatStep(p, yAxis)),
         )
       : [],
   );
-  const marcarPontos = pontos ?? n <= 60;
-  const nome = descricao ? `${titulo}. ${descricao}` : titulo;
-  const desenhos: ReactNode[] = [];
+  const markPoints = points ?? n <= 60;
+  const name = description ? `${title}. ${description}` : title;
+  const shapes: ReactNode[] = [];
   // lines, areas and points: revealed together by the clip on the animated entrance
-  const tracos: ReactNode[] = [];
-  const { recorte, definicao } = useRevelacao(animacao, largura, altura);
+  const strokes: ReactNode[] = [];
+  const { clip, definition } = useReveal(animation, width, height);
 
   // barras
-  if (barras.length) {
-    const k = barras.length;
-    const cada = banda.width / k;
-    const folga = k > 1 ? Math.min(2, cada * 0.15) : 0;
-    barras.forEach((s, j) => {
-      const esc = escalaDo(ladoDe(s));
+  if (bars.length) {
+    const k = bars.length;
+    const every = band.width / k;
+    const slack = k > 1 ? Math.min(2, every * 0.15) : 0;
+    bars.forEach((s, j) => {
+      const esc = scaleOf(sideOf(s));
       const b0 = base(esc);
       for (let i = 0; i < n; i++) {
-        const v = valor(s, i);
+        const v = value(s, i);
         if (v === null) continue;
         const pv = esc(v);
-        const fim = Math.min(b0, pv);
-        const tam = Math.abs(pv - b0);
-        const inicio = banda.start(i) + j * cada + folga / 2;
-        const grossura = Math.max(1, cada - folga);
-        const cor = corDe(s, v);
-        desenhos.push(
+        const end = Math.min(b0, pv);
+        const size = Math.abs(pv - b0);
+        const start = band.start(i) + j * every + slack / 2;
+        const strokeWidth = Math.max(1, every - slack);
+        const color = colorOf(s, v);
+        shapes.push(
           horizontal ? (
-            <rect key={`b${s.key}${i}`} className={v < 0 ? 'kl-chart-bar is-neg' : 'kl-chart-bar'} x={Math.min(b0, pv)} y={inicio} width={tam} height={grossura} rx={1.5} fill={cor} />
+            <rect key={`b${s.key}${i}`} className={v < 0 ? 'kl-chart-bar is-neg' : 'kl-chart-bar'} x={Math.min(b0, pv)} y={start} width={size} height={strokeWidth} rx={1.5} fill={color} />
           ) : (
-            <rect key={`b${s.key}${i}`} className={v < 0 ? 'kl-chart-bar is-neg' : 'kl-chart-bar'} x={inicio} y={fim} width={grossura} height={tam} rx={1.5} fill={cor} />
+            <rect key={`b${s.key}${i}`} className={v < 0 ? 'kl-chart-bar is-neg' : 'kl-chart-bar'} x={start} y={end} width={strokeWidth} height={size} rx={1.5} fill={color} />
           ),
         );
-        if (rotulosNasBarras) {
-          const texto = formatarValor(v, { ...eixoDe(ladoDe(s)), unit: undefined });
+        if (labelsOnBars) {
+          const textValue = formatValue(v, { ...axisOf(sideOf(s)), unit: undefined });
           if (horizontal) {
-            desenhos.push(
-              <text key={`r${s.key}${i}`} className="kl-chart-text kl-chart-after" x={v < 0 ? pv - 4 : pv + 4} y={inicio + grossura / 2 + 4} textAnchor={v < 0 ? 'end' : 'start'}>
-                {texto}
+            shapes.push(
+              <text key={`r${s.key}${i}`} className="kl-chart-text kl-chart-after" x={v < 0 ? pv - 4 : pv + 4} y={start + strokeWidth / 2 + 4} textAnchor={v < 0 ? 'end' : 'start'}>
+                {textValue}
               </text>,
             );
-          } else if (larguraTexto(texto) <= cada + 6) {
-            desenhos.push(
-              <text key={`r${s.key}${i}`} className="kl-chart-text kl-chart-after" x={inicio + grossura / 2} y={v < 0 ? pv + 14 : pv - 4} textAnchor="middle">
-                {texto}
+          } else if (textWidth(textValue) <= every + 6) {
+            shapes.push(
+              <text key={`r${s.key}${i}`} className="kl-chart-text kl-chart-after" x={start + strokeWidth / 2} y={v < 0 ? pv + 14 : pv - 4} textAnchor="middle">
+                {textValue}
               </text>,
             );
           }
@@ -449,57 +449,57 @@ function Plano({
   }
 
   // lines (with an area below the first one, and points)
-  linhas.forEach((s) => {
-    const esc = escalaDo(ladoDe(s));
-    const cor = corDe(s);
-    const pts = dados.map((_, i): [number, number] | null => {
-      const v = valor(s, i);
+  rows.forEach((s) => {
+    const esc = scaleOf(sideOf(s));
+    const color = colorOf(s);
+    const pts = data.map((_, i): [number, number] | null => {
+      const v = value(s, i);
       const x = posX(i);
       return v === null || x === null ? null : [x, esc(v)];
     });
-    if (area && s === primeiraLinha) {
+    if (area && s === firstRow) {
       const b0 = base(esc);
-      trechos(pts).forEach((t, k) => {
+      segments(pts).forEach((t, k) => {
         if (t.length < 2) return;
-        const d = `${caminho(t)}L${t[t.length - 1][0].toFixed(1)} ${b0.toFixed(1)}L${t[0][0].toFixed(1)} ${b0.toFixed(1)}Z`;
-        tracos.push(<path key={`a${s.key}${k}`} className="kl-chart-area-series" d={d} fill={cor} />);
+        const d = `${pathData(t)}L${t[t.length - 1][0].toFixed(1)} ${b0.toFixed(1)}L${t[0][0].toFixed(1)} ${b0.toFixed(1)}Z`;
+        strokes.push(<path key={`a${s.key}${k}`} className="kl-chart-area-series" d={d} fill={color} />);
       });
     }
-    tracos.push(
-      <path key={`l${s.key}`} className="kl-chart-row" d={caminho(pts)} stroke={cor} strokeDasharray={s.dashed ? '6 4' : undefined} />,
+    strokes.push(
+      <path key={`l${s.key}`} className="kl-chart-row" d={pathData(pts)} stroke={color} strokeDasharray={s.dashed ? '6 4' : undefined} />,
     );
     // a point without neighbors (between two `null`s) doesn't become a stroke: always marked
-    trechos(pts).forEach((t, k) => {
-      if (marcarPontos || t.length === 1)
-        t.forEach(([x, y], m) => tracos.push(<circle key={`p${s.key}${k}-${m}`} className="kl-chart-dot" cx={x} cy={y} r={3} fill={cor} />));
+    segments(pts).forEach((t, k) => {
+      if (markPoints || t.length === 1)
+        t.forEach(([x, y], m) => strokes.push(<circle key={`p${s.key}${k}-${m}`} className="kl-chart-dot" cx={x} cy={y} r={3} fill={color} />));
     });
   });
 
-  const xAtivo = ativo === null ? null : horizontal ? null : posX(ativo);
+  const activeX = active === null ? null : horizontal ? null : posX(active);
 
   return (
     <>
     <div
       className="kl-chart-plot"
       role="img"
-      aria-label={nome}
+      aria-label={name}
       tabIndex={0}
-      onPointerMove={(e) => setAtivo(indiceNoPonteiro(e))}
-      onPointerDown={(e) => setAtivo(indiceNoPonteiro(e))}
-      onPointerLeave={() => !focado && setAtivo(null)}
-      onKeyDown={aoTeclar}
+      onPointerMove={(e) => setActive(indexAtPointer(e))}
+      onPointerDown={(e) => setActive(indexAtPointer(e))}
+      onPointerLeave={() => !focused && setActive(null)}
+      onKeyDown={onKeyDown}
       onFocus={() => {
-        setFocado(true);
-        if (ativo === null) setAtivo(0);
+        setFocused(true);
+        if (active === null) setActive(0);
       }}
       onBlur={() => {
-        setFocado(false);
-        setAtivo(null);
+        setFocused(false);
+        setActive(null);
       }}
     >
-      <svg className={horizontal ? 'kl-chart-svg kl-chart-svg--horizontal' : 'kl-chart-svg'} width={largura} height={altura} aria-hidden="true">
-        {definicao}
-        {retFaixas.map((f, i) => (
+      <svg className={horizontal ? 'kl-chart-svg kl-chart-svg--horizontal' : 'kl-chart-svg'} width={width} height={height} aria-hidden="true">
+        {definition}
+        {bandsRect.map((f, i) => (
           <g key={`f${i}`}>
             <rect className="kl-chart-band" x={f.x} y={y0} width={f.w} height={y1 - y0} />
             {f.rotulo && (
@@ -511,47 +511,47 @@ function Plano({
         ))}
 
         {/* highlight of the active category, behind the data */}
-        {ativo !== null && usaBanda && (
+        {active !== null && usesBand && (
           horizontal ? (
-            <rect className="kl-chart-crosshair-band" x={x0} y={banda.center(ativo) - banda.step / 2} width={x1 - x0} height={banda.step} />
+            <rect className="kl-chart-crosshair-band" x={x0} y={band.center(active) - band.step / 2} width={x1 - x0} height={band.step} />
           ) : (
-            <rect className="kl-chart-crosshair-band" x={banda.center(ativo) - banda.step / 2} y={y0} width={banda.step} height={y1 - y0} />
+            <rect className="kl-chart-crosshair-band" x={band.center(active) - band.step / 2} y={y0} width={band.step} height={y1 - y0} />
           )
         )}
 
         {/* value axis grid and labels */}
         {horizontal
-          ? escE.passos.map((p, i) => (
+          ? leftScale.steps.map((p, i) => (
               <g key={`g${p}`}>
-                <line className="kl-chart-grid" x1={escE(p)} x2={escE(p)} y1={y0} y2={y1} />
-                {passosVisiveis.has(i) && (
-                  <text className="kl-chart-text" x={escE(p)} y={y1 + 17} textAnchor={ancoraNaBorda(escE(p), formatarPasso(p, eixoY), largura)}>
-                    {formatarPasso(p, eixoY)}
+                <line className="kl-chart-grid" x1={leftScale(p)} x2={leftScale(p)} y1={y0} y2={y1} />
+                {visibleSteps.has(i) && (
+                  <text className="kl-chart-text" x={leftScale(p)} y={y1 + 17} textAnchor={edgeAnchor(leftScale(p), formatStep(p, yAxis), width)}>
+                    {formatStep(p, yAxis)}
                   </text>
                 )}
               </g>
             ))
-          : escE.passos.map((p, i) => (
+          : leftScale.steps.map((p, i) => (
               <g key={`g${p}`}>
-                <line className="kl-chart-grid" x1={x0} x2={x1} y1={escE(p)} y2={escE(p)} />
-                <text className="kl-chart-text" x={x0 - 6} y={escE(p) + 4} textAnchor="end">
-                  {rotuloE[i]}
+                <line className="kl-chart-grid" x1={x0} x2={x1} y1={leftScale(p)} y2={leftScale(p)} />
+                <text className="kl-chart-text" x={x0 - 6} y={leftScale(p) + 4} textAnchor="end">
+                  {leftLabel[i]}
                 </text>
               </g>
             ))}
-        {escD?.passos.map((p) => (
-          <text key={`d${p}`} className="kl-chart-text" x={x1 + 6} y={escD(p) + 4}>
-            {formatarPasso(p, eixoYDireito)}
+        {rightScale?.steps.map((p) => (
+          <text key={`d${p}`} className="kl-chart-text" x={x1 + 6} y={rightScale(p) + 4}>
+            {formatStep(p, rightYAxis)}
           </text>
         ))}
-        {tituloEsq && (
+        {leftTitle && (
           <text className="kl-chart-text kl-chart-text--axis" x={0} y={12}>
-            {tituloEsq}
+            {leftTitle}
           </text>
         )}
-        {tituloDir && (
-          <text className="kl-chart-text kl-chart-text--axis" x={largura} y={12} textAnchor="end">
-            {tituloDir}
+        {rightTitle && (
+          <text className="kl-chart-text kl-chart-text--axis" x={width} y={12} textAnchor="end">
+            {rightTitle}
           </text>
         )}
 
@@ -559,9 +559,9 @@ function Plano({
         {horizontal ? (
           <>
             <line className="kl-chart-axis" x1={x0} x2={x0} y1={y0} y2={y1} />
-            {rotulosCat.map((linhasRotulo, i) => (
-              <text key={`c${i}`} className="kl-chart-text" x={x0 - 6} y={banda.center(i) + 4 - (linhasRotulo.length - 1) * 7} textAnchor="end">
-                {linhasRotulo.map((l, k) => (
+            {catLabels.map((labelLines, i) => (
+              <text key={`c${i}`} className="kl-chart-text" x={x0 - 6} y={band.center(i) + 4 - (labelLines.length - 1) * 7} textAnchor="end">
+                {labelLines.map((l, k) => (
                   <tspan key={k} x={x0 - 6} dy={k === 0 ? 0 : 14}>
                     {l}
                   </tspan>
@@ -572,7 +572,7 @@ function Plano({
         ) : (
           <>
             <line className="kl-chart-axis" x1={x0} x2={x1} y1={y1} y2={y1} />
-            {marcasX.map((m, i) =>
+            {xTicks.map((m, i) =>
               m.rows ? (
                 <text key={`x${i}`} className="kl-chart-text" x={m.x} y={y1 + 17} textAnchor="middle">
                   {m.rows.map((l, k) => (
@@ -582,7 +582,7 @@ function Plano({
                   ))}
                 </text>
               ) : (
-                <text key={`x${i}`} className="kl-chart-text" x={m.x} y={y1 + 17} textAnchor={ancoraNaBorda(m.x, m.text, largura)}>
+                <text key={`x${i}`} className="kl-chart-text" x={m.x} y={y1 + 17} textAnchor={edgeAnchor(m.x, m.text, width)}>
                   {m.text}
                 </text>
               ),
@@ -591,18 +591,18 @@ function Plano({
         )}
 
         {/* zero line: emphasized on diverging charts and when the axis crosses zero */}
-        {(divergente || (escE.from < 0 && escE.until > 0)) &&
+        {(diverging || (leftScale.from < 0 && leftScale.until > 0)) &&
           (horizontal ? (
-            <line className="kl-chart-zero" x1={escE(0)} x2={escE(0)} y1={y0} y2={y1} />
+            <line className="kl-chart-zero" x1={leftScale(0)} x2={leftScale(0)} y1={y0} y2={y1} />
           ) : (
-            <line className="kl-chart-zero" x1={x0} x2={x1} y1={escE(0)} y2={escE(0)} />
+            <line className="kl-chart-zero" x1={x0} x2={x1} y1={leftScale(0)} y2={leftScale(0)} />
           ))}
 
-        {desenhos}
-        <g clipPath={recorte}>{tracos}</g>
+        {shapes}
+        <g clipPath={clip}>{strokes}</g>
 
-        {referencias.map((r, i) => {
-          const esc = escalaDo(r.axis ?? 'left');
+        {references.map((r, i) => {
+          const esc = scaleOf(r.axis ?? 'left');
           const p = esc(r.value);
           return horizontal ? (
             <g key={`ref${i}`} className="kl-chart-after">
@@ -621,30 +621,30 @@ function Plano({
           );
         })}
 
-        {xAtivo !== null && !usaBanda && <line className="kl-chart-crosshair" x1={xAtivo} x2={xAtivo} y1={y0} y2={y1} />}
-        {ativo !== null &&
-          xAtivo !== null &&
-          linhas.map((s) => {
-            const v = valor(s, ativo);
+        {activeX !== null && !usesBand && <line className="kl-chart-crosshair" x1={activeX} x2={activeX} y1={y0} y2={y1} />}
+        {active !== null &&
+          activeX !== null &&
+          rows.map((s) => {
+            const v = value(s, active);
             return v === null ? null : (
-              <circle key={`m${s.key}`} className="kl-chart-dot" cx={xAtivo} cy={escalaDo(ladoDe(s))(v)} r={4.5} fill={corDe(s)} />
+              <circle key={`m${s.key}`} className="kl-chart-dot" cx={activeX} cy={scaleOf(sideOf(s))(v)} r={4.5} fill={colorOf(s)} />
             );
           })}
       </svg>
 
-      {ativo !== null && (
-        <CaixaDetalhes
-          x={horizontal ? x1 : (xAtivo ?? x0)}
-          y={horizontal ? Math.min(altura - 70, banda.center(ativo) + banda.step / 2 + 4) : y0}
-          width={largura}
-          title={completos[ativo]}
-          rows={linhasDetalhe(ativo)}
+      {active !== null && (
+        <DetailsBox
+          x={horizontal ? x1 : (activeX ?? x0)}
+          y={horizontal ? Math.min(height - 70, band.center(active) + band.step / 2 + 4) : y0}
+          width={width}
+          title={complete[active]}
+          rows={detailRows(active)}
         />
       )}
     </div>
     {/* outside the role="img", which hides its children from screen readers */}
     <div className="kl-sr" aria-live="polite">
-      {ativo !== null ? textoDetalhe(completos[ativo], linhasDetalhe(ativo)) : ''}
+      {active !== null ? detailText(complete[active], detailRows(active)) : ''}
     </div>
     </>
   );

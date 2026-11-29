@@ -180,7 +180,7 @@
 }
 
 /* ---- estados ---- */
-.kl-message.is-enviando .kl-message-bubble {
+.kl-message.is-sending .kl-message-bubble {
   opacity: 0.7;
 }
 .kl-message-status {
@@ -188,7 +188,7 @@
   font-size: var(--fs-caption);
   color: var(--t4);
 }
-.kl-message.is-erro .kl-message-bubble {
+.kl-message.is-error .kl-message-bubble {
   border-color: var(--danger-solid);
   box-shadow: 0 0 0 0.0625rem var(--danger-solid);
 }

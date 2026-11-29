@@ -3,10 +3,10 @@
 ## 1.0.0
 
 La API pasa al inglés: componentes, props, valores de prop, clases CSS,
-tokens, archivos y la clave guardada en el navegador. El comportamiento y el
-aspecto no cambian (la prueba visual compara las mismas pantallas de la 0.7).
-Los textos que muestra la biblioteca siguen en los tres idiomas, y el
-predeterminado sigue siendo `en`.
+tokens, archivos, las claves de los textos y la clave guardada en el
+navegador. El comportamiento no cambia, y el aspecto solo cambia en el
+encabezado de las páginas de formulario (vea abajo). Los textos que muestra la
+biblioteca siguen en los tres idiomas, y el predeterminado sigue siendo `en`.
 
 **Cómo migrar:** con la app funcionando en la 0.7, en una rama limpia, ejecute
 en la raíz de la app (lee los tipos de la 0.7 para saber qué es de kole):
@@ -36,9 +36,12 @@ Cambios que pueden afectar a quien ya usa la biblioteca:
   (`--pri` → `--primary`, `--graf-1` → `--chart-1`, `--site-escuro-ink` →
   `--site-dark-ink`; 175 en total) y también los atributos `data-*`
   (`data-cor` → `data-color`, `data-estado` → `data-state`, con los valores
-  en inglés). El CSS de la app que apunta a clases o tokens de kole necesita
-  el mismo cambio (`kole-migrate` lo hace en `.css`, `className`, `style` y
-  selectores).
+  en inglés). También las clases de estado que kole pone junto a las suyas
+  (`is-aberto` → `is-open`, `is-ativo` → `is-active`, `tem-icone` →
+  `has-icon`; 72 en total). El CSS de la app que apunta a clases o tokens de
+  kole necesita el mismo cambio (`kole-migrate` lo hace en `.css`,
+  `className`, `style` y selectores; una clase de estado solo cuando está junto
+  a una clase de kole).
 - El CSS del paquete es `@celke/kole-react/styles.css`. `estilos.css` sigue
   como alias en la 1.x.
 - Tema, densidad e idioma quedan en `kl-preferences` (era `lp-preferencias`),
@@ -66,9 +69,28 @@ Cambios que pueden afectar a quien ya usa la biblioteca:
   `ContextSwitcher`: `primary`, `success`… y `chart-1` a `chart-6`.
 - Archivos y carpetas de `src/` en inglés (`components/Button/Button.tsx`).
   Solo afecta a quien importaba rutas internas del paquete.
-- Las claves de los diccionarios de textos (`messages`, tipo `Messages`) siguen
-  siendo las de la 0.7 (`messages.kanban`, `t.tabela.rotulo`…): quien pasa
-  `messages` al `PreferencesProvider` no necesita cambiarlas.
+- Textos de la biblioteca (`messages`, tipo `Messages`): secciones y claves en
+  inglés (`tabela.rotulo` → `table.label`, `conversa.nova` → `chat.newChat`,
+  `kanban.prioridadeBaixa` → `kanban.priorityLow`), y también los marcadores
+  (`{nome}` → `{name}`, `{valor}` → `{value}`). Quien pasa `messages` al
+  `PreferencesProvider` o lee `useMessages()` necesita el cambio;
+  `kole-migrate` lo hace por la ruta de cada clave (la misma clave de la 0.7
+  puede cambiar distinto según la sección) y renombra los marcadores en los
+  textos que pasa la app.
+- Resultados de hooks: `useHiddenAmounts()` devuelve `{ hidden, toggle, set }`
+  (era `{ ocultos, alternar, definir }`), `useFieldValidation()` devuelve
+  `onInteract`/`onLeave` (eran `aoInteragir`/`aoSair`) y `useAsyncSearch()`
+  devuelve `{ term, setTerm, results, loading }`. `periodLabel(p, { short })`
+  (era `curto`).
+- Nombres de parámetros y de componentes internos también en inglés: el
+  autocompletado del editor muestra `onChange?: (value: string) => void` y
+  React DevTools muestra `Button`, `TextField` (antes `valor`, `Botao`,
+  `CampoTexto`).
+- Encabezado de las páginas de `Form` y de `Tabs` con `page`: la misma tarjeta
+  del `PageHeader` de los listados (icono en un cuadrado, título, ruta de
+  navegación), en lugar de la barra fija arriba. El título pasó a ser `<h1>`.
+  El encabezado se desplaza con la página, y el menú lateral del formulario
+  queda fijo arriba.
 
 Lo que `kole-migrate` no resuelve solo (revíselo a mano):
 
@@ -79,6 +101,8 @@ Lo que `kole-migrate` no resuelve solo (revíselo a mano):
   app.
 - Valores guardados en una variable suelta, sin tipo de kole: el typecheck de
   la 1.0 los señala.
+- Marcadores (`{nome}`) en textos que no pasan directo por `messages` (armados
+  en otro lugar y pasados después).
 
 Novedades:
 

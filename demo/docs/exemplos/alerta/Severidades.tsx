@@ -1,6 +1,6 @@
 import { Alert } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <div className="demo-pilha-p">
       <Alert severity="info" message="A importação roda à noite e termina até as 6h." />

@@ -2,6 +2,7 @@ import { Children, isValidElement, useId, useRef, useState, type KeyboardEvent, 
 import { cx } from '../../utils/cx';
 import { Icon, type IconProp } from '../../utils/Icon';
 import { DropdownMenu } from '../DropdownMenu/DropdownMenu';
+import '../PageHeader/PageHeader.css';
 import './Tabs.css';
 import { useLanguage, useMessages } from '../../i18n/context';
 import { pluralize } from '../../i18n/languages';
@@ -40,7 +41,7 @@ export type TabsAlign = 'start' | 'center' | 'end' | 'fill' | 'justified';
 export interface TabsProps {
   /** Active tab (controlled). Without it, starts on the first. */
   active?: string;
-  onChange?: (valor: string) => void;
+  onChange?: (value: string) => void;
   /** Accessible name of the tab list. */
   label?: string;
   variant?: TabsVariant;
@@ -65,48 +66,48 @@ export interface TabsProps {
   className?: string;
 }
 
-type Entrada = { aba: ReactElement<TabProps>; i: number } | { group: string; tabs: Array<ReactElement<TabProps>> };
+type TabEntry = { tab: ReactElement<TabProps>; i: number } | { group: string; tabs: Array<ReactElement<TabProps>> };
 
 export function Tabs({
-  active: ativa,
-  onChange: aoMudar,
-  label: rotulo,
-  variant: variante = 'underline',
-  align: alinhamento,
-  orientation: orientacao = 'horizontal',
-  iconOnTop: iconeAcima = false,
-  panel: painel = 'custom',
-  barPosition: posicaoBarra = 'top',
-  header: cabecalho,
-  title: titulo,
-  brand: identidade,
-  onBack: aoVoltar,
-  actions: acoes,
+  active,
+  onChange,
+  label,
+  variant: variant = 'underline',
+  align,
+  orientation: orientation = 'horizontal',
+  iconOnTop: iconAbove = false,
+  panel: panel = 'custom',
+  barPosition: barPosition = 'top',
+  header: headerNode,
+  title,
+  brand: identity,
+  onBack,
+  actions,
   children,
   className,
 }: TabsProps) {
   const t = useMessages();
-  const idioma = useLanguage();
+  const language = useLanguage();
   const base = useId().replace(/:/g, '');
-  const barra = useRef<HTMLDivElement>(null);
-  const abas = Children.toArray(children).filter(
+  const bar = useRef<HTMLDivElement>(null);
+  const tabs = Children.toArray(children).filter(
     (c): c is ReactElement<TabProps> => isValidElement(c) && c.type === Tab,
   );
-  const [interna, setInterna] = useState(abas[0]?.props.value);
-  const atual = ativa ?? interna;
-  const pagina = !!titulo;
-  const vertical = orientacao === 'vertical';
-  const alinha = alinhamento ?? (variante === 'underline' ? 'fill' : 'start');
+  const [internal, setInternal] = useState(tabs[0]?.props.value);
+  const current = active ?? internal;
+  const page = !!title;
+  const vertical = orientation === 'vertical';
+  const alignment = align ?? (variant === 'underline' ? 'fill' : 'start');
 
-  const selecionar = (v: string) => {
-    setInterna(v);
-    aoMudar?.(v);
+  const select = (v: string) => {
+    setInternal(v);
+    onChange?.(v);
   };
 
-  const aoTeclar = (e: KeyboardEvent<HTMLButtonElement>) => {
-    const lista = Array.from(barra.current?.querySelectorAll<HTMLButtonElement>('.kl-tabs-tab') ?? []);
-    const n = lista.length;
-    const i = lista.indexOf(e.currentTarget);
+  const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const list = Array.from(bar.current?.querySelectorAll<HTMLButtonElement>('.kl-tabs-tab') ?? []);
+    const n = list.length;
+    const i = list.indexOf(e.currentTarget);
     let j = -1;
     if (e.key === (vertical ? 'ArrowDown' : 'ArrowRight')) j = (i + 1) % n;
     else if (e.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) j = (i - 1 + n) % n;
@@ -114,24 +115,24 @@ export function Tabs({
     else if (e.key === 'End') j = n - 1;
     if (j < 0) return;
     e.preventDefault();
-    lista[j]?.focus();
+    list[j]?.focus();
   };
 
   // neighboring tabs of the same group become a single entry (tab with a menu)
-  const entradas: Entrada[] = [];
-  abas.forEach((aba, i) => {
-    const g = aba.props.group;
-    const ultima = entradas[entradas.length - 1];
-    if (g && ultima && 'group' in ultima && ultima.group === g) ultima.tabs.push(aba);
-    else if (g) entradas.push({ group: g, tabs: [aba] });
-    else entradas.push({ aba, i });
+  const entries: TabEntry[] = [];
+  tabs.forEach((tab, i) => {
+    const g = tab.props.group;
+    const last = entries[entries.length - 1];
+    if (g && last && 'group' in last && last.group === g) last.tabs.push(tab);
+    else if (g) entries.push({ group: g, tabs: [tab] });
+    else entries.push({ tab, i });
   });
 
-  const temPainel = (p: TabProps) => p.children !== undefined && p.children !== null && p.children !== false;
+  const hasPanel = (p: TabProps) => p.children !== undefined && p.children !== null && p.children !== false;
 
-  const conteudoTab = (p: TabProps, i: number) => (
+  const tabContent = (p: TabProps, i: number) => (
     <>
-      {variante === 'steps' && <span className="kl-tabs-num">{i + 1}</span>}
+      {variant === 'steps' && <span className="kl-tabs-num">{i + 1}</span>}
       {p.icon && (
         <span className="kl-tabs-icon">
           <Icon icon={p.icon} />
@@ -142,24 +143,24 @@ export function Tabs({
       {!!p.pendingCount && (
         <span className="kl-tabs-pending">
           {p.pendingCount}
-          <span className="kl-sr"> {pluralize(idioma, p.pendingCount, t.abas.pendencias)}</span>
+          <span className="kl-sr"> {pluralize(language, p.pendingCount, t.tabs.pendingCount)}</span>
         </span>
       )}
     </>
   );
 
-  const lista = (
+  const tabList = (
     <div
       className="kl-tabs-bar"
       role="tablist"
-      aria-label={rotulo ?? titulo}
+      aria-label={label ?? title}
       aria-orientation={vertical ? 'vertical' : undefined}
-      ref={barra}
+      ref={bar}
     >
-      {entradas.map((en) => {
+      {entries.map((en) => {
         if ('group' in en) {
-          const on = en.tabs.some((a) => a.props.value === atual);
-          const escolhida = en.tabs.find((a) => a.props.value === atual);
+          const on = en.tabs.some((a) => a.props.value === current);
+          const chosen = en.tabs.find((a) => a.props.value === current);
           return (
             <DropdownMenu
               key={`grupo-${en.group}`}
@@ -169,93 +170,98 @@ export function Tabs({
                 label: a.props.label,
                 icon: a.props.icon,
                 disabled: a.props.disabled,
-                active: a.props.value === atual,
+                active: a.props.value === current,
               }))}
-              onSelect={selecionar}
+              onSelect={select}
               className="kl-tabs-group"
-              trigger={(props, aberto) => (
+              trigger={(props, open) => (
                 <button
                   {...props}
                   type="button"
-                  className={cx('kl-tabs-tab', on && 'is-on', aberto && 'is-aberto')}
+                  className={cx('kl-tabs-tab', on && 'is-on', open && 'is-open')}
                   onKeyDown={(e) => {
                     props.onKeyDown(e);
-                    if (!e.defaultPrevented) aoTeclar(e);
+                    if (!e.defaultPrevented) onKeyDown(e);
                   }}
                 >
-                  <span className="kl-tabs-label">{escolhida ? `${en.group}: ${escolhida.props.label}` : en.group}</span>
+                  <span className="kl-tabs-label">{chosen ? `${en.group}: ${chosen.props.label}` : en.group}</span>
                   <Icon icon="chevron-down" className="kl-tabs-arrow" />
                 </button>
               )}
             />
           );
         }
-        const p = en.aba.props;
-        const on = p.value === atual;
+        const p = en.tab.props;
+        const on = p.value === current;
         return (
           <button
             key={p.value}
             type="button"
             role="tab"
             id={`${base}-tab-${p.value}`}
-            aria-controls={temPainel(p) ? `${base}-painel-${p.value}` : undefined}
+            aria-controls={hasPanel(p) ? `${base}-painel-${p.value}` : undefined}
             aria-selected={on}
             aria-disabled={p.disabled || undefined}
             tabIndex={on ? 0 : -1}
             className={cx('kl-tabs-tab', on && 'is-on', p.disabled && 'is-off')}
-            onClick={() => !p.disabled && selecionar(p.value)}
-            onKeyDown={aoTeclar}
+            onClick={() => !p.disabled && select(p.value)}
+            onKeyDown={onKeyDown}
           >
-            {conteudoTab(p, en.i)}
+            {tabContent(p, en.i)}
           </button>
         );
       })}
     </div>
   );
 
-  const paineis = abas.filter((a) => temPainel(a.props));
+  const panels = tabs.filter((a) => hasPanel(a.props));
 
   return (
     <div
       className={cx(
         'kl-tabs',
-        `kl-tabs--${variante}`,
-        `kl-tabs--align-${alinha}`,
-        orientacao !== 'horizontal' && `kl-tabs--${orientacao}`,
-        iconeAcima && 'kl-tabs--icon-above',
-        painel === 'box' && 'kl-tabs--panel-box',
-        posicaoBarra === 'base' && 'kl-tabs--bar-base',
-        pagina && 'kl-tabs--page',
+        `kl-tabs--${variant}`,
+        `kl-tabs--align-${alignment}`,
+        orientation !== 'horizontal' && `kl-tabs--${orientation}`,
+        iconAbove && 'kl-tabs--icon-above',
+        panel === 'box' && 'kl-tabs--panel-box',
+        barPosition === 'base' && 'kl-tabs--bar-base',
+        page && 'kl-tabs--page',
         className,
       )}
     >
-      {pagina ? (
+      {page ? (
         <div className="kl-tabs-band">
-          <header className="kl-tabs-head">
-            {aoVoltar && (
-              <button type="button" className="kl-back" aria-label={t.comum.voltar} title={t.comum.voltar} onClick={aoVoltar}>
-                <Icon icon="arrow-left" />
-              </button>
-            )}
-            <div className="kl-tabs-titles">
-              <h2 className="kl-tabs-title">{titulo}</h2>
-              {identidade && <span className="kl-tabs-ident">{identidade}</span>}
+          {/* same card as PageHeader (listing pages), so every page opens with the same header */}
+          <header className="kl-header">
+            <div className="kl-header-top">
+              {onBack && (
+                <button type="button" className="kl-back" aria-label={t.common.back} title={t.common.back} onClick={onBack}>
+                  <Icon icon="arrow-left" />
+                </button>
+              )}
+              <div className="kl-header-titles">
+                <div className="kl-tabs-titles">
+                  <h1 className="kl-header-title">{title}</h1>
+                  {identity && <span className="kl-tabs-ident">{identity}</span>}
+                </div>
+              </div>
+              {actions && <div className="kl-header-actions">{actions}</div>}
             </div>
-            {acoes && <div className="kl-tabs-actions">{acoes}</div>}
           </header>
-          {lista}
+          {tabList}
         </div>
-      ) : cabecalho ? (
+      ) : headerNode ? (
         <div className="kl-tabs-top">
-          <div className="kl-tabs-header">{cabecalho}</div>
-          {lista}
+          <div className="kl-tabs-header">{headerNode}</div>
+          {tabList}
         </div>
       ) : (
-        lista
+        tabList
       )}
-      {paineis.length > 0 && (
+      {panels.length > 0 && (
         <div className="kl-tabs-panels">
-          {paineis.map((a) => (
+          {panels.map((a) => (
             <div
               key={a.props.value}
               role="tabpanel"
@@ -263,7 +269,7 @@ export function Tabs({
               aria-labelledby={a.props.group ? undefined : `${base}-tab-${a.props.value}`}
               aria-label={a.props.group ? a.props.label : undefined}
               className="kl-tabs-panel"
-              hidden={a.props.value !== atual}
+              hidden={a.props.value !== current}
             >
               {a.props.children}
             </div>

@@ -3,16 +3,16 @@ import { useCallback, useContext, useEffect, useRef, useState, type KeyboardEven
 import { portal } from '../../utils/portal';
 import { cx } from '../../utils/cx';
 import { useAsyncSearch, SEARCH_DELAY_MS } from '../../utils/useAsyncSearch';
-import { useCliqueFora } from '../../utils/useClickOutside';
-import { usePosicaoFlutuante } from '../../utils/useFloatingPosition';
-import { Field, descricaoDe, RevealFieldsCtx, useFieldIds, type FieldBaseProps } from '../Field/Field';
+import { useClickOutside } from '../../utils/useClickOutside';
+import { useFloatingPosition } from '../../utils/useFloatingPosition';
+import { Field, descriptionOf, RevealFieldsCtx, useFieldIds, type FieldBaseProps } from '../Field/Field';
 import '../SelectField/SelectField.css';
 import './SearchField.css';
 import { useMessages } from '../../i18n/context';
 
 export interface SearchFieldProps<T> extends FieldBaseProps {
   /** The module's search: term → records. */
-  search: (termo: string) => Promise<T[]>;
+  search: (term: string) => Promise<T[]>;
   /** Record text (in the field and on each row of the panel). */
   toLabel: (item: T) => string;
   /** Optional secondary line in the panel (e.g. CPF, department). */
@@ -21,7 +21,7 @@ export interface SearchFieldProps<T> extends FieldBaseProps {
   getKey?: (item: T) => Key;
   /** The chosen RECORD — typed text without a choice is not a value. */
   value?: T | null;
-  onChange?: (valor: T | null) => void;
+  onChange?: (value: T | null) => void;
   /** Minimum number of characters to search (default: 1). */
   min?: number;
   delay?: number;
@@ -37,164 +37,164 @@ export interface SearchFieldProps<T> extends FieldBaseProps {
  * an entity (person, employee, supplier…) too large to load whole.
  */
 export function SearchField<T>({
-  label: rotulo,
-  tooltip: dica,
-  error: erro,
-  warning: aviso,
-  required: obrigatorio,
-  variant: variante = 'field',
+  label,
+  tooltip,
+  error,
+  warning,
+  required,
+  variant: variant = 'field',
   className,
-  id: idExterno,
-  search: buscar,
-  toLabel: paraRotulo,
-  toDetail: paraDetalhe,
-  getKey: chave = (i) => ((i as { id?: Key }).id ?? paraRotulo(i)) as Key,
-  value: valor = null,
-  onChange: aoMudar,
-  min: minimo = 1,
-  delay: atraso = SEARCH_DELAY_MS,
+  id: externalId,
+  search,
+  toLabel: targetLabelOf,
+  toDetail,
+  getKey: key = (i) => ((i as { id?: Key }).id ?? targetLabelOf(i)) as Key,
+  value: value = null,
+  onChange,
+  min: min = 1,
+  delay: delay = SEARCH_DELAY_MS,
   placeholder: placeholderProp,
   disabled = false,
-  emptyText: vazioTextoProp,
+  emptyText: emptyTextProp,
 }: SearchFieldProps<T>) {
   const t = useMessages();
-  const placeholder = placeholderProp ?? t.comum.buscarReticencias;
-  const vazioTexto = vazioTextoProp ?? t.busca.nenhumResultado;
-  const { id, msgId } = useFieldIds(idExterno);
-  const listaId = `${id}-lista`;
-  const inline = variante === 'inline';
-  const moldura = useRef<HTMLDivElement>(null);
-  const painel = useRef<HTMLDivElement>(null);
+  const placeholder = placeholderProp ?? t.common.searchEllipsis;
+  const emptyText = emptyTextProp ?? t.search.noResults;
+  const { id, msgId } = useFieldIds(externalId);
+  const listId = `${id}-lista`;
+  const inline = variant === 'inline';
+  const frame = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
 
-  const [editando, setEditando] = useState(false);
-  const [ativo, setAtivo] = useState(0);
-  const [revelado, setRevelado] = useState(false);
-  const tentativas = useContext(RevealFieldsCtx);
+  const [editing, setEditing] = useState(false);
+  const [active, setActive] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const attempts = useContext(RevealFieldsCtx);
 
-  const { termo, setTermo, resultados, carregando } = useAsyncSearch({ search: buscar, active: editando, min: minimo, delay: atraso });
-  const aberto = editando && termo.trim().length >= minimo;
-  const pos = usePosicaoFlutuante(moldura, aberto);
+  const { term, setTerm, results, loading } = useAsyncSearch({ search, active: editing, min, delay });
+  const open = editing && term.trim().length >= min;
+  const pos = useFloatingPosition(frame, open);
 
-  const fechar = useCallback(() => {
-    setEditando(false);
-    setTermo('');
-  }, [setTermo]);
-  useCliqueFora([moldura, painel], editando, fechar);
+  const close = useCallback(() => {
+    setEditing(false);
+    setTerm('');
+  }, [setTerm]);
+  useClickOutside([frame, panel], editing, close);
 
-  useEffect(() => setAtivo(0), [resultados]);
+  useEffect(() => setActive(0), [results]);
   useEffect(() => {
-    if (aberto) document.getElementById(`${id}-op-${ativo}`)?.scrollIntoView({ block: 'nearest' });
-  }, [aberto, ativo, id]);
+    if (open) document.getElementById(`${id}-op-${active}`)?.scrollIntoView({ block: 'nearest' });
+  }, [open, active, id]);
 
-  const escolher = (item: T) => {
-    aoMudar?.(item);
-    fechar();
+  const select = (item: T) => {
+    onChange?.(item);
+    close();
     input.current?.focus();
   };
 
-  const aoTeclar = (e: KeyboardEvent) => {
-    if (e.key === 'ArrowDown' && aberto) {
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'ArrowDown' && open) {
       e.preventDefault();
-      setAtivo((i) => Math.min(i + 1, resultados.length - 1));
-    } else if (e.key === 'ArrowUp' && aberto) {
+      setActive((i) => Math.min(i + 1, results.length - 1));
+    } else if (e.key === 'ArrowUp' && open) {
       e.preventDefault();
-      setAtivo((i) => Math.max(i - 1, 0));
-    } else if (e.key === 'Enter' && aberto && resultados[ativo]) {
+      setActive((i) => Math.max(i - 1, 0));
+    } else if (e.key === 'Enter' && open && results[active]) {
       e.preventDefault();
-      escolher(resultados[ativo]);
-    } else if (e.key === 'Escape' && editando) {
+      select(results[active]);
+    } else if (e.key === 'Escape' && editing) {
       e.preventDefault();
       e.stopPropagation();
-      fechar();
+      close();
     } else if (e.key === 'Tab') {
-      fechar();
+      close();
     }
   };
 
-  const erroFinal = erro || (obrigatorio && !valor && (revelado || tentativas > 0) ? t.comum.campoObrigatorio : undefined);
+  const finalError = error || (required && !value && (revealed || attempts > 0) ? t.common.requiredField : undefined);
 
   return (
     <Field
-      label={rotulo}
-      tooltip={dica}
-      error={erroFinal}
-      warning={aviso}
-      required={obrigatorio}
-      variant={variante}
+      label={label}
+      tooltip={tooltip}
+      error={finalError}
+      warning={warning}
+      required={required}
+      variant={variant}
       className={className}
       htmlFor={id}
       msgId={msgId}
     >
-      <div ref={moldura} className={cx('kl-select', !inline && 'kl-ctl-frame', erroFinal && 'is-invalid', disabled && 'is-disabled')}>
+      <div ref={frame} className={cx('kl-select', !inline && 'kl-ctl-frame', finalError && 'is-invalid', disabled && 'is-disabled')}>
         <Icon icon="search" className="kl-search-field-icon" />
         <input
           ref={input}
           id={id}
           role="combobox"
-          aria-expanded={aberto}
-          aria-controls={listaId}
+          aria-expanded={open}
+          aria-controls={listId}
           aria-autocomplete="list"
-          aria-activedescendant={aberto && resultados.length ? `${id}-op-${ativo}` : undefined}
-          aria-required={obrigatorio || undefined}
-          aria-invalid={erroFinal ? true : undefined}
-          aria-describedby={descricaoDe({ error: erroFinal, warning: aviso, tooltip: dica }, msgId)}
+          aria-activedescendant={open && results.length ? `${id}-op-${active}` : undefined}
+          aria-required={required || undefined}
+          aria-invalid={finalError ? true : undefined}
+          aria-describedby={descriptionOf({ error: finalError, warning, tooltip }, msgId)}
           autoComplete="off"
           className="kl-input kl-input--bare kl-select-input"
           disabled={disabled}
           placeholder={placeholder}
-          value={editando ? termo : valor ? paraRotulo(valor) : ''}
+          value={editing ? term : value ? targetLabelOf(value) : ''}
           onChange={(e) => {
-            setEditando(true);
-            setTermo(e.target.value);
+            setEditing(true);
+            setTerm(e.target.value);
             // the typed text no longer matches the chosen record
-            if (valor) aoMudar?.(null);
+            if (value) onChange?.(null);
           }}
-          onKeyDown={aoTeclar}
-          onBlur={() => setRevelado(true)}
+          onKeyDown={onKeyDown}
+          onBlur={() => setRevealed(true)}
         />
-        {carregando && editando && (
+        {loading && editing && (
           <span role="status" className="kl-search-field-loading">
             <Icon icon="loader-circle" rotate />
-            <span className="kl-sr">{t.comum.buscando}</span>
+            <span className="kl-sr">{t.common.searching}</span>
           </span>
         )}
-        {valor && !disabled && !editando && (
-          <button type="button" className="kl-ctl-suffix" aria-label={t.comum.limparSelecao} onClick={() => aoMudar?.(null)}>
+        {value && !disabled && !editing && (
+          <button type="button" className="kl-ctl-suffix" aria-label={t.common.clearSelection} onClick={() => onChange?.(null)}>
             <Icon icon="x" />
           </button>
         )}
       </div>
 
-      {aberto &&
+      {open &&
         pos &&
         portal(
           <div
-            ref={painel}
+            ref={panel}
             className="kl-select-panel"
-            style={{ top: pos.top, left: pos.left, width: pos.width, transform: pos.acima ? 'translateY(-100%)' : undefined }}
+            style={{ top: pos.top, left: pos.left, width: pos.width, transform: pos.above ? 'translateY(-100%)' : undefined }}
           >
-            <ul id={listaId} role="listbox" className="kl-select-list" aria-busy={carregando || undefined}>
-              {resultados.map((item, i) => (
+            <ul id={listId} role="listbox" className="kl-select-list" aria-busy={loading || undefined}>
+              {results.map((item, i) => (
                 <li
-                  key={chave(item)}
+                  key={key(item)}
                   id={`${id}-op-${i}`}
                   role="option"
-                  aria-selected={i === ativo}
-                  data-active={i === ativo || undefined}
+                  aria-selected={i === active}
+                  data-active={i === active || undefined}
                   className="kl-select-option kl-search-field-option"
                   onMouseDown={(e) => e.preventDefault()}
-                  onMouseEnter={() => setAtivo(i)}
-                  onClick={() => escolher(item)}
+                  onMouseEnter={() => setActive(i)}
+                  onClick={() => select(item)}
                 >
-                  <span>{paraRotulo(item)}</span>
-                  {paraDetalhe?.(item) && <span className="kl-search-field-detail">{paraDetalhe(item)}</span>}
+                  <span>{targetLabelOf(item)}</span>
+                  {toDetail?.(item) && <span className="kl-search-field-detail">{toDetail(item)}</span>}
                 </li>
               ))}
             </ul>
-            {!resultados.length && (
+            {!results.length && (
               <div className="kl-select-none" role="status">
-                {carregando ? t.comum.buscandoReticencias : vazioTexto}
+                {loading ? t.common.searchingEllipsis : emptyText}
               </div>
             )}
           </div>,

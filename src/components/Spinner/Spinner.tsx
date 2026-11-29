@@ -18,20 +18,20 @@ export interface SpinnerProps {
   className?: string;
 }
 
-const ESCALA: Record<string, string> = { small: '1rem', medium: '1.75rem', large: '2.75rem' };
+const SCALE: Record<string, string> = { small: '1rem', medium: '1.75rem', large: '2.75rem' };
 
 /** Inline activity indicator (spinner). To wait on a whole section, use `Loading`. */
-export function Spinner({ type: tipo = 'ring', color: cor = 'primary', size: tamanho = 'medium', label: rotuloProp, showLabel: mostrarRotulo = false, className }: SpinnerProps) {
+export function Spinner({ type: type = 'ring', color: color = 'primary', size: size = 'medium', label: labelProp, showLabel: showLabel = false, className }: SpinnerProps) {
   const t = useMessages();
-  const rotulo = rotuloProp ?? t.comum.carregandoReticencias;
+  const label = labelProp ?? t.common.loadingEllipsis;
   return (
     <span
       role="status"
-      className={cx('kl-spinner', `kl-spinner--${tipo}`, cor !== 'primary' && `kl-spinner--${cor}`, className)}
-      style={{ '--gir-tam': ESCALA[tamanho] ?? tamanho } as CSSProperties}
+      className={cx('kl-spinner', `kl-spinner--${type}`, color !== 'primary' && `kl-spinner--${color}`, className)}
+      style={{ '--gir-tam': SCALE[size] ?? size } as CSSProperties}
     >
       <span className="kl-spinner-shape" aria-hidden="true">
-        {tipo === 'dots' && (
+        {type === 'dots' && (
           <>
             <span />
             <span />
@@ -39,7 +39,7 @@ export function Spinner({ type: tipo = 'ring', color: cor = 'primary', size: tam
           </>
         )}
       </span>
-      <span className={mostrarRotulo ? 'kl-spinner-label' : 'kl-sr'}>{rotulo}</span>
+      <span className={showLabel ? 'kl-spinner-label' : 'kl-sr'}>{label}</span>
     </span>
   );
 }

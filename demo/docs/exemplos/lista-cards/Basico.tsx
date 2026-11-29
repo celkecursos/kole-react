@@ -1,24 +1,24 @@
 import { useState } from 'react';
 import { Badge, Card, CardList } from '../../../../src';
-import { PEDIDOS } from '../tabela/dados';
+import { ORDERS } from '../tabela/dados';
 
 const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
-export default function Exemplo() {
-  const [pagina, setPagina] = useState(1);
-  const tamanho = 6;
+export default function Example() {
+  const [page, setPage] = useState(1);
+  const size = 6;
 
   return (
     <CardList
       label="Pedidos"
-      items={PEDIDOS.slice((pagina - 1) * tamanho, pagina * tamanho)}
+      items={ORDERS.slice((page - 1) * size, page * size)}
       minWidth="14rem"
       card={(p) => (
-        <Card title={p.numero} subtitle={p.cliente} tools={<Badge label={p.situacao} color={p.situacao === 'Pago' ? 'success' : 'warning'} appearance="soft" />}>
+        <Card title={p.number} subtitle={p.customer} tools={<Badge label={p.status} color={p.status === 'Pago' ? 'success' : 'warning'} appearance="soft" />}>
           <strong>{BRL.format(p.total)}</strong>
         </Card>
       )}
-      pagination={{ total: PEDIDOS.length, page: pagina, size: tamanho, onPageChange: setPagina }}
+      pagination={{ total: ORDERS.length, page, size, onPageChange: setPage }}
     />
   );
 }

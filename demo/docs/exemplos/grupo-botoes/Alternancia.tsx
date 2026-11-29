@@ -1,17 +1,17 @@
 import { useState } from 'react';
 import { ToggleGroup } from '../../../../src';
 
-export default function Exemplo() {
-  const [periodo, setPeriodo] = useState<string | null>('semana');
-  const [colunas, setColunas] = useState<string[]>(['cliente', 'total']);
+export default function Example() {
+  const [period, setPeriod] = useState<string | null>('semana');
+  const [columns, setColumns] = useState<string[]>(['cliente', 'total']);
 
   return (
     <div className="demo-pilha-p">
       <ToggleGroup
         label="Período"
         format="rectangle"
-        value={periodo}
-        onChange={setPeriodo}
+        value={period}
+        onChange={setPeriod}
         options={[
           { value: 'dia', label: 'Hoje' },
           { value: 'semana', label: 'Semana' },
@@ -23,8 +23,8 @@ export default function Exemplo() {
         multiple
         label="Colunas visíveis"
         format="rectangle"
-        value={colunas}
-        onChange={setColunas}
+        value={columns}
+        onChange={setColumns}
         options={[
           { value: 'cliente', label: 'Cliente' },
           { value: 'total', label: 'Total' },

@@ -49,6 +49,9 @@ export function carregarTabela(t) {
     classes: new Map(Object.entries(t.classes)),
     tokens: new Map(Object.entries(t.tokens)),
     dataAttr: new Map(Object.entries(t.dataAttr)),
+    mensagens: new Map(Object.entries(t.mensagens ?? {})),
+    placeholders: new Map(Object.entries(t.placeholders ?? {})),
+    estados: new Map(Object.entries(t.estados ?? {})),
     pacote: new Map(Object.entries(t.pacote ?? {})),
     armazenamento: t.prefixo?.armazenamento ?? { de: 'lp-preferencias', para: 'kl-preferences' },
     blade,
@@ -106,6 +109,25 @@ function trocarClasses(texto, arq, base, dinamicoNoFim = false) {
     return novo;
   });
 }
+// state classes kole adds next to its own (`is-aberto` → `is-open`). Only renamed next to a kole class:
+// in CSS, inside the same compound selector (`.lp-menu.is-aberto`); in a string, when it also has a kole class.
+let RE_ESTADO = null;
+function trocarEstados(texto, arq, base, modo) {
+  if (!TAB.estados.size) return texto;
+  RE_ESTADO ??= new RegExp(`(?<![\\w-])(${[...TAB.estados.keys()].sort((a, b) => b.length - a.length).map((e) => e.replace(/-/g, '\\-')).join('|')})(?![\\w-])`, 'g');
+  if (modo === 'string' && !/(?<![\w-])(lp|kl)-/.test(texto)) return texto;
+  return texto.replace(RE_ESTADO, (cls, _, pos) => {
+    if (modo === 'css') {
+      let i = pos, j = pos + cls.length;
+      while (i > 0 && !/[\s,{}>+~]/.test(texto[i - 1])) i--;
+      while (j < texto.length && !/[\s,{}>+~]/.test(texto[j])) j++;
+      if (!/\.(lp|kl)-/.test(texto.slice(i, j))) return cls;
+    }
+    const novo = TAB.estados.get(cls);
+    anotar(arq, linhaDe(base.texto, base.pos + pos), cls, novo, 'state class');
+    return novo;
+  });
+}
 const RE_TOKEN = /(?<![\w-])--[A-Za-z][A-Za-z0-9-]*/g;
 function trocarTokens(texto, arq, base) {
   return texto.replace(RE_TOKEN, (tok, pos) => {
@@ -146,6 +168,7 @@ function migrarCss(arq, texto) {
   const base = { texto, pos: 0 };
   let s = trocarPacote(texto, arq, base);
   s = trocarClasses(s, arq, base);
+  s = trocarEstados(s, arq, base, 'css');
   s = trocarTokens(s, arq, base);
   s = trocarDataAttr(s, arq, base);
   return s;
@@ -220,6 +243,24 @@ function migrarTs(arquivosTs, raizProjeto) {
     return undefined;
   }
   // the symbol of the property that a name (object literal, JSX or destructuring) represents
+  /** The string sits in a class list (a call like `cx(…)` or a `className`) that also has a kole class. */
+  function ehClasseDoKole(no) {
+    let p = no.parent;
+    while (p && (ts.isBinaryExpression(p) || ts.isConditionalExpression(p) || ts.isParenthesizedExpression(p))) p = p.parent;
+    const lista = ts.isCallExpression(p) ? p : ts.isArrayLiteralExpression(p) ? p : ts.isJsxExpression(p) ? p.parent : null;
+    return !!lista && /(?<![\w-])(lp|kl)-/.test(lista.getText());
+  }
+
+  /** `section.key` (or just `section`) when the symbol is a key of kole's pt-BR dictionary. */
+  function caminhoMensagem(sim) {
+    const d = sim?.declarations?.[0];
+    if (!d || !(ts.isPropertySignature(d) || ts.isPropertyAssignment(d))) return null;
+    if (!/[\\/]i18n[\\/]pt-BR\.(d\.ts|ts)$/.test(d.getSourceFile().fileName)) return null;
+    const nome = (x) => x.name.getText().replace(/^['"]|['"]$/g, '');
+    const secao = d.parent?.parent;
+    return secao && (ts.isPropertySignature(secao) || ts.isPropertyAssignment(secao)) ? `${nome(secao)}.${nome(d)}` : nome(d);
+  }
+
   function simboloDoNome(no) {
     const p = no.parent;
     // JSX attribute: the prop comes from the type expected by the component (the name's symbol is the attribute itself)
@@ -320,6 +361,28 @@ function migrarTs(arquivosTs, raizProjeto) {
             return;
           }
         }
+        // text dictionary key (`messages` / `useMessages()`): renamed by its path, section.key
+        const ehNomeMsg = ((ts.isPropertyAssignment(p) || ts.isShorthandPropertyAssignment(p)) && p.name === n)
+          || (ts.isPropertyAccessExpression(p) && p.name === n)
+          || (ts.isBindingElement(p) && (p.propertyName ?? p.name) === n && ts.isObjectBindingPattern(p.parent));
+        if (ehNomeMsg && TAB.mensagens.size) {
+          const caminho = caminhoMensagem(alvo(simboloDoNome(n)));
+          if (caminho) {
+            const novo = TAB.mensagens.get(caminho)?.split('.').pop();
+            // the app's own texts: placeholders follow the 1.0 names ({nome} → {name})
+            if (ts.isPropertyAssignment(p) && ts.isStringLiteralLike(p.initializer)) {
+              const ini = p.initializer;
+              const antes = ini.getText(sf);
+              const depois = antes.replace(/\{(\w+)\}/g, (all, k) => (TAB.placeholders.has(k) ? `{${TAB.placeholders.get(k)}}` : all));
+              if (depois !== antes) trocar(ini, depois, antes, 'placeholder');
+            }
+            if (novo && novo !== n.text) {
+              if (ts.isShorthandPropertyAssignment(p) || (ts.isBindingElement(p) && !p.propertyName)) trocar(n, `${novo}: ${n.text}`, n.text, 'message key');
+              else trocar(n, novo, n.text, 'message key');
+            }
+            return;
+          }
+        }
         // kole prop / field: JSX, object literal, access, destructuring
         const novoCampo = TAB.campos.get(n.text);
         if (novoCampo && novoCampo !== n.text) {
@@ -400,10 +463,17 @@ function migrarTs(arquivosTs, raizProjeto) {
           const ini = n.getStart(sf) + 1;
           const base = { texto, pos: ini };
           let s = trocarClasses(v, arq, base);
+          s = trocarEstados(s, arq, base, 'string');
           s = trocarTokens(s, arq, base);
           s = trocarDataAttr(s, arq, base);
           s = trocarPacote(s, arq, base);
           if (s !== v) ed.push({ ini, fim: n.getEnd() - 1, novo: s });
+        } else if (TAB.estados.has(v.trim()) && ehClasseDoKole(n)) {
+          // `cx('lp-menu', aberto && 'is-aberto')`: a lone state class next to a kole class
+          const ini = n.getStart(sf) + 1;
+          const novo = TAB.estados.get(v.trim());
+          anotar(arq, linha(n), v, novo, 'state class');
+          ed.push({ ini, fim: n.getEnd() - 1, novo: v.replace(v.trim(), novo) });
         }
         return;
       }

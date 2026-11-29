@@ -32,7 +32,7 @@
 .kl-sources-arrow {
   transition: rotate 0.2s ease;
 }
-.kl-sources.is-aberto .kl-sources-arrow {
+.kl-sources.is-open .kl-sources-arrow {
   rotate: 180deg;
 }
 .kl-sources-list {
@@ -112,7 +112,7 @@ a.kl-sources-title:hover {
   line-clamp: 3;
   overflow: hidden;
 }
-.kl-sources-excerpt.is-aberto {
+.kl-sources-excerpt.is-open {
   display: block;
   -webkit-line-clamp: unset;
   line-clamp: none;

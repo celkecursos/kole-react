@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { ChoiceGroup } from '../../../../src';
 
-export default function Exemplo() {
-  const [periodo, setPeriodo] = useState<string | null>('mes');
-  const [entrega, setEntrega] = useState<string | null>(null);
+export default function Example() {
+  const [period, setPeriod] = useState<string | null>('mes');
+  const [delivery, setDelivery] = useState<string | null>(null);
 
   return (
     <div className="demo-grade-2">
       <ChoiceGroup
         label="Período"
-        value={periodo}
-        onChange={setPeriodo}
+        value={period}
+        onChange={setPeriod}
         options={[
           { value: 'dia', label: 'Dia' },
           { value: 'semana', label: 'Semana' },
@@ -21,8 +21,8 @@ export default function Exemplo() {
         label="Entrega"
         appearance="radio"
         required
-        value={entrega}
-        onChange={setEntrega}
+        value={delivery}
+        onChange={setDelivery}
         options={[
           { value: 'retirar', label: 'Retirar na loja' },
           { value: 'motoboy', label: 'Motoboy (mesmo dia)' },

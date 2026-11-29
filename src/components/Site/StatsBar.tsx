@@ -22,11 +22,11 @@ export interface StatsBarProps {
 }
 
 /** Highlight numbers (customers, satisfaction, years in business). */
-export function StatsBar({ items: itens, appearance: aparencia = 'band', label: rotulo, className }: StatsBarProps) {
+export function StatsBar({ items, appearance: appearance = 'band', label, className }: StatsBarProps) {
   return (
-    <div className={cx('kl-stats-bar', `kl-stats-bar--${aparencia}`, className)} role="list" aria-label={rotulo}>
-      {aparencia === 'band' && <div className="kl-stats-bar-glow" aria-hidden="true" />}
-      {itens.map((n) => (
+    <div className={cx('kl-stats-bar', `kl-stats-bar--${appearance}`, className)} role="list" aria-label={label}>
+      {appearance === 'band' && <div className="kl-stats-bar-glow" aria-hidden="true" />}
+      {items.map((n) => (
         <div key={n.label} className="kl-stats-bar-item" role="listitem">
           <div className="kl-stats-bar-value">
             {n.value}

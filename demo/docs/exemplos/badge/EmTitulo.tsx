@@ -1,6 +1,6 @@
 import { Badge, Button } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <div className="demo-pilha-p">
       <h3 style={{ margin: 0 }}>

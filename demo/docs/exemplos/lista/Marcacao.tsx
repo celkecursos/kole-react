@@ -1,21 +1,21 @@
 import { useState } from 'react';
 import { ListItem, List } from '../../../../src';
 
-const TAREFAS = ['Conferir estoque', 'Emitir notas do dia', 'Responder clientes'];
+const TASKS = ['Conferir estoque', 'Emitir notas do dia', 'Responder clientes'];
 
-export default function Exemplo() {
-  const [feitas, setFeitas] = useState<string[]>(['Conferir estoque']);
-  const [envio, setEnvio] = useState('motoboy');
+export default function Example() {
+  const [done, setDone] = useState<string[]>(['Conferir estoque']);
+  const [shipping, setShipping] = useState('motoboy');
 
   return (
     <div className="demo-grade-2">
       <List label="Tarefas">
-        {TAREFAS.map((t) => (
+        {TASKS.map((t) => (
           <ListItem
             key={t}
             checkbox="box"
-            checked={feitas.includes(t)}
-            onCheck={(m) => setFeitas(m ? [...feitas, t] : feitas.filter((f) => f !== t))}
+            checked={done.includes(t)}
+            onCheck={(m) => setDone(m ? [...done, t] : done.filter((f) => f !== t))}
           >
             {t}
           </ListItem>
@@ -26,9 +26,9 @@ export default function Exemplo() {
           ['retirar', 'Retirar na loja'],
           ['motoboy', 'Motoboy'],
           ['correio', 'Correio'],
-        ].map(([id, rotulo]) => (
-          <ListItem key={id} checkbox="radio" name="envio" checked={envio === id} onCheck={() => setEnvio(id)}>
-            {rotulo}
+        ].map(([id, label]) => (
+          <ListItem key={id} checkbox="radio" name="envio" checked={shipping === id} onCheck={() => setShipping(id)}>
+            {label}
           </ListItem>
         ))}
       </List>

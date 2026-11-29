@@ -30,7 +30,7 @@
   overflow: auto;
   transition: opacity 0.16s ease;
 }
-.kl-table-scroll.is-atualizando {
+.kl-table-scroll.is-refreshing {
   opacity: 0.55;
 }
 .kl-table-scroll:focus-visible {
@@ -73,17 +73,17 @@
   color: var(--t2);
   vertical-align: middle;
 }
-.kl-table td.is-destaque {
+.kl-table td.is-featured {
   font-weight: 600;
   color: var(--ink);
 }
-.kl-table td.is-maiuscula {
+.kl-table td.is-uppercase {
   text-transform: uppercase;
 }
-.kl-table :is(th, td).is-centro {
+.kl-table :is(th, td).is-center {
   text-align: center;
 }
-.kl-table :is(th, td).is-direita {
+.kl-table :is(th, td).is-right {
   text-align: right;
 }
 .kl-table--grid :is(th + th, td + td) {
@@ -132,14 +132,14 @@
   justify-content: center;
   gap: 0.3125rem;
 }
-.kl-table tbody tr.is-clicavel {
+.kl-table tbody tr.is-clickable {
   cursor: pointer;
 }
-.kl-table tbody tr.is-sel,
-.kl-table tbody tr.is-sel:nth-child(2n) {
+.kl-table tbody tr.is-selected,
+.kl-table tbody tr.is-selected:nth-child(2n) {
   background: var(--primary-bg);
 }
-.kl-table tbody tr.is-sel td:first-child {
+.kl-table tbody tr.is-selected td:first-child {
   box-shadow: inset 0.1875rem 0 0 var(--primary);
 }
 

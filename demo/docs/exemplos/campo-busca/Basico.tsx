@@ -1,40 +1,40 @@
 import { useState } from 'react';
 import { SearchField } from '../../../../src';
 
-interface Cliente {
+interface Customer {
   id: number;
-  nome: string;
-  cidade: string;
+  name: string;
+  city: string;
 }
 
-const CLIENTES: Cliente[] = [
-  { id: 1, nome: 'Mercado Bom Preço', cidade: 'Curitiba' },
-  { id: 2, nome: 'Padaria Pão Quente', cidade: 'Londrina' },
-  { id: 3, nome: 'Mercearia do Bairro', cidade: 'Maringá' },
-  { id: 4, nome: 'Supermercado Central', cidade: 'Cascavel' },
+const CUSTOMERS: Customer[] = [
+  { id: 1, name: 'Mercado Bom Preço', city: 'Curitiba' },
+  { id: 2, name: 'Padaria Pão Quente', city: 'Londrina' },
+  { id: 3, name: 'Mercearia do Bairro', city: 'Maringá' },
+  { id: 4, name: 'Supermercado Central', city: 'Cascavel' },
 ];
 
 // in the app, the API call goes here: fetch(`/api/clientes?busca=${termo}`)
-const buscarClientes = (termo: string) =>
-  new Promise<Cliente[]>((ok) =>
-    setTimeout(() => ok(CLIENTES.filter((c) => c.nome.toLowerCase().includes(termo.toLowerCase()))), 400),
+const searchCustomers = (term: string) =>
+  new Promise<Customer[]>((ok) =>
+    setTimeout(() => ok(CUSTOMERS.filter((c) => c.name.toLowerCase().includes(term.toLowerCase()))), 400),
   );
 
-export default function Exemplo() {
-  const [cliente, setCliente] = useState<Cliente | null>(null);
+export default function Example() {
+  const [customer, setCustomer] = useState<Customer | null>(null);
 
   return (
     <div className="demo-grade-2">
-      <SearchField<Cliente>
+      <SearchField<Customer>
         label="Cliente"
         placeholder="Digite o nome"
-        search={buscarClientes}
-        toLabel={(c) => c.nome}
-        toDetail={(c) => c.cidade}
-        value={cliente}
-        onChange={setCliente}
+        search={searchCustomers}
+        toLabel={(c) => c.name}
+        toDetail={(c) => c.city}
+        value={customer}
+        onChange={setCustomer}
       />
-      <code className="demo-util-res">valor: {cliente ? JSON.stringify(cliente) : 'null'}</code>
+      <code className="demo-util-res">valor: {customer ? JSON.stringify(customer) : 'null'}</code>
     </div>
   );
 }

@@ -14,7 +14,7 @@ import {
   type CalendarPeriod,
   type RecurrenceRule,
 } from '../../../src';
-import { DialogoEvento, useAgenda } from '../../docs/exemplos/calendario/Cadastro';
+import { EventDialog, useSchedule } from '../../docs/exemplos/calendario/Cadastro';
 import { Bloco } from '../Bloco';
 import { useT, type TradutorDemo } from '../../i18n/useT';
 import { dataNoIdioma } from '../../i18n/formatos';
@@ -66,20 +66,20 @@ function agendaDaSemana(hoje: Date, tc: TradutorDemo['tc']): CalendarEvent[] {
 }
 
 /** Series of the editable schedule: the app stores the rule and computes the occurrences of the visible period. */
-function seriesDaAgenda(hoje: Date, tc: TradutorDemo['tc']): { base: CalendarEvent; regra: RecurrenceRule }[] {
+function seriesDaAgenda(hoje: Date, tc: TradutorDemo['tc']): { base: CalendarEvent; rule: RecurrenceRule }[] {
   const em = (dias: number, h = 0, min = 0) => new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + dias, h, min);
   return [
     {
       base: { id: 'abertura', title: tc('Abertura do caixa'), start: em(-30, 7, 30), end: em(-30, 8), color: 'accent', category: tc('Financeiro') },
-      regra: { frequency: 'weekly', weekdays: [1, 2, 3, 4, 5] },
+      rule: { frequency: 'weekly', weekdays: [1, 2, 3, 4, 5] },
     },
     {
       base: { id: 'vendas', title: tc('Reunião de vendas'), start: em(-28, 9), end: em(-28, 10), color: 'primary', category: tc('Reunião') },
-      regra: { frequency: 'weekly', weekdays: [hoje.getDay()] },
+      rule: { frequency: 'weekly', weekdays: [hoje.getDay()] },
     },
     {
       base: { id: 'aluguel', title: tc('Aluguel da loja'), start: new Date(hoje.getFullYear(), hoje.getMonth() - 2, 5), allDay: true, color: 'danger', category: tc('Financeiro') },
-      regra: { frequency: 'monthly' },
+      rule: { frequency: 'monthly' },
     },
   ];
 }
@@ -105,8 +105,8 @@ function AgendaEditavel() {
   const { t, tc } = useT();
   const toast = useToast();
   const hoje = useMemo(() => new Date(), []);
-  const agenda = useAgenda({ avulsos: avulsosDaAgenda(hoje, tc), series: seriesDaAgenda(hoje, tc).map((s) => ({ ...s, excecoes: [] })) });
-  const { avulsos, series, periodo, setAvulsos, setSeries } = agenda;
+  const agenda = useSchedule({ standalone: avulsosDaAgenda(hoje, tc), series: seriesDaAgenda(hoje, tc).map((s) => ({ ...s, exceptions: [] })) });
+  const { standalone: avulsos, series, period: periodo, setStandalone: setAvulsos, setSeries } = agenda;
   const [dia, setDia] = useState(hoje);
   const [mesMini, setMesMini] = useState(hoje);
 
@@ -114,13 +114,13 @@ function AgendaEditavel() {
   const marcados = useMemo(() => {
     const ini = new Date(mesMini.getFullYear(), mesMini.getMonth() - 1, 20);
     const fim = new Date(mesMini.getFullYear(), mesMini.getMonth() + 1, 15);
-    const todos = [...series.flatMap((s) => expandRecurrence(s.base, { ...s.regra, exceptions: s.excecoes }, { start: ini, end: fim })), ...avulsos];
+    const todos = [...series.flatMap((s) => expandRecurrence(s.base, { ...s.rule, exceptions: s.exceptions }, { start: ini, end: fim })), ...avulsos];
     return todos.filter((e) => e.category !== 'Financeiro').map((e) => e.start);
   }, [avulsos, series, mesMini]);
 
   // the chosen day follows the large calendar (arrows, Today, view change)
   const mudarPeriodo = (p: CalendarPeriod) => {
-    agenda.setPeriodo(p);
+    agenda.setPeriod(p);
     const meio = new Date((p.start.getTime() + p.end.getTime()) / 2);
     const [ini, fim] = p.view === 'month' || p.view === 'list' ? [new Date(meio.getFullYear(), meio.getMonth(), 1), new Date(meio.getFullYear(), meio.getMonth() + 1, 1)] : [p.start, p.end];
     setDia((d) => (d >= ini && d < fim ? d : ini));
@@ -130,7 +130,7 @@ function AgendaEditavel() {
     const novo = { start: m.start, end: m.end };
     if (ev.series != null) {
       // occurrence of a series: the series skips that day and the occurrence becomes a standalone event
-      setSeries((l) => l.map((s) => (s.base.id === ev.series ? { ...s, excecoes: [...s.excecoes, ev.start] } : s)));
+      setSeries((l) => l.map((s) => (s.base.id === ev.series ? { ...s, exceptions: [...s.exceptions, ev.start] } : s)));
       setAvulsos((l) => [...l, { ...ev, ...novo, id: `${ev.id}-avulso`, series: undefined, recurrence: false }]);
       toast.info(t('paginas.calendario.textos.soEstaOcorrencia'), t('paginas.calendario.textos.tituloMudouSoNeste', { titulo: ev.title }));
       return;
@@ -145,17 +145,17 @@ function AgendaEditavel() {
       </Card>
       <Calendar
         label={t('paginas.calendario.textos.agendaEditavel')}
-        events={agenda.eventos}
+        events={agenda.events}
         defaultView="week"
         date={dia}
         onPeriodChange={mudarPeriodo}
         onEventChange={alterar}
-        onTimeSelect={({ start: inicio, end: fim }) => agenda.novo(inicio, fim)}
-        onDayClick={(d) => agenda.novo(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 9))}
-        onEventClick={agenda.abrir}
-        draft={agenda.rascunho}
+        onTimeSelect={({ start: inicio, end: fim }) => agenda.create(inicio, fim)}
+        onDayClick={(d) => agenda.create(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 9))}
+        onEventClick={agenda.open}
+        draft={agenda.draft}
       />
-      <DialogoEvento {...agenda.dialogo} />
+      <EventDialog {...agenda.dialog} />
     </div>
   );
 }

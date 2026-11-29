@@ -1,18 +1,18 @@
 import { useState } from 'react';
 import { Badge, SearchInput, ContentCard, PillFilter, Newsletter, useToast } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   const toast = useToast();
-  const [busca, setBusca] = useState('');
-  const [tema, setTema] = useState('todos');
+  const [search, setSearch] = useState('');
+  const [themeValue, setTheme] = useState('todos');
 
   return (
     <div className="demo-pilha">
-      <SearchInput value={busca} onChange={setBusca} onSearch={(t) => toast.info('Pesquisar', t)} placeholder="Pesquisar no blog" />
+      <SearchInput value={search} onChange={setSearch} onSearch={(t) => toast.info('Pesquisar', t)} placeholder="Pesquisar no blog" />
       <PillFilter
         label="Tema"
-        value={tema}
-        onChange={setTema}
+        value={themeValue}
+        onChange={setTheme}
         options={[
           { value: 'todos', label: 'Todos' },
           { value: 'vendas', label: 'Vendas' },

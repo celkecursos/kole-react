@@ -1,19 +1,19 @@
 import { useState } from 'react';
 import { Button, Card, Details, Skeleton } from '../../../../src';
 
-export default function Exemplo() {
-  const [carregando, setCarregando] = useState(true);
+export default function Example() {
+  const [loading, setLoading] = useState(true);
 
   // in the app: fetching the page data, on open
-  const carregar = () => {
-    setCarregando(true);
-    setTimeout(() => setCarregando(false), 1500);
+  const load = () => {
+    setLoading(true);
+    setTimeout(() => setLoading(false), 1500);
   };
 
   return (
     <div className="demo-pilha-p">
-      <Card title="Pedido PED-2026-0042" aria-busy={carregando}>
-        {carregando ? (
+      <Card title="Pedido PED-2026-0042" aria-busy={loading}>
+        {loading ? (
           // a silhouette with the same shape as the content: the page doesn't jump when the data arrives
           <div className="demo-grade">
             {[0, 1, 2].map((i) => (
@@ -32,7 +32,7 @@ export default function Exemplo() {
         )}
       </Card>
       <div className="demo-linha">
-        <Button label="Simular a carga (1,5 s)" icon="refresh-cw" appearance="text" onClick={carregar} />
+        <Button label="Simular a carga (1,5 s)" icon="refresh-cw" appearance="text" onClick={load} />
       </div>
     </div>
   );

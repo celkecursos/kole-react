@@ -11,47 +11,47 @@ import { interpolate } from '../../i18n/languages';
 export interface FileViewerProps {
   file: Attachment | null;
   /** The image/video/audio failed to load (expired URL, 404, codec). */
-  onFail?: (arquivo: Attachment) => void;
+  onFail?: (file: Attachment) => void;
   className?: string;
 }
 
-const NIVEIS = [1, 1.5, 2, 3, 4];
+const LEVELS = [1, 1.5, 2, 3, 4];
 
 /**
  * Display surface of ONE attachment: image (zoom, rotate, drag), native PDF,
  * video and audio; anything else falls into a state with a "Download" button.
  */
-export function FileViewer({ file: arquivo, onFail: aoFalhar, className }: FileViewerProps) {
+export function FileViewer({ file, onFail, className }: FileViewerProps) {
   // the attachment's identity resets zoom/rotation/drag when switching files
-  const chave = arquivo ? `${arquivo.url ?? ''}|${arquivo.name}` : 'vazio';
+  const key = file ? `${file.url ?? ''}|${file.name}` : 'vazio';
   return (
     <div className={cx('kl-viewer', className)}>
-      <Conteudo key={chave} file={arquivo} onFail={aoFalhar} />
+      <Content key={key} file={file} onFail={onFail} />
     </div>
   );
 }
 
-function Conteudo({ file: arquivo, onFail: aoFalhar }: Omit<FileViewerProps, 'className'>) {
+function Content({ file, onFail }: Omit<FileViewerProps, 'className'>) {
   const t = useMessages();
-  const [falhou, setFalhou] = useState(false);
-  const url = arquivo?.url?.trim();
-  const tipo = arquivo ? fileKind(arquivo.type, arquivo.name) : 'other';
-  const falhar = () => {
-    setFalhou(true);
-    if (arquivo) aoFalhar?.(arquivo);
+  const [failed, setFailed] = useState(false);
+  const url = file?.url?.trim();
+  const type = file ? fileKind(file.type, file.name) : 'other';
+  const fail = () => {
+    setFailed(true);
+    if (file) onFail?.(file);
   };
 
-  if (!arquivo || !url || falhou || tipo === 'other') {
-    const detalhe = [arquivo?.name, arquivo?.size ? formatBytes(arquivo.size) : ''].filter(Boolean).join(' · ');
+  if (!file || !url || failed || type === 'other') {
+    const detail = [file?.name, file?.size ? formatBytes(file.size) : ''].filter(Boolean).join(' · ');
     return (
       <div className="kl-viewer-unavailable">
         <EmptyState
-          icon={arquivo ? fileIcon(arquivo.type, arquivo.name) : 'file'}
-          title={url ? t.anexo.previaIndisponivel : t.anexo.arquivoIndisponivel}
-          description={detalhe || undefined}
+          icon={file ? fileIcon(file.type, file.name) : 'file'}
+          title={url ? t.attachment.previewUnavailable : t.attachment.fileUnavailable}
+          description={detail || undefined}
         >
           {url && (
-            <a className="kl-viewer-download" href={url} download={arquivo?.name} target="_blank" rel="noreferrer">
+            <a className="kl-viewer-download" href={url} download={file?.name} target="_blank" rel="noreferrer">
               <Icon icon="download" />
               Baixar
             </a>
@@ -61,34 +61,34 @@ function Conteudo({ file: arquivo, onFail: aoFalhar }: Omit<FileViewerProps, 'cl
     );
   }
 
-  if (tipo === 'image') return <Imagem url={url} name={arquivo.name} onFail={falhar} />;
-  if (tipo === 'pdf') return <iframe className="kl-viewer-pdf" src={url} title={arquivo.name || t.anexo.pdf} />;
-  if (tipo === 'video')
+  if (type === 'image') return <Image url={url} name={file.name} onFail={fail} />;
+  if (type === 'pdf') return <iframe className="kl-viewer-pdf" src={url} title={file.name || t.attachment.pdf} />;
+  if (type === 'video')
     return (
-      <video className="kl-viewer-video" src={url} controls preload="metadata" onError={falhar}>
+      <video className="kl-viewer-video" src={url} controls preload="metadata" onError={fail}>
         <track kind="captions" />
       </video>
     );
   return (
     <div className="kl-viewer-audio">
       <Icon icon="volume-2" />
-      <span className="kl-viewer-audio-name">{arquivo.name}</span>
-      <audio src={url} controls preload="metadata" onError={falhar} />
+      <span className="kl-viewer-audio-name">{file.name}</span>
+      <audio src={url} controls preload="metadata" onError={fail} />
     </div>
   );
 }
 
-function Imagem({ url, name: nome, onFail: aoFalhar }: { url: string; name: string; onFail: () => void }) {
+function Image({ url, name, onFail }: { url: string; name: string; onFail: () => void }) {
   const t = useMessages();
-  const [nivel, setNivel] = useState(0);
-  const [giro, setGiro] = useState(0);
+  const [level, setLevel] = useState(0);
+  const [rotation, setRotation] = useState(0);
   const [pan, setPan] = useState({ x: 0, y: 0 });
-  const palco = useRef<HTMLDivElement>(null);
-  const arrasto = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
-  const zoom = NIVEIS[nivel];
+  const stage = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
+  const zoom = LEVELS[level];
 
-  const limitar = (x: number, y: number) => {
-    const r = palco.current?.getBoundingClientRect();
+  const clamp = (x: number, y: number) => {
+    const r = stage.current?.getBoundingClientRect();
     if (!r) return { x, y };
     // the image never leaves the visible area completely
     const mx = (r.width * (zoom - 1)) / 2 + r.width * 0.25;
@@ -96,65 +96,65 @@ function Imagem({ url, name: nome, onFail: aoFalhar }: { url: string; name: stri
     return { x: Math.max(-mx, Math.min(mx, x)), y: Math.max(-my, Math.min(my, y)) };
   };
 
-  const mudarNivel = (n: number) => {
-    const novo = Math.max(0, Math.min(NIVEIS.length - 1, n));
-    setNivel(novo);
-    if (novo === 0) setPan({ x: 0, y: 0 });
+  const changeLevel = (n: number) => {
+    const next = Math.max(0, Math.min(LEVELS.length - 1, n));
+    setLevel(next);
+    if (next === 0) setPan({ x: 0, y: 0 });
   };
-  const ajustar = () => {
-    setNivel(0);
+  const fit = () => {
+    setLevel(0);
     setPan({ x: 0, y: 0 });
   };
-  const girar = () => {
-    setGiro((g) => (g + 90) % 360);
+  const rotate = () => {
+    setRotation((g) => (g + 90) % 360);
     setPan({ x: 0, y: 0 });
   };
 
-  const aoTeclar = (e: KeyboardEvent) => {
-    if (e.key === '+' || e.key === '=') mudarNivel(nivel + 1);
-    else if (e.key === '-' || e.key === '_') mudarNivel(nivel - 1);
-    else if (e.key === '0') ajustar();
-    else if (e.key === 'r' || e.key === 'R') girar();
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === '+' || e.key === '=') changeLevel(level + 1);
+    else if (e.key === '-' || e.key === '_') changeLevel(level - 1);
+    else if (e.key === '0') fit();
+    else if (e.key === 'r' || e.key === 'R') rotate();
     else return;
     e.preventDefault();
   };
 
-  const aoPressionar = (e: PointerEvent) => {
+  const onPress = (e: PointerEvent) => {
     if (zoom <= 1) return;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    arrasto.current = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y };
+    drag.current = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y };
   };
-  const aoMover = (e: PointerEvent) => {
-    const a = arrasto.current;
+  const onMove = (e: PointerEvent) => {
+    const a = drag.current;
     if (!a) return;
-    setPan(limitar(a.px + e.clientX - a.x, a.py + e.clientY - a.y));
+    setPan(clamp(a.px + e.clientX - a.x, a.py + e.clientY - a.y));
   };
 
   return (
     <div className="kl-viewer-img">
       <div
-        ref={palco}
-        className={cx('kl-viewer-stage', zoom > 1 && 'is-ampliado')}
+        ref={stage}
+        className={cx('kl-viewer-stage', zoom > 1 && 'is-zoomed')}
         tabIndex={0}
         role="img"
-        aria-label={nome ? interpolate(t.anexo.imagemDe, { nome }) : t.anexo.imagem}
-        onKeyDown={aoTeclar}
-        onDoubleClick={() => (nivel === 0 ? setNivel(NIVEIS.indexOf(2)) : ajustar())}
-        onPointerDown={aoPressionar}
-        onPointerMove={aoMover}
-        onPointerUp={() => (arrasto.current = null)}
-        onPointerCancel={() => (arrasto.current = null)}
+        aria-label={name ? interpolate(t.attachment.imageOf, { name }) : t.attachment.image}
+        onKeyDown={onKeyDown}
+        onDoubleClick={() => (level === 0 ? setLevel(LEVELS.indexOf(2)) : fit())}
+        onPointerDown={onPress}
+        onPointerMove={onMove}
+        onPointerUp={() => (drag.current = null)}
+        onPointerCancel={() => (drag.current = null)}
       >
         <img
           src={url}
           alt=""
           draggable={false}
-          onError={aoFalhar}
-          style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom}) rotate(${giro}deg)` }}
+          onError={onFail}
+          style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom}) rotate(${rotation}deg)` }}
         />
       </div>
-      <div className="kl-viewer-bar" role="toolbar" aria-label={t.anexo.controlesImagem}>
-        <Button icon="zoom-out" severity="secondary" appearance="text" tooltip={t.anexo.reduzir} aria-label={t.anexo.reduzir} disabled={nivel === 0} onClick={() => mudarNivel(nivel - 1)} />
+      <div className="kl-viewer-bar" role="toolbar" aria-label={t.attachment.imageControls}>
+        <Button icon="zoom-out" severity="secondary" appearance="text" tooltip={t.attachment.zoomOut} aria-label={t.attachment.zoomOut} disabled={level === 0} onClick={() => changeLevel(level - 1)} />
         <span className="kl-viewer-zoom" aria-live="polite">
           {Math.round(zoom * 100)}%
         </span>
@@ -162,12 +162,12 @@ function Imagem({ url, name: nome, onFail: aoFalhar }: { url: string; name: stri
           icon="zoom-in"
           severity="secondary"
           appearance="text"
-          tooltip={t.anexo.ampliar} aria-label={t.anexo.ampliar}
-          disabled={nivel === NIVEIS.length - 1}
-          onClick={() => mudarNivel(nivel + 1)}
+          tooltip={t.attachment.zoomIn} aria-label={t.attachment.zoomIn}
+          disabled={level === LEVELS.length - 1}
+          onClick={() => changeLevel(level + 1)}
         />
-        <Button icon="maximize" severity="secondary" appearance="text" tooltip={t.anexo.ajustar} aria-label={t.anexo.ajustar} onClick={ajustar} />
-        <Button icon="refresh-cw" severity="secondary" appearance="text" tooltip={t.anexo.girar} aria-label={t.anexo.girar} onClick={girar} />
+        <Button icon="maximize" severity="secondary" appearance="text" tooltip={t.attachment.fit} aria-label={t.attachment.fit} onClick={fit} />
+        <Button icon="refresh-cw" severity="secondary" appearance="text" tooltip={t.attachment.rotate} aria-label={t.attachment.rotate} onClick={rotate} />
       </div>
     </div>
   );

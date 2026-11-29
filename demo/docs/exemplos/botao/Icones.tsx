@@ -1,6 +1,6 @@
 import { Button } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <div className="demo-linha">
       <Button label="Novo pedido" icon="plus" />

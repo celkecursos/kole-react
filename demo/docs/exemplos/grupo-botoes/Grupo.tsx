@@ -1,6 +1,6 @@
 import { Button, ButtonGroup } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <div className="demo-linha">
       {/* the group's severity, appearance, format and size become the default of the buttons inside */}

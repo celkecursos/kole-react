@@ -1,52 +1,52 @@
 import { useCallback, useLayoutEffect, useState, type RefObject } from 'react';
 
-export interface PosicaoFlutuante {
+export interface FloatingPosition {
   top: number;
   left: number;
   width: number;
   /** true when it opened UPWARD for lack of space below */
-  acima: boolean;
+  above: boolean;
 }
 
 /**
  * `fixed` position of a floating panel anchored to an element (select,
  * tooltip). Recomputes on scroll (of any container) and resize.
  */
-export function usePosicaoFlutuante(
-  ancora: RefObject<HTMLElement | null>,
-  aberto: boolean,
-  alturaEstimada = 260,
-  espaco = 4,
-): PosicaoFlutuante | null {
-  const [pos, setPos] = useState<PosicaoFlutuante | null>(null);
+export function useFloatingPosition(
+  anchor: RefObject<HTMLElement | null>,
+  open: boolean,
+  estimatedHeight = 260,
+  spacing = 4,
+): FloatingPosition | null {
+  const [pos, setPos] = useState<FloatingPosition | null>(null);
 
-  const medir = useCallback(() => {
-    const el = ancora.current;
+  const measure = useCallback(() => {
+    const el = anchor.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    const abaixo = window.innerHeight - r.bottom;
-    const acima = abaixo < alturaEstimada && r.top > abaixo;
+    const below = window.innerHeight - r.bottom;
+    const above = below < estimatedHeight && r.top > below;
     setPos({
-      top: acima ? r.top - espaco : r.bottom + espaco,
+      top: above ? r.top - spacing : r.bottom + spacing,
       left: r.left,
       width: r.width,
-      acima,
+      above,
     });
-  }, [ancora, alturaEstimada, espaco]);
+  }, [anchor, estimatedHeight, spacing]);
 
   useLayoutEffect(() => {
-    if (!aberto) {
+    if (!open) {
       setPos(null);
       return;
     }
-    medir();
-    window.addEventListener('scroll', medir, true);
-    window.addEventListener('resize', medir);
+    measure();
+    window.addEventListener('scroll', measure, true);
+    window.addEventListener('resize', measure);
     return () => {
-      window.removeEventListener('scroll', medir, true);
-      window.removeEventListener('resize', medir);
+      window.removeEventListener('scroll', measure, true);
+      window.removeEventListener('resize', measure);
     };
-  }, [aberto, medir]);
+  }, [open, measure]);
 
   return pos;
 }

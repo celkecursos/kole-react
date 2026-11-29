@@ -1,6 +1,6 @@
 import { Card, CardGroup } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     // CardGroup: cards joined in a single strip, with a shared border
     <CardGroup>

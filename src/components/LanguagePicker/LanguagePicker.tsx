@@ -14,7 +14,7 @@ export interface LanguagePickerProps {
   /** Current language. Default: the one from `PreferencesProvider`. */
   value?: Language;
   /** Default: changes the language of `PreferencesProvider` (which notifies the system in `onLanguageChange`). */
-  onChange?: (idioma: Language) => void;
+  onChange?: (language: Language) => void;
   /**
    * `icon` = just the flag, in a round button (top of `AppShell`) · `button` = flag and language name (login
    * screen, preferences).
@@ -29,40 +29,40 @@ export interface LanguagePickerProps {
  * that language ("Português", "English", "Español") and the flag; the current one
  * is marked.
  */
-export function LanguagePicker({ languages: idiomas = BUILTIN_LANGUAGES, value: valor, onChange: aoMudar, appearance: aparencia = 'button', align: alinhamento = 'end', className }: LanguagePickerProps) {
+export function LanguagePicker({ languages: languages = BUILTIN_LANGUAGES, value, onChange, appearance: appearance = 'button', align: align = 'end', className }: LanguagePickerProps) {
   const t = useMessages();
-  const doContexto = useLanguage();
+  const fromContext = useLanguage();
   const prefs = useOptionalPreferences();
-  const atual = valor ?? doContexto;
-  const mudar = aoMudar ?? prefs?.setLanguage;
-  const nome = (i: Language) => getMessages(i).idioma.nome;
-  const rotulo = interpolate(t.idioma.atual, { nome: nome(atual) });
+  const current = value ?? fromContext;
+  const change = onChange ?? prefs?.setLanguage;
+  const name = (i: Language) => getMessages(i).language.name;
+  const label = interpolate(t.language.current, { name: name(current) });
 
   return (
     <DropdownMenu
-      className={cx('kl-language', `kl-language--${aparencia}`, className)}
-      aria-label={t.idioma.seletor}
-      align={alinhamento}
+      className={cx('kl-language', `kl-language--${appearance}`, className)}
+      aria-label={t.language.picker}
+      align={align}
       menuWidth="11rem"
       items={[
-        { type: 'title', label: t.idioma.seletor },
-        ...idiomas.map((i) => ({ id: i, label: nome(i), icon: <Flag language={i} />, active: i === atual })),
+        { type: 'title', label: t.language.picker },
+        ...languages.map((i) => ({ id: i, label: name(i), icon: <Flag language={i} />, active: i === current })),
       ]}
-      onSelect={(id) => id !== atual && mudar?.(id)}
-      trigger={(props, aberto) => (
+      onSelect={(id) => id !== current && change?.(id)}
+      trigger={(props, open) => (
         <button
           type="button"
           {...props}
-          className={cx('kl-language-trigger', aparencia === 'icon' && 'kl-tb-icon', aberto && (aparencia === 'icon' ? 'kl-menu-open' : 'is-aberto'))}
-          aria-label={rotulo}
-          title={aparencia === 'icon' ? rotulo : undefined}
+          className={cx('kl-language-trigger', appearance === 'icon' && 'kl-tb-icon', open && (appearance === 'icon' ? 'kl-menu-open' : 'is-open'))}
+          aria-label={label}
+          title={appearance === 'icon' ? label : undefined}
           // the language name read in that language
-          lang={atual}
+          lang={current}
         >
-          <Flag language={atual} />
-          {aparencia === 'button' && (
+          <Flag language={current} />
+          {appearance === 'button' && (
             <>
-              <span className="kl-language-name">{nome(atual)}</span>
+              <span className="kl-language-name">{name(current)}</span>
               <Icon icon="chevron-down" className="kl-language-arrow" />
             </>
           )}

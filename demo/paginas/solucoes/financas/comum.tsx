@@ -52,7 +52,7 @@ export const dataBr = (iso: string) => DATA.format(toDate(iso));
 
 /** `formatCurrency` that respects "hide amounts" (for texts outside `Money`: stats, axes). */
 export function useMoeda() {
-  const { ocultos } = useHiddenAmounts();
+  const { hidden: ocultos } = useHiddenAmounts();
   const idioma = useLanguage();
   return (v: number, opcoes?: CurrencyOptions) => (ocultos ? 'R$ ••••' : formatCurrency(v, { language: idioma, ...opcoes }));
 }

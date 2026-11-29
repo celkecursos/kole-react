@@ -58,7 +58,7 @@ const SERVIDORES: Servidor[] = [
   'João Ribeiro',
   'Larissa Gomes',
   'Marcelo Nunes',
-].map((name, i) => ({ id: i + 1, name: name, matricula: `${2010 + i}${String(i * 37).padStart(4, '0')}`, lotacao: ['TI', 'RH', 'Financeiro', 'Jurídico'][i % 4] }));
+].map((name, i) => ({ id: i + 1, name, matricula: `${2010 + i}${String(i * 37).padStart(4, '0')}`, lotacao: ['TI', 'RH', 'Financeiro', 'Jurídico'][i % 4] }));
 
 // simulates the module's API: variable delay, to show stale responses being discarded
 const buscarServidores = (termo: string) =>
@@ -71,7 +71,7 @@ const MUNICIPIOS: Record<string, string[]> = {
   SP: ['São Paulo', 'Campinas', 'Guarulhos', 'São Bernardo do Campo', 'Santos', 'Ribeirão Preto', 'Sorocaba'],
   GO: ['Goiânia', 'Aparecida de Goiânia', 'Anápolis', 'Rio Verde', 'Luziânia'],
 };
-const buscarMunicipios = async (uf: string): Promise<City[]> => (MUNICIPIOS[uf] ?? []).map((name, i) => ({ id: `${uf}-${i}`, name: name }));
+const buscarMunicipios = async (uf: string): Promise<City[]> => (MUNICIPIOS[uf] ?? []).map((name, i) => ({ id: `${uf}-${i}`, name }));
 
 const PERMISSOES = (t: TradutorDemo['t']) => ([t('paginas.campos.textos.cadastrarPedido'), t('paginas.campos.textos.editarPedido'), t('paginas.campos.textos.excluirPedido'), t('paginas.campos.textos.aprovarDesconto'), t('paginas.campos.textos.emitirNotaFiscal'), t('paginas.campos.textos.gerenciarCategorias'), t('paginas.campos.textos.verRelatorios'), t('paginas.campos.textos.exportarDados')]);
 

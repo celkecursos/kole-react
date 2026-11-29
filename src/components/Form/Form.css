@@ -30,11 +30,11 @@
 .kl-form-pending .kl-ic {
   font-size: 0.8125rem;
 }
-.kl-form-pending.is-warn {
+.kl-form-pending.is-warning {
   color: var(--warning-fg);
   font-weight: 600;
 }
-.kl-form-pending.is-ok {
+.kl-form-pending.is-success {
   color: var(--success-fg);
 }
 
@@ -88,7 +88,7 @@
   text-transform: uppercase;
   color: var(--primary);
 }
-.kl-form-section--modal.tem-acoes > .kl-form-section-legend-up {
+.kl-form-section--modal.has-actions > .kl-form-section-legend-up {
   max-inline-size: 60%;
   overflow: hidden;
   white-space: nowrap;
@@ -105,7 +105,7 @@
   border-radius: var(--r-pill);
   background: var(--surface);
 }
-.kl-form-section--modal.tem-acoes {
+.kl-form-section--modal.has-actions {
   margin-block-start: 1.125rem;
   padding-block-start: calc(var(--d-h) / 2 + 0.375rem);
 }
@@ -119,7 +119,7 @@
 .kl-form-section--page .kl-form-section-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.kl-form-section .kl-form-section-grid.tem-colunas {
+.kl-form-section .kl-form-section-grid.has-columns {
   grid-template-columns: repeat(var(--kl-colunas), minmax(0, 1fr));
 }
 .kl-form-section-grid > * {
@@ -153,7 +153,8 @@
 /* ---- page ---- */
 .kl-form-page {
   --kl-menu-w: 15rem;
-  --kl-head-h: calc(3.5rem + var(--hairline));
+  /* the header scrolls with the page (like PageHeader): the side menu sticks to the top */
+  --kl-head-h: 0rem;
   display: flex;
   flex-direction: column;
   background: var(--bg);
@@ -161,46 +162,17 @@
   margin: calc(-1 * var(--content-pad, 0rem));
 }
 .kl-form-head {
-  position: sticky;
-  top: calc(-1 * var(--content-pad, 0rem));
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: var(--kl-head-h);
-  padding: 0.75rem 1rem;
-  border-bottom: var(--hairline) solid var(--border);
-  background: var(--surface);
+  /* the PageHeader card, on the same 1rem gutters as the form body (the form page is full-bleed) */
+  padding: 1rem 1rem 0;
 }
-.kl-form-head-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: var(--r-card);
-  background: var(--primary-bg);
-  color: var(--primary);
-}
-.kl-form-titles-col {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.kl-form-breadcrumb {
-  margin-top: 0.125rem;
+.kl-form-head .kl-back {
+  flex: none;
 }
 .kl-form-titles {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   min-width: 0;
-}
-.kl-form-title {
-  margin: 0;
-  font-size: var(--fs-title);
-  font-weight: 800;
-  color: var(--ink);
 }
 .kl-form-ident {
   font-size: var(--fs-caption);
@@ -323,7 +295,7 @@
   padding: 0.75rem 1rem;
   display: flex;
 }
-.kl-form-body.sem-menu ~ .kl-form-foot .kl-form-foot-col {
+.kl-form-body.no-menu ~ .kl-form-foot .kl-form-foot-col {
   margin-left: 0;
 }
 @media (max-width: 51.25rem) {

@@ -41,7 +41,7 @@
   outline: 0.125rem solid var(--primary);
   outline-offset: -0.125rem;
 }
-.kl-code-block.is-quebrando .kl-code-block-pre {
+.kl-code-block.is-wrapping .kl-code-block-pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

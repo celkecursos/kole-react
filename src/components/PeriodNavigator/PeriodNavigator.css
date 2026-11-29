@@ -46,7 +46,7 @@
   outline: 0.125rem solid var(--primary);
   outline-offset: -0.125rem;
 }
-.kl-period-shortcut.is-atual {
+.kl-period-shortcut.is-current {
   background: var(--primary-bg);
   color: var(--primary-ink);
   font-weight: 600;

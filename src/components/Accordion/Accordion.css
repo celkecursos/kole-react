@@ -69,14 +69,14 @@
   color: var(--t3);
   transition: rotate 0.2s ease, background-color 0.15s ease;
 }
-.kl-accordion-item.is-aberto .kl-accordion-button {
+.kl-accordion-item.is-open .kl-accordion-button {
   color: var(--ac-color);
 }
-.kl-accordion-item.is-aberto .kl-accordion-indicator {
+.kl-accordion-item.is-open .kl-accordion-indicator {
   color: inherit;
 }
 /* the arrow rotates; the + turns into − without rotating */
-.kl-accordion-item.is-aberto .kl-accordion-indicator--arrow {
+.kl-accordion-item.is-open .kl-accordion-indicator--arrow {
   rotate: 180deg;
 }
 .kl-accordion-body {
@@ -111,22 +111,22 @@
 }
 
 /* ---- solid: open header in the color ---- */
-.kl-accordion--solid .kl-accordion-item.is-aberto .kl-accordion-button {
+.kl-accordion--solid .kl-accordion-item.is-open .kl-accordion-button {
   background: var(--ac-solid);
   color: var(--ac-tint);
 }
-.kl-accordion--solid .kl-accordion-item.is-aberto .kl-accordion-icon-title {
+.kl-accordion--solid .kl-accordion-item.is-open .kl-accordion-icon-title {
   color: inherit;
 }
-.kl-accordion--solid .kl-accordion-item.is-aberto .kl-accordion-indicator {
+.kl-accordion--solid .kl-accordion-item.is-open .kl-accordion-indicator {
   background: color-mix(in srgb, var(--ac-tint) 20%, transparent);
 }
 
 /* ---- soft: open header in a light tint ---- */
-.kl-accordion--soft .kl-accordion-item.is-aberto .kl-accordion-button {
+.kl-accordion--soft .kl-accordion-item.is-open .kl-accordion-button {
   background: var(--ac-halo);
 }
-.kl-accordion--soft .kl-accordion-item.is-aberto .kl-accordion-indicator {
+.kl-accordion--soft .kl-accordion-item.is-open .kl-accordion-indicator {
   background: var(--ac-solid);
   color: var(--ac-tint);
 }

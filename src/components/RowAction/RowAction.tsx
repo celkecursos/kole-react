@@ -15,26 +15,26 @@ export interface RowActionProps extends Omit<ButtonHTMLAttributes<HTMLButtonElem
 
 /** Compact icon button for table/card row actions. */
 export function RowAction({
-  icon: icone,
-  label: rotulo,
-  severity: severidade = 'neutral',
-  loading: carregando = false,
+  icon,
+  label,
+  severity: severity = 'neutral',
+  loading: loading = false,
   disabled,
   className,
   type = 'button',
-  ...resto
+  ...rest
 }: RowActionProps) {
   return (
-    <Tooltip text={rotulo}>
+    <Tooltip text={label}>
       <button
         type={type}
-        className={cx('kl-row-action', severidade !== 'neutral' && `kl-row-action--${severidade}`, className)}
-        aria-label={rotulo}
-        aria-busy={carregando || undefined}
-        disabled={disabled || carregando}
-        {...resto}
+        className={cx('kl-row-action', severity !== 'neutral' && `kl-row-action--${severity}`, className)}
+        aria-label={label}
+        aria-busy={loading || undefined}
+        disabled={disabled || loading}
+        {...rest}
       >
-        {carregando ? <Icon icon="loader-circle" rotate /> : <Icon icon={icone} />}
+        {loading ? <Icon icon="loader-circle" rotate /> : <Icon icon={icon} />}
       </button>
     </Tooltip>
   );

@@ -1,4 +1,4 @@
-import { Cartesiano } from './Cartesian';
+import { Cartesian } from './Cartesian';
 import type { ChartDatum, ChartAxis, ChartXAxis, ChartBaseProps, ChartReference, ChartSeries } from './types';
 
 export interface BarChartProps extends ChartBaseProps {
@@ -18,5 +18,5 @@ export interface BarChartProps extends ChartBaseProps {
 
 /** Vertical or horizontal bars, grouped or diverging. */
 export function BarChart({ series, ...props }: BarChartProps) {
-  return <Cartesiano {...props} series={series.map((s) => ({ ...s, type: 'bar' as const, axis: undefined }))} />;
+  return <Cartesian {...props} series={series.map((s) => ({ ...s, type: 'bar' as const, axis: undefined }))} />;
 }

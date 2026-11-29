@@ -23,11 +23,11 @@ export interface Column<T> {
   uppercase?: boolean;
   width?: string;
   /** Formats the cell's raw value. */
-  format?: (valor: unknown, linha: T) => ReactNode;
+  format?: (value: unknown, row: T) => ReactNode;
   /** Renders the cell as a status badge. */
-  severity?: (linha: T) => Severity;
+  severity?: (row: T) => Severity;
   /** Fully custom cell. */
-  render?: (linha: T) => ReactNode;
+  render?: (row: T) => ReactNode;
 }
 
 export interface Sort {
@@ -39,9 +39,9 @@ export interface TableProps<T> {
   columns: Column<T>[];
   rows: T[];
   /** Key of each row (default: `row.id` or the index). */
-  getRowKey?: (linha: T, indice: number) => Key;
+  getRowKey?: (row: T, index: number) => Key;
   /** Action buttons per row (use `<RowAction>`), in the last column. */
-  actions?: (linha: T) => ReactNode;
+  actions?: (row: T) => ReactNode;
   appearance?: 'striped' | 'grid';
   label?: string;
   /** First load: skeletons in place of the rows. */
@@ -55,11 +55,11 @@ export interface TableProps<T> {
   emptyIcon?: string;
   emptyActions?: ReactNode;
   sort?: Sort | null;
-  onSort?: (campo: string) => void;
+  onSort?: (field: string) => void;
   selection?: 'single' | 'multiple';
   selected?: Key[];
-  onSelectionChange?: (chaves: Key[]) => void;
-  onRowClick?: (linha: T) => void;
+  onSelectionChange?: (keys: Key[]) => void;
+  onRowClick?: (row: T) => void;
   /** Controlled pagination (server). */
   pagination?: Omit<PaginationProps, 'embedded' | 'className'>;
   className?: string;
@@ -68,180 +68,180 @@ export interface TableProps<T> {
 /** Kept for compatibility: it's the utilities' `readField`. */
 export const fieldValue = readField;
 
-function CaixaSelecao({ checked: marcado, indeterminado, label: rotulo, onChange: aoMudar }: { checked: boolean; indeterminado?: boolean; label: string; onChange: () => void }) {
+function SelectionCheckbox({ checked, indeterminate, label: labelText, onChange }: { checked: boolean; indeterminate?: boolean; label: string; onChange: () => void }) {
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (ref.current) ref.current.indeterminate = !!indeterminado;
-  }, [indeterminado]);
+    if (ref.current) ref.current.indeterminate = !!indeterminate;
+  }, [indeterminate]);
   return (
     <label className="kl-table-select" onClick={(e) => e.stopPropagation()}>
-      <input ref={ref} type="checkbox" className="kl-table-select-in" checked={marcado} onChange={aoMudar} aria-label={rotulo} />
+      <input ref={ref} type="checkbox" className="kl-table-select-in" checked={checked} onChange={onChange} aria-label={labelText} />
       <span className="kl-table-select-visual" aria-hidden="true" />
     </label>
   );
 }
 
-const LARGURAS = ['70%', '55%', '82%', '64%', '48%'];
+const WIDTHS = ['70%', '55%', '82%', '64%', '48%'];
 
 export function Table<T>({
-  columns: colunas,
-  rows: registros,
-  getRowKey: chave = (l, i) => ((l as { id?: Key }).id ?? i) as Key,
-  actions: acoes,
-  appearance: aparencia = 'striped',
-  label: rotuloProp,
-  loading: carregando,
-  refreshing: atualizando,
-  error: erro,
-  onReload: aoRecarregar,
-  emptyTitle: vazioTituloProp,
-  emptyDescription: vazioDescricao,
-  emptyIcon: vazioIcone = 'inbox',
-  emptyActions: vazioAcoes,
-  sort: ordenacao,
-  onSort: aoOrdenar,
-  selection: selecao,
-  selected: selecionados = [],
-  onSelectionChange: aoMudarSelecao,
-  onRowClick: aoClicarLinha,
-  pagination: paginacao,
+  columns,
+  rows: records,
+  getRowKey: key = (l, i) => ((l as { id?: Key }).id ?? i) as Key,
+  actions,
+  appearance: appearance = 'striped',
+  label: labelProp,
+  loading,
+  refreshing,
+  error,
+  onReload,
+  emptyTitle: emptyTitleProp,
+  emptyDescription,
+  emptyIcon: emptyIcon = 'inbox',
+  emptyActions,
+  sort,
+  onSort,
+  selection,
+  selected: selected = [],
+  onSelectionChange,
+  onRowClick,
+  pagination,
   className,
 }: TableProps<T>) {
   const t = useMessages();
-  const rotulo = rotuloProp ?? t.tabela.rotulo;
-  const vazioTitulo = vazioTituloProp ?? t.estados.vazioTitulo;
-  const chaves = registros.map(chave);
-  const sel = new Set(selecionados);
-  const todos = chaves.length > 0 && chaves.every((k) => sel.has(k));
-  const alguns = !todos && chaves.some((k) => sel.has(k));
+  const label = labelProp ?? t.table.label;
+  const emptyTitle = emptyTitleProp ?? t.states.emptyTitle;
+  const keys = records.map(key);
+  const sel = new Set(selected);
+  const all = keys.length > 0 && keys.every((k) => sel.has(k));
+  const some = !all && keys.some((k) => sel.has(k));
 
-  const alternar = (k: Key) => {
-    if (selecao === 'single') aoMudarSelecao?.(sel.has(k) ? [] : [k]);
-    else aoMudarSelecao?.(sel.has(k) ? selecionados.filter((s) => s !== k) : [...selecionados, k]);
+  const toggle = (k: Key) => {
+    if (selection === 'single') onSelectionChange?.(sel.has(k) ? [] : [k]);
+    else onSelectionChange?.(sel.has(k) ? selected.filter((s) => s !== k) : [...selected, k]);
   };
-  const alternarTodos = () => {
-    if (todos) aoMudarSelecao?.(selecionados.filter((s) => !chaves.includes(s)));
-    else aoMudarSelecao?.([...new Set([...selecionados, ...chaves])]);
+  const toggleAll = () => {
+    if (all) onSelectionChange?.(selected.filter((s) => !keys.includes(s)));
+    else onSelectionChange?.([...new Set([...selected, ...keys])]);
   };
 
-  const aoClicar = (linha: T, k: Key, e: MouseEvent) => {
+  const onClick = (row: T, k: Key, e: MouseEvent) => {
     if ((e.target as HTMLElement).closest('button, a, input, label')) return;
-    if (selecao) alternar(k);
-    else aoClicarLinha?.(linha);
+    if (selection) toggle(k);
+    else onRowClick?.(row);
   };
 
-  const alinh = (c: Column<T>) => (c.align === 'center' ? 'is-centro' : c.align === 'right' ? 'is-direita' : undefined);
+  const alignment = (c: Column<T>) => (c.align === 'center' ? 'is-center' : c.align === 'right' ? 'is-right' : undefined);
 
-  const iconeOrdem = (c: Column<T>) => {
-    if (ordenacao?.field !== c.field) return <Icon icon="arrow-up-down" />;
-    return <Icon icon={ordenacao.direction === 'asc' ? 'arrow-up-narrow-wide' : 'arrow-down-wide-narrow'} className="is-on" />;
+  const sortIcon = (c: Column<T>) => {
+    if (sort?.field !== c.field) return <Icon icon="arrow-up-down" />;
+    return <Icon icon={sort.direction === 'asc' ? 'arrow-up-narrow-wide' : 'arrow-down-wide-narrow'} className="is-on" />;
   };
 
-  let corpo: ReactNode;
-  if (carregando) {
-    corpo = (
-      <div className="kl-table-loading" role="status" aria-busy="true" aria-label={t.estados.carregandoRegistros}>
+  let body: ReactNode;
+  if (loading) {
+    body = (
+      <div className="kl-table-loading" role="status" aria-busy="true" aria-label={t.states.loadingRecords}>
         <div className="kl-table-loading-head" />
-        {Array.from({ length: Math.min(paginacao?.size ?? 5, 8) }, (_, i) => (
+        {Array.from({ length: Math.min(pagination?.size ?? 5, 8) }, (_, i) => (
           <div className="kl-table-loading-row" key={i}>
-            <Skeleton width={LARGURAS[i % LARGURAS.length]} height="0.6875rem" />
+            <Skeleton width={WIDTHS[i % WIDTHS.length]} height="0.6875rem" />
           </div>
         ))}
       </div>
     );
-  } else if (erro) {
-    corpo = (
+  } else if (error) {
+    body = (
       <div className="kl-table-empty">
         <EmptyState
           icon="triangle-alert"
-          title={t.estados.erroTitulo}
-          description={typeof erro === 'string' ? erro : t.estados.erroDescricao}
+          title={t.states.errorTitle}
+          description={typeof error === 'string' ? error : t.states.errorDescription}
         >
-          {aoRecarregar && <Button label={t.comum.tentarDeNovo} icon="refresh-cw" severity="secondary" onClick={aoRecarregar} />}
+          {onReload && <Button label={t.common.tryAgain} icon="refresh-cw" severity="secondary" onClick={onReload} />}
         </EmptyState>
       </div>
     );
-  } else if (!registros.length) {
-    corpo = (
+  } else if (!records.length) {
+    body = (
       <div className="kl-table-empty">
-        <EmptyState icon={vazioIcone} title={vazioTitulo} description={vazioDescricao}>
-          {vazioAcoes}
+        <EmptyState icon={emptyIcon} title={emptyTitle} description={emptyDescription}>
+          {emptyActions}
         </EmptyState>
       </div>
     );
   } else {
-    corpo = (
-      <div className={cx('kl-table-scroll', atualizando && 'is-atualizando')} tabIndex={0} role="region" aria-label={rotulo} aria-busy={atualizando || undefined}>
-        <table className={cx('kl-table', aparencia === 'grid' && 'kl-table--grid')}>
+    body = (
+      <div className={cx('kl-table-scroll', refreshing && 'is-refreshing')} tabIndex={0} role="region" aria-label={label} aria-busy={refreshing || undefined}>
+        <table className={cx('kl-table', appearance === 'grid' && 'kl-table--grid')}>
           <thead>
             <tr>
-              {selecao && (
+              {selection && (
                 <th className="kl-table-col-select" scope="col">
-                  {selecao === 'multiple' ? (
-                    <CaixaSelecao checked={todos} indeterminado={alguns} label={t.tabela.selecionarTodos} onChange={alternarTodos} />
+                  {selection === 'multiple' ? (
+                    <SelectionCheckbox checked={all} indeterminate={some} label={t.table.selectAll} onChange={toggleAll} />
                   ) : (
-                    <span className="kl-sr">{t.tabela.selecao}</span>
+                    <span className="kl-sr">{t.table.selection}</span>
                   )}
                 </th>
               )}
-              {colunas.map((c) => (
+              {columns.map((c) => (
                 <th
                   key={c.field}
                   scope="col"
-                  className={alinh(c)}
+                  className={alignment(c)}
                   style={c.width ? { width: c.width } : undefined}
                   aria-sort={
-                    ordenacao?.field === c.field ? (ordenacao.direction === 'asc' ? 'ascending' : 'descending') : undefined
+                    sort?.field === c.field ? (sort.direction === 'asc' ? 'ascending' : 'descending') : undefined
                   }
                 >
-                  {c.sortable && aoOrdenar ? (
-                    <button type="button" className="kl-table-sort" onClick={() => aoOrdenar(c.field)}>
+                  {c.sortable && onSort ? (
+                    <button type="button" className="kl-table-sort" onClick={() => onSort(c.field)}>
                       {c.label}
-                      {iconeOrdem(c)}
+                      {sortIcon(c)}
                     </button>
                   ) : (
                     c.label
                   )}
                 </th>
               ))}
-              {acoes && (
+              {actions && (
                 <th className="kl-table-col-actions" scope="col">
-                  {t.tabela.acoes}
+                  {t.table.actions}
                 </th>
               )}
             </tr>
           </thead>
           <tbody>
-            {registros.map((linha, i) => {
-              const k = chaves[i];
-              const marcado = !!selecao && sel.has(k);
+            {records.map((row, i) => {
+              const k = keys[i];
+              const checked = !!selection && sel.has(k);
               return (
                 <tr
                   key={k}
-                  className={cx((selecao || aoClicarLinha) && 'is-clicavel', marcado && 'is-sel')}
-                  onClick={(e) => aoClicar(linha, k, e)}
+                  className={cx((selection || onRowClick) && 'is-clickable', checked && 'is-selected')}
+                  onClick={(e) => onClick(row, k, e)}
                 >
-                  {selecao && (
+                  {selection && (
                     <td className="kl-table-col-select">
-                      <CaixaSelecao checked={marcado} label={interpolate(t.tabela.selecionarLinha, { n: i + 1 })} onChange={() => alternar(k)} />
+                      <SelectionCheckbox checked={checked} label={interpolate(t.table.selectRow, { n: i + 1 })} onChange={() => toggle(k)} />
                     </td>
                   )}
-                  {colunas.map((c) => {
-                    const v = fieldValue(linha, c.field);
+                  {columns.map((c) => {
+                    const v = fieldValue(row, c.field);
                     let cel: ReactNode;
-                    if (c.render) cel = c.render(linha);
-                    else if (c.severity) cel = <Status label={String(c.format ? c.format(v, linha) : v ?? '')} severity={c.severity(linha)} />;
-                    else if (c.format) cel = c.format(v, linha);
+                    if (c.render) cel = c.render(row);
+                    else if (c.severity) cel = <Status label={String(c.format ? c.format(v, row) : v ?? '')} severity={c.severity(row)} />;
+                    else if (c.format) cel = c.format(v, row);
                     else cel = v === null || v === undefined || v === '' ? '—' : String(v);
                     return (
-                      <td key={c.field} className={cx(alinh(c), c.featured && 'is-destaque', c.uppercase && 'is-maiuscula')}>
+                      <td key={c.field} className={cx(alignment(c), c.featured && 'is-featured', c.uppercase && 'is-uppercase')}>
                         {cel}
                       </td>
                     );
                   })}
-                  {acoes && (
+                  {actions && (
                     <td className="kl-table-col-actions">
-                      <div className="kl-table-actions">{acoes(linha)}</div>
+                      <div className="kl-table-actions">{actions(row)}</div>
                     </td>
                   )}
                 </tr>
@@ -255,8 +255,8 @@ export function Table<T>({
 
   return (
     <div className={cx('kl-table-card', className)}>
-      {corpo}
-      {paginacao && !carregando && !erro && paginacao.total > 0 && <Pagination embedded {...paginacao} />}
+      {body}
+      {pagination && !loading && !error && pagination.total > 0 && <Pagination embedded {...pagination} />}
     </div>
   );
 }

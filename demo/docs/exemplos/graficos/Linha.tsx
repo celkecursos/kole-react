@@ -1,25 +1,25 @@
 import { LineChart, type ChartDatum } from '../../../../src';
 
-const DADOS: ChartDatum[] = [
-  { mes: '2026-01', vendas: 142, meta: 150 },
-  { mes: '2026-02', vendas: 138, meta: 150 },
-  { mes: '2026-03', vendas: 161, meta: 155 },
-  { mes: '2026-04', vendas: 172, meta: 160 },
-  { mes: '2026-05', vendas: 168, meta: 165 },
-  { mes: '2026-06', vendas: 184, meta: 170 },
+const DATA: ChartDatum[] = [
+  { month: '2026-01', sales: 142, target: 150 },
+  { month: '2026-02', sales: 138, target: 150 },
+  { month: '2026-03', sales: 161, target: 155 },
+  { month: '2026-04', sales: 172, target: 160 },
+  { month: '2026-05', sales: 168, target: 165 },
+  { month: '2026-06', sales: 184, target: 170 },
 ];
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <LineChart
       title="Vendas no 1º semestre"
       description="Vendas por mês, em mil reais, com a meta tracejada."
-      data={DADOS}
-      xAxis={{ key: 'mes', type: 'date', label: 'Mês' }}
+      data={DATA}
+      xAxis={{ key: 'month', type: 'date', label: 'Mês' }}
       yAxis={{ label: 'Vendas', unit: 'mil R$' }}
       series={[
-        { key: 'vendas', label: 'Vendas' },
-        { key: 'meta', label: 'Meta', dashed: true },
+        { key: 'sales', label: 'Vendas' },
+        { key: 'target', label: 'Meta', dashed: true },
       ]}
       area
     />

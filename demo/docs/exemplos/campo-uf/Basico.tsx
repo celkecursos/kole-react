@@ -1,20 +1,20 @@
 import { useState } from 'react';
 import { CityField, PersonTypeField, StateField, MultiStateField, type City } from '../../../../src';
 
-const MUNICIPIOS: Record<string, string[]> = {
+const CITIES: Record<string, string[]> = {
   PR: ['Curitiba', 'Londrina', 'Maringá', 'Cascavel', 'Ponta Grossa'],
   SC: ['Florianópolis', 'Joinville', 'Blumenau', 'Chapecó'],
 };
 
 // in the app: IBGE's city API or the system's own
-const buscarPorUf = (uf: string) =>
-  Promise.resolve<City[]>((MUNICIPIOS[uf] ?? []).map((nome, i) => ({ id: `${uf}-${i}`, name: nome })));
+const searchByState = (uf: string) =>
+  Promise.resolve<City[]>((CITIES[uf] ?? []).map((name, i) => ({ id: `${uf}-${i}`, name })));
 
-export default function Exemplo() {
+export default function Example() {
   const [uf, setUf] = useState<string | null>('PR');
-  const [cidade, setCidade] = useState<City | string | null>(null);
-  const [ufs, setUfs] = useState<string[]>(['PR', 'SC']);
-  const [pessoa, setPessoa] = useState<'F' | 'J' | null>('F');
+  const [city, setCity] = useState<City | string | null>(null);
+  const [states, setStates] = useState<string[]>(['PR', 'SC']);
+  const [person, setPerson] = useState<'F' | 'J' | null>('F');
 
   return (
     <div className="demo-grade-2">
@@ -23,12 +23,12 @@ export default function Exemplo() {
         value={uf}
         onChange={(v) => {
           setUf(v);
-          setCidade(null);
+          setCity(null);
         }}
       />
-      <CityField label="Cidade" uf={uf ?? ''} searchByState={buscarPorUf} value={cidade} onChange={setCidade} />
-      <MultiStateField label="UFs de atuação" display="abbr" value={ufs} onChange={setUfs} clearButton />
-      <PersonTypeField label="Tipo de pessoa" value={pessoa} onChange={setPessoa} />
+      <CityField label="Cidade" uf={uf ?? ''} searchByState={searchByState} value={city} onChange={setCity} />
+      <MultiStateField label="UFs de atuação" display="abbr" value={states} onChange={setStates} clearButton />
+      <PersonTypeField label="Tipo de pessoa" value={person} onChange={setPerson} />
     </div>
   );
 }

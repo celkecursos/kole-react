@@ -23,67 +23,67 @@ export interface PasswordFieldProps extends Omit<TextFieldProps, 'type' | 'mask'
 
 /** Password with an eye toggle, Caps Lock warning and an optional strength meter. */
 export function PasswordField({
-  revealable: revelavel = true,
-  strength: forca = false,
-  policy: politica = DEFAULT_PASSWORD_POLICY,
+  revealable: revealable = true,
+  strength: strength = false,
+  policy: policy = DEFAULT_PASSWORD_POLICY,
   autoComplete = 'current-password',
   className,
-  value: valor = '',
-  validate: validar,
-  warning: aviso,
+  value: value = '',
+  validate,
+  warning,
   onKeyDown,
   onKeyUp,
   disabled,
   ...p
 }: PasswordFieldProps) {
   const t = useMessages();
-  const idioma = useLanguage();
-  const [visivel, setVisivel] = useState(false);
+  const language = useLanguage();
+  const [visible, setVisible] = useState(false);
   const [capsLock, setCapsLock] = useState(false);
-  const f = passwordStrength(valor, politica);
+  const f = passwordStrength(value, policy);
 
-  const lerCaps = (e: KeyboardEvent<HTMLInputElement>) => setCapsLock(e.getModifierState?.('CapsLock') ?? false);
+  const readCapsLock = (e: KeyboardEvent<HTMLInputElement>) => setCapsLock(e.getModifierState?.('CapsLock') ?? false);
 
   return (
     <div className={cx('kl-password', className)}>
       <TextField
         {...p}
-        type={visivel ? 'text' : 'password'}
+        type={visible ? 'text' : 'password'}
         autoComplete={autoComplete}
-        value={valor}
+        value={value}
         disabled={disabled}
-        validate={forca ? (v) => validatePassword(v, politica, idioma) || validar?.(v) || '' : validar}
-        warning={aviso ?? (capsLock ? t.senha.capsLock : undefined)}
+        validate={strength ? (v) => validatePassword(v, policy, language) || validate?.(v) || '' : validate}
+        warning={warning ?? (capsLock ? t.password.capsLock : undefined)}
         onKeyDown={(e) => {
-          lerCaps(e);
+          readCapsLock(e);
           onKeyDown?.(e);
         }}
         onKeyUp={(e) => {
-          lerCaps(e);
+          readCapsLock(e);
           onKeyUp?.(e);
         }}
         suffix={
-          revelavel && !disabled ? (
+          revealable && !disabled ? (
             <button
               type="button"
               className="kl-ctl-suffix"
-              aria-label={visivel ? t.senha.ocultar : t.senha.mostrar}
-              aria-pressed={visivel}
-              onClick={() => setVisivel((x) => !x)}
+              aria-label={visible ? t.password.hide : t.password.show}
+              aria-pressed={visible}
+              onClick={() => setVisible((x) => !x)}
             >
-              <Icon icon={visivel ? 'eye-off' : 'eye'} />
+              <Icon icon={visible ? 'eye-off' : 'eye'} />
             </button>
           ) : undefined
         }
       />
-      {forca && (
+      {strength && (
         <div className="kl-password-strength" data-level={f.level} aria-live="polite">
           <div className="kl-password-bars" aria-hidden="true">
             {[1, 2, 3, 4].map((n) => (
               <span key={n} className={cx('kl-password-bar', n <= f.score && 'is-on')} />
             ))}
           </div>
-          {f.level !== 'empty' && <span className="kl-password-level">{interpolate(t.senha.forca, { nivel: t.senha[f.level] })}</span>}
+          {f.level !== 'empty' && <span className="kl-password-level">{interpolate(t.password.strength, { level: t.password[f.level] })}</span>}
         </div>
       )}
     </div>

@@ -1,56 +1,56 @@
 import { useState } from 'react';
 import { SelectField, TextField, FilterBar, type AppliedFilter } from '../../../../src';
 
-type Filtro = { cliente: string; situacao: string | null };
-const VAZIO: Filtro = { cliente: '', situacao: null };
-const SITUACOES = [
+type Filter = { customer: string; status: string | null };
+const EMPTY: Filter = { customer: '', status: null };
+const STATUSES = [
   { value: 'aberto', label: 'Em aberto' },
   { value: 'pago', label: 'Pago' },
   { value: 'cancelado', label: 'Cancelado' },
 ];
 
-export default function Exemplo() {
+export default function Example() {
   // draft = what's in the fields; applied = what the listing is using
-  const [rascunho, setRascunho] = useState<Filtro>(VAZIO);
-  const [aplicado, setAplicado] = useState<Filtro>(VAZIO);
+  const [draft, setDraft] = useState<Filter>(EMPTY);
+  const [applied, setApplied] = useState<Filter>(EMPTY);
 
-  const consultar = (f: Filtro = rascunho) => {
-    setRascunho(f);
-    setAplicado(f);
+  const search = (f: Filter = draft) => {
+    setDraft(f);
+    setApplied(f);
   };
 
   const chips: AppliedFilter[] = [];
-  if (aplicado.cliente)
-    chips.push({ field: 'Cliente', label: aplicado.cliente, onRemove: () => consultar({ ...aplicado, cliente: '' }) });
-  if (aplicado.situacao)
+  if (applied.customer)
+    chips.push({ field: 'Cliente', label: applied.customer, onRemove: () => search({ ...applied, customer: '' }) });
+  if (applied.status)
     chips.push({
       field: 'Situação',
-      label: SITUACOES.find((s) => s.value === aplicado.situacao)!.label,
-      onRemove: () => consultar({ ...aplicado, situacao: null }),
+      label: STATUSES.find((s) => s.value === applied.status)!.label,
+      onRemove: () => search({ ...applied, status: null }),
     });
 
   return (
     <FilterBar
-      onSearch={() => consultar()}
-      onClear={() => consultar(VAZIO)}
-      changed={JSON.stringify(rascunho) !== JSON.stringify(aplicado)}
+      onSearch={() => search()}
+      onClear={() => search(EMPTY)}
+      changed={JSON.stringify(draft) !== JSON.stringify(applied)}
       applied={chips}
     >
       <TextField
         variant="inline"
         label="Cliente"
         placeholder="Nome ou nº do pedido"
-        value={rascunho.cliente}
-        onChange={(cliente) => setRascunho({ ...rascunho, cliente })}
+        value={draft.customer}
+        onChange={(customer) => setDraft({ ...draft, customer })}
       />
       <SelectField
         variant="inline"
         label="Situação"
         placeholder="Todas"
-        options={SITUACOES}
+        options={STATUSES}
         clearButton
-        value={rascunho.situacao}
-        onChange={(situacao) => setRascunho({ ...rascunho, situacao })}
+        value={draft.status}
+        onChange={(status) => setDraft({ ...draft, status })}
       />
     </FilterBar>
   );

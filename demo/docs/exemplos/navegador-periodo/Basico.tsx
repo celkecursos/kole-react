@@ -1,17 +1,17 @@
 import { useState } from 'react';
 import { PeriodNavigator, inPeriod, periodOf, periodLabel } from '../../../../src';
 
-const VENDAS = ['2026-09-12', '2026-10-03', '2026-10-28', '2026-11-05', '2026-11-13'];
+const SALES = ['2026-09-12', '2026-10-03', '2026-10-28', '2026-11-05', '2026-11-13'];
 
-export default function Exemplo() {
+export default function Example() {
   // starts at the current month
-  const [periodo, setPeriodo] = useState(() => periodOf('month'));
-  const noIntervalo = VENDAS.filter((d) => inPeriod(d, periodo)).length;
+  const [period, setPeriod] = useState(() => periodOf('month'));
+  const inRange = SALES.filter((d) => inPeriod(d, period)).length;
   return (
     <div className="demo-pilha">
-      <PeriodNavigator value={periodo} onChange={setPeriodo} />
+      <PeriodNavigator value={period} onChange={setPeriod} />
       <small>
-        {periodo.from} a {periodo.until} · {noIntervalo} de {VENDAS.length} vendas em {periodLabel(periodo)}
+        {period.from} a {period.until} · {inRange} de {SALES.length} vendas em {periodLabel(period)}
       </small>
     </div>
   );

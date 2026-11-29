@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import { portal } from '../../utils/portal';
 import { cx } from '../../utils/cx';
 import { Icon, type IconProp } from '../../utils/Icon';
-import { useCliqueFora } from '../../utils/useClickOutside';
+import { useClickOutside } from '../../utils/useClickOutside';
 import { Button, type ButtonProps, type ButtonDefaults, type ButtonSeverity } from '../Button/Button';
 import { ButtonGroup } from '../ButtonGroup/ButtonGroup';
 import './DropdownMenu.css';
@@ -54,7 +54,7 @@ export interface DropdownMenuProps extends ButtonDefaults {
   items?: DropdownMenuItem[];
   onSelect?: (id: string) => void;
   /** Free content in the panel (text, form). The function receives `close`. */
-  children?: ReactNode | ((fechar: () => void) => ReactNode);
+  children?: ReactNode | ((close: () => void) => ReactNode);
   /** Split button: main action + an arrow that opens the menu. */
   split?: boolean;
   onMainClick?: () => void;
@@ -79,7 +79,7 @@ export interface DropdownMenuProps extends ButtonDefaults {
   menuWidth?: string;
   disabled?: boolean;
   /** Custom trigger in place of `Button` (e.g. a tab). Spread the props on the `<button>`. */
-  trigger?: (props: MenuTriggerProps, aberto: boolean) => ReactNode;
+  trigger?: (props: MenuTriggerProps, open: boolean) => ReactNode;
   className?: string;
 }
 
@@ -89,21 +89,21 @@ interface Pos {
   direction: MenuDirection;
 }
 
-const SETA: Record<MenuDirection, string> = {
+const ARROW: Record<MenuDirection, string> = {
   bottom: 'chevron-down',
   top: 'chevron-up',
   right: 'chevron-right',
   left: 'chevron-left',
 };
-const MARGEM = 8;
-const SELETOR_ITEM = '[role="menuitem"]:not([aria-disabled="true"])';
-const SELETOR_FOCAVEL = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
+const MARGIN = 8;
+const ITEM_SELECTOR = '[role="menuitem"]:not([aria-disabled="true"])';
+const FOCUSABLE_SELECTOR = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
-function posicionar(r: DOMRect, w: number, h: number, direcao: MenuDirection, alinh: MenuAlign, [ao, afasta]: [number, number]): Pos {
+function position(r: DOMRect, w: number, h: number, direction: MenuDirection, alignment: MenuAlign, [ao, pushAway]: [number, number]): Pos {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const gap = 4 + afasta;
-  let dir = direcao;
+  const gap = 4 + pushAway;
+  let dir = direction;
   // flips to the opposite side when it doesn't fit and fits on the other side
   if (dir === 'bottom' && r.bottom + gap + h > vh && r.top - gap - h >= 0) dir = 'top';
   else if (dir === 'top' && r.top - gap - h < 0 && r.bottom + gap + h <= vh) dir = 'bottom';
@@ -114,16 +114,16 @@ function posicionar(r: DOMRect, w: number, h: number, direcao: MenuDirection, al
   let left: number;
   if (dir === 'bottom' || dir === 'top') {
     top = dir === 'bottom' ? r.bottom + gap : r.top - gap - h;
-    left = alinh === 'start' ? r.left : alinh === 'end' ? r.right - w : r.left + r.width / 2 - w / 2;
+    left = alignment === 'start' ? r.left : alignment === 'end' ? r.right - w : r.left + r.width / 2 - w / 2;
     left += ao;
   } else {
     left = dir === 'right' ? r.right + gap : r.left - gap - w;
-    top = alinh === 'end' ? r.bottom - h : alinh === 'center' ? r.top + r.height / 2 - h / 2 : r.top;
+    top = alignment === 'end' ? r.bottom - h : alignment === 'center' ? r.top + r.height / 2 - h / 2 : r.top;
     top += ao;
   }
   // never leaves the window
-  left = Math.max(MARGEM, Math.min(left, vw - w - MARGEM));
-  top = Math.max(MARGEM, Math.min(top, vh - h - MARGEM));
+  left = Math.max(MARGIN, Math.min(left, vw - w - MARGIN));
+  top = Math.max(MARGIN, Math.min(top, vh - h - MARGIN));
   return { top, left, direction: dir };
 }
 
@@ -133,181 +133,181 @@ function posicionar(r: DOMRect, w: number, h: number, direcao: MenuDirection, al
  * configurable closing and arrow navigation.
  */
 export function DropdownMenu({
-  label: rotulo,
-  icon: icone,
-  tooltip: dica,
+  label,
+  icon,
+  tooltip,
   'aria-label': ariaLabel,
-  items: itens,
-  onSelect: aoEscolher,
+  items,
+  onSelect,
   children,
-  split: dividido = false,
-  onMainClick: aoClicarPrincipal,
-  direction: direcao = 'bottom',
-  align: alinhamento = 'start',
-  largeScreenAlign: alinhamentoTelaGrande,
-  closeOn: fechamento = 'always',
-  offset: deslocamento = [0, 0],
-  reference: referencia = 'trigger',
-  dark: escuro = false,
-  color: cor,
-  shadow: sombra,
-  noArrow: semSeta = false,
-  menuWidth: larguraMenu,
-  disabled: desabilitado,
-  trigger: gatilhoProprio,
+  split: split = false,
+  onMainClick,
+  direction: direction = 'bottom',
+  align: align = 'start',
+  largeScreenAlign,
+  closeOn: closing = 'always',
+  offset: offset = [0, 0],
+  reference: reference = 'trigger',
+  dark: dark = false,
+  color,
+  shadow,
+  noArrow: withoutArrow = false,
+  menuWidth,
+  disabled,
+  trigger: customTrigger,
   className,
-  severity: severidade,
-  appearance: aparencia,
-  format: formato,
-  size: tamanho,
+  severity,
+  appearance,
+  format,
+  size,
 }: DropdownMenuProps) {
   const t = useMessages();
   const id = useId();
-  const raiz = useRef<HTMLSpanElement>(null);
-  const gatilho = useRef<HTMLButtonElement>(null);
-  const painel = useRef<HTMLDivElement>(null);
-  const [aberto, setAberto] = useState(false);
+  const root = useRef<HTMLSpanElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<Pos | null>(null);
   // focus on open: first or last item (up arrow on the trigger)
-  const focoInicial = useRef<'primeiro' | 'ultimo'>('primeiro');
-  const ehMenu = !!itens?.length;
-  const [ao, afasta] = deslocamento;
+  const initialFocus = useRef<'primeiro' | 'ultimo'>('primeiro');
+  const isMenu = !!items?.length;
+  const [ao, pushAway] = offset;
 
-  const fechar = useCallback((devolverFoco = true) => {
-    setAberto(false);
-    if (devolverFoco) gatilho.current?.focus();
+  const close = useCallback((restoreFocus = true) => {
+    setOpen(false);
+    if (restoreFocus) trigger.current?.focus();
   }, []);
 
-  const medir = useCallback(() => {
-    const ancora = referencia === 'parent' ? raiz.current : gatilho.current;
-    const el = painel.current;
-    if (!ancora || !el) return;
-    const grande = alinhamentoTelaGrande && window.matchMedia('(min-width: 64rem)').matches;
-    setPos(posicionar(ancora.getBoundingClientRect(), el.offsetWidth, el.offsetHeight, direcao, grande ? alinhamentoTelaGrande : alinhamento, [ao, afasta]));
-  }, [referencia, direcao, alinhamento, alinhamentoTelaGrande, ao, afasta]);
+  const measure = useCallback(() => {
+    const anchor = reference === 'parent' ? root.current : trigger.current;
+    const el = panel.current;
+    if (!anchor || !el) return;
+    const large = largeScreenAlign && window.matchMedia('(min-width: 64rem)').matches;
+    setPos(position(anchor.getBoundingClientRect(), el.offsetWidth, el.offsetHeight, direction, large ? largeScreenAlign : align, [ao, pushAway]));
+  }, [reference, direction, align, largeScreenAlign, ao, pushAway]);
 
   useLayoutEffect(() => {
-    if (!aberto) {
+    if (!open) {
       setPos(null);
       return;
     }
-    medir();
-    window.addEventListener('scroll', medir, true);
-    window.addEventListener('resize', medir);
+    measure();
+    window.addEventListener('scroll', measure, true);
+    window.addEventListener('resize', measure);
     return () => {
-      window.removeEventListener('scroll', medir, true);
-      window.removeEventListener('resize', medir);
+      window.removeEventListener('scroll', measure, true);
+      window.removeEventListener('resize', measure);
     };
-  }, [aberto, medir]);
+  }, [open, measure]);
 
   // once positioned, moves focus into the panel
-  const posicionado = !!pos;
+  const positioned = !!pos;
   useEffect(() => {
-    if (!posicionado || !painel.current) return;
-    const lista = painel.current.querySelectorAll<HTMLElement>(ehMenu ? SELETOR_ITEM : SELETOR_FOCAVEL);
-    const alvo = focoInicial.current === 'ultimo' ? lista[lista.length - 1] : lista[0];
-    (alvo ?? painel.current).focus({ preventScroll: true });
-  }, [posicionado, ehMenu]);
+    if (!positioned || !panel.current) return;
+    const list = panel.current.querySelectorAll<HTMLElement>(isMenu ? ITEM_SELECTOR : FOCUSABLE_SELECTOR);
+    const target = initialFocus.current === 'ultimo' ? list[list.length - 1] : list[0];
+    (target ?? panel.current).focus({ preventScroll: true });
+  }, [positioned, isMenu]);
 
-  useCliqueFora([raiz, painel], aberto && (fechamento === 'always' || fechamento === 'outside'), () => fechar(false));
+  useClickOutside([root, panel], open && (closing === 'always' || closing === 'outside'), () => close(false));
 
   // Esc closes even with focus outside the panel (e.g. manual closing)
   useEffect(() => {
-    if (!aberto) return;
-    const esc = (e: globalThis.KeyboardEvent) => e.key === 'Escape' && fechar();
+    if (!open) return;
+    const esc = (e: globalThis.KeyboardEvent) => e.key === 'Escape' && close();
     document.addEventListener('keydown', esc);
     return () => document.removeEventListener('keydown', esc);
-  }, [aberto, fechar]);
+  }, [open, close]);
 
-  const alternar = () => {
-    focoInicial.current = 'primeiro';
-    setAberto((a) => !a);
+  const toggle = () => {
+    initialFocus.current = 'primeiro';
+    setOpen((a) => !a);
   };
 
-  const teclaGatilho = (e: KeyboardEvent<HTMLButtonElement>) => {
+  const triggerKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     e.preventDefault();
-    focoInicial.current = e.key === 'ArrowUp' ? 'ultimo' : 'primeiro';
-    setAberto(true);
+    initialFocus.current = e.key === 'ArrowUp' ? 'ultimo' : 'primeiro';
+    setOpen(true);
   };
 
-  const teclaPainel = (e: KeyboardEvent<HTMLDivElement>) => {
+  const panelKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'Escape') {
       e.stopPropagation();
-      fechar();
+      close();
       return;
     }
-    const el = painel.current;
+    const el = panel.current;
     if (!el) return;
     if (e.key === 'Tab') {
       // leaving the panel with Tab closes it and returns focus to the page's normal order
-      const focaveis = Array.from(el.querySelectorAll<HTMLElement>(ehMenu ? SELETOR_ITEM : SELETOR_FOCAVEL));
-      const atual = document.activeElement;
-      if (ehMenu || !focaveis.length || (e.shiftKey ? atual === focaveis[0] : atual === focaveis[focaveis.length - 1])) {
+      const focusables = Array.from(el.querySelectorAll<HTMLElement>(isMenu ? ITEM_SELECTOR : FOCUSABLE_SELECTOR));
+      const current = document.activeElement;
+      if (isMenu || !focusables.length || (e.shiftKey ? current === focusables[0] : current === focusables[focusables.length - 1])) {
         if (e.shiftKey) e.preventDefault();
-        fechar();
+        close();
       }
       return;
     }
-    if (!ehMenu) return;
-    const lista = Array.from(el.querySelectorAll<HTMLElement>(SELETOR_ITEM));
-    if (!lista.length) return;
-    const i = lista.indexOf(document.activeElement as HTMLElement);
-    let prox: number | null = null;
-    if (e.key === 'ArrowDown') prox = (i + 1) % lista.length;
-    else if (e.key === 'ArrowUp') prox = (i - 1 + lista.length) % lista.length;
-    else if (e.key === 'Home') prox = 0;
-    else if (e.key === 'End') prox = lista.length - 1;
-    if (prox === null) return;
+    if (!isMenu) return;
+    const list = Array.from(el.querySelectorAll<HTMLElement>(ITEM_SELECTOR));
+    if (!list.length) return;
+    const i = list.indexOf(document.activeElement as HTMLElement);
+    let next: number | null = null;
+    if (e.key === 'ArrowDown') next = (i + 1) % list.length;
+    else if (e.key === 'ArrowUp') next = (i - 1 + list.length) % list.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = list.length - 1;
+    if (next === null) return;
     e.preventDefault();
-    lista[prox].focus();
+    list[next].focus();
   };
 
-  const escolher = (item: DropdownMenuItem) => {
+  const select = (item: DropdownMenuItem) => {
     if (item.disabled) return;
-    aoEscolher?.(item.id ?? item.label ?? '');
-    if (fechamento === 'always' || fechamento === 'inside') fechar();
+    onSelect?.(item.id ?? item.label ?? '');
+    if (closing === 'always' || closing === 'inside') close();
   };
 
-  const seta = !semSeta && <Icon icon={SETA[direcao]} className="kl-dropdown-arrow" />;
-  const propsGatilho: MenuTriggerProps = {
-    ref: gatilho,
-    'aria-haspopup': ehMenu ? 'menu' : 'dialog',
-    'aria-expanded': aberto,
-    'aria-controls': aberto ? id : undefined,
-    disabled: desabilitado,
-    onClick: alternar,
-    onKeyDown: teclaGatilho,
+  const arrow = !withoutArrow && <Icon icon={ARROW[direction]} className="kl-dropdown-arrow" />;
+  const triggerProps: MenuTriggerProps = {
+    ref: trigger,
+    'aria-haspopup': isMenu ? 'menu' : 'dialog',
+    'aria-expanded': open,
+    'aria-controls': open ? id : undefined,
+    disabled,
+    onClick: toggle,
+    onKeyDown: triggerKey,
   };
-  const padroes = { severity: severidade, appearance: aparencia, format: formato, size: tamanho, shadow: sombra };
+  const defaults = { severity, appearance, format, size, shadow };
 
-  let botao: ReactNode;
-  if (gatilhoProprio) {
-    botao = gatilhoProprio(propsGatilho, aberto);
-  } else if (dividido) {
-    const botaoSeta = (
+  let buttonNode: ReactNode;
+  if (customTrigger) {
+    buttonNode = customTrigger(triggerProps, open);
+  } else if (split) {
+    const arrowButton = (
       <Button
-        {...propsGatilho}
-        className={cx('kl-dropdown-divider', aberto && 'is-aberto')}
-        icon={SETA[direcao]}
-        aria-label={ariaLabel ?? (rotulo ? interpolate(t.menu.maisOpcoesDe, { nome: rotulo }) : t.menu.maisOpcoes)}
+        {...triggerProps}
+        className={cx('kl-dropdown-divider', open && 'is-open')}
+        icon={ARROW[direction]}
+        aria-label={ariaLabel ?? (label ? interpolate(t.menu.moreOptionsFor, { name: label }) : t.menu.moreOptions)}
       />
     );
-    botao = (
-      <ButtonGroup severity={severidade} appearance={aparencia} format={formato} size={tamanho} label={rotulo}>
-        {direcao === 'left' && botaoSeta}
-        <Button label={rotulo} icon={icone} shadow={sombra} disabled={desabilitado} onClick={aoClicarPrincipal} />
-        {direcao !== 'left' && botaoSeta}
+    buttonNode = (
+      <ButtonGroup severity={severity} appearance={appearance} format={format} size={size} label={label}>
+        {direction === 'left' && arrowButton}
+        <Button label={label} icon={icon} shadow={shadow} disabled={disabled} onClick={onMainClick} />
+        {direction !== 'left' && arrowButton}
       </ButtonGroup>
     );
   } else {
-    botao = (
-      <Button {...propsGatilho} {...padroes} icon={icone} tooltip={dica} aria-label={ariaLabel ?? (!rotulo ? dica : undefined)} className={cx(aberto && 'is-aberto')}>
-        {rotulo || seta ? (
+    buttonNode = (
+      <Button {...triggerProps} {...defaults} icon={icon} tooltip={tooltip} aria-label={ariaLabel ?? (!label ? tooltip : undefined)} className={cx(open && 'is-open')}>
+        {label || arrow ? (
           <>
-            {direcao === 'left' && seta}
-            {rotulo}
-            {direcao !== 'left' && seta}
+            {direction === 'left' && arrow}
+            {label}
+            {direction !== 'left' && arrow}
           </>
         ) : undefined}
       </Button>
@@ -315,43 +315,43 @@ export function DropdownMenu({
   }
 
   return (
-    <span ref={raiz} className={cx('kl-dropdown', className)}>
-      {botao}
-      {aberto &&
+    <span ref={root} className={cx('kl-dropdown', className)}>
+      {buttonNode}
+      {open &&
         portal(
           <div
-            ref={painel}
+            ref={panel}
             id={id}
-            role={ehMenu ? 'menu' : 'dialog'}
-            aria-label={rotulo ?? ariaLabel ?? dica}
+            role={isMenu ? 'menu' : 'dialog'}
+            aria-label={label ?? ariaLabel ?? tooltip}
             tabIndex={-1}
             className={cx(
               'kl-dropdown-panel',
-              escuro && 'kl-dropdown-panel--dark',
-              cor && 'kl-dropdown-panel--colored',
-              cor && cor !== 'primary' && `kl-dropdown-panel--${cor}`,
+              dark && 'kl-dropdown-panel--dark',
+              color && 'kl-dropdown-panel--colored',
+              color && color !== 'primary' && `kl-dropdown-panel--${color}`,
               pos && `kl-dropdown-panel--${pos.direction}`,
             )}
-            style={{ top: pos?.top ?? 0, left: pos?.left ?? 0, minWidth: larguraMenu, visibility: pos ? undefined : 'hidden' }}
-            onKeyDown={teclaPainel}
+            style={{ top: pos?.top ?? 0, left: pos?.left ?? 0, minWidth: menuWidth, visibility: pos ? undefined : 'hidden' }}
+            onKeyDown={panelKey}
           >
-            {itens?.map((item, i) => {
-              const tipo = item.type ?? 'item';
-              if (tipo === 'divider') return <div key={i} role="separator" className="kl-dropdown-ln" />;
-              if (tipo === 'title')
+            {items?.map((item, i) => {
+              const type = item.type ?? 'item';
+              if (type === 'divider') return <div key={i} role="separator" className="kl-dropdown-ln" />;
+              if (type === 'title')
                 return (
                   <div key={i} role="presentation" className="kl-dropdown-title">
                     {item.label}
                   </div>
                 );
-              if (tipo === 'text')
+              if (type === 'text')
                 return (
                   <div key={i} role="presentation" className="kl-dropdown-text">
                     <Icon icon={item.icon} />
                     {item.label}
                   </div>
                 );
-              const conteudo = (
+              const content = (
                 <>
                   <Icon icon={item.icon} />
                   <span className="kl-dropdown-label">{item.label}</span>
@@ -361,22 +361,22 @@ export function DropdownMenu({
               const props = {
                 role: 'menuitem',
                 tabIndex: -1,
-                className: cx('kl-dropdown-item', item.active && 'is-ativo', item.destructive && 'is-destrutivo'),
+                className: cx('kl-dropdown-item', item.active && 'is-active', item.destructive && 'is-destructive'),
                 'aria-current': item.active ? ('true' as const) : undefined,
                 'aria-disabled': item.disabled || undefined,
-                onClick: () => escolher(item),
+                onClick: () => select(item),
               };
               return item.href && !item.disabled ? (
                 <a key={item.id ?? i} href={item.href} {...props}>
-                  {conteudo}
+                  {content}
                 </a>
               ) : (
                 <button key={item.id ?? i} type="button" {...props}>
-                  {conteudo}
+                  {content}
                 </button>
               );
             })}
-            {typeof children === 'function' ? children(() => fechar()) : children}
+            {typeof children === 'function' ? children(() => close()) : children}
           </div>,
         )}
     </span>

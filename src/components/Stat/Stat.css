@@ -67,11 +67,11 @@
   font-size: var(--fs-caption);
   font-weight: 700;
 }
-.kl-stat-var.is-boa {
+.kl-stat-var.is-good {
   background: var(--success-bg);
   color: var(--success-fg);
 }
-.kl-stat-var.is-ruim {
+.kl-stat-var.is-bad {
   background: var(--danger-bg);
   color: var(--danger-fg);
 }

@@ -19,15 +19,15 @@ export interface ListProps {
 }
 
 /** Group of stacked items (list group): simple list, links, selection… */
-export function List({ children, variant: variante = 'default', numbered: numerada = false, horizontal = false, label: rotulo, className }: ListProps) {
-  const Tag = numerada ? 'ol' : 'ul';
+export function List({ children, variant: variant = 'default', numbered: numbered = false, horizontal = false, label, className }: ListProps) {
+  const Tag = numbered ? 'ol' : 'ul';
   return (
     <Tag
-      aria-label={rotulo}
+      aria-label={label}
       className={cx(
         'kl-list',
-        variante === 'no-border' && 'kl-list--no-border',
-        numerada && 'kl-list--numbered',
+        variant === 'no-border' && 'kl-list--no-border',
+        numbered && 'kl-list--numbered',
         horizontal === true && 'kl-list--horizontal',
         typeof horizontal === 'string' && `kl-list--horizontal-${horizontal}`,
         className,
@@ -61,7 +61,7 @@ export interface ListItemProps {
   /** Becomes a selection item: checkbox or radio. */
   checkbox?: 'box' | 'radio';
   checked?: boolean;
-  onCheck?: (marcado: boolean) => void;
+  onCheck?: (checked: boolean) => void;
   /** Name of the radio group. */
   name?: string;
   className?: string;
@@ -70,74 +70,74 @@ export interface ListItemProps {
 /** `List` item. Static, link (`href`), button (`onClick`) or selection (`checkbox`). */
 export function ListItem({
   children,
-  title: titulo,
-  icon: icone,
-  start: inicio,
-  end: fim,
-  active: ativo = false,
-  disabled: desabilitado = false,
-  color: cor,
-  solid: solido = false,
+  title,
+  icon,
+  start,
+  end,
+  active: active = false,
+  disabled: disabled = false,
+  color,
+  solid: solid = false,
   href,
   onClick,
-  checkbox: marcacao,
-  checked: marcado,
-  onCheck: aoMarcar,
-  name: nome,
+  checkbox,
+  checked,
+  onCheck,
+  name,
   className,
 }: ListItemProps) {
-  const esquerda = inicio ?? (icone ? <Icon icon={icone} className="kl-list-icon" /> : null);
-  const conteudo = (
+  const left = start ?? (icon ? <Icon icon={icon} className="kl-list-icon" /> : null);
+  const content = (
     <>
-      {marcacao && (
+      {checkbox && (
         <input
-          type={marcacao === 'radio' ? 'radio' : 'checkbox'}
+          type={checkbox === 'radio' ? 'radio' : 'checkbox'}
           className="kl-list-brand"
-          name={nome}
-          checked={marcado ?? false}
-          disabled={desabilitado}
-          onChange={(e) => aoMarcar?.(e.target.checked)}
+          name={name}
+          checked={checked ?? false}
+          disabled={disabled}
+          onChange={(e) => onCheck?.(e.target.checked)}
         />
       )}
-      {esquerda && <span className="kl-list-start">{esquerda}</span>}
+      {left && <span className="kl-list-start">{left}</span>}
       <span className="kl-list-middle">
-        {titulo && <span className="kl-list-title">{titulo}</span>}
-        {children && <span className={titulo ? 'kl-list-desc' : 'kl-list-text'}>{children}</span>}
+        {title && <span className="kl-list-title">{title}</span>}
+        {children && <span className={title ? 'kl-list-desc' : 'kl-list-text'}>{children}</span>}
       </span>
-      {fim && <span className="kl-list-end">{fim}</span>}
+      {end && <span className="kl-list-end">{end}</span>}
     </>
   );
 
-  let corpo: ReactNode;
-  if (marcacao) corpo = <label className="kl-list-body kl-list-body--action">{conteudo}</label>;
-  else if (href && !desabilitado)
-    corpo = (
-      <a className="kl-list-body kl-list-body--action" href={href} aria-current={ativo ? 'page' : undefined} onClick={onClick}>
-        {conteudo}
+  let body: ReactNode;
+  if (checkbox) body = <label className="kl-list-body kl-list-body--action">{content}</label>;
+  else if (href && !disabled)
+    body = (
+      <a className="kl-list-body kl-list-body--action" href={href} aria-current={active ? 'page' : undefined} onClick={onClick}>
+        {content}
       </a>
     );
   else if (onClick || href)
-    corpo = (
-      <button type="button" className="kl-list-body kl-list-body--action" disabled={desabilitado} aria-pressed={onClick ? ativo : undefined} onClick={onClick}>
-        {conteudo}
+    body = (
+      <button type="button" className="kl-list-body kl-list-body--action" disabled={disabled} aria-pressed={onClick ? active : undefined} onClick={onClick}>
+        {content}
       </button>
     );
-  else corpo = <div className="kl-list-body">{conteudo}</div>;
+  else body = <div className="kl-list-body">{content}</div>;
 
   return (
     <li
       className={cx(
         'kl-list-item',
-        cor && `kl-list-item--${cor}`,
-        cor && solido && 'kl-list-item--solid',
-        ativo && 'is-ativo',
-        desabilitado && 'is-desabilitado',
+        color && `kl-list-item--${color}`,
+        color && solid && 'kl-list-item--solid',
+        active && 'is-active',
+        disabled && 'is-disabled',
         className,
       )}
-      aria-current={ativo && !href && !onClick ? 'true' : undefined}
-      aria-disabled={desabilitado && !onClick && !href && !marcacao ? true : undefined}
+      aria-current={active && !href && !onClick ? 'true' : undefined}
+      aria-disabled={disabled && !onClick && !href && !checkbox ? true : undefined}
     >
-      {corpo}
+      {body}
     </li>
   );
 }

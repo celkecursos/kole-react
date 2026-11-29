@@ -26,14 +26,14 @@ export interface BadgeProps {
 }
 
 /** Short label: count, "new" tag, category. */
-export function Badge({ color: cor = 'primary', appearance: aparencia = 'solid', format: formato = 'default', size: tamanho = 'small', icon: icone, label: rotulo, children, className }: BadgeProps) {
+export function Badge({ color: color = 'primary', appearance: appearance = 'solid', format: format = 'default', size: size = 'small', icon, label, children, className }: BadgeProps) {
   return (
     <span
-      className={cx('kl-badge', `kl-badge--${aparencia}`, formato === 'pill' && 'kl-badge--pill', `kl-badge--${tamanho}`, className)}
-      data-color={cor}
+      className={cx('kl-badge', `kl-badge--${appearance}`, format === 'pill' && 'kl-badge--pill', `kl-badge--${size}`, className)}
+      data-color={color}
     >
-      <Icon icon={icone} />
-      {rotulo}
+      <Icon icon={icon} />
+      {label}
       {children}
     </span>
   );
@@ -57,16 +57,16 @@ export interface WithBadgeProps {
 }
 
 /** Positions a badge (or dot) in the corner of another element. */
-export function WithBadge({ children, content: conteudo, max = 99, dot: ponto = false, color: cor = 'danger', position: posicao = 'top-right', description: descricao, className }: WithBadgeProps) {
-  const vazio = conteudo === undefined || conteudo === null || conteudo === false || conteudo === '';
-  const texto = typeof conteudo === 'number' && conteudo > max ? `${max}+` : conteudo;
+export function WithBadge({ children, content, max = 99, dot: dot = false, color: color = 'danger', position: position = 'top-right', description, className }: WithBadgeProps) {
+  const empty = content === undefined || content === null || content === false || content === '';
+  const text = typeof content === 'number' && content > max ? `${max}+` : content;
   return (
     <span className={cx('kl-with-badge', className)}>
       {children}
-      {(ponto || !vazio) && (
-        <span className={cx('kl-with-badge-brand', `is-${posicao}`, ponto ? 'kl-with-badge-dot' : 'kl-badge kl-badge--solid kl-badge--pill kl-badge--small')} data-color={cor}>
-          {!ponto && texto}
-          {descricao && <span className="kl-sr">{descricao}</span>}
+      {(dot || !empty) && (
+        <span className={cx('kl-with-badge-brand', `is-${position}`, dot ? 'kl-with-badge-dot' : 'kl-badge kl-badge--solid kl-badge--pill kl-badge--small')} data-color={color}>
+          {!dot && text}
+          {description && <span className="kl-sr">{description}</span>}
         </span>
       )}
     </span>

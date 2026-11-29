@@ -26,27 +26,27 @@ export interface WelcomeProps {
  * Session header of the home page: photo, full date, greeting
  * by time of day, role · unit and last access. Replaces `PageHeader` on the home page.
  */
-export function Welcome({ name: nome, role: cargo, initials: sigla, photo: foto, lastAccess: ultimoAcesso, children, className }: WelcomeProps) {
+export function Welcome({ name, role, initials: abbr, photo, lastAccess, children, className }: WelcomeProps) {
   const t = useMessages();
-  const idioma = useLanguage();
+  const language = useLanguage();
   // frozen on the first render: the page doesn't stay open while the hour turns
-  const [agora] = useState(() => new Date());
-  const cargoLinha = [cargo, sigla].filter(Boolean).join(' · ');
-  const hoje = dateFormat(idioma, { dateStyle: 'full' }).format(agora);
+  const [now] = useState(() => new Date());
+  const roleLine = [role, abbr].filter(Boolean).join(' · ');
+  const today = dateFormat(language, { dateStyle: 'full' }).format(now);
 
   return (
     <header className={cx('kl-welcome', className)}>
-      <Avatar name={nome} photo={foto} tone="dark" size="3.5rem" />
+      <Avatar name={name} photo={photo} tone="dark" size="3.5rem" />
       <div className="kl-welcome-text">
-        <span className="kl-welcome-date">{hoje.charAt(0).toUpperCase() + hoje.slice(1)}</span>
+        <span className="kl-welcome-date">{today.charAt(0).toUpperCase() + today.slice(1)}</span>
         <h1 className="kl-welcome-greeting">
-          {greetingByHour(agora, idioma)}, {shortName(nome).split(' ')[0]}
+          {greetingByHour(now, language)}, {shortName(name).split(' ')[0]}
         </h1>
-        {cargoLinha && <span className="kl-welcome-role">{cargoLinha}</span>}
-        {ultimoAcesso && (
+        {roleLine && <span className="kl-welcome-role">{roleLine}</span>}
+        {lastAccess && (
           <span className="kl-welcome-access">
             <Icon icon="clock" />
-            {interpolate(t.boasVindas.ultimoAcesso, { data: dateFormat(idioma, { dateStyle: 'short' }).format(ultimoAcesso), hora: dateFormat(idioma, { timeStyle: 'short' }).format(ultimoAcesso) })}
+            {interpolate(t.welcome.lastAccess, { date: dateFormat(language, { dateStyle: 'short' }).format(lastAccess), time: dateFormat(language, { timeStyle: 'short' }).format(lastAccess) })}
           </span>
         )}
       </div>

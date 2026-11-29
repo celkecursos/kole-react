@@ -25,30 +25,30 @@ export interface PricingCardProps {
 }
 
 /** Plan or price card: name, price, list of what's included and the sign-up button. */
-export function PricingCard({ name: nome, description: descricao, price: preco, currency: moeda = 'R$', period: periodo, items: itens, featured: destaque, accentLabel: rotuloDestaqueProp, action: acao, className }: PricingCardProps) {
+export function PricingCard({ name, description, price, currency: currency = 'R$', period, items, featured: accent, accentLabel: featuredLabelProp, action, className }: PricingCardProps) {
   const t = useMessages();
-  const rotuloDestaque = rotuloDestaqueProp ?? t.site.maisEscolhido;
+  const accentLabel = featuredLabelProp ?? t.site.mostPopular;
   return (
-    <article className={cx('kl-pricing', destaque && 'kl-pricing--accent', className)}>
-      {destaque && <span className="kl-pricing-badge">{rotuloDestaque}</span>}
+    <article className={cx('kl-pricing', accent && 'kl-pricing--accent', className)}>
+      {accent && <span className="kl-pricing-badge">{accentLabel}</span>}
       <div>
-        <h3 className="kl-pricing-name">{nome}</h3>
-        {descricao && <p className="kl-pricing-desc">{descricao}</p>}
+        <h3 className="kl-pricing-name">{name}</h3>
+        {description && <p className="kl-pricing-desc">{description}</p>}
       </div>
       <div className="kl-pricing-price">
-        <span className="kl-pricing-currency">{moeda}</span>
-        <span className="kl-pricing-value">{preco}</span>
-        {periodo && <span className="kl-pricing-period">{periodo}</span>}
+        <span className="kl-pricing-currency">{currency}</span>
+        <span className="kl-pricing-value">{price}</span>
+        {period && <span className="kl-pricing-period">{period}</span>}
       </div>
       <ul className="kl-pricing-items">
-        {itens.map((i) => (
+        {items.map((i) => (
           <li key={i}>
             <Icon icon="check" className="kl-pricing-check" />
             <span>{i}</span>
           </li>
         ))}
       </ul>
-      {acao && <div className="kl-pricing-action">{acao}</div>}
+      {action && <div className="kl-pricing-action">{action}</div>}
     </article>
   );
 }

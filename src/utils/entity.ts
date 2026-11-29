@@ -20,15 +20,15 @@ export interface Entity {
 }
 
 /** Screen title: the mode's declared phrase or `Verb name` (the verb in `language`, default: the app's active language, `en` outside the provider). */
-export function entityTitle(entidade: string | Entity, modo: Mode, idioma: Language = activeLanguage()): string {
-  const e: Entity = typeof entidade === 'string' ? { name: entidade } : entidade;
-  const declarada = e[modo]?.trim();
-  return declarada || `${getMessages(idioma).entidade[modo]} ${e.name}`.trim();
+export function entityTitle(entity: string | Entity, mode: Mode, language: Language = activeLanguage()): string {
+  const e: Entity = typeof entity === 'string' ? { name: entity } : entity;
+  const declared = e[mode]?.trim();
+  return declared || `${getMessages(language).entity[mode]} ${e.name}`.trim();
 }
 
 /** Replaces `\ / : * ? " < > |` with `-` and collapses spaces — a safe name for "Save as PDF". */
-export function fileName(texto: string): string {
-  return (texto ?? '')
+export function fileName(text: string): string {
+  return (text ?? '')
     .replace(/[\\/:*?"<>|]/g, '-')
     .replace(/\s+/g, ' ')
     .trim();

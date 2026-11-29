@@ -17,7 +17,7 @@ import { interpolate } from '../../i18n/languages';
 
 export interface PicklistProps<T> extends Omit<FieldBaseProps, 'variant'> {
   value?: PicklistValue<T>;
-  onChange?: (valor: PicklistValue<T>) => void;
+  onChange?: (value: PicklistValue<T>) => void;
   sourceLabel?: string;
   targetLabel?: string;
   /** Item text (row, filter and announcements). Required for objects. */
@@ -35,7 +35,7 @@ export interface PicklistProps<T> extends Omit<FieldBaseProps, 'variant'> {
   id?: string;
 }
 
-type Lado = 'source' | 'target';
+type Side = 'source' | 'target';
 
 /**
  * Transfer between two lists (available × selected). Keyboard:
@@ -43,219 +43,219 @@ type Lado = 'source' | 'target';
  * double click also transfers.
  */
 export function Picklist<T>({
-  label: rotulo,
-  tooltip: dica,
-  error: erro,
-  warning: aviso,
-  required: obrigatorio,
+  label,
+  tooltip,
+  error,
+  warning,
+  required,
   className,
-  id: idExterno,
-  value: valorBruto,
-  onChange: aoMudar,
-  sourceLabel: rotuloFonteProp,
-  targetLabel: rotuloAlvoProp,
-  toLabel: paraRotulo = (i) => (typeof i === 'string' ? i : String(i)),
+  id: externalId,
+  value: rawValue,
+  onChange,
+  sourceLabel: sourceLabelProp,
+  targetLabel: targetLabelProp,
+  toLabel: targetLabelOf = (i) => (typeof i === 'string' ? i : String(i)),
   renderItem,
-  filter: filtro = false,
+  filter: filter = false,
   dragdrop = true,
-  reorder: reordenar = true,
-  listHeight: alturaLista = '15rem',
+  reorder: reorder = true,
+  listHeight: listHeight = '15rem',
   disabled = false,
 }: PicklistProps<T>) {
   const t = useMessages();
-  const rotuloFonte = rotuloFonteProp ?? t.picklist.disponiveis;
-  const rotuloAlvo = rotuloAlvoProp ?? t.picklist.selecionados;
-  const { id, msgId } = useFieldIds(idExterno);
-  const valor = normalizePicklistValue(valorBruto);
-  const [sel, setSel] = useState<{ source: Set<T>; target: Set<T> }>({ source: new Set(), target: new Set() });
-  const [termo, setTermo] = useState({ source: '', target: '' });
-  const [foco, setFoco] = useState({ source: 0, target: 0 });
-  const [anuncio, setAnuncio] = useState('');
-  const [mexido, setMexido] = useState(false);
-  const tentativas = useContext(RevealFieldsCtx);
-  const arrastado = useRef<{ side: Lado; item: T } | null>(null);
+  const sourceLabel = sourceLabelProp ?? t.picklist.available;
+  const targetLabel = targetLabelProp ?? t.picklist.selected;
+  const { id, msgId } = useFieldIds(externalId);
+  const value = normalizePicklistValue(rawValue);
+  const [sel, setSelect] = useState<{ source: Set<T>; target: Set<T> }>({ source: new Set(), target: new Set() });
+  const [term, setTerm] = useState({ source: '', target: '' });
+  const [focus, setFocus] = useState({ source: 0, target: 0 });
+  const [announcement, setAnnouncement] = useState('');
+  const [touched, setTouched] = useState(false);
+  const attempts = useContext(RevealFieldsCtx);
+  const dragged = useRef<{ side: Side; item: T } | null>(null);
 
-  const visiveis = {
-    source: filterItems(valor.source, termo.source, paraRotulo),
-    target: filterItems(valor.target, termo.target, paraRotulo),
+  const visible = {
+    source: filterItems(value.source, term.source, targetLabelOf),
+    target: filterItems(value.target, term.target, targetLabelOf),
   };
 
-  const mudar = (v: PicklistValue<T>, msg: string) => {
-    setMexido(true);
-    setAnuncio(msg);
-    aoMudar?.(v);
+  const change = (v: PicklistValue<T>, msg: string) => {
+    setTouched(true);
+    setAnnouncement(msg);
+    onChange?.(v);
   };
 
-  const transferir = (de: Lado, itens: readonly T[]) => {
-    if (!itens.length || disabled) return;
-    const v = de === 'source' ? moveToTarget(valor, itens) : moveToSource(valor, itens);
-    setSel({ source: new Set(), target: new Set() });
-    const destino = de === 'source' ? rotuloAlvo : rotuloFonte;
-    mudar(v, itens.length === 1 ? interpolate(t.picklist.movido, { nome: paraRotulo(itens[0]), destino }) : interpolate(t.picklist.movidos, { n: itens.length, destino }));
+  const transfer = (de: Side, items: readonly T[]) => {
+    if (!items.length || disabled) return;
+    const v = de === 'source' ? moveToTarget(value, items) : moveToSource(value, items);
+    setSelect({ source: new Set(), target: new Set() });
+    const dest = de === 'source' ? targetLabel : sourceLabel;
+    change(v, items.length === 1 ? interpolate(t.picklist.moved, { name: targetLabelOf(items[0]), target: dest }) : interpolate(t.picklist.movedMany, { n: items.length, target: dest }));
   };
 
-  const marcar = (lado: Lado, item: T, aditivo: boolean) => {
-    setSel((s) => {
-      const atual = new Set(aditivo ? s[lado] : []);
-      if (aditivo && atual.has(item)) atual.delete(item);
-      else atual.add(item);
-      return { ...s, [lado]: atual };
+  const mark = (side: Side, item: T, additive: boolean) => {
+    setSelect((s) => {
+      const current = new Set(additive ? s[side] : []);
+      if (additive && current.has(item)) current.delete(item);
+      else current.add(item);
+      return { ...s, [side]: current };
     });
   };
 
-  const reordenarItem = (lado: Lado, item: T, passo: number) => {
-    const lista = valor[lado];
-    const i = lista.indexOf(item);
-    const j = i + passo;
-    if (i < 0 || j < 0 || j >= lista.length) return;
-    mudar({ ...valor, [lado]: reorderList(lista, i, j) }, interpolate(t.picklist.posicao, { nome: paraRotulo(item), n: j + 1 }));
+  const reorderItem = (side: Side, item: T, step: number) => {
+    const list = value[side];
+    const i = list.indexOf(item);
+    const j = i + step;
+    if (i < 0 || j < 0 || j >= list.length) return;
+    change({ ...value, [side]: reorderList(list, i, j) }, interpolate(t.picklist.position, { name: targetLabelOf(item), n: j + 1 }));
   };
 
-  const aoTeclar = (lado: Lado) => (e: KeyboardEvent<HTMLUListElement>) => {
-    const lista = visiveis[lado];
-    const i = Math.min(foco[lado], lista.length - 1);
-    const item = lista[i];
-    const focar = (n: number) => setFoco((f) => ({ ...f, [lado]: Math.max(0, Math.min(lista.length - 1, n)) }));
-    if (e.altKey && reordenar && item && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+  const onKeyDown = (side: Side) => (e: KeyboardEvent<HTMLUListElement>) => {
+    const list = visible[side];
+    const i = Math.min(focus[side], list.length - 1);
+    const item = list[i];
+    const focusItem = (n: number) => setFocus((f) => ({ ...f, [side]: Math.max(0, Math.min(list.length - 1, n)) }));
+    if (e.altKey && reorder && item && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
       e.preventDefault();
-      if (termo[lado]) return; // reordering with an active filter would scramble the real position
-      const passo = e.key === 'ArrowUp' ? -1 : 1;
-      reordenarItem(lado, item, passo);
-      focar(i + passo);
+      if (term[side]) return; // reordering with an active filter would scramble the real position
+      const step = e.key === 'ArrowUp' ? -1 : 1;
+      reorderItem(side, item, step);
+      focusItem(i + step);
       return;
     }
     switch (e.key) {
       case 'ArrowDown':
         e.preventDefault();
-        focar(i + 1);
+        focusItem(i + 1);
         break;
       case 'ArrowUp':
         e.preventDefault();
-        focar(i - 1);
+        focusItem(i - 1);
         break;
       case 'Home':
         e.preventDefault();
-        focar(0);
+        focusItem(0);
         break;
       case 'End':
         e.preventDefault();
-        focar(lista.length - 1);
+        focusItem(list.length - 1);
         break;
       case ' ':
         e.preventDefault();
-        if (item) marcar(lado, item, true);
+        if (item) mark(side, item, true);
         break;
       case 'Enter': {
         e.preventDefault();
-        const marcados = lista.filter((x) => sel[lado].has(x));
-        transferir(lado, marcados.length ? marcados : item ? [item] : []);
+        const checked = list.filter((x) => sel[side].has(x));
+        transfer(side, checked.length ? checked : item ? [item] : []);
         break;
       }
     }
   };
 
-  const soltar = (lado: Lado, antesDe?: T) => (e: DragEvent) => {
+  const drop = (side: Side, beforeIndex?: T) => (e: DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    const a = arrastado.current;
-    arrastado.current = null;
+    const a = dragged.current;
+    dragged.current = null;
     if (!a || disabled) return;
-    if (a.side !== lado) {
-      transferir(a.side, [a.item]);
+    if (a.side !== side) {
+      transfer(a.side, [a.item]);
       return;
     }
-    if (!reordenar || antesDe === undefined || antesDe === a.item) return;
-    const lista = valor[lado];
-    mudar({ ...valor, [lado]: reorderList(lista, lista.indexOf(a.item), lista.indexOf(antesDe)) }, interpolate(t.picklist.reordenado, { nome: paraRotulo(a.item) }));
+    if (!reorder || beforeIndex === undefined || beforeIndex === a.item) return;
+    const list = value[side];
+    change({ ...value, [side]: reorderList(list, list.indexOf(a.item), list.indexOf(beforeIndex)) }, interpolate(t.picklist.reordered, { name: targetLabelOf(a.item) }));
   };
 
-  const erroFinal = erro || (obrigatorio && !valor.target.length && (mexido || tentativas > 0) ? t.comum.campoObrigatorio : undefined);
+  const finalError = error || (required && !value.target.length && (touched || attempts > 0) ? t.common.requiredField : undefined);
 
-  const coluna = (lado: Lado, titulo: string) => {
-    const lista = visiveis[lado];
-    const listaId = `${id}-${lado}`;
-    const ativo = Math.min(foco[lado], lista.length - 1);
+  const column = (side: Side, title: string) => {
+    const list = visible[side];
+    const listId = `${id}-${side}`;
+    const active = Math.min(focus[side], list.length - 1);
     return (
       <div className="kl-picklist-col">
         <div className="kl-picklist-head">
-          <span id={`${listaId}-t`}>{titulo}</span>
-          <span className="kl-counter">{valor[lado].length}</span>
+          <span id={`${listId}-t`}>{title}</span>
+          <span className="kl-counter">{value[side].length}</span>
         </div>
-        {filtro && (
+        {filter && (
           <div className="kl-picklist-filter">
             <Icon icon="search" />
             <input
               className="kl-input kl-input--bare"
-              placeholder={t.comum.buscar}
-              aria-label={interpolate(t.picklist.buscarEm, { nome: titulo })}
+              placeholder={t.common.search}
+              aria-label={interpolate(t.picklist.searchIn, { name: title })}
               disabled={disabled}
-              value={termo[lado]}
+              value={term[side]}
               onChange={(e) => {
-                setTermo((t) => ({ ...t, [lado]: e.target.value }));
-                setFoco((f) => ({ ...f, [lado]: 0 }));
+                setTerm((t) => ({ ...t, [side]: e.target.value }));
+                setFocus((f) => ({ ...f, [side]: 0 }));
               }}
             />
           </div>
         )}
         <ul
-          id={listaId}
+          id={listId}
           role="listbox"
           aria-multiselectable="true"
-          aria-labelledby={`${listaId}-t`}
-          aria-activedescendant={lista.length ? `${listaId}-${ativo}` : undefined}
+          aria-labelledby={`${listId}-t`}
+          aria-activedescendant={list.length ? `${listId}-${active}` : undefined}
           aria-disabled={disabled || undefined}
           tabIndex={disabled ? -1 : 0}
           className="kl-picklist-list"
-          style={{ height: alturaLista }}
-          onKeyDown={aoTeclar(lado)}
+          style={{ height: listHeight }}
+          onKeyDown={onKeyDown(side)}
           onDragOver={(e) => dragdrop && e.preventDefault()}
-          onDrop={soltar(lado)}
+          onDrop={drop(side)}
         >
-          {lista.map((item, i) => (
+          {list.map((item, i) => (
             <li
               key={i}
-              id={`${listaId}-${i}`}
+              id={`${listId}-${i}`}
               role="option"
-              aria-selected={sel[lado].has(item)}
-              data-active={i === ativo || undefined}
+              aria-selected={sel[side].has(item)}
+              data-active={i === active || undefined}
               className="kl-picklist-item"
               draggable={dragdrop && !disabled}
-              onDragStart={() => (arrastado.current = { side: lado, item })}
+              onDragStart={() => (dragged.current = { side, item })}
               onDragOver={(e) => dragdrop && e.preventDefault()}
-              onDrop={soltar(lado, item)}
+              onDrop={drop(side, item)}
               onClick={(e) => {
                 if (disabled) return;
-                setFoco((f) => ({ ...f, [lado]: i }));
-                marcar(lado, item, e.ctrlKey || e.metaKey);
+                setFocus((f) => ({ ...f, [side]: i }));
+                mark(side, item, e.ctrlKey || e.metaKey);
               }}
-              onDoubleClick={() => transferir(lado, [item])}
+              onDoubleClick={() => transfer(side, [item])}
             >
               {dragdrop && !disabled && <Icon icon="menu" className="kl-picklist-handle" />}
-              <span className="kl-picklist-label">{renderItem ? renderItem(item) : paraRotulo(item)}</span>
+              <span className="kl-picklist-label">{renderItem ? renderItem(item) : targetLabelOf(item)}</span>
             </li>
           ))}
-          {!lista.length && <li className="kl-picklist-empty">{termo[lado] ? t.picklist.nadaEncontrado : t.picklist.nenhumItem}</li>}
+          {!list.length && <li className="kl-picklist-empty">{term[side] ? t.picklist.nothingFound : t.picklist.noItems}</li>}
         </ul>
       </div>
     );
   };
 
-  const marcadosFonte = visiveis.source.filter((x) => sel.source.has(x));
-  const marcadosAlvo = visiveis.target.filter((x) => sel.target.has(x));
+  const sourceChecked = visible.source.filter((x) => sel.source.has(x));
+  const targetChecked = visible.target.filter((x) => sel.target.has(x));
 
   return (
-    <Field label={rotulo} tooltip={dica} error={erroFinal} warning={aviso} required={obrigatorio} className={className} msgId={msgId}>
-      <div className={cx('kl-picklist', disabled && 'is-disabled', erroFinal && 'is-invalid')} aria-describedby={erroFinal || aviso || dica ? msgId : undefined}>
-        {coluna('source', rotuloFonte)}
+    <Field label={label} tooltip={tooltip} error={finalError} warning={warning} required={required} className={className} msgId={msgId}>
+      <div className={cx('kl-picklist', disabled && 'is-disabled', finalError && 'is-invalid')} aria-describedby={finalError || warning || tooltip ? msgId : undefined}>
+        {column('source', sourceLabel)}
         <div className="kl-picklist-actions">
-          <Button icon="chevron-right" severity="secondary" appearance="outline" tooltip={t.picklist.moverSelecionados} aria-label={t.picklist.moverSelecionados} disabled={disabled || !marcadosFonte.length} onClick={() => transferir('source', marcadosFonte)} />
-          <Button icon="chevrons-right" severity="secondary" appearance="outline" tooltip={t.picklist.moverTodos} aria-label={t.picklist.moverTodos} disabled={disabled || !visiveis.source.length} onClick={() => transferir('source', visiveis.source)} />
-          <Button icon="chevron-left" severity="secondary" appearance="outline" tooltip={t.picklist.devolverSelecionados} aria-label={t.picklist.devolverSelecionados} disabled={disabled || !marcadosAlvo.length} onClick={() => transferir('target', marcadosAlvo)} />
-          <Button icon="chevrons-left" severity="secondary" appearance="outline" tooltip={t.picklist.devolverTodos} aria-label={t.picklist.devolverTodos} disabled={disabled || !visiveis.target.length} onClick={() => transferir('target', visiveis.target)} />
+          <Button icon="chevron-right" severity="secondary" appearance="outline" tooltip={t.picklist.moveSelected} aria-label={t.picklist.moveSelected} disabled={disabled || !sourceChecked.length} onClick={() => transfer('source', sourceChecked)} />
+          <Button icon="chevrons-right" severity="secondary" appearance="outline" tooltip={t.picklist.moveAll} aria-label={t.picklist.moveAll} disabled={disabled || !visible.source.length} onClick={() => transfer('source', visible.source)} />
+          <Button icon="chevron-left" severity="secondary" appearance="outline" tooltip={t.picklist.returnSelected} aria-label={t.picklist.returnSelected} disabled={disabled || !targetChecked.length} onClick={() => transfer('target', targetChecked)} />
+          <Button icon="chevrons-left" severity="secondary" appearance="outline" tooltip={t.picklist.returnAll} aria-label={t.picklist.returnAll} disabled={disabled || !visible.target.length} onClick={() => transfer('target', visible.target)} />
         </div>
-        {coluna('target', rotuloAlvo)}
+        {column('target', targetLabel)}
         <span className="kl-sr" aria-live="polite">
-          {anuncio}
+          {announcement}
         </span>
       </div>
     </Field>

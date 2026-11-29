@@ -1,14 +1,14 @@
 import { Badge, Button, Card, Image } from '../../../../src';
-import { cena } from './cena';
+import { scene } from './cena';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <div className="demo-cards">
       <Card title="Resumo do dia" subtitle="Atualizado às 10h" tools={<Badge label="Novo" color="accent" />}>
         37 pedidos, R$ 8.420 em vendas.
       </Card>
       <Card
-        media={<Image src={cena('#9cc3f5', '#2f7d4f')} alt="Paisagem com morros" />}
+        media={<Image src={scene('#9cc3f5', '#2f7d4f')} alt="Paisagem com morros" />}
         title="Campanha de inverno"
         actions={<Button label="Ver campanha" size="small" />}
       >

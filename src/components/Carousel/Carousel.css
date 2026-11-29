@@ -50,7 +50,7 @@
   opacity: 0;
   transition: opacity 0.6s ease;
 }
-.kl-carousel--fade .kl-carousel-slide.is-atual {
+.kl-carousel--fade .kl-carousel-slide.is-current {
   opacity: 1;
 }
 
@@ -145,7 +145,7 @@
   cursor: pointer;
   transition: opacity 0.15s ease, width 0.2s ease;
 }
-.kl-carousel-indicator.is-atual {
+.kl-carousel-indicator.is-current {
   width: 2rem;
   opacity: 1;
 }

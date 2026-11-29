@@ -14,3 +14,7 @@
 .lp-classe-que-nao-existe {
   color: red;
 }
+
+/* state classes: next to a kole class they change; alone they are the app's own */
+.lp-cartao.is-aberto { color: red; }
+.minha-lista .is-aberto { color: blue; }

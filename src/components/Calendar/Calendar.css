@@ -65,19 +65,19 @@
 .density-compact .kl-calendar-day {
   min-height: 5.5rem;
 }
-.kl-calendar-day.is-clicavel {
+.kl-calendar-day.is-clickable {
   cursor: pointer;
 }
-.kl-calendar-day.is-clicavel:hover {
+.kl-calendar-day.is-clickable:hover {
   background: var(--surf-2);
 }
 .kl-calendar-day:focus-visible {
   box-shadow: inset 0 0 0 0.125rem var(--primary);
 }
-.kl-calendar-day.is-fora {
+.kl-calendar-day.is-outside {
   background: var(--surf-2);
 }
-.kl-calendar-day.is-fora .kl-calendar-num {
+.kl-calendar-day.is-outside .kl-calendar-num {
   color: var(--t5);
 }
 .kl-calendar-num {
@@ -92,7 +92,7 @@
   color: var(--t2);
   font-variant-numeric: tabular-nums;
 }
-.kl-calendar-day.is-hoje .kl-calendar-num {
+.kl-calendar-day.is-today .kl-calendar-num {
   background: var(--primary);
   color: var(--on-primary);
   font-weight: 800;
@@ -142,7 +142,7 @@
   outline: 0.125rem solid var(--primary);
   outline-offset: 0.0625rem;
 }
-.kl-calendar-event.is-dia-inteiro {
+.kl-calendar-event.is-all-day {
   border-left: 0;
   background: var(--ev-color);
   color: var(--surface);
@@ -160,7 +160,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.kl-calendar-event.is-completo {
+.kl-calendar-event.is-complete {
   padding: 0.5rem 0.625rem;
   font-size: var(--fs-body);
 }
@@ -380,7 +380,7 @@
   font-weight: 800;
   color: var(--ink);
 }
-.kl-calendar-hours-day.is-hoje .kl-calendar-hours-day-num {
+.kl-calendar-hours-day.is-today .kl-calendar-hours-day-num {
   background: var(--primary);
   color: var(--on-primary);
 }
@@ -426,10 +426,10 @@
     repeating-linear-gradient(to bottom, var(--border) 0 var(--hairline), transparent var(--hairline) var(--cal-time)),
     repeating-linear-gradient(to bottom, transparent 0 calc(var(--cal-time) / 2), var(--surf-3) calc(var(--cal-time) / 2) calc(var(--cal-time) / 2 + var(--hairline)), transparent calc(var(--cal-time) / 2 + var(--hairline)) var(--cal-time));
 }
-.kl-calendar-hours-col.is-hoje {
+.kl-calendar-hours-col.is-today {
   background-color: color-mix(in srgb, var(--primary) 4%, transparent);
 }
-.kl-calendar-hours-col.is-clicavel {
+.kl-calendar-hours-col.is-clickable {
   cursor: copy;
 }
 .kl-calendar-block {
@@ -471,26 +471,26 @@
   white-space: nowrap;
 }
 /* short event: title and time on the same line */
-.kl-calendar-block.is-curto {
+.kl-calendar-block.is-short {
   flex-direction: row;
   align-items: center;
   gap: 0.375rem;
   white-space: nowrap;
 }
-.kl-calendar-block.is-curto .kl-calendar-block-title {
+.kl-calendar-block.is-short .kl-calendar-block-title {
   flex: 0 1 auto;
   min-width: 0;
 }
 /* without room, the time gives way before the title */
-.kl-calendar-block.is-curto .kl-calendar-block-time {
+.kl-calendar-block.is-short .kl-calendar-block-time {
   flex: 0 1000 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 /* narrow block (three or more side by side in the week): a single line, with an ellipsis */
-.kl-calendar-block.is-estreito .kl-calendar-block-title,
-.kl-calendar-block.is-estreito .kl-calendar-block-time {
+.kl-calendar-block.is-narrow .kl-calendar-block-title,
+.kl-calendar-block.is-narrow .kl-calendar-block-time {
   white-space: nowrap;
 }
 /* "now" line */
@@ -576,28 +576,28 @@
 }
 
 /* ---- drag and resize ---- */
-.kl-calendar-event.is-movel,
-.kl-calendar-block.is-movel {
+.kl-calendar-event.is-movable,
+.kl-calendar-block.is-movable {
   cursor: grab;
   -webkit-touch-callout: none;
   user-select: none;
 }
-.kl-calendar.is-arrastando,
-.kl-calendar.is-arrastando * {
+.kl-calendar.is-dragging,
+.kl-calendar.is-dragging * {
   cursor: grabbing;
   user-select: none;
 }
-.kl-calendar-event.is-origem,
-.kl-calendar-block.is-origem {
+.kl-calendar-event.is-origin,
+.kl-calendar-block.is-origin {
   opacity: 0.4;
 }
-.kl-calendar-day.is-alvo,
-.kl-calendar-hours-whole-cell.is-alvo {
+.kl-calendar-day.is-target,
+.kl-calendar-hours-whole-cell.is-target {
   background: color-mix(in srgb, var(--primary) 10%, transparent);
   box-shadow: inset 0 0 0 0.125rem var(--primary-bd);
 }
 /* where the event lands if dropped now */
-.kl-calendar-block.is-fantasma {
+.kl-calendar-block.is-ghost {
   left: 0.125rem;
   width: calc(100% - 0.25rem);
   z-index: 4;
@@ -633,25 +633,25 @@
 .kl-calendar-block:focus-visible .kl-calendar-block-handle::after {
   opacity: 0.7;
 }
-.kl-calendar.is-arrastando .kl-calendar-block-handle {
+.kl-calendar.is-dragging .kl-calendar-block-handle {
   cursor: ns-resize;
 }
 
 /* ---- range selection and draft ---- */
-.kl-calendar-hours.is-selecionando,
-.kl-calendar-hours.is-selecionando * {
+.kl-calendar-hours.is-selecting,
+.kl-calendar-hours.is-selecting * {
   cursor: ns-resize;
   user-select: none;
 }
-.kl-calendar-block.is-selecao {
+.kl-calendar-block.is-selection {
   --ev-color: var(--primary);
   font-weight: 700;
 }
-.kl-calendar-block.is-rascunho {
+.kl-calendar-block.is-draft {
   z-index: 3;
   box-shadow: none;
 }
-.kl-calendar-event.is-rascunho {
+.kl-calendar-event.is-draft {
   border: 0.0625rem dashed var(--ev-color);
   border-left: 0.1875rem solid var(--ev-color);
   background: color-mix(in srgb, var(--ev-color) 18%, var(--surface));

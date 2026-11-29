@@ -1,35 +1,35 @@
 import { useState } from 'react';
 import { DonutChart, formatCurrency, type ChartDatum } from '../../../../src';
 
-const DESPESAS: ChartDatum[] = [
-  { categoria: 'Moradia', valor: 2840 },
-  { categoria: 'Mercado', valor: 1370 },
-  { categoria: 'Transporte', valor: 830 },
-  { categoria: 'Saúde', valor: 490 },
-  { categoria: 'Lazer', valor: 210 },
-  { categoria: 'Educação', valor: 350 },
-  { categoria: 'Compras', valor: 551 },
-  { categoria: 'Presentes', valor: 120 },
+const EXPENSES: ChartDatum[] = [
+  { category: 'Moradia', value: 2840 },
+  { category: 'Mercado', value: 1370 },
+  { category: 'Transporte', value: 830 },
+  { category: 'Saúde', value: 490 },
+  { category: 'Lazer', value: 210 },
+  { category: 'Educação', value: 350 },
+  { category: 'Compras', value: 551 },
+  { category: 'Presentes', value: 120 },
 ];
 
-export default function Exemplo() {
-  const [escolhida, setEscolhida] = useState('Clique numa fatia (ou Enter no teclado).');
+export default function Example() {
+  const [chosen, setChosen] = useState('Clique numa fatia (ou Enter no teclado).');
   return (
     <div className="demo-pilha">
       <DonutChart
         title="Despesas por categoria"
         description="Despesas de novembro de 2026"
-        data={DESPESAS}
+        data={EXPENSES}
         labelKey="categoria"
         valueKey="valor"
         format={(v) => formatCurrency(v)}
         // as menores viram "Outros"
         maxSlices={6}
         center={{ label: 'Total do mês' }}
-        onSelect={(d) => setEscolhida(`Abrir os lançamentos de ${d.categoria}`)}
+        onSelect={(d) => setChosen(`Abrir os lançamentos de ${d.category}`)}
         animation
       />
-      <small aria-live="polite">{escolhida}</small>
+      <small aria-live="polite">{chosen}</small>
     </div>
   );
 }

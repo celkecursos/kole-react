@@ -80,7 +80,7 @@
     animation: none;
   }
 }
-.kl-toast.is-saindo {
+.kl-toast.is-leaving {
   opacity: 0;
 }
 .kl-toast-icon {

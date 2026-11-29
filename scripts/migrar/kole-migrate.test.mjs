@@ -70,6 +70,21 @@ test('classes, tokens e chave do navegador', () => {
   assert.match(pendentes(), /class built at runtime: rename the base and check the values: lp-btn--/);
 });
 
+test('chaves dos textos por caminho e placeholders', () => {
+  const textos = readFileSync(join(pasta, 'src/Textos.tsx'), 'utf8');
+  assert.match(textos, /messages=\{\{ 'pt-BR': \{ table: \{ label: 'Dados de \{name\}' \}, rating: \{ outOf: '\{value\} de \{max\}' \}, period: \{ from: 'Desde' \} \} \}\}/);
+  assert.match(textos, /const \{ close: fechar \} = t\.common;/);
+  assert.match(textos, /\{t\.chat\.newChat\}/);
+});
+
+test('classes de estado só junto de classe do kole', () => {
+  const textos = readFileSync(join(pasta, 'src/Textos.tsx'), 'utf8');
+  assert.match(textos, /\['kl-kanban-card', aberto \? 'is-open' : ''\]/);
+  assert.match(textos, /<span className=\{aberto \? 'is-aberto' : ''\}>/);
+  assert.match(css, /\.kl-kanban-card\.is-open \{ color: red; \}/);
+  assert.match(css, /\.minha-lista \.is-aberto \{ color: blue; \}/);
+});
+
 test('dataset só é avisado', () => {
   assert.match(app, /el\.dataset\.cor \?\? el\.dataset\['buscaOpcao'\]/);
   assert.match(pendentes(), /data-cor became data-color \(dataset\.color\).*: el\.dataset\.cor/);

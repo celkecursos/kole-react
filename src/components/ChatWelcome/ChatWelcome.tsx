@@ -23,7 +23,7 @@ export interface ChatWelcomeProps {
   icon?: IconProp;
   suggestions?: ChatSuggestion[];
   /** The person picked a suggestion: the app sends it or puts the text in the field. */
-  onSelect?: (sugestao: ChatSuggestion) => void;
+  onSelect?: (suggestion: ChatSuggestion) => void;
   /** `cards` (default): card grid · `pills`: buttons in a row, for narrow panels (e.g. `ChatWidget`). */
   appearance?: 'cards' | 'pills';
   /** Below the suggestions (e.g. a notice about data use). */
@@ -32,22 +32,22 @@ export interface ChatWelcomeProps {
 }
 
 /** Start screen of a conversation: greeting and clickable suggestions. Goes in `Chat`'s `empty`. */
-export function ChatWelcome({ title: titulo, description: descricao, icon: icone, suggestions: sugestoes = [], onSelect: aoEscolher, appearance: aparencia = 'cards', children, className }: ChatWelcomeProps) {
+export function ChatWelcome({ title, description, icon, suggestions: suggestions = [], onSelect, appearance: appearance = 'cards', children, className }: ChatWelcomeProps) {
   const t = useMessages();
   return (
-    <div className={cx('kl-chat-welcome', `kl-chat-welcome--${aparencia}`, className)}>
-      {icone && (
+    <div className={cx('kl-chat-welcome', `kl-chat-welcome--${appearance}`, className)}>
+      {icon && (
         <span className="kl-chat-welcome-icon" aria-hidden="true">
-          <Icon icon={icone} />
+          <Icon icon={icon} />
         </span>
       )}
-      <h2 className="kl-chat-welcome-title">{titulo}</h2>
-      {descricao && <p className="kl-chat-welcome-desc">{descricao}</p>}
-      {sugestoes.length > 0 && (
-        <ul className="kl-chat-welcome-suggestions" aria-label={t.conversa.sugestoesRotulo}>
-          {sugestoes.map((s) => (
+      <h2 className="kl-chat-welcome-title">{title}</h2>
+      {description && <p className="kl-chat-welcome-desc">{description}</p>}
+      {suggestions.length > 0 && (
+        <ul className="kl-chat-welcome-suggestions" aria-label={t.chat.suggestionsLabel}>
+          {suggestions.map((s) => (
             <li key={s.id ?? s.title}>
-              <button type="button" className="kl-chat-welcome-suggestion" onClick={() => aoEscolher?.(s)}>
+              <button type="button" className="kl-chat-welcome-suggestion" onClick={() => onSelect?.(s)}>
                 {s.icon && (
                   <span className="kl-chat-welcome-suggestion-icon" aria-hidden="true">
                     <Icon icon={s.icon} />
@@ -55,7 +55,7 @@ export function ChatWelcome({ title: titulo, description: descricao, icon: icone
                 )}
                 <span className="kl-chat-welcome-suggestion-text">
                   <span className="kl-chat-welcome-suggestion-title">{s.title}</span>
-                  {s.description && aparencia === 'cards' && <span className="kl-chat-welcome-suggestion-desc">{s.description}</span>}
+                  {s.description && appearance === 'cards' && <span className="kl-chat-welcome-suggestion-desc">{s.description}</span>}
                 </span>
               </button>
             </li>

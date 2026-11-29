@@ -4,8 +4,8 @@ import { Icon } from '../../utils/Icon';
 import { Dialog } from '../Dialog/Dialog';
 import type { Brand, LinkProps } from '../AppShell/AppShell';
 import { useOptionalPreferences } from '../Preferences/Preferences';
-import { ProvedorTrilha } from '../Breadcrumb/Breadcrumb';
-import { ProvedorLinkSite, useLinkSite } from './siteLink';
+import { BreadcrumbProvider } from '../Breadcrumb/Breadcrumb';
+import { SiteLinkProvider, useLinkSite } from './siteLink';
 import './SiteShell.css';
 import { useMessages } from '../../i18n/context';
 import { interpolate } from '../../i18n/languages';
@@ -25,7 +25,7 @@ export interface SiteShellProps {
    */
   currentRoute?: string;
   /** The app router's navigation. Ctrl+click and the middle button still open in a new tab. */
-  onNavigate?: (rota: string) => void;
+  onNavigate?: (route: string) => void;
   /** Router link (e.g. React Router's `Link`); receives `href`, `className`, `onClick` and `children`. */
   renderLink?: (props: LinkProps) => ReactNode;
   /** To the right of the menu (e.g. "Entrar" and "Criar conta"). On phones, they also go to the panel. */
@@ -42,19 +42,19 @@ export interface SiteShellProps {
   className?: string;
 }
 
-const ID_CONTEUDO = 'kl-site-content';
+const CONTENT_ID = 'kl-site-content';
 
 /** The home page (`/` or the brand's `href`) only matches itself: `/termos` doesn't mark "Home". */
-function combina(rota: string, atual: string, inicio: string) {
-  return atual === rota || (rota !== '/' && rota !== inicio && atual.startsWith(`${rota}/`));
+function matches(route: string, current: string, start: string) {
+  return current === route || (route !== '/' && route !== start && current.startsWith(`${route}/`));
 }
 
 /** Active item: the one with the longest matching route (with `/site` and `/site/produtos`, the products page marks only the second). */
-function rotaAtiva(nav: SiteNavItem[], atual: string | undefined, inicio: string) {
-  if (!atual) return undefined;
+function activeRoute(nav: SiteNavItem[], current: string | undefined, start: string) {
+  if (!current) return undefined;
   return nav
     .map((i) => i.route)
-    .filter((r) => combina(r, atual, inicio))
+    .filter((r) => matches(r, current, start))
     .sort((a, b) => b.length - a.length)[0];
 }
 
@@ -62,120 +62,120 @@ function rotaAtiva(nav: SiteNavItem[], atual: string | undefined, inicio: string
  * Public website frame: fixed header with brand, horizontal menu and actions,
  * content and footer. For internal systems, use `AppShell`.
  */
-export function SiteShell({ brand: marca, nav, currentRoute: rotaAtual, onNavigate: aoNavegar, renderLink, actions: acoes, toggleTheme: alternarTema = true, warning: aviso, sidebarNotice: avisoLateral, footer: rodape, children, className }: SiteShellProps) {
-  const [menuAberto, setMenuAberto] = useState(false);
+export function SiteShell({ brand, nav, currentRoute, onNavigate, renderLink, actions, toggleTheme: toggleTheme = true, warning, sidebarNotice, footer, children, className }: SiteShellProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <ProvedorLinkSite value={{ onNavigate: aoNavegar, renderLink, aoNavegou: () => setMenuAberto(false) }}>
-      <Moldura
-        brand={marca}
+    <SiteLinkProvider value={{ onNavigate, renderLink, onNavigated: () => setMenuOpen(false) }}>
+      <Frame
+        brand={brand}
         nav={nav}
-        currentRoute={rotaAtual}
-        actions={acoes}
-        toggleTheme={alternarTema}
-        warning={aviso}
-        sidebarNotice={avisoLateral}
-        footer={rodape}
-        menuAberto={menuAberto}
-        setMenuAberto={setMenuAberto}
+        currentRoute={currentRoute}
+        actions={actions}
+        toggleTheme={toggleTheme}
+        warning={warning}
+        sidebarNotice={sidebarNotice}
+        footer={footer}
+        menuOpen={menuOpen}
+        setMenuOpen={setMenuOpen}
         className={className}
       >
         {children}
-      </Moldura>
-    </ProvedorLinkSite>
+      </Frame>
+    </SiteLinkProvider>
   );
 }
 
-interface MolduraProps extends Omit<SiteShellProps, 'onNavigate' | 'renderLink'> {
-  menuAberto: boolean;
-  setMenuAberto: (aberto: boolean) => void;
+interface FrameProps extends Omit<SiteShellProps, 'onNavigate' | 'renderLink'> {
+  menuOpen: boolean;
+  setMenuOpen: (open: boolean) => void;
 }
 
-function Moldura({ brand: marca, nav, currentRoute: rotaAtual, actions: acoes, toggleTheme: alternarTema, warning: aviso, sidebarNotice: avisoLateral, footer: rodape, menuAberto, setMenuAberto, children, className }: MolduraProps) {
+function Frame({ brand, nav, currentRoute, actions, toggleTheme, warning, sidebarNotice, footer, menuOpen, setMenuOpen, children, className }: FrameProps) {
   const t = useMessages();
   const link = useLinkSite();
   const prefs = useOptionalPreferences();
   const [logoOk, setLogoOk] = useState(true);
-  const ativa = rotaAtiva(nav, rotaAtual, marca.href ?? '/');
-  const itensMenu = (classe: string) =>
+  const active = activeRoute(nav, currentRoute, brand.href ?? '/');
+  const menuItems = (cls: string) =>
     nav.map((item) => (
-      <li key={item.route}>{link(item.route, item.label, cx(classe, item.route === ativa && 'is-ativo'), { atual: item.route === ativa })}</li>
+      <li key={item.route}>{link(item.route, item.label, cx(cls, item.route === active && 'is-active'), { current: item.route === active })}</li>
     ));
-  const botaoTema =
-    alternarTema && prefs ? (
+  const themeButton =
+    toggleTheme && prefs ? (
       <button
         type="button"
         className="kl-site-theme"
         onClick={prefs.toggleTheme}
-        aria-label={prefs.dark ? t.comum.usarTemaClaro : t.comum.usarTemaEscuro}
-        title={prefs.dark ? t.comum.temaClaro : t.comum.temaEscuro}
+        aria-label={prefs.dark ? t.common.useLightTheme : t.common.useDarkTheme}
+        title={prefs.dark ? t.common.lightTheme : t.common.darkTheme}
       >
         <Icon icon={prefs.dark ? 'sun' : 'moon'} />
       </button>
     ) : null;
 
   return (
-    <ProvedorTrilha value={{ items: [], link: (rota, conteudo, classe) => link(rota, conteudo, classe) }}>
+    <BreadcrumbProvider value={{ items: [], link: (route, content, cls) => link(route, content, cls) }}>
       <div className={cx('kl-site', className)}>
-        <a className="kl-site-skip" href={`#${ID_CONTEUDO}`}>
-          {t.estrutura.pularConteudo}
+        <a className="kl-site-skip" href={`#${CONTENT_ID}`}>
+          {t.appShell.skipContent}
         </a>
-        {aviso && (
+        {warning && (
           <div className="kl-site-warning">
             <div className="kl-site-warning-in">
-              <div className="kl-site-warning-text">{aviso}</div>
-              {avisoLateral && <div className="kl-site-warning-side">{avisoLateral}</div>}
+              <div className="kl-site-warning-text">{warning}</div>
+              {sidebarNotice && <div className="kl-site-warning-side">{sidebarNotice}</div>}
             </div>
           </div>
         )}
         <header className="kl-site-top">
           <div className="kl-site-top-in">
             {link(
-              marca.href ?? '/',
+              brand.href ?? '/',
               <>
-                {marca.logo && logoOk ? (
-                  <img className="kl-site-logo" src={marca.logo} alt="" onError={() => setLogoOk(false)} />
+                {brand.logo && logoOk ? (
+                  <img className="kl-site-logo" src={brand.logo} alt="" onError={() => setLogoOk(false)} />
                 ) : (
                   <span className="kl-site-logo kl-site-logo--letter" aria-hidden="true">
-                    {marca.name.slice(0, 1)}
+                    {brand.name.slice(0, 1)}
                   </span>
                 )}
                 <span className="kl-site-brand-text">
                   <span className="kl-site-brand-name">
-                    {marca.name}
+                    {brand.name}
                     <span className="kl-site-brand-dot">.</span>
                   </span>
-                  {marca.subtitle && <span className="kl-site-brand-sub">{marca.subtitle}</span>}
+                  {brand.subtitle && <span className="kl-site-brand-sub">{brand.subtitle}</span>}
                 </span>
               </>,
               'kl-site-brand',
-              { label: interpolate(t.site.paginaInicial, { nome: marca.name }) },
+              { label: interpolate(t.site.homePage, { name: brand.name }) },
             )}
-            <nav className="kl-site-nav" aria-label={t.comum.menuPrincipal}>
-              <ul>{itensMenu('kl-site-nav-item')}</ul>
+            <nav className="kl-site-nav" aria-label={t.common.mainMenu}>
+              <ul>{menuItems('kl-site-nav-item')}</ul>
             </nav>
             <div className="kl-site-actions">
-              {botaoTema}
-              {acoes && <div className="kl-site-actions-extra">{acoes}</div>}
-              <button type="button" className="kl-site-menu" aria-label={t.site.abrirMenu} aria-expanded={menuAberto} onClick={() => setMenuAberto(true)}>
+              {themeButton}
+              {actions && <div className="kl-site-actions-extra">{actions}</div>}
+              <button type="button" className="kl-site-menu" aria-label={t.site.openMenu} aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
                 <Icon icon="menu" />
               </button>
             </div>
           </div>
         </header>
 
-        <Dialog open={menuAberto} onClose={() => setMenuAberto(false)} title={marca.name} appearance="side" size="small">
-          <nav aria-label={t.comum.menuPrincipal}>
-            <ul className="kl-site-drawer">{itensMenu('kl-site-drawer-item')}</ul>
+        <Dialog open={menuOpen} onClose={() => setMenuOpen(false)} title={brand.name} appearance="side" size="small">
+          <nav aria-label={t.common.mainMenu}>
+            <ul className="kl-site-drawer">{menuItems('kl-site-drawer-item')}</ul>
           </nav>
-          {acoes && <div className="kl-site-drawer-actions">{acoes}</div>}
+          {actions && <div className="kl-site-drawer-actions">{actions}</div>}
         </Dialog>
 
-        <main className="kl-site-main" id={ID_CONTEUDO} tabIndex={-1}>
+        <main className="kl-site-main" id={CONTENT_ID} tabIndex={-1}>
           {children}
         </main>
-        {rodape}
+        {footer}
       </div>
-    </ProvedorTrilha>
+    </BreadcrumbProvider>
   );
 }
 
@@ -204,7 +204,7 @@ export interface SiteFooterProps {
 }
 
 /** Navy site footer: brand, link columns and the rights line. */
-export function SiteFooter({ name: nome, description: descricao, columns: colunas = [], extra, copyright, social: redes = [], className }: SiteFooterProps) {
+export function SiteFooter({ name, description, columns: columns = [], extra, copyright, social: social = [], className }: SiteFooterProps) {
   const t = useMessages();
   const link = useLinkSite();
   return (
@@ -212,13 +212,13 @@ export function SiteFooter({ name: nome, description: descricao, columns: coluna
       <div className="kl-site-footer-in">
         <div className={cx('kl-site-footer-brand', !!extra && 'kl-site-footer-brand--wide')}>
           <div className="kl-site-footer-name">
-            {nome}
+            {name}
             <span className="kl-site-brand-dot">.</span>
           </div>
-          {descricao && <p className="kl-site-footer-desc">{descricao}</p>}
+          {description && <p className="kl-site-footer-desc">{description}</p>}
           {extra}
         </div>
-        {colunas.map((c) => (
+        {columns.map((c) => (
           <nav key={c.title} className="kl-site-footer-col" aria-label={c.title}>
             <div className="kl-site-footer-title">{c.title}</div>
             <ul>
@@ -229,12 +229,12 @@ export function SiteFooter({ name: nome, description: descricao, columns: coluna
           </nav>
         ))}
       </div>
-      {(copyright || redes.length > 0) && (
+      {(copyright || social.length > 0) && (
         <div className="kl-site-footer-base">
           <span>{copyright}</span>
-          {redes.length > 0 && (
-            <ul className="kl-site-footer-social" aria-label={t.site.redesSociais}>
-              {redes.map((r) => (
+          {social.length > 0 && (
+            <ul className="kl-site-footer-social" aria-label={t.site.socialMedia}>
+              {social.map((r) => (
                 <li key={r.label}>{link(r.route, r.label, 'kl-site-footer-link')}</li>
               ))}
             </ul>

@@ -1,6 +1,6 @@
 import { Button, HeroSection } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <HeroSection
       eyebrow="Gestão comercial"

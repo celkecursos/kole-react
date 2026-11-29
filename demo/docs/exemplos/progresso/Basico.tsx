@@ -1,6 +1,6 @@
 import { Progress } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <div className="demo-pilha">
       <Progress label="Envio dos arquivos" value={42} showValue="end" />

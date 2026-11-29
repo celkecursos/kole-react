@@ -13,7 +13,7 @@ import {
 } from 'react';
 import { portal } from '../../utils/portal';
 import { cx } from '../../utils/cx';
-import { useCliqueFora } from '../../utils/useClickOutside';
+import { useClickOutside } from '../../utils/useClickOutside';
 import './Popover.css';
 
 export type PopoverPlacement = 'top' | 'right' | 'bottom' | 'left';
@@ -47,36 +47,36 @@ interface Pos {
   left: number;
   side: PopoverPlacement;
   /** arrow offset along the side, in px */
-  seta: number;
+  arrow: number;
 }
 
-const OPOSTO: Record<PopoverPlacement, PopoverPlacement> = { top: 'bottom', bottom: 'top', right: 'left', left: 'right' };
-const DISTANCIA = 10;
-const MARGEM = 8;
+const OPPOSITE: Record<PopoverPlacement, PopoverPlacement> = { top: 'bottom', bottom: 'top', right: 'left', left: 'right' };
+const DISTANCE = 10;
+const MARGIN = 8;
 
-function cabe(r: DOMRect, w: number, h: number, lado: PopoverPlacement) {
-  if (lado === 'top') return r.top - DISTANCIA - h >= MARGEM;
-  if (lado === 'bottom') return r.bottom + DISTANCIA + h <= window.innerHeight - MARGEM;
-  if (lado === 'left') return r.left - DISTANCIA - w >= MARGEM;
-  return r.right + DISTANCIA + w <= window.innerWidth - MARGEM;
+function fits(r: DOMRect, w: number, h: number, side: PopoverPlacement) {
+  if (side === 'top') return r.top - DISTANCE - h >= MARGIN;
+  if (side === 'bottom') return r.bottom + DISTANCE + h <= window.innerHeight - MARGIN;
+  if (side === 'left') return r.left - DISTANCE - w >= MARGIN;
+  return r.right + DISTANCE + w <= window.innerWidth - MARGIN;
 }
 
-function posicionar(r: DOMRect, w: number, h: number, preferido: PopoverPlacement): Pos {
-  const lado = cabe(r, w, h, preferido) || !cabe(r, w, h, OPOSTO[preferido]) ? preferido : OPOSTO[preferido];
+function position(r: DOMRect, w: number, h: number, preferred: PopoverPlacement): Pos {
+  const side = fits(r, w, h, preferred) || !fits(r, w, h, OPPOSITE[preferred]) ? preferred : OPPOSITE[preferred];
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const cx_ = r.left + r.width / 2;
   const cy = r.top + r.height / 2;
   let top: number;
   let left: number;
-  if (lado === 'top' || lado === 'bottom') {
-    top = lado === 'top' ? r.top - DISTANCIA - h : r.bottom + DISTANCIA;
-    left = Math.max(MARGEM, Math.min(cx_ - w / 2, vw - w - MARGEM));
-    return { top, left, side: lado, seta: cx_ - left };
+  if (side === 'top' || side === 'bottom') {
+    top = side === 'top' ? r.top - DISTANCE - h : r.bottom + DISTANCE;
+    left = Math.max(MARGIN, Math.min(cx_ - w / 2, vw - w - MARGIN));
+    return { top, left, side, arrow: cx_ - left };
   }
-  left = lado === 'left' ? r.left - DISTANCIA - w : r.right + DISTANCIA;
-  top = Math.max(MARGEM, Math.min(cy - h / 2, vh - h - MARGEM));
-  return { top, left, side: lado, seta: cy - top };
+  left = side === 'left' ? r.left - DISTANCE - w : r.right + DISTANCE;
+  top = Math.max(MARGIN, Math.min(cy - h / 2, vh - h - MARGIN));
+  return { top, left, side, arrow: cy - top };
 }
 
 /**
@@ -85,110 +85,110 @@ function posicionar(r: DOMRect, w: number, h: number, preferido: PopoverPlacemen
  */
 export function Popover({
   children,
-  title: titulo,
-  content: conteudo,
-  position: posicao = 'top',
-  color: cor = 'primary',
-  appearance: aparencia = 'default',
-  trigger: gatilho = 'click',
-  width: largura,
+  title,
+  content,
+  position: placementValue = 'top',
+  color: color = 'primary',
+  appearance: appearance = 'default',
+  trigger: trigger = 'click',
+  width,
   className,
 }: PopoverProps) {
   const id = useId();
-  const alvo = useRef<HTMLSpanElement>(null);
-  const balao = useRef<HTMLDivElement>(null);
+  const target = useRef<HTMLSpanElement>(null);
+  const popover = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
-  const [aberto, setAberto] = useState(false);
+  const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<Pos | null>(null);
 
-  const medir = useCallback(() => {
-    const a = alvo.current;
-    const b = balao.current;
+  const measure = useCallback(() => {
+    const a = target.current;
+    const b = popover.current;
     if (!a || !b) return;
     // measures its own child (the target span can be larger than it)
     const el = (a.firstElementChild as HTMLElement | null) ?? a;
-    setPos(posicionar(el.getBoundingClientRect(), b.offsetWidth, b.offsetHeight, posicao));
-  }, [posicao]);
+    setPos(position(el.getBoundingClientRect(), b.offsetWidth, b.offsetHeight, placementValue));
+  }, [placementValue]);
 
   useLayoutEffect(() => {
-    if (!aberto) {
+    if (!open) {
       setPos(null);
       return;
     }
-    medir();
-    window.addEventListener('scroll', medir, true);
-    window.addEventListener('resize', medir);
+    measure();
+    window.addEventListener('scroll', measure, true);
+    window.addEventListener('resize', measure);
     return () => {
-      window.removeEventListener('scroll', medir, true);
-      window.removeEventListener('resize', medir);
+      window.removeEventListener('scroll', measure, true);
+      window.removeEventListener('resize', measure);
     };
-  }, [aberto, medir]);
+  }, [open, measure]);
 
   // Esc closes; with the `focus` trigger, any click closes
   useEffect(() => {
-    if (!aberto) return;
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setAberto(false);
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
     document.addEventListener('keydown', esc);
-    if (gatilho !== 'focus') return () => document.removeEventListener('keydown', esc);
+    if (trigger !== 'focus') return () => document.removeEventListener('keydown', esc);
     // deferred: the very click that opened it can't close it
-    const t = window.setTimeout(() => document.addEventListener('pointerdown', fechar), 0);
-    function fechar(e: PointerEvent) {
-      if (alvo.current?.contains(e.target as Node)) return;
-      setAberto(false);
+    const t = window.setTimeout(() => document.addEventListener('pointerdown', close), 0);
+    function close(e: PointerEvent) {
+      if (target.current?.contains(e.target as Node)) return;
+      setOpen(false);
     }
     return () => {
       window.clearTimeout(t);
       document.removeEventListener('keydown', esc);
-      document.removeEventListener('pointerdown', fechar);
+      document.removeEventListener('pointerdown', close);
     };
-  }, [aberto, gatilho]);
+  }, [open, trigger]);
 
-  useCliqueFora([alvo, balao], aberto && gatilho === 'click', () => setAberto(false));
+  useClickOutside([target, popover], open && trigger === 'click', () => setOpen(false));
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const passar = gatilho === 'hover';
-  const abrirLogo = () => {
+  const hover = trigger === 'hover';
+  const openNow = () => {
     window.clearTimeout(timer.current);
-    setAberto(true);
+    setOpen(true);
   };
   // delay on leaving: gives time to move the mouse onto the popover
-  const fecharDepois = () => {
+  const closeAfter = () => {
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setAberto(false), 120);
+    timer.current = window.setTimeout(() => setOpen(false), 120);
   };
 
-  const filhoDesabilitado = isValidElement<{ disabled?: boolean }>(children) && !!children.props.disabled;
-  const filho = isValidElement(children)
+  const disabledChild = isValidElement<{ disabled?: boolean }>(children) && !!children.props.disabled;
+  const child = isValidElement(children)
     ? cloneElement(children as ReactElement<Record<string, unknown>>, {
-        'aria-expanded': passar ? undefined : aberto,
-        'aria-describedby': aberto ? id : undefined,
+        'aria-expanded': hover ? undefined : open,
+        'aria-describedby': open ? id : undefined,
       })
     : children;
 
   return (
     <span
-      ref={alvo}
+      ref={target}
       className="kl-popover-target"
       // a disabled button gets neither focus nor events: the target itself takes over
-      tabIndex={filhoDesabilitado ? 0 : undefined}
-      onClick={passar ? undefined : () => setAberto((a) => !a)}
-      onMouseEnter={passar ? abrirLogo : undefined}
-      onMouseLeave={passar ? fecharDepois : undefined}
-      onFocus={passar ? abrirLogo : undefined}
-      onBlur={passar ? fecharDepois : undefined}
+      tabIndex={disabledChild ? 0 : undefined}
+      onClick={hover ? undefined : () => setOpen((a) => !a)}
+      onMouseEnter={hover ? openNow : undefined}
+      onMouseLeave={hover ? closeAfter : undefined}
+      onFocus={hover ? openNow : undefined}
+      onBlur={hover ? closeAfter : undefined}
     >
-      {filho}
-      {aberto &&
+      {child}
+      {open &&
         portal(
           <div
-            ref={balao}
+            ref={popover}
             id={id}
-            role={passar ? 'tooltip' : 'dialog'}
-            aria-label={typeof titulo === 'string' ? titulo : undefined}
+            role={hover ? 'tooltip' : 'dialog'}
+            aria-label={typeof title === 'string' ? title : undefined}
             className={cx(
               'kl-popover',
-              cor !== 'primary' && `kl-popover--${cor}`,
-              aparencia !== 'default' && `kl-popover--${aparencia}`,
+              color !== 'primary' && `kl-popover--${color}`,
+              appearance !== 'default' && `kl-popover--${appearance}`,
               pos && `kl-popover--${pos.side}`,
               className,
             )}
@@ -196,19 +196,19 @@ export function Popover({
               {
                 top: pos?.top ?? 0,
                 left: pos?.left ?? 0,
-                maxWidth: largura,
+                maxWidth: width,
                 visibility: pos ? undefined : 'hidden',
-                '--balao-seta': pos ? `${pos.seta}px` : undefined,
+                '--balao-seta': pos ? `${pos.arrow}px` : undefined,
               } as CSSProperties
             }
-            onMouseEnter={passar ? abrirLogo : undefined}
-            onMouseLeave={passar ? fecharDepois : undefined}
+            onMouseEnter={hover ? openNow : undefined}
+            onMouseLeave={hover ? closeAfter : undefined}
             // the portal still bubbles in React: without this, clicking the popover would close it through the target
             onClick={(e) => e.stopPropagation()}
           >
             <span className="kl-popover-arrow" aria-hidden="true" />
-            {titulo && <div className="kl-popover-title">{titulo}</div>}
-            <div className="kl-popover-body">{conteudo}</div>
+            {title && <div className="kl-popover-title">{title}</div>}
+            <div className="kl-popover-body">{content}</div>
           </div>,
         )}
     </span>

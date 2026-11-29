@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { TextField } from '../../../../src';
 
-export default function Exemplo() {
-  const [nome, setNome] = useState('');
+export default function Example() {
+  const [name, setName] = useState('');
 
   return (
     <TextField
@@ -10,8 +10,8 @@ export default function Exemplo() {
       placeholder="Ex.: Mercado Bom Preço"
       tooltip="Como aparece na nota fiscal."
       required
-      value={nome}
-      onChange={setNome}
+      value={name}
+      onChange={setName}
     />
   );
 }

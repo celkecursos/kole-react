@@ -1,6 +1,6 @@
 import { Button, Tooltip } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <div className="demo-linha">
       <Tooltip text="Dica em cima" position="top">

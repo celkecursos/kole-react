@@ -1,6 +1,6 @@
 import { Skeleton } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     // the silhouette imitates the content that's arriving
     <div className="demo-linha" style={{ alignItems: 'center', gap: '0.875rem' }}>

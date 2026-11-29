@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { TextField } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   const [cpf, setCpf] = useState('');
-  const [placa, setPlaca] = useState('');
+  const [plate, setPlate] = useState('');
 
   return (
     <div className="demo-grade-2">
       {/* `0` = digit · `A` = letter · `S` = letter or digit */}
       <TextField label="CPF" mask="000.000.000-00" value={cpf} onChange={setCpf} inputMode="numeric" />
-      <TextField label="Placa" mask="AAA-0S00" uppercase value={placa} onChange={setPlaca} />
+      <TextField label="Placa" mask="AAA-0S00" uppercase value={plate} onChange={setPlate} />
     </div>
   );
 }

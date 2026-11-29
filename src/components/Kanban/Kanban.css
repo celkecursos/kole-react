@@ -33,7 +33,7 @@
 .kl-kanban--height .kl-kanban-column {
   max-height: 100%;
 }
-.kl-kanban--height .kl-kanban-column:not(.is-recolhida) {
+.kl-kanban--height .kl-kanban-column:not(.is-collapsed) {
   min-height: 0;
 }
 .kl-kanban--height .kl-kanban-column .kl-board-items {
@@ -102,7 +102,7 @@
 }
 
 /* collapsed: narrow strip with the title written vertically */
-.kl-kanban-column.is-recolhida {
+.kl-kanban-column.is-collapsed {
   width: 3rem;
   padding: 0.5rem 0.25rem;
 }

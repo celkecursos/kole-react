@@ -1,6 +1,6 @@
 import { Stat, StatGroup } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     // Stats = the grid of dashboard cards
     <StatGroup>

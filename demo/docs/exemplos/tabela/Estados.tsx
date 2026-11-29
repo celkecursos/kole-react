@@ -1,23 +1,23 @@
 import { useState } from 'react';
 import { Button, ChoiceGroup, Table, type Column } from '../../../../src';
-import { PEDIDOS, type Pedido } from './dados';
+import { ORDERS, type Order } from './dados';
 
-const COLUNAS: Column<Pedido>[] = [
+const COLUMNS: Column<Order>[] = [
   { field: 'numero', label: 'Pedido', featured: true },
   { field: 'cliente', label: 'Cliente' },
 ];
 
-type Estado = 'carregando' | 'vazio' | 'error';
+type State = 'carregando' | 'vazio' | 'error';
 
-export default function Exemplo() {
-  const [estado, setEstado] = useState<Estado | null>('vazio');
+export default function Example() {
+  const [state, setState] = useState<State | null>('vazio');
 
   return (
     <div className="demo-pilha-p">
-      <ChoiceGroup<Estado>
+      <ChoiceGroup<State>
         ariaLabel="Estado da tabela"
-        value={estado}
-        onChange={setEstado}
+        value={state}
+        onChange={setState}
         options={[
           { value: 'carregando', label: 'Carregando' },
           { value: 'vazio', label: 'Vazia' },
@@ -26,11 +26,11 @@ export default function Exemplo() {
       />
       <Table
         label="Pedidos"
-        columns={COLUNAS}
-        rows={estado === 'vazio' ? [] : PEDIDOS.slice(0, 3)}
-        loading={estado === 'carregando'}
-        error={estado === 'error' ? 'Não foi possível carregar os pedidos.' : undefined}
-        onReload={() => setEstado('vazio')}
+        columns={COLUMNS}
+        rows={state === 'vazio' ? [] : ORDERS.slice(0, 3)}
+        loading={state === 'carregando'}
+        error={state === 'error' ? 'Não foi possível carregar os pedidos.' : undefined}
+        onReload={() => setState('vazio')}
         emptyTitle="Nenhum pedido encontrado"
         emptyDescription="Ajuste os filtros ou cadastre um pedido novo."
         emptyActions={<Button label="Novo pedido" icon="plus" size="small" />}

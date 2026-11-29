@@ -43,101 +43,101 @@ export interface KanbanCardProps {
 
 /** Kanban card: cover, tags, title, priority, due date, subtasks, counters and assignees. */
 export function KanbanCard({
-  title: titulo,
-  description: descricao,
-  cover: capa,
-  tags: etiquetas,
-  priority: prioridade,
-  dueDate: vencimento,
-  done: concluido = false,
-  subtasks: subtarefas,
-  attachments: anexos,
-  comments: comentarios,
-  assignees: responsaveis,
-  color: cor,
+  title,
+  description,
+  cover,
+  tags,
+  priority,
+  dueDate: due,
+  done: done = false,
+  subtasks,
+  attachments,
+  comments,
+  assignees,
+  color,
   extra,
-  handle: alca,
-  actions: acoes,
-  onOpen: aoAbrir,
-  now: agora,
+  handle,
+  actions,
+  onOpen,
+  now,
   className,
 }: KanbanCardProps) {
   const t = useMessages();
-  const idioma = useLanguage();
-  const temFerramentas = !!(alca || acoes);
-  const temRodape = !!(prioridade || vencimento || anexos || comentarios || responsaveis?.length);
+  const language = useLanguage();
+  const hasTools = !!(handle || actions);
+  const hasFooter = !!(priority || due || attachments || comments || assignees?.length);
   return (
     <article
-      className={cx('kl-kanban-card', cor && `kl-kanban-card--color kl-kanban-color--${cor}`, aoAbrir && 'kl-kanban-card--clickable', concluido && 'is-concluido', className)}
+      className={cx('kl-kanban-card', color && `kl-kanban-card--color kl-kanban-color--${color}`, onOpen && 'kl-kanban-card--clickable', done && 'is-done', className)}
     >
-      {capa && (
+      {cover && (
         // the cover also opens the detail on click (the accessible button is the title)
-        <div className="kl-kanban-card-cover" onClick={aoAbrir}>{typeof capa === 'string' ? <img src={capa} alt="" loading="lazy" /> : capa}</div>
+        <div className="kl-kanban-card-cover" onClick={onOpen}>{typeof cover === 'string' ? <img src={cover} alt="" loading="lazy" /> : cover}</div>
       )}
-      <div className={cx('kl-kanban-card-body', temFerramentas && 'kl-kanban-card-body--tool')}>
-        {etiquetas && etiquetas.length > 0 && (
+      <div className={cx('kl-kanban-card-body', hasTools && 'kl-kanban-card-body--tool')}>
+        {tags && tags.length > 0 && (
           <div className="kl-kanban-card-tags">
-            {etiquetas.map((e) => (
+            {tags.map((e) => (
               <Tag key={e.label} label={e.label} color={e.color} />
             ))}
           </div>
         )}
         <h4 className="kl-kanban-card-title">
-          {aoAbrir ? (
-            <button type="button" className="kl-kanban-card-open" onClick={aoAbrir}>
-              {titulo}
+          {onOpen ? (
+            <button type="button" className="kl-kanban-card-open" onClick={onOpen}>
+              {title}
             </button>
           ) : (
-            titulo
+            title
           )}
         </h4>
-        {descricao && <p className="kl-kanban-card-desc">{descricao}</p>}
+        {description && <p className="kl-kanban-card-desc">{description}</p>}
         {extra && <div className="kl-kanban-card-extra">{extra}</div>}
-        {subtarefas && subtarefas.total > 0 && (
-          <div className="kl-kanban-card-sub" title={interpolate(t.kanban.subtarefasFeitas, { feitas: subtarefas.done, total: subtarefas.total })}>
+        {subtasks && subtasks.total > 0 && (
+          <div className="kl-kanban-card-sub" title={interpolate(t.kanban.subtasksDone, { done: subtasks.done, total: subtasks.total })}>
             <span className="kl-kanban-card-sub-num">
               <Icon icon="list-checks" />
               <span aria-hidden="true">
-                {subtarefas.done}/{subtarefas.total}
+                {subtasks.done}/{subtasks.total}
               </span>
               <span className="kl-sr">
-                {interpolate(t.kanban.subtarefasFeitas, { feitas: subtarefas.done, total: subtarefas.total })}
+                {interpolate(t.kanban.subtasksDone, { done: subtasks.done, total: subtasks.total })}
               </span>
             </span>
             <Progress
-              value={subtarefas.done}
-              max={subtarefas.total}
+              value={subtasks.done}
+              max={subtasks.total}
               height="xs"
-              color={subtarefas.done >= subtarefas.total ? 'success' : 'primary'}
-              label={t.kanban.subtarefas}
+              color={subtasks.done >= subtasks.total ? 'success' : 'primary'}
+              label={t.kanban.subtasks}
             />
           </div>
         )}
-        {temRodape && (
+        {hasFooter && (
           <div className="kl-kanban-card-footer">
-            {prioridade && <PriorityBadge priority={prioridade} />}
-            {vencimento && <DueBadge dueDate={vencimento} done={concluido} now={agora} />}
-            {!!anexos && (
-              <span className="kl-kanban-card-cont" title={pluralize(idioma, anexos, t.kanban.anexos)}>
+            {priority && <PriorityBadge priority={priority} />}
+            {due && <DueBadge dueDate={due} done={done} now={now} />}
+            {!!attachments && (
+              <span className="kl-kanban-card-cont" title={pluralize(language, attachments, t.kanban.attachmentCount)}>
                 <Icon icon="paperclip" />
-                <span aria-hidden="true">{anexos}</span>
-                <span className="kl-sr">{pluralize(idioma, anexos, t.kanban.anexos)}</span>
+                <span aria-hidden="true">{attachments}</span>
+                <span className="kl-sr">{pluralize(language, attachments, t.kanban.attachmentCount)}</span>
               </span>
             )}
-            {!!comentarios && (
-              <span className="kl-kanban-card-cont" title={pluralize(idioma, comentarios, t.kanban.comentarios)}>
+            {!!comments && (
+              <span className="kl-kanban-card-cont" title={pluralize(language, comments, t.kanban.commentCount)}>
                 <Icon icon="message-square" />
-                <span aria-hidden="true">{comentarios}</span>
-                <span className="kl-sr">{pluralize(idioma, comentarios, t.kanban.comentarios)}</span>
+                <span aria-hidden="true">{comments}</span>
+                <span className="kl-sr">{pluralize(language, comments, t.kanban.commentCount)}</span>
               </span>
             )}
-            {responsaveis && responsaveis.length > 0 && <AvatarGroup people={responsaveis} className="kl-kanban-card-people" size="1.5rem" />}
+            {assignees && assignees.length > 0 && <AvatarGroup people={assignees} className="kl-kanban-card-people" size="1.5rem" />}
           </div>
         )}
-        {temFerramentas && (
+        {hasTools && (
           <div className="kl-kanban-card-tool">
-            {acoes}
-            {alca}
+            {actions}
+            {handle}
           </div>
         )}
       </div>

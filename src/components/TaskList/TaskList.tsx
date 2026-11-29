@@ -37,17 +37,17 @@ export interface TaskReorder<T> {
 export interface TaskListProps<T extends TaskItem> {
   tasks: T[];
   /** Mark or unmark as done. Without it, the circle doesn't show. */
-  onComplete?: (tarefa: T, concluida: boolean) => void;
+  onComplete?: (task: T, done: boolean) => void;
   /** Clicking the task opens the details (e.g. a side `Dialog`). */
-  onOpen?: (tarefa: T) => void;
+  onOpen?: (task: T) => void;
   /** Turns on dragging to reorder; receives the list in the new order, on drop. */
-  onReorder?: (tarefas: T[], evento: TaskReorder<T>) => void;
+  onReorder?: (tasks: T[], event: TaskReorder<T>) => void;
   /** Id of the task open in the details (stays highlighted). */
   selected?: string;
   /** View and filters: tasks with `false` disappear, and the order of the others still holds when dragging. */
-  filter?: (tarefa: T) => boolean;
+  filter?: (task: T) => boolean;
   /** Extra content on each row, before the assignees. */
-  extra?: (tarefa: T) => ReactNode;
+  extra?: (task: T) => ReactNode;
   loading?: boolean;
   emptyTitle?: string;
   emptyDescription?: string;
@@ -59,34 +59,34 @@ export interface TaskListProps<T extends TaskItem> {
   className?: string;
 }
 
-const UNICA = 'tarefas';
+const SINGLE = 'tarefas';
 
 /**
  * Task list: mark as done, priority, due date, tags and
  * assignees on each row; reorders by dragging (mouse, touch and keyboard).
  */
 export function TaskList<T extends TaskItem>({
-  tasks: tarefas,
-  onComplete: aoConcluir,
-  onOpen: aoAbrir,
-  onReorder: aoReordenar,
-  selected: selecionada,
-  filter: filtro,
+  tasks,
+  onComplete,
+  onOpen,
+  onReorder,
+  selected,
+  filter,
   extra,
-  loading: carregando = false,
-  emptyTitle: vazioTituloProp,
-  emptyDescription: vazioDescricao,
-  emptyActions: vazioAcoes,
-  now: agora,
-  label: rotuloProp,
+  loading: loading = false,
+  emptyTitle: emptyTitleProp,
+  emptyDescription,
+  emptyActions,
+  now,
+  label: labelProp,
   className,
 }: TaskListProps<T>) {
   const tx = useMessages();
-  const vazioTitulo = vazioTituloProp ?? tx.listaTarefas.vazioTitulo;
-  const rotulo = rotuloProp ?? tx.listaTarefas.rotulo;
-  if (carregando)
+  const emptyTitle = emptyTitleProp ?? tx.taskList.emptyTitle;
+  const label = labelProp ?? tx.taskList.label;
+  if (loading)
     return (
-      <div className={cx('kl-tasks', className)} aria-busy="true" aria-label={rotulo}>
+      <div className={cx('kl-tasks', className)} aria-busy="true" aria-label={label}>
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="kl-task kl-task--skeleton">
             <Skeleton format="circle" width="1.25rem" height="1.25rem" />
@@ -96,56 +96,56 @@ export function TaskList<T extends TaskItem>({
       </div>
     );
 
-  const visiveis = filtro ? tarefas.filter(filtro) : tarefas;
-  if (!visiveis.length)
+  const visible = filter ? tasks.filter(filter) : tasks;
+  if (!visible.length)
     return (
       <div className={cx('kl-tasks', 'kl-tasks--empty', className)}>
-        <EmptyState title={vazioTitulo} description={vazioDescricao} icon="list-todo">
-          {vazioAcoes}
+        <EmptyState title={emptyTitle} description={emptyDescription} icon="list-todo">
+          {emptyActions}
         </EmptyState>
       </div>
     );
 
-  const linha = (t: T, alca: ReactNode) => {
-    const feita = t.done ?? t.status === 'done';
-    const situacao = t.status && t.status !== 'open' && t.status !== 'done' ? { ...TASK_STATUSES[t.status], rotulo: tx.kanban[t.status] } : null;
+  const row = (t: T, handle: ReactNode) => {
+    const done = t.done ?? t.status === 'done';
+    const status = t.status && t.status !== 'open' && t.status !== 'done' ? { ...TASK_STATUSES[t.status], rotulo: tx.kanban[t.status] } : null;
     return (
-      <div className={cx('kl-task', feita && 'is-concluida', selecionada === t.id && 'is-selecionada', aoAbrir && 'kl-task--clickable')}>
-        {aoReordenar && alca}
-        {aoConcluir && (
+      <div className={cx('kl-task', done && 'is-done', selected === t.id && 'is-selected', onOpen && 'kl-task--clickable')}>
+        {onReorder && handle}
+        {onComplete && (
           <button
             type="button"
             role="checkbox"
-            aria-checked={feita}
+            aria-checked={done}
             className="kl-task-check"
-            aria-label={interpolate(tx.listaTarefas.concluida, { nome: t.title })}
-            title={feita ? tx.listaTarefas.reabrir : tx.listaTarefas.concluir}
-            onClick={() => aoConcluir(t, !feita)}
+            aria-label={interpolate(tx.taskList.doneName, { name: t.title })}
+            title={done ? tx.taskList.reopen : tx.taskList.complete}
+            onClick={() => onComplete(t, !done)}
           >
-            <Icon icon={feita ? 'circle-check' : 'circle'} />
+            <Icon icon={done ? 'circle-check' : 'circle'} />
           </button>
         )}
         <div className="kl-task-text">
           <span className="kl-task-title">
-            {aoAbrir ? (
-              <button type="button" className="kl-task-open" onClick={() => aoAbrir(t)} aria-current={selecionada === t.id ? 'true' : undefined}>
+            {onOpen ? (
+              <button type="button" className="kl-task-open" onClick={() => onOpen(t)} aria-current={selected === t.id ? 'true' : undefined}>
                 {t.title}
               </button>
             ) : (
               t.title
             )}
           </span>
-          {!!(t.tags?.length || situacao || t.subtasks?.total) && (
+          {!!(t.tags?.length || status || t.subtasks?.total) && (
             <span className="kl-task-under">
-              {situacao && <Status label={situacao.rotulo} severity={situacao.severity} icon={situacao.icon} />}
+              {status && <Status label={status.rotulo} severity={status.severity} icon={status.icon} />}
               {!!t.subtasks?.total && (
-                <span className="kl-task-sub" title={interpolate(tx.kanban.subtarefasFeitas, { feitas: t.subtasks.done, total: t.subtasks.total })}>
+                <span className="kl-task-sub" title={interpolate(tx.kanban.subtasksDone, { done: t.subtasks.done, total: t.subtasks.total })}>
                   <Icon icon="list-checks" />
                   <span aria-hidden="true">
                     {t.subtasks.done}/{t.subtasks.total}
                   </span>
                   <span className="kl-sr">
-                    {interpolate(tx.kanban.subtarefasFeitas, { feitas: t.subtasks.done, total: t.subtasks.total })}
+                    {interpolate(tx.kanban.subtasksDone, { done: t.subtasks.done, total: t.subtasks.total })}
                   </span>
                 </span>
               )}
@@ -157,7 +157,7 @@ export function TaskList<T extends TaskItem>({
         </div>
         <div className="kl-task-meta">
           {t.priority && <PriorityBadge priority={t.priority} compact />}
-          {t.dueDate && <DueBadge dueDate={t.dueDate} done={feita} now={agora} />}
+          {t.dueDate && <DueBadge dueDate={t.dueDate} done={done} now={now} />}
           {extra?.(t)}
           {t.assignees && t.assignees.length > 0 && <AvatarGroup people={t.assignees} max={2} size="1.5rem" />}
         </div>
@@ -165,15 +165,15 @@ export function TaskList<T extends TaskItem>({
     );
   };
 
-  const colunas: DragColumn<T>[] = [{ id: UNICA, title: rotulo, items: tarefas }];
+  const columns: DragColumn<T>[] = [{ id: SINGLE, title: label, items: tasks }];
   return (
-    <div className={cx('kl-tasks', aoReordenar && 'kl-tasks--draggable', className)}>
+    <div className={cx('kl-tasks', onReorder && 'kl-tasks--draggable', className)}>
       <DragBoard<T>
-        columns={colunas}
+        columns={columns}
         onChange={() => {}}
-        onDrop={(e) => aoReordenar?.(e.columns[0].items, { task: e.item, from: e.from.index, to: e.to.index })}
-        visible={filtro}
-        renderItem={linha}
+        onDrop={(e) => onReorder?.(e.columns[0].items, { task: e.item, from: e.from.index, to: e.to.index })}
+        visible={filter}
+        renderItem={row}
         itemName={(t) => t.title}
       />
     </div>

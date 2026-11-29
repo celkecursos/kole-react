@@ -1,18 +1,18 @@
 import { createContext, useContext, type MouseEvent, type ReactNode } from 'react';
 import type { LinkProps } from '../AppShell/AppShell';
 
-export interface ContextoLinkSite {
-  onNavigate?: (rota: string) => void;
+export interface SiteLinkContext {
+  onNavigate?: (route: string) => void;
   renderLink?: (props: LinkProps) => ReactNode;
   /** Called after each navigation (`SiteShell` closes the mobile menu). */
-  aoNavegou?: () => void;
+  onNavigated?: () => void;
 }
 
-const LinkSiteCtx = createContext<ContextoLinkSite>({});
-export const ProvedorLinkSite = LinkSiteCtx.Provider;
+const LinkSiteCtx = createContext<SiteLinkContext>({});
+export const SiteLinkProvider = LinkSiteCtx.Provider;
 
 /** Ctrl, Shift, Alt, ⌘ or middle button: the browser opens another tab or window, without the router. */
-function abreForaDaPagina(e: MouseEvent<HTMLAnchorElement>) {
+function opensOutside(e: MouseEvent<HTMLAnchorElement>) {
   return e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
 }
 
@@ -21,21 +21,21 @@ function abreForaDaPagina(e: MouseEvent<HTMLAnchorElement>) {
  * router (`onNavigate` or `renderLink`). Outside it, it's a regular link.
  */
 export function useLinkSite() {
-  const { onNavigate: aoNavegar, renderLink, aoNavegou } = useContext(LinkSiteCtx);
-  return (href: string, conteudo: ReactNode, className: string, extra?: { atual?: boolean; onClick?: () => void; label?: string }) => {
+  const { onNavigate, renderLink, onNavigated } = useContext(LinkSiteCtx);
+  return (href: string, content: ReactNode, className: string, extra?: { current?: boolean; onClick?: () => void; label?: string }) => {
     const props: LinkProps & { 'aria-label'?: string } = {
       href,
       className,
-      children: conteudo,
-      'aria-current': extra?.atual ? 'page' : undefined,
+      children: content,
+      'aria-current': extra?.current ? 'page' : undefined,
       onClick: (e) => {
         extra?.onClick?.();
-        if (abreForaDaPagina(e)) return;
-        if (aoNavegar && !renderLink) {
+        if (opensOutside(e)) return;
+        if (onNavigate && !renderLink) {
           e.preventDefault();
-          aoNavegar(href);
+          onNavigate(href);
         }
-        aoNavegou?.();
+        onNavigated?.();
       },
     };
     if (extra?.label) props['aria-label'] = extra.label;

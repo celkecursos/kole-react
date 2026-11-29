@@ -7,7 +7,7 @@ export interface FieldTypeMeta {
   mask?: Mask;
   placeholder?: string;
   /** Error message (empty if valid), in `language` (default: the app's active language, `en` outside the provider). */
-  validate: (valor: string, idioma?: Language) => string;
+  validate: (value: string, language?: Language) => string;
   /** `true` = always uppercase (license plate) · `false` = never (email). */
   uppercase?: boolean;
 }

@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ContextoIdioma } from '../../i18n/context';
-import { registrarTextos, getMessages, type PartialMessages } from '../../i18n/messages';
-import { DEFAULT_LANGUAGE, registrarIdioma, type Language } from '../../i18n/languages';
+import { LanguageContext } from '../../i18n/context';
+import { registerMessages, getMessages, type PartialMessages } from '../../i18n/messages';
+import { DEFAULT_LANGUAGE, registerLanguage, type Language } from '../../i18n/languages';
 import { ConfirmProvider } from '../Confirm/Confirm';
 import { ToastProvider } from '../Toast/Toast';
 
@@ -9,22 +9,22 @@ import { ToastProvider } from '../Toast/Toast';
 export type Theme = 'light' | 'dark' | 'system';
 export type Density = 'compact' | 'comfortable' | 'spacious';
 
-const CLASSE_DENSIDADE: Record<Density, string> = {
+const DENSITY_CLASS: Record<Density, string> = {
   compact: 'density-compact',
   comfortable: 'density-comfortable',
   spacious: 'density-cozy',
 };
 
-const ATRIBUTO_TEMA: Record<Theme, string> = { light: 'light', dark: 'dark', system: 'system' };
+const THEME_ATTRIBUTE: Record<Theme, string> = { light: 'light', dark: 'dark', system: 'system' };
 
-const CONSULTA_ESCURO = '(prefers-color-scheme: dark)';
+const DARK_QUERY = '(prefers-color-scheme: dark)';
 
 /**
  * With no saved choice nor `defaultTheme`, follows the operating system. Before, the
  * system theme was read on the first visit and saved as light/dark, and the
  * app stopped following if the system changed later.
  */
-const TEMA_PADRAO: Theme = 'system';
+const DEFAULT_THEME: Theme = 'system';
 
 export interface Preferences {
   theme: Theme;
@@ -42,59 +42,59 @@ export interface Preferences {
 
 const Ctx = createContext<Preferences | null>(null);
 
-const CHAVE = 'kl-preferences';
+const KEY = 'kl-preferences';
 /** 0.x key: read (and converted) while the 1.0 one doesn't exist. */
-const CHAVE_ANTIGA = 'lp-preferencias';
+const OLD_KEY = 'lp-preferencias';
 /** 0.x values (`theme: 'dark'`, `density: 'compact'`) → 1.0. */
-const VALOR_ANTIGO: Record<string, string> = {
+const OLD_VALUE: Record<string, string> = {
   claro: 'light', escuro: 'dark', sistema: 'system',
   compacta: 'compact', confortavel: 'comfortable', espacosa: 'spacious',
 };
 
-type Salvo = Partial<{ theme: Theme; density: Density; language: Language }>;
+type Saved = Partial<{ theme: Theme; density: Density; language: Language }>;
 
 /** What is saved, in the 1.0 format (accepts the 0.x one: `{ theme, density, language }` in pt). */
-function ler(): Salvo {
+function read(): Saved {
   try {
-    const bruto = JSON.parse(localStorage.getItem(CHAVE) ?? localStorage.getItem(CHAVE_ANTIGA) ?? '{}') ?? {};
-    const tema = bruto.theme ?? bruto.tema;
-    const densidade = bruto.density ?? bruto.densidade;
-    const idioma = bruto.language ?? bruto.idioma;
-    const r: Salvo = {};
-    if (tema) r.theme = (VALOR_ANTIGO[tema] ?? tema) as Theme;
-    if (densidade) r.density = (VALOR_ANTIGO[densidade] ?? densidade) as Density;
-    if (idioma) r.language = idioma;
+    const raw = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY) ?? '{}') ?? {};
+    const theme = raw.theme ?? raw.tema;
+    const density = raw.density ?? raw.densidade;
+    const language = raw.language ?? raw.idioma;
+    const r: Saved = {};
+    if (theme) r.theme = (OLD_VALUE[theme] ?? theme) as Theme;
+    if (density) r.density = (OLD_VALUE[density] ?? density) as Density;
+    if (language) r.language = language;
     return r;
   } catch {
     return {};
   }
 }
 
-function sistemaEscuro(): boolean {
+function systemDark(): boolean {
   try {
-    return window.matchMedia(CONSULTA_ESCURO).matches;
+    return window.matchMedia(DARK_QUERY).matches;
   } catch {
     return false;
   }
 }
 
 /** Follows the operating system's mode, only while the theme is `system`. */
-function useSistemaEscuro(ativo: boolean): boolean {
-  const [escuro, setEscuro] = useState(sistemaEscuro);
+function useSystemDark(active: boolean): boolean {
+  const [dark, setDark] = useState(systemDark);
   useEffect(() => {
-    if (!ativo) return undefined;
-    let consulta: MediaQueryList;
+    if (!active) return undefined;
+    let query: MediaQueryList;
     try {
-      consulta = window.matchMedia(CONSULTA_ESCURO);
+      query = window.matchMedia(DARK_QUERY);
     } catch {
       return undefined;
     }
-    setEscuro(consulta.matches);
-    const aoMudar = (e: MediaQueryListEvent) => setEscuro(e.matches);
-    consulta.addEventListener('change', aoMudar);
-    return () => consulta.removeEventListener('change', aoMudar);
-  }, [ativo]);
-  return escuro;
+    setDark(query.matches);
+    const onChange = (e: MediaQueryListEvent) => setDark(e.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, [active]);
+  return dark;
 }
 
 /**
@@ -107,20 +107,20 @@ function useSistemaEscuro(ativo: boolean): boolean {
  * Vite/static HTML: the README has the script ready to paste into index.html.
  */
 export function initialThemeScript({
-  defaultTheme: temaInicial,
-  defaultDensity: densidadeInicial = 'comfortable',
-  defaultLanguage: idiomaInicial,
+  defaultTheme,
+  defaultDensity: defaultDensity = 'comfortable',
+  defaultLanguage,
 }: { defaultTheme?: Theme; defaultDensity?: Density; defaultLanguage?: Language } = {}): string {
   return (
-    `(function(){var p={};try{p=JSON.parse(localStorage.getItem(${JSON.stringify(CHAVE)})||localStorage.getItem(${JSON.stringify(CHAVE_ANTIGA)})||"{}")||{}}catch(e){}` +
+    `(function(){var p={};try{p=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})||localStorage.getItem(${JSON.stringify(OLD_KEY)})||"{}")||{}}catch(e){}` +
     // accepts the 0.x format (`theme: 'dark'`, `density: 'compact'`)
-    `var A=${JSON.stringify(VALOR_ANTIGO)};` +
-    `var t=p.theme||p.tema||${JSON.stringify(temaInicial ?? TEMA_PADRAO)};t=A[t]||t;` +
-    `var h=document.documentElement;h.setAttribute("data-theme",${JSON.stringify(ATRIBUTO_TEMA)}[t]||"light");` +
+    `var A=${JSON.stringify(OLD_VALUE)};` +
+    `var t=p.theme||p.tema||${JSON.stringify(defaultTheme ?? DEFAULT_THEME)};t=A[t]||t;` +
+    `var h=document.documentElement;h.setAttribute("data-theme",${JSON.stringify(THEME_ATTRIBUTE)}[t]||"light");` +
     // lang only changes when there's a saved language or `defaultLanguage`: otherwise the HTML's stays
-    `var l=p.language||p.idioma||${JSON.stringify(idiomaInicial ?? '')};if(l)h.lang=l;` +
-    `var e=p.density||p.densidade||${JSON.stringify(densidadeInicial)};e=A[e]||e;` +
-    `var d=${JSON.stringify(CLASSE_DENSIDADE)}[e];if(d)h.classList.add(d)})();`
+    `var l=p.language||p.idioma||${JSON.stringify(defaultLanguage ?? '')};if(l)h.lang=l;` +
+    `var e=p.density||p.densidade||${JSON.stringify(defaultDensity)};e=A[e]||e;` +
+    `var d=${JSON.stringify(DENSITY_CLASS)}[e];if(d)h.classList.add(d)})();`
   );
 }
 
@@ -138,7 +138,7 @@ export interface PreferencesProviderProps {
    * Called on mount and on every language change: the place to sync the system's i18n (e.g.
    * `i18n.changeLanguage`) and save the choice on the server.
    */
-  onLanguageChange?: (idioma: Language) => void;
+  onLanguageChange?: (language: Language) => void;
   /**
    * Texts per language, on top of the library's: replaces a text (`{ 'pt-BR': { table: { label: 'Lista' } }
    * }`) or adds a language (`{ fr: { … } }`; whatever is missing comes out in English).
@@ -151,74 +151,74 @@ export interface PreferencesProviderProps {
  * `data-theme` (`light`/`dark`/`system`) on <html> and the density class on
  * <body>. To avoid a flash on open, also use `initialThemeScript` in the <head>.
  */
-export function PreferencesProvider({ children, defaultTheme: temaInicial, defaultDensity: densidadeInicial = 'comfortable', defaultLanguage: idiomaInicial, onLanguageChange: aoMudarIdioma, messages: textos }: PreferencesProviderProps) {
-  const [tema, setTema] = useState<Theme>(() => ler().theme ?? temaInicial ?? TEMA_PADRAO);
-  const [densidade, setDensidade] = useState<Density>(() => ler().density ?? densidadeInicial);
+export function PreferencesProvider({ children, defaultTheme, defaultDensity: defaultDensity = 'comfortable', defaultLanguage, onLanguageChange, messages }: PreferencesProviderProps) {
+  const [theme, setTheme] = useState<Theme>(() => read().theme ?? defaultTheme ?? DEFAULT_THEME);
+  const [density, setDensity] = useState<Density>(() => read().density ?? defaultDensity);
   // `escolhido`: the language came from a choice (saved or just now). Only that one is stored,
   // so the server's `defaultLanguage` keeps applying while the person doesn't switch.
-  const [{ language: idioma, escolhido }, setIdioma] = useState<{ language: Language; escolhido: boolean }>(() => {
-    const salvo = ler().language;
-    return { language: salvo ?? idiomaInicial ?? DEFAULT_LANGUAGE, escolhido: !!salvo };
+  const [{ language, chosen }, setLanguage] = useState<{ language: Language; chosen: boolean }>(() => {
+    const saved = read().language;
+    return { language: saved ?? defaultLanguage ?? DEFAULT_LANGUAGE, chosen: !!saved };
   });
-  const explicito = escolhido || !!idiomaInicial;
-  const definirIdioma = useCallback((i: Language) => setIdioma({ language: i, escolhido: true }), []);
-  const avisar = useRef(aoMudarIdioma);
-  avisar.current = aoMudarIdioma;
-  const escuroDoSistema = useSistemaEscuro(tema === 'system');
-  const escuro = tema === 'dark' || (tema === 'system' && escuroDoSistema);
+  const explicit = chosen || !!defaultLanguage;
+  const applyLanguage = useCallback((i: Language) => setLanguage({ language: i, chosen: true }), []);
+  const notify = useRef(onLanguageChange);
+  notify.current = onLanguageChange;
+  const prefersDark = useSystemDark(theme === 'system');
+  const dark = theme === 'dark' || (theme === 'system' && prefersDark);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', ATRIBUTO_TEMA[tema] ?? 'light');
-  }, [tema]);
+    document.documentElement.setAttribute('data-theme', THEME_ATTRIBUTE[theme] ?? 'light');
+  }, [theme]);
 
   useEffect(() => {
     const body = document.body;
-    Object.values(CLASSE_DENSIDADE).forEach((c) => body.classList.remove(c));
-    body.classList.add(CLASSE_DENSIDADE[densidade]);
-  }, [densidade]);
+    Object.values(DENSITY_CLASS).forEach((c) => body.classList.remove(c));
+    body.classList.add(DENSITY_CLASS[density]);
+  }, [density]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(CHAVE, JSON.stringify(escolhido ? { theme: tema, density: densidade, language: idioma } : { theme: tema, density: densidade }));
-      localStorage.removeItem(CHAVE_ANTIGA);
+      localStorage.setItem(KEY, JSON.stringify(chosen ? { theme, density, language } : { theme, density }));
+      localStorage.removeItem(OLD_KEY);
     } catch {
       /* navegação privada: segue sem lembrar */
     }
-  }, [tema, densidade, idioma, escolhido]);
+  }, [theme, density, language, chosen]);
 
   // with no saved language nor `defaultLanguage`, the system HTML's `lang` stays as it is
   useEffect(() => {
-    if (explicito) document.documentElement.lang = idioma;
-  }, [idioma, explicito]);
+    if (explicit) document.documentElement.lang = language;
+  }, [language, explicit]);
 
   useEffect(() => {
-    avisar.current?.(idioma);
-  }, [idioma]);
+    notify.current?.(language);
+  }, [language]);
 
-  registrarTextos(textos);
-  registrarIdioma(idioma);
-  const valorIdioma = useMemo(() => ({ language: idioma, messages: getMessages(idioma) }), [idioma, textos]);
+  registerMessages(messages);
+  registerLanguage(language);
+  const languageValue = useMemo(() => ({ language, messages: getMessages(language) }), [language, messages]);
 
   // toggles what's on screen: on `system`, leaves it for the opposite of the current one
-  const alternarTema = useCallback(() => setTema(escuro ? 'light' : 'dark'), [escuro]);
+  const toggleTheme = useCallback(() => setTheme(dark ? 'light' : 'dark'), [dark]);
 
-  const valor = useMemo<Preferences>(
+  const value = useMemo<Preferences>(
     () => ({
-      theme: tema,
-      dark: escuro,
-      density: densidade,
-      language: idioma,
-      setTheme: setTema,
-      toggleTheme: alternarTema,
-      setDensity: setDensidade,
-      setLanguage: definirIdioma,
+      theme,
+      dark,
+      density,
+      language,
+      setTheme,
+      toggleTheme,
+      setDensity,
+      setLanguage: applyLanguage,
     }),
-    [tema, escuro, densidade, idioma, alternarTema, definirIdioma],
+    [theme, dark, density, language, toggleTheme, applyLanguage],
   );
 
   return (
-    <Ctx.Provider value={valor}>
-      <ContextoIdioma.Provider value={valorIdioma}>{children}</ContextoIdioma.Provider>
+    <Ctx.Provider value={value}>
+      <LanguageContext.Provider value={languageValue}>{children}</LanguageContext.Provider>
     </Ctx.Provider>
   );
 }

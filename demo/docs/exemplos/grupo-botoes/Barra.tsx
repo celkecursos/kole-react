@@ -1,6 +1,6 @@
 import { ButtonToolbar, Button } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     // distribution="between": the first group on the left, the rest on the right
     <ButtonToolbar label="Ações do pedido" distribution="between">

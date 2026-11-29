@@ -25,12 +25,12 @@ textarea.kl-textarea--counter {
 .kl-textarea:focus-within .kl-textarea-counter {
   border-color: var(--primary);
 }
-.kl-textarea-counter.is-warn {
+.kl-textarea-counter.is-warning {
   color: var(--warning-fg);
   border-color: var(--warning-bd);
   background: var(--warning-bg);
 }
-.kl-textarea-counter.is-err {
+.kl-textarea-counter.is-danger {
   color: var(--danger-fg);
   border-color: var(--danger-bd);
   background: var(--danger-bg);

@@ -96,48 +96,48 @@
 }
 
 /* ---- estados ---- */
-.kl-list-item.is-ativo {
+.kl-list-item.is-active {
   z-index: 1;
   background: var(--li-background);
   color: var(--li-tint);
 }
-.kl-list-item.is-ativo :is(.kl-list-title, .kl-list-desc, .kl-list-end, .kl-list-icon) {
+.kl-list-item.is-active :is(.kl-list-title, .kl-list-desc, .kl-list-end, .kl-list-icon) {
   color: inherit;
 }
-.kl-list-item.is-ativo .kl-list-body--action:hover {
+.kl-list-item.is-active .kl-list-body--action:hover {
   background: transparent;
   color: inherit;
 }
-.kl-list-item.is-ativo .kl-list-body--action:focus-visible {
+.kl-list-item.is-active .kl-list-body--action:focus-visible {
   outline-color: var(--li-tint);
 }
-.kl-list-item.is-desabilitado .kl-list-body {
+.kl-list-item.is-disabled .kl-list-body {
   opacity: 0.55;
   cursor: not-allowed;
   pointer-events: none;
 }
 
 /* ---- colors: light tint of the color; `solid` = full background ---- */
-.kl-list-item[class*='kl-list-item--']:not(.is-ativo) {
+.kl-list-item[class*='kl-list-item--']:not(.is-active) {
   background: var(--li-halo);
   color: var(--li-color);
 }
-.kl-list-item[class*='kl-list-item--']:not(.is-ativo) :is(.kl-list-title, .kl-list-icon) {
+.kl-list-item[class*='kl-list-item--']:not(.is-active) :is(.kl-list-title, .kl-list-icon) {
   color: inherit;
 }
-.kl-list-item[class*='kl-list-item--']:not(.is-ativo) .kl-list-body--action:hover {
+.kl-list-item[class*='kl-list-item--']:not(.is-active) .kl-list-body--action:hover {
   background: color-mix(in srgb, var(--li-background) 14%, var(--surface));
   color: var(--li-color);
 }
-.kl-list-item.kl-list-item--solid:not(.is-ativo) {
+.kl-list-item.kl-list-item--solid:not(.is-active) {
   background: var(--li-background);
   color: var(--li-tint);
 }
-.kl-list-item--solid:not(.is-ativo) :is(.kl-list-desc, .kl-list-end) {
+.kl-list-item--solid:not(.is-active) :is(.kl-list-desc, .kl-list-end) {
   color: inherit;
   opacity: 0.85;
 }
-.kl-list-item.kl-list-item--solid:not(.is-ativo) .kl-list-body--action:hover {
+.kl-list-item.kl-list-item--solid:not(.is-active) .kl-list-body--action:hover {
   background: color-mix(in srgb, var(--li-tint) 10%, transparent);
   color: var(--li-tint);
 }
@@ -209,7 +209,7 @@
   font-weight: 700;
   color: var(--t4);
 }
-.kl-list--numbered > .kl-list-item.is-ativo > .kl-list-body::before {
+.kl-list--numbered > .kl-list-item.is-active > .kl-list-body::before {
   color: inherit;
 }
 

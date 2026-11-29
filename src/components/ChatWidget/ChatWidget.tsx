@@ -24,7 +24,7 @@ export interface ChatWidgetProps {
   unread?: number;
   /** Controlled: the app opens and closes it. */
   open?: boolean;
-  onOpenChange?: (aberto: boolean) => void;
+  onOpenChange?: (open: boolean) => void;
   defaultOpen?: boolean;
   /** Screen corner. Default: `right`. */
   side?: 'right' | 'left';
@@ -39,95 +39,95 @@ export interface ChatWidgetProps {
  */
 export function ChatWidget({
   children,
-  title: tituloProp,
-  subtitle: subtitulo,
+  title: titleProp,
+  subtitle,
   avatar,
-  buttonLabel: rotuloBotao,
-  icon: icone = 'message-circle',
-  unread: naoLidas,
-  open: abertoProp,
-  onOpenChange: aoMudarAberto,
-  defaultOpen: abertoInicial = false,
-  side: lado = 'right',
-  actions: acoes,
+  buttonLabel,
+  icon: icon = 'message-circle',
+  unread,
+  open: openProp,
+  onOpenChange,
+  defaultOpen: initialOpen = false,
+  side: side = 'right',
+  actions,
   className,
 }: ChatWidgetProps) {
   const txt = useMessages();
-  const idioma = useLanguage();
-  const titulo = tituloProp ?? txt.chat.titulo;
-  const [abertoInterno, setAbertoInterno] = useState(abertoInicial);
-  const aberto = abertoProp ?? abertoInterno;
-  const mudar = (v: boolean) => {
-    if (abertoProp === undefined) setAbertoInterno(v);
-    aoMudarAberto?.(v);
+  const language = useLanguage();
+  const title = titleProp ?? txt.chatWidget.title;
+  const [innerOpen, setInnerOpen] = useState(initialOpen);
+  const open = openProp ?? innerOpen;
+  const change = (v: boolean) => {
+    if (openProp === undefined) setInnerOpen(v);
+    onOpenChange?.(v);
   };
-  const botao = useRef<HTMLButtonElement>(null);
-  const painel = useRef<HTMLDivElement>(null);
-  const primeiraVez = useRef(true);
-  const idTitulo = useId();
+  const buttonNode = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const firstTime = useRef(true);
+  const titleId = useId();
 
   // on open, focus goes to the text field; on close, back to the button
   useEffect(() => {
-    if (primeiraVez.current) {
-      primeiraVez.current = false;
-      if (!aberto) return;
+    if (firstTime.current) {
+      firstTime.current = false;
+      if (!open) return;
     }
-    if (aberto) {
-      const t = window.setTimeout(() => (painel.current?.querySelector<HTMLElement>('textarea, input') ?? painel.current)?.focus(), 30);
+    if (open) {
+      const t = window.setTimeout(() => (panel.current?.querySelector<HTMLElement>('textarea, input') ?? panel.current)?.focus(), 30);
       return () => window.clearTimeout(t);
     }
-    botao.current?.focus();
-  }, [aberto]);
+    buttonNode.current?.focus();
+  }, [open]);
 
-  const teclar = (e: KeyboardEvent<HTMLDivElement>) => {
+  const keyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== 'Escape' || e.defaultPrevented) return;
     e.preventDefault();
-    mudar(false);
+    change(false);
   };
 
-  const rotulo = rotuloBotao ?? titulo;
-  const avatarNo =
+  const label = buttonLabel ?? title;
+  const avatarNode =
     typeof avatar === 'string' ? (
-      <Avatar name={titulo} photo={avatar} size="2.25rem" />
+      <Avatar name={title} photo={avatar} size="2.25rem" />
     ) : (
       (avatar ?? (
         <span className="kl-chat-widget-avatar" aria-hidden="true">
-          <Icon icon={icone} />
+          <Icon icon={icon} />
         </span>
       ))
     );
 
   return portal(
-    <div className={cx('kl-chat-widget', `kl-chat-widget--${lado}`, aberto && 'is-aberto', className)}>
-      {aberto && (
-        <div ref={painel} className="kl-chat-widget-panel" role="dialog" aria-labelledby={idTitulo} tabIndex={-1} onKeyDown={teclar}>
+    <div className={cx('kl-chat-widget', `kl-chat-widget--${side}`, open && 'is-open', className)}>
+      {open && (
+        <div ref={panel} className="kl-chat-widget-panel" role="dialog" aria-labelledby={titleId} tabIndex={-1} onKeyDown={keyDown}>
           <div className="kl-chat-widget-top">
-            {avatarNo}
+            {avatarNode}
             <div className="kl-chat-widget-top-text">
-              <span id={idTitulo} className="kl-chat-widget-title">
-                {titulo}
+              <span id={titleId} className="kl-chat-widget-title">
+                {title}
               </span>
-              {subtitulo && <span className="kl-chat-widget-subtitle">{subtitulo}</span>}
+              {subtitle && <span className="kl-chat-widget-subtitle">{subtitle}</span>}
             </div>
-            {acoes}
-            <Button icon="x" aria-label={txt.chat.fechar} tooltip={txt.comum.fechar} severity="secondary" appearance="text" size="small" onClick={() => mudar(false)} />
+            {actions}
+            <Button icon="x" aria-label={txt.chatWidget.close} tooltip={txt.common.close} severity="secondary" appearance="text" size="small" onClick={() => change(false)} />
           </div>
           <div className="kl-chat-widget-body">{children}</div>
         </div>
       )}
       <button
-        ref={botao}
+        ref={buttonNode}
         type="button"
-        className={cx('kl-chat-widget-button', aberto && 'is-aberto')}
-        aria-expanded={aberto}
-        aria-label={aberto ? txt.chat.fechar : `${rotulo}${naoLidas ? `, ${pluralize(idioma, naoLidas, txt.chat.novas)}` : ''}`}
-        onClick={() => mudar(!aberto)}
+        className={cx('kl-chat-widget-button', open && 'is-open')}
+        aria-expanded={open}
+        aria-label={open ? txt.chatWidget.close : `${label}${unread ? `, ${pluralize(language, unread, txt.chatWidget.newMessages)}` : ''}`}
+        onClick={() => change(!open)}
       >
-        <Icon icon={aberto ? 'x' : icone} className="kl-chat-widget-button-icon" />
-        {!aberto && <span className="kl-chat-widget-button-text">{rotulo}</span>}
-        {!aberto && !!naoLidas && (
+        <Icon icon={open ? 'x' : icon} className="kl-chat-widget-button-icon" />
+        {!open && <span className="kl-chat-widget-button-text">{label}</span>}
+        {!open && !!unread && (
           <span className="kl-chat-widget-badge" aria-hidden="true">
-            {naoLidas > 9 ? '9+' : naoLidas}
+            {unread > 9 ? '9+' : unread}
           </span>
         )}
       </button>

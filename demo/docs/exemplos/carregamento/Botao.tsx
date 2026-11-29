@@ -1,20 +1,20 @@
 import { useState } from 'react';
 import { RowAction, Button } from '../../../../src';
 
-export default function Exemplo() {
-  const [enviando, setEnviando] = useState(false);
-  const [baixando, setBaixando] = useState(false);
+export default function Example() {
+  const [sending, setSending] = useState(false);
+  const [downloading, setDownloading] = useState(false);
 
-  const simular = (ligar: (v: boolean) => void) => {
-    ligar(true);
-    setTimeout(() => ligar(false), 1500);
+  const simulate = (run: (v: boolean) => void) => {
+    run(true);
+    setTimeout(() => run(false), 1500);
   };
 
   return (
     <div className="demo-linha">
       {/* the button stays focusable and refuses repeated clicks */}
-      <Button label={enviando ? 'Enviando…' : 'Enviar pedido'} icon="send" loading={enviando} onClick={() => simular(setEnviando)} />
-      <RowAction icon="download" label="Baixar nota" severity="primary" loading={baixando} onClick={() => simular(setBaixando)} />
+      <Button label={sending ? 'Enviando…' : 'Enviar pedido'} icon="send" loading={sending} onClick={() => simulate(setSending)} />
+      <RowAction icon="download" label="Baixar nota" severity="primary" loading={downloading} onClick={() => simulate(setDownloading)} />
     </div>
   );
 }

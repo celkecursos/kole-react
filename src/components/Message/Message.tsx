@@ -4,7 +4,7 @@ import { formatBrDateTime, formatBrTime } from '../../utils/dates';
 import { Icon } from '../../utils/Icon';
 import { Avatar } from '../Avatar/Avatar';
 import { Button } from '../Button/Button';
-import { useToastOpcional } from '../Toast/Toast';
+import { useOptionalToast } from '../Toast/Toast';
 import './Message.css';
 import { useLanguage, useMessages } from '../../i18n/context';
 import { dateFormat, type Language } from '../../i18n/languages';
@@ -48,140 +48,140 @@ export interface MessageProps {
   className?: string;
 }
 
-function formatarHora(d: Date, idioma: Language) {
+function formatTime(d: Date, language: Language) {
   // pt-BR: 14:05 or 13/11/2026 14:05, as always; other languages via Intl
-  if (idioma === 'pt-BR') return d.toDateString() === new Date().toDateString() ? formatBrTime(d) : formatBrDateTime(d);
-  return dateFormat(idioma, d.toDateString() === new Date().toDateString() ? { timeStyle: 'short' } : { dateStyle: 'short', timeStyle: 'short' }).format(d);
+  if (language === 'pt-BR') return d.toDateString() === new Date().toDateString() ? formatBrTime(d) : formatBrDateTime(d);
+  return dateFormat(language, d.toDateString() === new Date().toDateString() ? { timeStyle: 'short' } : { dateStyle: 'short', timeStyle: 'short' }).format(d);
 }
 
 /** A `Chat` message: bubble with author, time, state and actions. */
 export function Message({
-  author: autor = 'assistant',
+  author: author = 'assistant',
   children,
-  name: nome,
+  name,
   avatar,
-  time: hora,
-  state: estado = 'done',
-  error: erro,
-  onRetry: aoTentarNovamente,
-  copyable: copiavel = false,
-  copyText: textoCopia,
-  actions: acoes,
-  footer: rodape,
-  retryLabel: rotuloTentarNovamenteProp,
-  copyLabel: rotuloCopiarProp,
-  generatingLabel: rotuloGerandoProp,
-  sendingLabel: rotuloEnviandoProp,
+  time: timeText,
+  state: state = 'done',
+  error,
+  onRetry,
+  copyable: copyable = false,
+  copyText,
+  actions,
+  footer,
+  retryLabel: retryLabelProp,
+  copyLabel: copyLabelProp,
+  generatingLabel: generatingLabelProp,
+  sendingLabel: sendingLabelProp,
   className,
 }: MessageProps) {
   const t = useMessages();
-  const idioma = useLanguage();
-  const rotuloTentarNovamente = rotuloTentarNovamenteProp ?? t.mensagem.tentarNovamente;
-  const rotuloCopiar = rotuloCopiarProp ?? t.mensagem.copiar;
-  const rotuloGerando = rotuloGerandoProp ?? t.mensagem.gerando;
-  const rotuloEnviando = rotuloEnviandoProp ?? t.mensagem.enviando;
-  const toast = useToastOpcional();
-  const conteudo = useRef<HTMLDivElement>(null);
+  const language = useLanguage();
+  const retryLabel = retryLabelProp ?? t.message.tryAgain;
+  const copyLabel = copyLabelProp ?? t.message.copy;
+  const generatingLabel = generatingLabelProp ?? t.message.generating;
+  const sendingLabel = sendingLabelProp ?? t.message.sending;
+  const toast = useOptionalToast();
+  const content = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
-  const [copiado, setCopiado] = useState(false);
+  const [copied, setCopied] = useState(false);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const vazio = children === undefined || children === null || children === false || children === '';
-  const texto = typeof children === 'string';
-  const gerando = estado === 'generating';
-  const comErro = estado === 'error';
+  const empty = children === undefined || children === null || children === false || children === '';
+  const text = typeof children === 'string';
+  const generating = state === 'generating';
+  const withError = state === 'error';
 
-  const copiar = async () => {
-    const valor = textoCopia ?? (texto ? children : (conteudo.current?.innerText ?? ''));
+  const copy = async () => {
+    const value = copyText ?? (text ? children : (content.current?.innerText ?? ''));
     try {
-      await navigator.clipboard.writeText(valor);
-      toast?.success(t.mensagem.copiada);
-      setCopiado(true);
+      await navigator.clipboard.writeText(value);
+      toast?.success(t.message.copied);
+      setCopied(true);
       window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopiado(false), 2000);
+      timer.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast?.danger(t.comum.naoFoiPossivelCopiar, t.comum.copiaBloqueada);
+      toast?.danger(t.common.copyFailed, t.common.clipboardBlocked);
     }
   };
 
-  if (autor === 'system') {
+  if (author === 'system') {
     return (
       <div className={cx('kl-message', 'kl-message--system', className)}>
-        <div className="kl-message-content" ref={conteudo}>
+        <div className="kl-message-content" ref={content}>
           {children}
         </div>
       </div>
     );
   }
 
-  const blocoAvatar =
+  const avatarBlock =
     avatar === true ? (
-      <Avatar name={nome} tone={autor === 'user' ? 'dark' : 'light'} />
+      <Avatar name={name} tone={author === 'user' ? 'dark' : 'light'} />
     ) : typeof avatar === 'string' ? (
-      <Avatar photo={avatar} name={nome} />
+      <Avatar photo={avatar} name={name} />
     ) : (
       avatar
     );
-  const comAcoes = (copiavel && !vazio && !gerando) || !!acoes;
-  const dataHora = hora instanceof Date ? hora.toISOString() : undefined;
+  const withActions = (copyable && !empty && !generating) || !!actions;
+  const dateTime = timeText instanceof Date ? timeText.toISOString() : undefined;
 
   return (
     <div
-      className={cx('kl-message', `kl-message--${autor}`, `is-${estado}`, className)}
+      className={cx('kl-message', `kl-message--${author}`, `is-${state}`, className)}
       // the answer is still changing: the screen reader waits for it to finish
-      aria-busy={gerando || undefined}
+      aria-busy={generating || undefined}
     >
-      {blocoAvatar && <div className="kl-message-avatar">{blocoAvatar}</div>}
+      {avatarBlock && <div className="kl-message-avatar">{avatarBlock}</div>}
       <div className="kl-message-column">
-        {(nome || hora) && (
+        {(name || timeText) && (
           <div className="kl-message-meta">
-            {nome && <span className="kl-message-name">{nome}</span>}
-            {hora && <time dateTime={dataHora}>{hora instanceof Date ? formatarHora(hora, idioma) : hora}</time>}
+            {name && <span className="kl-message-name">{name}</span>}
+            {timeText && <time dateTime={dateTime}>{timeText instanceof Date ? formatTime(timeText, language) : timeText}</time>}
           </div>
         )}
         {/* error before any content: just the error strip, without an empty bubble */}
-        {(!vazio || gerando || rodape) && (
+        {(!empty || generating || footer) && (
           <div className="kl-message-bubble">
-            {gerando && vazio ? (
+            {generating && empty ? (
               <span className="kl-message-typing">
-                <span className="kl-sr">{rotuloGerando}</span>
+                <span className="kl-sr">{generatingLabel}</span>
                 <span aria-hidden="true" />
                 <span aria-hidden="true" />
                 <span aria-hidden="true" />
               </span>
             ) : (
-              <div className={cx('kl-message-content', texto && 'kl-message-content--text')} ref={conteudo}>
+              <div className={cx('kl-message-content', text && 'kl-message-content--text')} ref={content}>
                 {children}
-                {gerando && <span className="kl-message-cursor" aria-hidden="true" />}
+                {generating && <span className="kl-message-cursor" aria-hidden="true" />}
               </div>
             )}
-            {rodape && <div className="kl-message-footer">{rodape}</div>}
+            {footer && <div className="kl-message-footer">{footer}</div>}
           </div>
         )}
-        {estado === 'sending' && <div className="kl-message-status">{rotuloEnviando}…</div>}
-        {comErro && (
+        {state === 'sending' && <div className="kl-message-status">{sendingLabel}…</div>}
+        {withError && (
           <div className="kl-message-error" role="alert">
             <Icon icon="circle-alert" className="kl-message-error-icon" />
-            <span className="kl-message-error-text">{erro ?? t.mensagem.erro}</span>
-            {aoTentarNovamente && (
-              <Button label={rotuloTentarNovamente} icon="refresh-cw" severity="danger" appearance="text" size="small" onClick={aoTentarNovamente} />
+            <span className="kl-message-error-text">{error ?? t.message.error}</span>
+            {onRetry && (
+              <Button label={retryLabel} icon="refresh-cw" severity="danger" appearance="text" size="small" onClick={onRetry} />
             )}
           </div>
         )}
-        {comAcoes && (
+        {withActions && (
           <div className="kl-message-actions">
-            {copiavel && !vazio && !gerando && (
+            {copyable && !empty && !generating && (
               <Button
-                icon={copiado ? 'check' : 'copy'}
-                aria-label={rotuloCopiar}
-                tooltip={rotuloCopiar}
+                icon={copied ? 'check' : 'copy'}
+                aria-label={copyLabel}
+                tooltip={copyLabel}
                 severity="secondary"
                 appearance="text"
                 size="small"
-                onClick={copiar}
+                onClick={copy}
               />
             )}
-            {acoes}
+            {actions}
           </div>
         )}
       </div>

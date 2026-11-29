@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Picklist, type PicklistValue } from '../../../../src';
 
-const PERMISSOES = ['Cadastrar pedido', 'Editar pedido', 'Excluir pedido', 'Aprovar desconto', 'Emitir nota fiscal', 'Ver relatórios'];
+const PERMISSIONS = ['Cadastrar pedido', 'Editar pedido', 'Excluir pedido', 'Aprovar desconto', 'Emitir nota fiscal', 'Ver relatórios'];
 
-export default function Exemplo() {
-  const [valor, setValor] = useState<PicklistValue<string>>({ source: PERMISSOES.slice(2), target: PERMISSOES.slice(0, 2) });
+export default function Example() {
+  const [value, setValue] = useState<PicklistValue<string>>({ source: PERMISSIONS.slice(2), target: PERMISSIONS.slice(0, 2) });
 
   return (
     <Picklist
@@ -12,8 +12,8 @@ export default function Exemplo() {
       sourceLabel="Disponíveis"
       targetLabel="Concedidas"
       filter
-      value={valor}
-      onChange={setValor}
+      value={value}
+      onChange={setValue}
     />
   );
 }

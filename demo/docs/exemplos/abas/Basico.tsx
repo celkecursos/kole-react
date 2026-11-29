@@ -1,6 +1,6 @@
 import { Tab, Tabs, Details } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <Tabs label="Dados do cliente">
       <Tab value="geral" label="Geral" icon="user">

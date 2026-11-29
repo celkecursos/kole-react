@@ -1,25 +1,25 @@
 import { useState } from 'react';
 import { Button } from '../../../../src';
 
-export default function Exemplo() {
-  const [salvando, setSalvando] = useState(false);
-  const [favorito, setFavorito] = useState(false);
+export default function Example() {
+  const [saving, setSaving] = useState(false);
+  const [favorite, setFavorite] = useState(false);
 
-  const salvar = () => {
-    setSalvando(true);
-    setTimeout(() => setSalvando(false), 1500);
+  const save = () => {
+    setSaving(true);
+    setTimeout(() => setSaving(false), 1500);
   };
 
   return (
     <div className="demo-linha">
-      <Button label={salvando ? 'Salvando…' : 'Salvar'} loading={salvando} onClick={salvar} />
+      <Button label={saving ? 'Salvando…' : 'Salvar'} loading={saving} onClick={save} />
       <Button label="Desabilitado" disabled />
       <Button
         label="Favorito"
         icon="star"
         appearance="outline"
-        pressed={favorito}
-        onClick={() => setFavorito((f) => !f)}
+        pressed={favorite}
+        onClick={() => setFavorite((f) => !f)}
       />
     </div>
   );

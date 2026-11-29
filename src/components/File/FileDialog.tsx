@@ -13,59 +13,59 @@ export interface FileDialogProps {
   /** The WHOLE list; point to the clicked item with `index`. */
   files: readonly Attachment[];
   index: number;
-  onIndexChange: (indice: number) => void;
+  onIndexChange: (index: number) => void;
 }
 
 // arrows belong to the control when focus is on one of these
-const CONTROLES = 'video, audio, input, textarea, select, [contenteditable=""], [contenteditable="true"]';
+const CONTROLS = 'video, audio, input, textarea, select, [contenteditable=""], [contenteditable="true"]';
 
 /** Full-screen viewer that pages through a list of attachments (buttons or ← →). */
-export function FileDialog({ open: aberto, onClose: aoFechar, files: arquivos, index: indice, onIndexChange: aoMudarIndice }: FileDialogProps) {
+export function FileDialog({ open, onClose, files, index, onIndexChange }: FileDialogProps) {
   const t = useMessages();
-  const total = arquivos.length;
-  const i = Math.max(0, Math.min(indice, total - 1));
-  const atual = arquivos[i] ?? null;
+  const total = files.length;
+  const i = Math.max(0, Math.min(index, total - 1));
+  const current = files[i] ?? null;
 
   useEffect(() => {
-    if (!aberto || total < 2) return;
+    if (!open || total < 2) return;
     const h = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement | null)?.closest?.(CONTROLES)) return;
-      if (e.key === 'ArrowLeft' && i > 0) aoMudarIndice(i - 1);
-      else if (e.key === 'ArrowRight' && i < total - 1) aoMudarIndice(i + 1);
+      if ((e.target as HTMLElement | null)?.closest?.(CONTROLS)) return;
+      if (e.key === 'ArrowLeft' && i > 0) onIndexChange(i - 1);
+      else if (e.key === 'ArrowRight' && i < total - 1) onIndexChange(i + 1);
     };
     document.addEventListener('keydown', h);
     return () => document.removeEventListener('keydown', h);
-  }, [aberto, total, i, aoMudarIndice]);
+  }, [open, total, i, onIndexChange]);
 
   return (
     <Dialog
-      open={aberto}
-      onClose={aoFechar}
+      open={open}
+      onClose={onClose}
       size="full"
       icon="paperclip"
-      title={atual?.name || t.anexo.anexo}
-      subtitle={atual?.size ? formatBytes(atual.size) : undefined}
+      title={current?.name || t.attachment.attachment}
+      subtitle={current?.size ? formatBytes(current.size) : undefined}
       className="kl-dialog-file"
       footer={
         total > 1 ? (
           <>
             <span className="kl-dialog-file-pos" aria-live="polite">
-              {interpolate(t.anexo.contador, { n: i + 1, total })}
+              {interpolate(t.attachment.counter, { n: i + 1, total })}
             </span>
-            <Button label={t.comum.anterior} icon="chevron-left" severity="secondary" disabled={i === 0} onClick={() => aoMudarIndice(i - 1)} />
+            <Button label={t.common.previous} icon="chevron-left" severity="secondary" disabled={i === 0} onClick={() => onIndexChange(i - 1)} />
             <Button
-              label={t.comum.proximo}
+              label={t.common.next}
               icon="chevron-right"
               iconPosition="right"
               severity="secondary"
               disabled={i === total - 1}
-              onClick={() => aoMudarIndice(i + 1)}
+              onClick={() => onIndexChange(i + 1)}
             />
           </>
         ) : undefined
       }
     >
-      <FileViewer file={atual} />
+      <FileViewer file={current} />
     </Dialog>
   );
 }

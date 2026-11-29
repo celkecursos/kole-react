@@ -98,7 +98,7 @@ export const docsDados = {
     textos: {
       resumo: 'Valor em dinheiro com sinal e cor de entrada e saída, números alinhados em coluna e o “ocultar valores” dos apps de finanças. Junto vêm os formatadores de moeda e porcentagem.',
       guardeOsValoresSempre: 'Guarde os valores sempre positivos e diga o sentido com `type`: `income` sai em verde com `+`, `expense` em vermelho com `−`, `neutral` (transferência) sem cor. Sem `type`, `colorize` pinta pelo sinal do número.',
-      todoValorDentroDe: 'Todo `Money` dentro de um `AmountsProvider` obedece ao `HideAmountsButton`. Com `key`, a escolha fica lembrada no navegador. Para textos fora do componente (um `Stat`, o eixo de um gráfico), leia `useHiddenAmounts().ocultos`.',
+      todoValorDentroDe: 'Todo `Money` dentro de um `AmountsProvider` obedece ao `HideAmountsButton`. Com `storageKey`, a escolha fica lembrada no navegador. Para textos fora do componente (um `Stat`, o eixo de um gráfico), leia `useHiddenAmounts().hidden`.',
       formatarmoedaUsaOSinal: '`formatCurrency` usa o sinal de menos tipográfico (`−R$ 80,00`), espaço inseparável depois do `R$` e nunca mostra `−0,00`. `splitInstallments` fecha os centavos (a diferença vai para a primeira parcela) e `sumCurrency` soma em centavos, sem o erro do ponto flutuante.',
       descricao: 'Moeda com sinal, cor e ocultar valores',
     },

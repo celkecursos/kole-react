@@ -1,7 +1,7 @@
 import { Icon } from '../../utils/Icon';
 import { createContext, useCallback, useContext, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Button, type ButtonSeverity } from '../Button/Button';
-import { Sobreposicao } from '../Dialog/Overlay';
+import { Overlay } from '../Dialog/Overlay';
 import './Confirm.css';
 import { useMessages } from '../../i18n/context';
 
@@ -24,16 +24,16 @@ export type RemoveOptions = Omit<Partial<ConfirmOptions>, 'severity' | 'acceptIc
 export type NoticeOptions = Omit<ConfirmOptions, 'okOnly' | 'rejectLabel'>;
 
 export interface ConfirmFn {
-  (opcoes: ConfirmOptions): Promise<boolean>;
+  (options: ConfirmOptions): Promise<boolean>;
   /** The standard shortcut for deleting saved data (irreversible). */
-  remove: (opcoes?: RemoveOptions) => Promise<boolean>;
+  remove: (options?: RemoveOptions) => Promise<boolean>;
   /** Acknowledgment only — "alert" is `notify({ severity: 'danger' })`. */
-  notify: (opcoes: NoticeOptions) => Promise<void>;
+  notify: (options: NoticeOptions) => Promise<void>;
 }
 
 const Ctx = createContext<ConfirmFn | null>(null);
 
-const ICONE_PADRAO: Record<string, string> = {
+const DEFAULT_ICON: Record<string, string> = {
   pri: 'circle-question-mark',
   ok: 'circle-check',
   warn: 'triangle-alert',
@@ -43,85 +43,85 @@ const ICONE_PADRAO: Record<string, string> = {
 /** Provides `useConfirm()` to the tree. Already included in `UiProvider`. */
 export function ConfirmProvider({ children }: { children: ReactNode }) {
   const t = useMessages();
-  const [atual, setAtual] = useState<ConfirmOptions | null>(null);
-  const resolver = useRef<((v: boolean) => void) | null>(null);
-  const tituloId = useId();
+  const [current, setCurrent] = useState<ConfirmOptions | null>(null);
+  const resolve = useRef<((v: boolean) => void) | null>(null);
+  const titleId = useId();
   const msgId = useId();
 
-  const confirmar = useCallback((opcoes: ConfirmOptions) => {
-    resolver.current?.(false);
-    setAtual(opcoes);
+  const confirm = useCallback((options: ConfirmOptions) => {
+    resolve.current?.(false);
+    setCurrent(options);
     return new Promise<boolean>((res) => {
-      resolver.current = res;
+      resolve.current = res;
     });
   }, []);
 
   const api = useMemo<ConfirmFn>(
     () =>
-      Object.assign((o: ConfirmOptions) => confirmar(o), {
+      Object.assign((o: ConfirmOptions) => confirm(o), {
         remove: (o: RemoveOptions = {}) =>
-          confirmar({
-            title: t.confirmacao.removerTitulo,
-            message: t.confirmacao.removerMensagem,
-            acceptLabel: t.comum.remover,
+          confirm({
+            title: t.confirm.removeTitle,
+            message: t.confirm.removeMessage,
+            acceptLabel: t.common.remove,
             ...o,
             severity: 'danger',
             icon: 'trash-2',
             acceptIcon: 'trash-2',
           }),
         notify: (o: NoticeOptions) =>
-          confirmar({ acceptLabel: t.confirmacao.entendi, icon: o.severity && o.severity !== 'primary' ? undefined : 'info', ...o, okOnly: true }).then(
+          confirm({ acceptLabel: t.confirm.gotIt, icon: o.severity && o.severity !== 'primary' ? undefined : 'info', ...o, okOnly: true }).then(
             () => undefined,
           ),
       }),
-    [confirmar, t],
+    [confirm, t],
   );
 
-  const responder = (v: boolean) => {
-    resolver.current?.(v);
-    resolver.current = null;
-    setAtual(null);
+  const answer = (v: boolean) => {
+    resolve.current?.(v);
+    resolve.current = null;
+    setCurrent(null);
   };
 
-  const sev = atual?.severity ?? 'primary';
+  const sev = current?.severity ?? 'primary';
 
   return (
     <Ctx.Provider value={api}>
       {children}
-      {atual && (
-        <Sobreposicao
-          aoDispensar={() => responder(false)}
-          rotuloId={tituloId}
-          descricaoId={atual.message ? msgId : undefined}
-          focoInicial="[data-accept]"
+      {current && (
+        <Overlay
+          onDismiss={() => answer(false)}
+          labelId={titleId}
+          descriptionId={current.message ? msgId : undefined}
+          initialFocus="[data-accept]"
           className="kl-dialog kl-dialog--small kl-confirm"
         >
           <div className="kl-confirm-head">
             <span className="kl-confirm-badge" data-sev-confirm={sev}>
-              <Icon icon={atual.icon ?? ICONE_PADRAO[sev]} />
+              <Icon icon={current.icon ?? DEFAULT_ICON[sev]} />
             </span>
-            <span className="kl-confirm-title" id={tituloId}>
-              {atual.title}
+            <span className="kl-confirm-title" id={titleId}>
+              {current.title}
             </span>
           </div>
-          {atual.message && (
+          {current.message && (
             <p className="kl-confirm-msg" id={msgId}>
-              {atual.message}
+              {current.message}
             </p>
           )}
           <div className="kl-confirm-footer">
-            {!atual.okOnly && (
-              <Button label={atual.rejectLabel ?? t.comum.cancelar} appearance="text" severity="secondary" onClick={() => responder(false)} />
+            {!current.okOnly && (
+              <Button label={current.rejectLabel ?? t.common.cancel} appearance="text" severity="secondary" onClick={() => answer(false)} />
             )}
             <Button
               data-accept=""
-              label={atual.acceptLabel ?? (atual.okOnly ? t.comum.ok : t.comum.confirmar)}
-              icon={atual.acceptIcon}
+              label={current.acceptLabel ?? (current.okOnly ? t.common.ok : t.common.confirm)}
+              icon={current.acceptIcon}
               severity={sev}
-              onClick={() => responder(true)}
+              onClick={() => answer(true)}
             />
           </div>
-        </Sobreposicao>
+        </Overlay>
       )}
     </Ctx.Provider>
   );

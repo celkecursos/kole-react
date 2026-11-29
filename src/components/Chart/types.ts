@@ -19,7 +19,7 @@ export interface ChartAxis {
   label?: string;
   /** E.g. "mil R$"; shows on the axis and in the details box. */
   unit?: string;
-  format?: (valor: number) => string;
+  format?: (value: number) => string;
   min?: number;
   max?: number;
 }
@@ -30,7 +30,7 @@ export interface ChartXAxis {
   type: 'category' | 'date' | 'number';
   /** Column header in the "Ver dados" table (default: Categoria, Data or Valor). */
   label?: string;
-  format?: (valor: string | number | Date) => string;
+  format?: (value: string | number | Date) => string;
 }
 
 /** Horizontal reference line (e.g. monthly average). */

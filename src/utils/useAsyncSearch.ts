@@ -5,7 +5,7 @@ export const SEARCH_DELAY_MS = 300;
 
 export interface AsyncSearchOptions<T> {
   /** The search belongs to the module: term → records. */
-  search: (termo: string) => Promise<T[]>;
+  search: (term: string) => Promise<T[]>;
   /** Only searches while `true` (e.g. panel open). When turned on, searches right away, with no delay. */
   active?: boolean;
   /** Minimum number of characters; below it, clears without calling the API. */
@@ -18,47 +18,47 @@ export interface AsyncSearchOptions<T> {
  * MOST RECENT request writes the result ("ab" coming back after
  * "abc" is ignored). An API error becomes an empty list.
  */
-export function useAsyncSearch<T>({ search: buscar, active: ativo = true, min: minimo = 0, delay: atraso = SEARCH_DELAY_MS }: AsyncSearchOptions<T>) {
-  const [termo, setTermo] = useState('');
-  const [resultados, setResultados] = useState<T[]>([]);
-  const [carregando, setCarregando] = useState(false);
+export function useAsyncSearch<T>({ search, active: active = true, min: min = 0, delay: delay = SEARCH_DELAY_MS }: AsyncSearchOptions<T>) {
+  const [term, setTerm] = useState('');
+  const [results, setResults] = useState<T[]>([]);
+  const [loading, setLoading] = useState(false);
   const seq = useRef(0);
-  const buscarRef = useRef(buscar);
-  buscarRef.current = buscar;
-  const estavaAtivo = useRef(false);
+  const searchRef = useRef(search);
+  searchRef.current = search;
+  const wasActive = useRef(false);
 
   useEffect(() => {
-    if (!ativo) {
-      estavaAtivo.current = false;
+    if (!active) {
+      wasActive.current = false;
       seq.current++;
-      setCarregando(false);
+      setLoading(false);
       return;
     }
-    const primeira = !estavaAtivo.current;
-    estavaAtivo.current = true;
-    if (termo.trim().length < minimo) {
+    const first = !wasActive.current;
+    wasActive.current = true;
+    if (term.trim().length < min) {
       seq.current++;
-      setResultados([]);
-      setCarregando(false);
+      setResults([]);
+      setLoading(false);
       return;
     }
-    const minha = ++seq.current;
-    setCarregando(true);
+    const mine = ++seq.current;
+    setLoading(true);
     const t = setTimeout(
       () => {
-        buscarRef
-          .current(termo.trim())
-          .then((r) => minha === seq.current && setResultados(r))
-          .catch(() => minha === seq.current && setResultados([]))
-          .finally(() => minha === seq.current && setCarregando(false));
+        searchRef
+          .current(term.trim())
+          .then((r) => mine === seq.current && setResults(r))
+          .catch(() => mine === seq.current && setResults([]))
+          .finally(() => mine === seq.current && setLoading(false));
       },
-      primeira ? 0 : atraso,
+      first ? 0 : delay,
     );
     return () => clearTimeout(t);
-  }, [termo, ativo, minimo, atraso]);
+  }, [term, active, min, delay]);
 
   // desmontou: nenhuma promessa pendente escreve mais
   useEffect(() => () => void seq.current++, []);
 
-  return { termo, setTermo, resultados, carregando };
+  return { term, setTerm, results, loading };
 }

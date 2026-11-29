@@ -146,7 +146,7 @@ const CALOR: HeatmapCell[] = HORAS.flatMap((hora, h) =>
   DIAS.map((dia, d) => {
     const fimDeSemana = d === 6 ? 0.5 : d === 5 ? 0.8 : 1;
     const value = d === 6 && h >= 3 && h <= 4 ? null : Math.round(POR_HORA[h] * 4 * fimDeSemana * (0.8 + s7() * 0.4));
-    return { row: hora, column: dia, value: value };
+    return { row: hora, column: dia, value };
   }),
 );
 

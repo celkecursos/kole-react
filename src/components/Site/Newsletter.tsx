@@ -21,50 +21,50 @@ export interface NewsletterProps {
 
 /** Email signup (newsletter), for a navy background: footer or side column. */
 export function Newsletter({
-  onSubscribe: aoInscrever,
-  title: tituloProp,
-  description: descricao,
+  onSubscribe,
+  title: titleProp,
+  description,
   placeholder: placeholderProp,
-  buttonLabel: rotuloBotaoProp,
-  successMessage: mensagemSucessoProp,
-  appearance: aparencia = 'card',
+  buttonLabel: buttonLabelProp,
+  successMessage: successMessageProp,
+  appearance: appearance = 'card',
   className,
 }: NewsletterProps) {
   const t = useMessages();
-  const titulo = tituloProp ?? t.site.newsletterTitulo;
-  const placeholder = placeholderProp ?? t.site.newsletterCampo;
-  const rotuloBotao = rotuloBotaoProp ?? t.site.newsletterBotao;
-  const mensagemSucesso = mensagemSucessoProp ?? t.site.newsletterOk;
+  const title = titleProp ?? t.site.newsletterTitle;
+  const placeholder = placeholderProp ?? t.site.newsletterField;
+  const buttonLabel = buttonLabelProp ?? t.site.newsletterButton;
+  const successMessage = successMessageProp ?? t.site.newsletterSuccess;
   const id = useId();
   const [email, setEmail] = useState('');
-  const [erro, setErro] = useState('');
-  const [enviando, setEnviando] = useState(false);
-  const [feito, setFeito] = useState(false);
+  const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
+  const [done, setDone] = useState(false);
 
-  const enviar = async (e: FormEvent) => {
+  const send = async (e: FormEvent) => {
     e.preventDefault();
-    const valor = email.trim();
-    if (!isEmail(valor)) {
-      setErro(t.site.newsletterInvalido);
+    const value = email.trim();
+    if (!isEmail(value)) {
+      setError(t.site.newsletterInvalid);
       return;
     }
-    setErro('');
-    setEnviando(true);
+    setError('');
+    setSending(true);
     try {
-      await aoInscrever(valor);
-      setFeito(true);
+      await onSubscribe(value);
+      setDone(true);
       setEmail('');
     } catch {
-      setErro(t.site.newsletterErro);
+      setError(t.site.newsletterError);
     } finally {
-      setEnviando(false);
+      setSending(false);
     }
   };
 
   return (
-    <form className={cx('kl-newsletter', `kl-newsletter--${aparencia}`, className)} onSubmit={enviar} noValidate aria-label={titulo}>
-      {aparencia === 'card' && <h3 className="kl-newsletter-title">{titulo}</h3>}
-      {descricao && <p className="kl-newsletter-desc">{descricao}</p>}
+    <form className={cx('kl-newsletter', `kl-newsletter--${appearance}`, className)} onSubmit={send} noValidate aria-label={title}>
+      {appearance === 'card' && <h3 className="kl-newsletter-title">{title}</h3>}
+      {description && <p className="kl-newsletter-desc">{description}</p>}
       <div className="kl-newsletter-field">
         <label className="kl-sr" htmlFor={id}>
           E-mail
@@ -77,20 +77,20 @@ export function Newsletter({
           maxLength={254}
           value={email}
           placeholder={placeholder}
-          aria-invalid={erro ? true : undefined}
-          aria-describedby={erro || feito ? `${id}-msg` : undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error || done ? `${id}-msg` : undefined}
           onChange={(e) => {
             setEmail(e.target.value);
-            if (feito) setFeito(false);
+            if (done) setDone(false);
           }}
         />
-        <button type="submit" className="kl-newsletter-button" disabled={enviando}>
-          {rotuloBotao}
+        <button type="submit" className="kl-newsletter-button" disabled={sending}>
+          {buttonLabel}
         </button>
       </div>
-      {(erro || feito) && (
-        <p id={`${id}-msg`} className={cx('kl-newsletter-msg', erro && 'is-erro')} role={erro ? 'alert' : 'status'}>
-          {erro || mensagemSucesso}
+      {(error || done) && (
+        <p id={`${id}-msg`} className={cx('kl-newsletter-msg', error && 'is-error')} role={error ? 'alert' : 'status'}>
+          {error || successMessage}
         </p>
       )}
     </form>

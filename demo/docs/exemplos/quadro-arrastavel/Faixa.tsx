@@ -3,18 +3,18 @@ import { Card, DragBoard, type DragColumn } from '../../../../src';
 
 interface Item {
   id: string;
-  nome: string;
+  name: string;
 }
 
-const INICIAL: DragColumn<Item>[] = [
-  { id: 'entrada', title: 'Entrada', items: [{ id: 'a', nome: 'Pedido 1042' }, { id: 'b', nome: 'Pedido 1043' }, { id: 'c', nome: 'Pedido 1044' }] },
-  { id: 'separacao', title: 'Separação', items: [{ id: 'd', nome: 'Pedido 1040' }] },
+const INITIAL: DragColumn<Item>[] = [
+  { id: 'entrada', title: 'Entrada', items: [{ id: 'a', name: 'Pedido 1042' }, { id: 'b', name: 'Pedido 1043' }, { id: 'c', name: 'Pedido 1044' }] },
+  { id: 'separacao', title: 'Separação', items: [{ id: 'd', name: 'Pedido 1040' }] },
   { id: 'envio', title: 'Envio', items: [] },
-  { id: 'entregue', title: 'Entregue', items: [{ id: 'e', nome: 'Pedido 1031' }] },
+  { id: 'entregue', title: 'Entregue', items: [{ id: 'e', name: 'Pedido 1031' }] },
 ];
 
-export default function Exemplo() {
-  const [colunas, setColunas] = useState(INICIAL);
+export default function Example() {
+  const [columns, setColumns] = useState(INITIAL);
   const [log, setLog] = useState('Arraste um pedido ou uma coluna.');
 
   return (
@@ -22,23 +22,23 @@ export default function Exemplo() {
       <DragBoard
         layout="band"
         columnWidth="13rem"
-        columns={colunas}
-        onChange={setColunas}
+        columns={columns}
+        onChange={setColumns}
         // once, on drop: what the server needs to save
-        onDrop={({ item, from: de, to: para }) => setLog(`${item.nome}: ${de.column} → ${para.column} (posição ${para.index + 1})`)}
+        onDrop={({ item, from: de, to: dest }) => setLog(`${item.name}: ${de.column} → ${dest.column} (posição ${dest.index + 1})`)}
         // target rule: what was delivered doesn't come back
-        canDrop={(_item, para, de) => de.column !== 'entregue' || para.column === 'entregue'}
+        canDrop={(_item, dest, de) => de.column !== 'entregue' || dest.column === 'entregue'}
         draggableColumns
-        onColumnDrop={({ column: coluna, to: para }) => setLog(`Coluna ${coluna.title} na posição ${para + 1}`)}
-        columnHeader={(c, alca) => (
+        onColumnDrop={({ column, to: dest }) => setLog(`Coluna ${column.title} na posição ${dest + 1}`)}
+        columnHeader={(c, handleNode) => (
           <strong className="demo-linha">
-            {alca}
+            {handleNode}
             {c.title} ({c.items.length})
           </strong>
         )}
-        itemName={(i) => i.nome}
-        renderItem={(i, alca) => (
-          <Card title={i.nome} tools={alca}>
+        itemName={(i) => i.name}
+        renderItem={(i, handleNode) => (
+          <Card title={i.name} tools={handleNode}>
             Cliente final
           </Card>
         )}

@@ -1,6 +1,6 @@
 import { RowAction, useToast } from '../../../../src';
 
-export default function Exemplo() {
+export default function Example() {
   const toast = useToast();
 
   return (

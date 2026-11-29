@@ -23,24 +23,24 @@ export interface FeatureCardProps {
 }
 
 /** Card for a differentiator, service, value or contact channel: icon (or number), title and text. */
-export function FeatureCard({ title: titulo, children, icon: icone, number: numero, eyebrow: sobretitulo, action: acao, format: formato = 'vertical', level: nivel = 3, className }: FeatureCardProps) {
-  const Titulo = `h${nivel}` as 'h2' | 'h3' | 'h4';
+export function FeatureCard({ title, children, icon, number, eyebrow, action, format: format = 'vertical', level: level = 3, className }: FeatureCardProps) {
+  const Title = `h${level}` as 'h2' | 'h3' | 'h4';
   return (
-    <article className={cx('kl-feature', `kl-feature--${formato}`, className)}>
-      {icone ? (
+    <article className={cx('kl-feature', `kl-feature--${format}`, className)}>
+      {icon ? (
         <span className="kl-feature-icon" aria-hidden="true">
-          <Icon icon={icone} />
+          <Icon icon={icon} />
         </span>
-      ) : numero ? (
+      ) : number ? (
         <span className="kl-feature-num" aria-hidden="true">
-          {numero}
+          {number}
         </span>
       ) : null}
       <div className="kl-feature-text">
-        {sobretitulo && <div className="kl-feature-over">{sobretitulo}</div>}
-        <Titulo className="kl-feature-title">{titulo}</Titulo>
+        {eyebrow && <div className="kl-feature-over">{eyebrow}</div>}
+        <Title className="kl-feature-title">{title}</Title>
         {children && <div className="kl-feature-desc">{children}</div>}
-        {acao && <div className="kl-feature-action">{acao}</div>}
+        {action && <div className="kl-feature-action">{action}</div>}
       </div>
     </article>
   );

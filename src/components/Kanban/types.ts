@@ -32,7 +32,7 @@ export const TASK_STATUSES: Record<TaskStatus, { label: string; severity: Severi
 };
 
 /** Key of each priority's text in `messages.kanban`. */
-export const CHAVE_PRIORIDADE = { low: 'prioridadeBaixa', medium: 'prioridadeMedia', high: 'prioridadeAlta', critical: 'prioridadeCritica' } as const;
+export const PRIORITY_KEY = { low: 'priorityLow', medium: 'priorityMedium', high: 'priorityHigh', critical: 'priorityCritical' } as const;
 
 /** Subtasks done and total (the card shows the progress bar). */
 export interface SubtaskCount {

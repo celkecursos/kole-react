@@ -74,22 +74,22 @@
   pointer-events: none;
   box-shadow: 0 0 0 0.125rem var(--surface);
 }
-.kl-with-badge-brand.is-superior-direita {
+.kl-with-badge-brand.is-top-right {
   top: 0;
   right: 0;
   transform: translate(45%, -45%);
 }
-.kl-with-badge-brand.is-inferior-direita {
+.kl-with-badge-brand.is-bottom-right {
   bottom: 0;
   right: 0;
   transform: translate(45%, 45%);
 }
-.kl-with-badge-brand.is-superior-esquerda {
+.kl-with-badge-brand.is-top-left {
   top: 0;
   left: 0;
   transform: translate(-45%, -45%);
 }
-.kl-with-badge-brand.is-inferior-esquerda {
+.kl-with-badge-brand.is-bottom-left {
   bottom: 0;
   left: 0;
   transform: translate(-45%, 45%);
@@ -100,10 +100,10 @@
   border-radius: var(--r-pill);
   background: var(--tone-solid);
 }
-.kl-with-badge-dot.is-superior-direita,
-.kl-with-badge-dot.is-inferior-direita {
+.kl-with-badge-dot.is-top-right,
+.kl-with-badge-dot.is-bottom-right {
   transform: translate(25%, -25%);
 }
-.kl-with-badge-dot.is-inferior-direita {
+.kl-with-badge-dot.is-bottom-right {
   transform: translate(25%, 25%);
 }

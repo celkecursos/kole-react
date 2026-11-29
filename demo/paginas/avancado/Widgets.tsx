@@ -473,7 +473,7 @@ export function PaginaWidgets() {
                   role="radio"
                   aria-checked={destino === i}
                   aria-label={tc(p.nome)}
-                  className={destino === i ? 'is-atual' : undefined}
+                  className={destino === i ? 'is-current' : undefined}
                   onClick={() => setDestino(i)}
                 >
                   <Avatar name={tc(p.nome)} photo={foto(i)} size="2.25rem" />

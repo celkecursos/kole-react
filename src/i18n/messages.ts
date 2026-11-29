@@ -15,16 +15,16 @@ export type PartialMessages = {
 /** The dictionaries that ship with the library. */
 export const DICTIONARIES: Record<'pt-BR' | 'en' | 'es', Messages> = { 'pt-BR': messagesPtBR, en: messagesEn, es: messagesEs };
 
-const ehObjeto = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /** `sobre` on top of `base`, key by key (two levels: component › text). */
-function mesclar(base: Messages, sobre?: PartialMessages): Messages {
-  if (!sobre) return base;
+function merge(base: Messages, over?: PartialMessages): Messages {
+  if (!over) return base;
   const r: Record<string, unknown> = { ...base };
-  for (const [k, v] of Object.entries(sobre)) {
+  for (const [k, v] of Object.entries(over)) {
     if (v === undefined) continue;
-    const atual = r[k];
-    r[k] = ehObjeto(atual) && ehObjeto(v) ? { ...atual, ...v } : v;
+    const current = r[k];
+    r[k] = isObject(current) && isObject(v) ? { ...current, ...v } : v;
   }
   return r as Messages;
 }
@@ -34,7 +34,7 @@ let extrasAtivos: Partial<Record<Language, PartialMessages>> | undefined;
 const cache = new Map<Language, Messages>();
 
 /** Internal: `PreferencesProvider` records here the texts the system passed. */
-export function registrarTextos(extras?: Partial<Record<Language, PartialMessages>>): void {
+export function registerMessages(extras?: Partial<Record<Language, PartialMessages>>): void {
   if (extras === extrasAtivos) return;
   extrasAtivos = extras;
   cache.clear();
@@ -45,12 +45,12 @@ export function registrarTextos(extras?: Partial<Record<Language, PartialMessage
  * (pt-BR, en, es) come complete; in a language the system added, whatever's
  * missing comes out in English. Last, the system's texts.
  */
-export function getMessages(idioma: Language = activeLanguage()): Messages {
-  let t = cache.get(idioma);
+export function getMessages(language: Language = activeLanguage()): Messages {
+  let t = cache.get(language);
   if (!t) {
-    const pronto = (DICTIONARIES as Record<string, Messages | undefined>)[idioma];
-    t = mesclar(pronto ? mesclar(messagesPtBR, pronto as PartialMessages) : mesclar(messagesPtBR, messagesEn as PartialMessages), extrasAtivos?.[idioma]);
-    cache.set(idioma, t);
+    const pronto = (DICTIONARIES as Record<string, Messages | undefined>)[language];
+    t = merge(pronto ? merge(messagesPtBR, pronto as PartialMessages) : merge(messagesPtBR, messagesEn as PartialMessages), extrasAtivos?.[language]);
+    cache.set(language, t);
   }
   return t;
 }

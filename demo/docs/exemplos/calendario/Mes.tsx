@@ -1,14 +1,14 @@
 import { Calendar } from '../../../../src';
-import { eventosExemplo } from './eventos';
+import { sampleEvents } from './eventos';
 
-export default function Exemplo() {
+export default function Example() {
   return (
     <Calendar
       label="Agenda"
-      events={eventosExemplo()}
+      events={sampleEvents()}
       defaultView="month"
-      onEventClick={(evento) => console.log('abrir', evento.title)}
-      onDayClick={(dia) => console.log('novo evento em', dia)}
+      onEventClick={(event) => console.log('abrir', event.title)}
+      onDayClick={(day) => console.log('novo evento em', day)}
     />
   );
 }
