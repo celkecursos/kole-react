@@ -13,7 +13,7 @@ export interface DetailsProps {
 }
 
 /** Label/value pair for view screens. */
-export function Details({ label, value, layout: layout = 'column', children, className }: DetailsProps) {
+export function Details({ label, value, layout = 'column', children, className }: DetailsProps) {
   const content = children ?? (value === undefined || value === null || value === '' ? '—' : value);
   return (
     <div className={cx('kl-details', layout === 'row' && 'kl-details--row', className)}>

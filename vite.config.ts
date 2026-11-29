@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { CAMADA, comTemaSistema, naCamada } from './scripts/css-kole.mjs';
+import { LAYER, withSystemTheme, inLayer } from './scripts/kole-css.mjs';
 
 const SRC = resolve(import.meta.dirname, 'src').replace(/\\/g, '/') + '/';
 const TOKENS = resolve(import.meta.dirname, 'src/styles/tokens.css');
@@ -14,13 +14,13 @@ const TOKENS = resolve(import.meta.dirname, 'src/styles/tokens.css');
  */
 function cssKole(): Plugin {
   return {
-    name: 'css-kole',
+    name: 'kole-css',
     enforce: 'pre',
-    transform(codigo, id) {
-      const caminho = id.split('?')[0].replace(/\\/g, '/');
-      if (!caminho.startsWith(SRC) || !caminho.endsWith('.css')) return null;
-      const css = caminho.endsWith('/styles/tokens.css') ? comTemaSistema(codigo) : codigo;
-      return { code: naCamada(css), map: null };
+    transform(code, id) {
+      const path = id.split('?')[0].replace(/\\/g, '/');
+      if (!path.startsWith(SRC) || !path.endsWith('.css')) return null;
+      const css = path.endsWith('/styles/tokens.css') ? withSystemTheme(code) : code;
+      return { code: inLayer(css), map: null };
     },
   };
 }
@@ -35,14 +35,14 @@ export default defineConfig(({ mode }) => {
         react(),
         cssKole(),
         {
-          name: 'conferir-tokens-demo',
+          name: 'check-demo-tokens',
           // the static demo once shipped without the color tokens (the CSS used var(--brand) undefined)
           generateBundle(_, bundle) {
             const css = Object.values(bundle)
               .filter((a) => a.type === 'asset' && a.fileName.endsWith('.css'))
               .map((a) => (a.type === 'asset' ? String(a.source) : ''))
               .join('');
-            if (!css.includes('--brand:')) this.error('build da demo: o CSS saiu sem os tokens (--brand:)');
+            if (!css.includes('--brand:')) this.error('demo build: the CSS came out without the tokens (--brand:)');
           },
         },
       ],
@@ -55,13 +55,13 @@ export default defineConfig(({ mode }) => {
       react(),
       cssKole(),
       {
-        name: 'copiar-css-avulso',
+        name: 'copy-standalone-css',
         closeBundle() {
-          const dist = (nome: string) => resolve(import.meta.dirname, 'dist', nome);
-          if (!readFileSync(dist('styles.css'), 'utf8').includes(`@layer ${CAMADA}`)) {
-            throw new Error(`build: dist/styles.css saiu sem @layer ${CAMADA}`);
+          const dist = (name: string) => resolve(import.meta.dirname, 'dist', name);
+          if (!readFileSync(dist('styles.css'), 'utf8').includes(`@layer ${LAYER}`)) {
+            throw new Error(`build: dist/styles.css came out without @layer ${LAYER}`);
           }
-          writeFileSync(dist('tokens.css'), naCamada(comTemaSistema(readFileSync(TOKENS, 'utf8'))));
+          writeFileSync(dist('tokens.css'), inLayer(withSystemTheme(readFileSync(TOKENS, 'utf8'))));
           // Tailwind directives: the app's Tailwind processes them, so they go without a layer
           copyFileSync(resolve(import.meta.dirname, 'src/tailwind.css'), dist('tailwind.css'));
         },

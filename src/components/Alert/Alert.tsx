@@ -53,9 +53,9 @@ export interface AlertProps {
 }
 
 export function Alert({
-  severity: severity = 'info',
-  appearance: appearance = 'soft',
-  format: format = 'default',
+  severity = 'info',
+  appearance = 'soft',
+  format = 'default',
   shadow,
   title,
   message,
@@ -64,9 +64,9 @@ export function Alert({
   media,
   actions,
   actionsPosition,
-  dismissible: dismissible = false,
+  dismissible = false,
   onClose,
-  closeButton: closeButton = 'simple',
+  closeButton = 'simple',
   className,
 }: AlertProps) {
   const t = useMessages();

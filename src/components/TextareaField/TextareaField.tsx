@@ -13,7 +13,7 @@ export interface TextareaFieldProps extends Omit<FieldBaseProps, 'variant'>, Nat
 }
 
 export const TextareaField = forwardRef<HTMLTextAreaElement, TextareaFieldProps>(function TextareaField(
-  { label, tooltip, error, warning, required, className, id: externalId, value, onChange, maxLength, counter: counter = true, rows = 3, ...rest },
+  { label, tooltip, error, warning, required, className, id: externalId, value, onChange, maxLength, counter = true, rows = 3, ...rest },
   ref,
 ) {
   const { id, msgId } = useFieldIds(externalId);

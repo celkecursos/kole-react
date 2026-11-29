@@ -1,6 +1,6 @@
 # Tabela de nomes da 1.0 — revisão
 
-Gerado por `node scripts/inventario-nomes.mjs && node scripts/compor-nomes.mjs`, a partir do código. Não edite este arquivo:
+Gerado por `node scripts/name-inventory.mjs && node scripts/compose-names.mjs`, a partir do código. Não edite este arquivo:
 corrija nos `.tsv` desta pasta e gere de novo. A tabela final, que o script de migração vai ler, é `migracao-1.0.json`.
 
 ## Como revisar

@@ -1,5 +1,5 @@
 # Visual test of the demo (tests/visual): compares each page, in the light, dark and
-# system themes, with the Linux reference stored in tests/visual/__referencia__/linux/.
+# system themes, with the Linux reference stored in tests/visual/__reference__/linux/.
 # Runs in the Playwright image so the screenshot comes out the same as the reference.
 #
 # Intentional visual change: run this workflow by hand (Actions → Teste visual →
@@ -41,8 +41,8 @@ jobs:
       - name: Gravar a referência
         if: ${{ inputs.atualizar }}
         run: |
-          rm -rf tests/visual/__referencia__/linux
-          npx playwright test --update-snapshots --project=claro --project=escuro --project=en
+          rm -rf tests/visual/__reference__/linux
+          npx playwright test --update-snapshots --project=light --project=dark --project=pt-BR
           npx playwright test
 
       - name: Commit da referência
@@ -51,7 +51,7 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tests/visual/__referencia__/linux
+          git add tests/visual/__reference__/linux
           git diff --cached --quiet || git commit -m "test: atualiza a referência visual"
           git push
 

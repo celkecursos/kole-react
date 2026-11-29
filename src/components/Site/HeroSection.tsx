@@ -40,7 +40,7 @@ function withHighlight(title: string, highlight?: string): ReactNode {
 }
 
 /** Navy opening strip (hero): badge, title with highlight, text, search and a free column. */
-export function HeroSection({ top, title, highlight, eyebrowBadge: badge, eyebrow, description, children, appearance: appearance = 'dark', aside: side, media, level: level = 1, className }: HeroSectionProps) {
+export function HeroSection({ top, title, highlight, eyebrowBadge: badge, eyebrow, description, children, appearance = 'dark', aside: side, media, level = 1, className }: HeroSectionProps) {
   const Title = level === 1 ? 'h1' : 'h2';
   const light = appearance === 'light';
   return (

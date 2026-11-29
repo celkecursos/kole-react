@@ -50,7 +50,7 @@ interface MenuNode {
 
 /**
  * Path in the menu to the current route's item: section › group(s) › item. The
- * item with the longest matching route wins (on `/pedidos/new`, "Novo pedido"
+ * item with the longest matching route wins (on `/orders/new`, "Novo pedido"
  * wins over "Pedidos").
  */
 export function menuPath(
@@ -95,7 +95,7 @@ export interface BreadcrumbProps extends BreadcrumbStyle {
  * Navigation trail (breadcrumb). The last step is the current page; the
  * middle ones with a route are links. On a narrow screen it becomes just "‹ level above".
  */
-export function Breadcrumb({ items: explicitItems, extras = [], showSingle: showSingle = false, separator, icons, appearance, className }: BreadcrumbProps) {
+export function Breadcrumb({ items: explicitItems, extras = [], showSingle = false, separator, icons, appearance, className }: BreadcrumbProps) {
   const t = useMessages();
   const ctx = useContext(BreadcrumbCtxValue);
   const items = [...(explicitItems ?? ctx?.items ?? []), ...extras];

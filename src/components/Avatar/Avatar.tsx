@@ -22,7 +22,7 @@ function initialsOf(name = '') {
   return (first + last).toUpperCase();
 }
 
-export function Avatar({ photo, name, initials, tone: tone = 'light', format: format = 'circle', size, className }: AvatarProps) {
+export function Avatar({ photo, name, initials, tone = 'light', format = 'circle', size, className }: AvatarProps) {
   const [failed, setFailed] = useState(false);
   const style = size ? ({ '--av-size': size } as CSSProperties) : undefined;
   return (

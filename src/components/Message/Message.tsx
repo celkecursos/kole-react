@@ -56,15 +56,15 @@ function formatTime(d: Date, language: Language) {
 
 /** A `Chat` message: bubble with author, time, state and actions. */
 export function Message({
-  author: author = 'assistant',
+  author = 'assistant',
   children,
   name,
   avatar,
   time: timeText,
-  state: state = 'done',
+  state = 'done',
   error,
   onRetry,
-  copyable: copyable = false,
+  copyable = false,
   copyText,
   actions,
   footer,

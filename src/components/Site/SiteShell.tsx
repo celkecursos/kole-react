@@ -49,7 +49,7 @@ function matches(route: string, current: string, start: string) {
   return current === route || (route !== '/' && route !== start && current.startsWith(`${route}/`));
 }
 
-/** Active item: the one with the longest matching route (with `/site` and `/site/produtos`, the products page marks only the second). */
+/** Active item: the one with the longest matching route (with `/site` and `/site/products`, the products page marks only the second). */
 function activeRoute(nav: SiteNavItem[], current: string | undefined, start: string) {
   if (!current) return undefined;
   return nav
@@ -62,7 +62,7 @@ function activeRoute(nav: SiteNavItem[], current: string | undefined, start: str
  * Public website frame: fixed header with brand, horizontal menu and actions,
  * content and footer. For internal systems, use `AppShell`.
  */
-export function SiteShell({ brand, nav, currentRoute, onNavigate, renderLink, actions, toggleTheme: toggleTheme = true, warning, sidebarNotice, footer, children, className }: SiteShellProps) {
+export function SiteShell({ brand, nav, currentRoute, onNavigate, renderLink, actions, toggleTheme = true, warning, sidebarNotice, footer, children, className }: SiteShellProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <SiteLinkProvider value={{ onNavigate, renderLink, onNavigated: () => setMenuOpen(false) }}>
@@ -204,7 +204,7 @@ export interface SiteFooterProps {
 }
 
 /** Navy site footer: brand, link columns and the rights line. */
-export function SiteFooter({ name, description, columns: columns = [], extra, copyright, social: social = [], className }: SiteFooterProps) {
+export function SiteFooter({ name, description, columns = [], extra, copyright, social = [], className }: SiteFooterProps) {
   const t = useMessages();
   const link = useLinkSite();
   return (

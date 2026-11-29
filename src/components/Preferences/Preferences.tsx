@@ -108,7 +108,7 @@ function useSystemDark(active: boolean): boolean {
  */
 export function initialThemeScript({
   defaultTheme,
-  defaultDensity: defaultDensity = 'comfortable',
+  defaultDensity = 'comfortable',
   defaultLanguage,
 }: { defaultTheme?: Theme; defaultDensity?: Density; defaultLanguage?: Language } = {}): string {
   return (
@@ -151,7 +151,7 @@ export interface PreferencesProviderProps {
  * `data-theme` (`light`/`dark`/`system`) on <html> and the density class on
  * <body>. To avoid a flash on open, also use `initialThemeScript` in the <head>.
  */
-export function PreferencesProvider({ children, defaultTheme, defaultDensity: defaultDensity = 'comfortable', defaultLanguage, onLanguageChange, messages }: PreferencesProviderProps) {
+export function PreferencesProvider({ children, defaultTheme, defaultDensity = 'comfortable', defaultLanguage, onLanguageChange, messages }: PreferencesProviderProps) {
   const [theme, setTheme] = useState<Theme>(() => read().theme ?? defaultTheme ?? DEFAULT_THEME);
   const [density, setDensity] = useState<Density>(() => read().density ?? defaultDensity);
   // `escolhido`: the language came from a choice (saved or just now). Only that one is stored,

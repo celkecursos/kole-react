@@ -15,7 +15,7 @@ export interface ChipProps {
   className?: string;
 }
 
-export function Chip({ label, field, onRemove, focusable: focusable = true, className }: ChipProps) {
+export function Chip({ label, field, onRemove, focusable = true, className }: ChipProps) {
   const t = useMessages();
   return (
     <span className={cx('kl-chip', className)}>

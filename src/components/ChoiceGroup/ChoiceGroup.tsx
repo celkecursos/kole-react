@@ -25,7 +25,7 @@ export function ChoiceGroup<V = string>({
   options,
   value,
   onChange,
-  appearance: appearance = 'segmented',
+  appearance = 'segmented',
   disabled = false,
   ariaLabel,
   id: externalId,

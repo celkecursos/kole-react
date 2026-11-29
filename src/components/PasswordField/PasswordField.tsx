@@ -23,12 +23,12 @@ export interface PasswordFieldProps extends Omit<TextFieldProps, 'type' | 'mask'
 
 /** Password with an eye toggle, Caps Lock warning and an optional strength meter. */
 export function PasswordField({
-  revealable: revealable = true,
-  strength: strength = false,
-  policy: policy = DEFAULT_PASSWORD_POLICY,
+  revealable = true,
+  strength = false,
+  policy = DEFAULT_PASSWORD_POLICY,
   autoComplete = 'current-password',
   className,
-  value: value = '',
+  value = '',
   validate,
   warning,
   onKeyDown,

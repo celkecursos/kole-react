@@ -27,7 +27,7 @@ export function Newsletter({
   placeholder: placeholderProp,
   buttonLabel: buttonLabelProp,
   successMessage: successMessageProp,
-  appearance: appearance = 'card',
+  appearance = 'card',
   className,
 }: NewsletterProps) {
   const t = useMessages();

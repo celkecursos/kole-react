@@ -46,11 +46,11 @@ export function Accordion({
   open: controlled,
   defaultOpenItems: defaultOpen = [],
   onChange,
-  variant: variant = 'default',
+  variant = 'default',
   color,
-  separated: separated = false,
-  icon: icon = 'arrow',
-  iconPosition: iconPosition = 'end',
+  separated = false,
+  icon = 'arrow',
+  iconPosition = 'end',
   className,
 }: AccordionProps) {
   const [inner, setInner] = useState(defaultOpen);
@@ -93,7 +93,7 @@ export interface AccordionItemProps {
 }
 
 /** Section of an `Accordion`. */
-export function AccordionItem({ value, title, icon, color, disabled: disabled = false, children }: AccordionItemProps) {
+export function AccordionItem({ value, title, icon, color, disabled = false, children }: AccordionItemProps) {
   const ctx = useContext(AccordionCtx);
   const id = useId();
   if (!ctx) throw new Error('ItemAcordeao precisa estar dentro de <Acordeao>.');

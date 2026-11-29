@@ -23,7 +23,7 @@ export interface QuoteProps {
 }
 
 /** Quote (blockquote) with author and source. */
-export function Quote({ children, author, source, color: color = 'primary', appearance: appearance = 'simple', align: align = 'start', icon: icon = 'info', className }: QuoteProps) {
+export function Quote({ children, author, source, color = 'primary', appearance = 'simple', align = 'start', icon = 'info', className }: QuoteProps) {
   const t = useMessages();
   return (
     <figure

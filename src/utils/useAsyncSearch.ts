@@ -18,7 +18,7 @@ export interface AsyncSearchOptions<T> {
  * MOST RECENT request writes the result ("ab" coming back after
  * "abc" is ignored). An API error becomes an empty list.
  */
-export function useAsyncSearch<T>({ search, active: active = true, min: min = 0, delay: delay = SEARCH_DELAY_MS }: AsyncSearchOptions<T>) {
+export function useAsyncSearch<T>({ search, active = true, min = 0, delay = SEARCH_DELAY_MS }: AsyncSearchOptions<T>) {
   const [term, setTerm] = useState('');
   const [results, setResults] = useState<T[]>([]);
   const [loading, setLoading] = useState(false);

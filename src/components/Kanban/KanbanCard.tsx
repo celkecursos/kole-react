@@ -49,7 +49,7 @@ export function KanbanCard({
   tags,
   priority,
   dueDate: due,
-  done: done = false,
+  done = false,
   subtasks,
   attachments,
   comments,

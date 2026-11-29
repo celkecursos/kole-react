@@ -184,7 +184,7 @@ export function DragBoard<T extends { id: string }, C extends DragColumn<T> = Dr
   columnWidth,
   columnHeader,
   columnFooter,
-  draggableColumns: draggableColumns = false,
+  draggableColumns = false,
   onColumnDrop,
   end,
   columnClass,

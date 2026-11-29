@@ -26,7 +26,7 @@ export interface ErrorScreenProps {
 }
 
 /** Error page (401, 404, 500…) with a prominent code and ways out. */
-export function ErrorScreen({ code, title, description, icon, color: color = 'primary', actions, detail, brand, fullScreen: screen = 'full', className }: ErrorScreenProps) {
+export function ErrorScreen({ code, title, description, icon, color = 'primary', actions, detail, brand, fullScreen: screen = 'full', className }: ErrorScreenProps) {
   return (
     <div className={cx('kl-error-screen', `kl-error-screen--${screen}`, color !== 'primary' && `kl-error-screen--${color}`, className)}>
       <div className="kl-error-screen-background" aria-hidden="true">

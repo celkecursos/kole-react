@@ -13,7 +13,7 @@ export interface CloseButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEl
 }
 
 /** The closing × (notices, dialogs, panels), with an accessible name. */
-export function CloseButton({ variant: variant = 'default', size: size = 'medium', label: labelProp, className, type = 'button', ...rest }: CloseButtonProps) {
+export function CloseButton({ variant = 'default', size = 'medium', label: labelProp, className, type = 'button', ...rest }: CloseButtonProps) {
   const t = useMessages();
   const label = labelProp ?? t.common.close;
   return (

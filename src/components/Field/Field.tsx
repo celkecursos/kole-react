@@ -102,7 +102,7 @@ export function Field({
   error,
   warning,
   required,
-  variant: variant = 'field',
+  variant = 'field',
   className,
   htmlFor,
   msgId,

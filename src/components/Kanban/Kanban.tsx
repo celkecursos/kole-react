@@ -75,7 +75,7 @@ function NewText({
   onConfirm,
   onCancel,
   keepOpen,
-  initial: initial = '',
+  initial = '',
 }: {
   label: string;
   placeholder: string;
@@ -153,7 +153,7 @@ export function Kanban<T extends { id: string }, C extends KanbanColumn<T> = Kan
   onColumnDelete,
   columnActions,
   onColumnActionSelect,
-  columnWidth: columnWidth = '18rem',
+  columnWidth = '18rem',
   height,
   emptyTitle: emptyTitleProp,
   emptyDescription: emptyDescriptionProp,

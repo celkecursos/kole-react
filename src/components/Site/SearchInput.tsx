@@ -19,7 +19,7 @@ export interface SearchInputProps {
 }
 
 /** Pill search with a button (`role="search"`), as in the site's strips and listings. */
-export function SearchInput({ value, onChange, onSearch, placeholder: placeholderProp, label: labelText, buttonLabel: buttonLabelProp, appearance: appearance = 'default', className }: SearchInputProps) {
+export function SearchInput({ value, onChange, onSearch, placeholder: placeholderProp, label: labelText, buttonLabel: buttonLabelProp, appearance = 'default', className }: SearchInputProps) {
   const t = useMessages();
   const placeholder = placeholderProp ?? t.site.search;
   const buttonLabel = buttonLabelProp ?? t.common.search;

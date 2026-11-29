@@ -30,7 +30,7 @@ export interface ContentCardProps {
 }
 
 /** Site card for a post, news item, product or person, in five formats. */
-export function ContentCard({ title, format: format = 'vertical', summary, tags, media, footer, aside: side, href, onClick, level: level = 3, className }: ContentCardProps) {
+export function ContentCard({ title, format = 'vertical', summary, tags, media, footer, aside: side, href, onClick, level = 3, className }: ContentCardProps) {
   const link = useLinkSite();
   const Title = `h${level}` as 'h2' | 'h3' | 'h4';
   const actionable = !!href || !!onClick;

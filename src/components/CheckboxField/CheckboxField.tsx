@@ -20,7 +20,7 @@ export function CheckboxField({
   label: labelText,
   value,
   onChange,
-  appearance: appearance = 'box',
+  appearance = 'box',
   tooltip,
   error,
   required,

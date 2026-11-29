@@ -19,7 +19,7 @@ export interface PillFilterProps<V extends string = string> {
 }
 
 /** Single-choice filter as pills (categories, regions, states). The chosen one is dark. */
-export function PillFilter<V extends string = string>({ options, value, onChange, label, layout: layout = 'wrap', align: align = 'start', className }: PillFilterProps<V>) {
+export function PillFilter<V extends string = string>({ options, value, onChange, label, layout = 'wrap', align = 'start', className }: PillFilterProps<V>) {
   return (
     <div className={cx('kl-pills', `kl-pills--${layout}`, `kl-pills--${align}`, className)} role="group" aria-label={label}>
       {options.map((o) => (

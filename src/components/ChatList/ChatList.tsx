@@ -72,7 +72,7 @@ export function ChatList({
   onRename,
   onDelete,
   onPin,
-  search: search = true,
+  search = true,
   loading,
   emptyText: emptyTextProp,
   extra,

@@ -16,7 +16,7 @@ export interface SiteSectionProps {
 }
 
 /** Site strip with the content centered at the `--site-width` width. */
-export function SiteSection({ children, background: background = 'default', width: width = 'default', spacing: spacing = 'medium', label, className }: SiteSectionProps) {
+export function SiteSection({ children, background = 'default', width = 'default', spacing = 'medium', label, className }: SiteSectionProps) {
   return (
     <section className={cx('kl-site-section', `kl-site-section--${background}`, `kl-site-section--${spacing}`, width === 'narrow' && 'kl-site-section--narrow', className)} aria-label={label}>
       <div className="kl-site-section-in">{children}</div>

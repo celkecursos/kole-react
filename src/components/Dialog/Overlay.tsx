@@ -28,7 +28,7 @@ export interface OverlayProps {
  */
 export function Overlay({
   onDismiss,
-  dismissible: dismissible = true,
+  dismissible = true,
   labelId,
   descriptionId,
   initialFocus,

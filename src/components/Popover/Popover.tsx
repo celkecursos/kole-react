@@ -88,9 +88,9 @@ export function Popover({
   title,
   content,
   position: placementValue = 'top',
-  color: color = 'primary',
-  appearance: appearance = 'default',
-  trigger: trigger = 'click',
+  color = 'primary',
+  appearance = 'default',
+  trigger = 'click',
   width,
   className,
 }: PopoverProps) {

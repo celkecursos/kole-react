@@ -16,7 +16,7 @@ export interface ButtonGroupProps extends ButtonDefaults {
  * Buttons joined in a single block. `severity`, `appearance`, `format` and
  * `size` become the default of the buttons inside (each one can override).
  */
-export function ButtonGroup({ children, orientation: orientation = 'horizontal', label, className, ...defaults }: ButtonGroupProps) {
+export function ButtonGroup({ children, orientation = 'horizontal', label, className, ...defaults }: ButtonGroupProps) {
   return (
     <ButtonDefaultsCtx.Provider value={defaults}>
       <div role="group" aria-label={label} className={cx('kl-btn-group', orientation === 'vertical' && 'kl-btn-group--vertical', className)}>
@@ -62,7 +62,7 @@ export type ToggleGroupProps<V> = SingleToggleGroupProps<V> | MultiToggleGroupPr
 export function ToggleGroup<V = string>(props: MultiToggleGroupProps<V>): JSX.Element;
 export function ToggleGroup<V = string>(props: SingleToggleGroupProps<V>): JSX.Element;
 export function ToggleGroup<V = string>(props: ToggleGroupProps<V>): JSX.Element {
-  const { options, appearance: appearance = 'outline', ...group } = props;
+  const { options, appearance = 'outline', ...group } = props;
   const checked: V[] = props.multiple ? (props.value ?? []) : props.value == null ? [] : [props.value];
   const isChecked = (v: V) => checked.some((m) => Object.is(m, v));
 
@@ -101,7 +101,7 @@ export interface ButtonToolbarProps {
 }
 
 /** Toolbar: several groups (and fields) side by side. */
-export function ButtonToolbar({ children, label, distribution: distribution = 'start', className }: ButtonToolbarProps) {
+export function ButtonToolbar({ children, label, distribution = 'start', className }: ButtonToolbarProps) {
   return (
     <div role="toolbar" aria-label={label} className={cx('kl-toolbar-btn', distribution === 'between' && 'kl-toolbar-btn--between', className)}>
       {children}

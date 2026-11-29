@@ -13,7 +13,7 @@ export interface EmptyStateProps {
 }
 
 /** Empty state (list without records, search without results…). */
-export function EmptyState({ title, description, icon: icon = 'inbox', children, className }: EmptyStateProps) {
+export function EmptyState({ title, description, icon = 'inbox', children, className }: EmptyStateProps) {
   return (
     <div className={cx('kl-empty', className)}>
       <div className="kl-empty-icon">

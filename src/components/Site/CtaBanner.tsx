@@ -15,7 +15,7 @@ export interface CtaBannerProps {
 }
 
 /** Call-to-action strip ("Ready to start?"), with buttons. */
-export function CtaBanner({ title, description, actions, color: color = 'primary', level: level = 2, className }: CtaBannerProps) {
+export function CtaBanner({ title, description, actions, color = 'primary', level = 2, className }: CtaBannerProps) {
   const Title = `h${level}` as 'h2' | 'h3';
   return (
     <div className={cx('kl-cta-banner', `kl-cta-banner--${color}`, className)}>

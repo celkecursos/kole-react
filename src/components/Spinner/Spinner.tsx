@@ -21,7 +21,7 @@ export interface SpinnerProps {
 const SCALE: Record<string, string> = { small: '1rem', medium: '1.75rem', large: '2.75rem' };
 
 /** Inline activity indicator (spinner). To wait on a whole section, use `Loading`. */
-export function Spinner({ type: type = 'ring', color: color = 'primary', size: size = 'medium', label: labelProp, showLabel: showLabel = false, className }: SpinnerProps) {
+export function Spinner({ type = 'ring', color = 'primary', size = 'medium', label: labelProp, showLabel = false, className }: SpinnerProps) {
   const t = useMessages();
   const label = labelProp ?? t.common.loadingEllipsis;
   return (

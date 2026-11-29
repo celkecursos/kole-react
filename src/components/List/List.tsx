@@ -19,7 +19,7 @@ export interface ListProps {
 }
 
 /** Group of stacked items (list group): simple list, links, selection… */
-export function List({ children, variant: variant = 'default', numbered: numbered = false, horizontal = false, label, className }: ListProps) {
+export function List({ children, variant = 'default', numbered = false, horizontal = false, label, className }: ListProps) {
   const Tag = numbered ? 'ol' : 'ul';
   return (
     <Tag
@@ -74,10 +74,10 @@ export function ListItem({
   icon,
   start,
   end,
-  active: active = false,
-  disabled: disabled = false,
+  active = false,
+  disabled = false,
   color,
-  solid: solid = false,
+  solid = false,
   href,
   onClick,
   checkbox,

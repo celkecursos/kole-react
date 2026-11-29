@@ -73,7 +73,7 @@ export function TaskList<T extends TaskItem>({
   selected,
   filter,
   extra,
-  loading: loading = false,
+  loading = false,
   emptyTitle: emptyTitleProp,
   emptyDescription,
   emptyActions,

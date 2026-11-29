@@ -343,7 +343,7 @@
   "Extra buttons in the footer, before Cancel/Save.": "Botones extra en el pie, antes de Cancelar/Guardar.",
   "Cancel + Save in the footer (default: yes).": "Cancelar + Guardar en el pie (predeterminado: sí).",
   "Page: where the buttons go. `section` (default) = card right below the sections · `fixed` = bar pinned to the bottom of the screen.": "Página: dónde quedan los botones. `section` (predeterminado) = tarjeta justo debajo de las secciones · `fixed` = barra fija al pie de la pantalla.",
-  "With `href` the item becomes a link (e.g. `#/pedidos/new/items`).": "Con `href` el elemento se vuelve enlace (ej.: `#/pedidos/new/items`).",
+  "With `href` the item becomes a link (e.g. `#/orders/new/items`).": "Con `href` el elemento se vuelve enlace (ej.: `#/orders/new/items`).",
   "Pending-items chip next to the label.": "Chip de pendientes al lado de la etiqueta.",
   "Buttons in the section header.": "Botones en el encabezado de la sección.",
   "Grid columns (default: 4 on a page, 3 in a modal).": "Columnas de la cuadrícula (predeterminado: 4 en la página, 3 en el modal).",

@@ -93,7 +93,7 @@ import { initialThemeScript } from '@celke/kole-react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AppShell } from '@celke/kole-react';
 
-export function Layout({ sair }: { sair: () => void }) {
+export function Layout({ signOut }: { signOut: () => void }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   return (
@@ -104,7 +104,7 @@ export function Layout({ sair }: { sair: () => void }) {
         {
           label: 'Cadastros',
           items: [
-            { label: 'Pedidos', icon: 'shopping-cart', route: '/pedidos' },
+            { label: 'Pedidos', icon: 'shopping-cart', route: '/orders' },
             { label: 'Tabelas', icon: 'table', children: [{ label: 'Categorias', route: '/categorias' }] },
           ],
         },
@@ -113,7 +113,7 @@ export function Layout({ sair }: { sair: () => void }) {
       onNavigate={navigate}
       user={{ name: 'Gabrielly Ribeiro', role: 'Gerente comercial' }}
       userMenu={[{ id: 'sair', label: 'Sair', icon: 'log-out', destructive: true }]}
-      onUserMenuSelect={(id) => id === 'sair' && sair()}
+      onUserMenuSelect={(id) => id === 'sair' && signOut()}
     >
       <Outlet />
     </AppShell>
@@ -195,37 +195,37 @@ import {
   type SourceItem,
 } from '@celke/kole-react';
 
-interface ItemChat {
+interface ChatItem {
   id: string;
   author: MessageAuthor;
   state: MessageState;
   text: string;
   time: Date;
-  fontes?: SourceItem[]; // { id, title, detail?, excerpt?, href? }
+  sources?: SourceItem[]; // { id, title, detail?, excerpt?, href? }
 }
 
 interface ChatProps {
-  messages: ItemChat[];
+  messages: ChatItem[];
   generating: boolean;
-  enviar: (text: string) => void;
-  parar: () => void;
+  send: (text: string) => void;
+  stop: () => void;
 }
 
-export function Chat({ messages, generating, enviar, parar }: ChatProps) {
-  const [text, setTexto] = useState('');
+export function Chat({ messages, generating, send, stop }: ChatProps) {
+  const [text, setText] = useState('');
   return (
     <div style={{ height: '32rem' }}>
       <Chat
         field={
           <MessageInput
             value={text}
-            onChange={setTexto}
+            onChange={setText}
             onSend={(t) => {
-              enviar(t);
-              setTexto('');
+              send(t);
+              setText('');
             }}
             generating={generating}
-            onStop={parar}
+            onStop={stop}
           />
         }
       >
@@ -269,17 +269,17 @@ import ReactMarkdown from 'react-markdown';
 import { CodeBlock, ChatWelcome, ChatList, type MessageAttachment } from '@celke/kole-react';
 
 <ChatList
-  items={conversas} // { id, title, date, pinned? }
+  items={chats} // { id, title, date, pinned? }
   active={active}
-  onSelect={setAtiva}
-  onNew={() => setAtiva(null)}
+  onSelect={setActive}
+  onNew={() => setActive(null)}
   onRename={(id, title) => api.renomear(id, title)}
   onDelete={(id) => api.excluir(id)}
 />;
 
 <Chat
-  empty={<ChatWelcome title="Como posso ajudar?" suggestions={[{ title: 'Resumir as vendas do mês', icon: 'chart-line' }]} onSelect={(s) => enviar(s.title)} />}
-  field={<MessageInput value={text} onChange={setTexto} onSend={enviar} attachments={attachments} onAttachmentRemove={remove} onFilesAdd={subir} />}
+  empty={<ChatWelcome title="Como posso ajudar?" suggestions={[{ title: 'Resumir as vendas do mês', icon: 'chart-line' }]} onSelect={(s) => send(s.title)} />}
+  field={<MessageInput value={text} onChange={setText} onSend={send} attachments={attachments} onAttachmentRemove={remove} onFilesAdd={upload} />}
 >
   {messages.map((m) => (
     <Message key={m.id} author={m.author} state={m.state}>
@@ -309,8 +309,8 @@ demo já trazem um, com as perguntas frequentes como sugestões.
 ```tsx
 <ChatWidget title="Fale com a gente" subtitle="Respondemos em poucos minutos" unread={1}>
   <Chat
-    empty={<ChatWelcome appearance="pills" title="Olá! Como podemos ajudar?" suggestions={faq} onSelect={(s) => enviar(s.title)} />}
-    field={<MessageInput value={text} onChange={setTexto} onSend={enviar} />}
+    empty={<ChatWelcome appearance="pills" title="Olá! Como podemos ajudar?" suggestions={faq} onSelect={(s) => send(s.title)} />}
+    field={<MessageInput value={text} onChange={setText} onSend={send} />}
   >
     {messages}
   </Chat>
@@ -353,7 +353,7 @@ export function LayoutSite() {
   const { pathname } = useLocation();
   return (
     <SiteShell
-      brand={{ name: 'Sua Brand', href: '/', logo: '/logo.svg' }}
+      brand={{ name: 'Sua Marca', href: '/', logo: '/logo.svg' }}
       nav={[
         { label: 'Home', route: '/' },
         { label: 'Serviços', route: '/servicos' },
@@ -369,11 +369,11 @@ export function LayoutSite() {
       actions={<Button label="Fale conosco" />}
       footer={
         <SiteFooter
-          name="Sua Brand"
-          description="O que a empresa faz e to quem."
+          name="Sua Marca"
+          description="O que a empresa faz e para quem."
           extra={<Newsletter appearance="row" buttonLabel="Assinar" onSubscribe={async (email) => { /* envie ao servidor */ }} />}
           columns={[{ title: 'Navegação', links: [{ label: 'Serviços', route: '/servicos' }] }]}
-          copyright="© 2026 Sua Brand"
+          copyright="© 2026 Sua Marca"
           social={[{ label: 'Instagram', route: 'https://instagram.com/suamarca' }]}
         />
       }
@@ -387,19 +387,19 @@ export function Home() {
   return (
     <>
       {/* appearance="light" centraliza o texto e põe a `media` embaixo */}
-      <HeroSection eyebrowBadge="Seu slogan" title="Uma frase strong sobre o seu negócio." highlight="negócio" aside={<img src="/produto.png" alt="" />}>
-        <Button label="Começar now" severity="accent" size="large" />
+      <HeroSection eyebrowBadge="Seu slogan" title="Uma frase forte sobre o seu negócio." highlight="negócio" aside={<img src="/produto.png" alt="" />}>
+        <Button label="Começar agora" severity="accent" size="large" />
         <StatsBar appearance="simple" items={[{ value: '+1.200', label: 'clientes' }]} />
       </HeroSection>
       <SiteSection>
-        <SectionHeader eyebrow="Diferenciais" title="Por que escolher a Sua Brand" />
+        <SectionHeader eyebrow="Diferenciais" title="Por que escolher a Sua Marca" />
         <FeatureCard icon="shield" title="Seguro e confiável">Garantias e cuidados com o cliente.</FeatureCard>
         <NumberedList items={[{ title: 'Contato inicial', description: 'O cliente conta o que precisa.' }]} />
         <StatsBar items={[{ value: '98', suffix: '%', label: 'de satisfação' }]} />
         <TestimonialCard text="O atendimento foi rápido e o resultado veio." name="Nome do Cliente" role="Cargo · Empresa" />
         <ContentCard href="/blog/post" media={<img src="/post.jpg" alt="" />} title="Título do post" />
         <PricingCard name="Profissional" price="99" period="/mês" items={['Suporte prioritário']} featured action={<Button label="Assinar" block />} />
-        <CtaBanner title="Pronto to começar?" actions={<Button label="Solicitar contato" severity="accent" />} />
+        <CtaBanner title="Pronto para começar?" actions={<Button label="Solicitar contato" severity="accent" />} />
       </SiteSection>
     </>
   );
@@ -437,26 +437,26 @@ cliques em `onDayClick` (ex.: criar evento) e `onEventClick`.
 import { Calendar, type CalendarEvent } from '@celke/kole-react';
 
 const events: CalendarEvent[] = [
-  { id: 1, title: 'Reunião from vendas', start: new Date(2026, 10, 9, 8, 30), end: new Date(2026, 10, 9, 9, 30), color: 'primary', category: 'Reunião' },
-  { id: 2, title: 'Promoção from Pix', start: new Date(2026, 10, 12), end: new Date(2026, 10, 18), allDay: true, color: 'chart-2' },
+  { id: 1, title: 'Reunião de vendas', start: new Date(2026, 10, 9, 8, 30), end: new Date(2026, 10, 9, 9, 30), color: 'primary', category: 'Reunião' },
+  { id: 2, title: 'Promoção de Pix', start: new Date(2026, 10, 12), end: new Date(2026, 10, 18), allDay: true, color: 'chart-2' },
 ];
 
 <Calendar
   events={events}
   weekStart={1} // 0 = domingo (padrão), 1 = segunda
   onPeriodChange={({ start, end }) => {
-    /* search os events from [start, end) */
+    /* buscar os eventos de [start, end) */
   }}
-  onDayClick={(dia) => {
-    /* abrir o formulário from new evento */
+  onDayClick={(day) => {
+    /* abrir o formulário de novo evento */
   }}
-  onEventClick={(evento) => {
+  onEventClick={(event) => {
     /* abrir o evento */
   }}
-  startTime={7} // semana e dia: faixa from horários (padrão 7h às 21h)
+  startTime={7} // semana e dia: faixa de horários (padrão 7h às 21h)
   endTime={21}
-  onTimeClick={(dataHora) => {
-    /* semana e dia: clique num horário empty, arredondado to a meia time */
+  onTimeClick={(dateTime) => {
+    /* semana e dia: clique num horário vazio, arredondado para a meia hora */
   }}
 />;
 ```
@@ -481,9 +481,9 @@ devolve a lista nova em `events`. `fixed: true` trava um evento.
 ```tsx
 <Calendar
   events={events}
-  onEventChange={(evento, { start, end, type }) => {
-    // type: 'move' (mesma duração) ou 'resize' (só o end mudou)
-    setEventos((l) => l.map((e) => (e.id === evento.id ? { ...e, start, end } : e)));
+  onEventChange={(event, { start, end, type }) => {
+    // tipo: 'move' (mesma duração) ou 'resize' (só o fim mudou)
+    setEvents((l) => l.map((e) => (e.id === event.id ? { ...e, start, end } : e)));
   }}
 />
 ```
@@ -498,12 +498,12 @@ Abra o formulário do app e passe os dados em `draft`: o evento aparece
 tracejado, em qualquer visão, enquanto o formulário está aberto.
 
 ```tsx
-const [new, setNovo] = useState<{ start: Date; end: Date; title: string } | null>(null);
+const [draft, setDraft] = useState<{ start: Date; end: Date; title: string } | null>(null);
 
 <Calendar
   events={events}
-  onTimeSelect={({ start, end }) => setNovo({ start, end, title: '' })}
-  draft={new} // { start, end?, title?, color?, allDay? }
+  onTimeSelect={({ start, end }) => setDraft({ start, end, title: '' })}
+  draft={draft} // { start, end?, title?, color?, allDay? }
 />;
 ```
 
@@ -521,16 +521,16 @@ pula os meses sem esse dia.
 ```tsx
 import { expandRecurrence, type CalendarPeriod } from '@celke/kole-react';
 
-const [period, setPeriodo] = useState<CalendarPeriod | null>(null);
-const ocorrencias = period
+const [period, setPeriod] = useState<CalendarPeriod | null>(null);
+const occurrences = period
   ? expandRecurrence(
-      { id: 'vendas', title: 'Reunião from vendas', start: new Date(2026, 10, 2, 9), end: new Date(2026, 10, 2, 10) },
+      { id: 'vendas', title: 'Reunião de vendas', start: new Date(2026, 10, 2, 9), end: new Date(2026, 10, 2, 10) },
       { frequency: 'weekly', weekdays: [1, 4], until: new Date(2026, 11, 31), exceptions: [new Date(2026, 10, 19)] },
       period,
     )
   : [];
 
-<Calendar events={[...ocorrencias, ...avulsos]} onPeriodChange={setPeriodo} />;
+<Calendar events={[...occurrences, ...standalone]} onPeriodChange={setPeriod} />;
 ```
 
 Regra: `frequency` (`daily`, `weekly`, `monthly`, `yearly`), `range` (a cada
@@ -546,15 +546,15 @@ evento e destaca a semana visível. Ligue o dia escolhido à prop `date` do
 
 ```tsx
 <MiniCalendar
-  value={dia}
-  onSelect={setDia}
-  checked={diasComEvento} // Date[]
-  featured={period} // { start, end } com end exclusivo, ex.: a semana do Calendar
-  onMonthChange={(mes) => {
-    /* search os checked do mês */
+  value={day}
+  onSelect={setDay}
+  checked={daysWithEvents} // Date[]
+  featured={period} // { start, end } com fim exclusivo, ex.: a semana do Calendar
+  onMonthChange={(month) => {
+    /* buscar os marcados do mês */
   }}
 />
-<Calendar events={events} date={dia} onPeriodChange={setPeriodo} />
+<Calendar events={events} date={day} onPeriodChange={setPeriod} />
 ```
 No celular, a semana mostra os eventos como faixas de cor; use dia ou lista para
 ler os títulos.
@@ -571,13 +571,13 @@ arraste o quadro mostra uma prévia; ao soltar, `onChange` recebe as colunas e
 ```tsx
 import { KanbanCard, Kanban, type KanbanColumn } from '@celke/kole-react';
 
-const [columns, setColunas] = useState<KanbanColumn<Cartao>[]>(inicial);
+const [columns, setColumns] = useState<KanbanColumn<TaskCard>[]>(initial);
 
 <Kanban
   columns={columns}
-  onChange={setColunas}
-  onDrop={({ item, from, to }) => api.moverCartao(item.id, to.column, to.index)}
-  onColumnDrop={({ columns }) => api.ordenarColunas(columns.map((c) => c.id))} // liga o arraste das columns
+  onChange={setColumns}
+  onDrop={({ item, from, to }) => api.moveCard(item.id, to.column, to.index)}
+  onColumnDrop={({ columns }) => api.sortColumns(columns.map((c) => c.id))} // liga o arraste das colunas
   filter={search ? (c) => c.title.includes(search) : undefined} // esconde sem tirar do lugar
   itemName={(c) => c.title}
   renderCard={(c, handle) => (
@@ -585,18 +585,18 @@ const [columns, setColunas] = useState<KanbanColumn<Cartao>[]>(inicial);
       title={c.title}
       tags={c.tags}
       priority={c.priority} // 'low' | 'medium' | 'high' | 'critical'
-      dueDate={c.dueDate} // 'AAAA-MM-DD': atrasado, today, em breve
+      dueDate={c.dueDate} // 'AAAA-MM-DD': atrasado, hoje, em breve
       subtasks={{ done: 2, total: 5 }}
       assignees={c.people}
       handle={handle}
-      onOpen={() => abrirDetalhe(c)}
+      onOpen={() => openDetail(c)}
     />
   )}
-  onCardAdd={(colunaId, title) => criarCartao(colunaId, title)}
-  onColumnAdd={(title) => criarColuna(title)}
-  onColumnRename={renomear}
-  onColumnCollapse={recolher}
-  onColumnDelete={async (id) => (await confirmar.remove()) && excluir(id)}
+  onCardAdd={(columnId, title) => createCard(columnId, title)}
+  onColumnAdd={(title) => createColumn(title)}
+  onColumnRename={rename}
+  onColumnCollapse={collapse}
+  onColumnDelete={async (id) => (await confirm.remove()) && deleteColumn(id)}
 />
 ```
 
@@ -672,70 +672,70 @@ import {
   linearRegression,
 } from '@celke/kole-react';
 
-const reais = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
-// séries no time: faixa sombreada no axis X e row from referência
+// séries no tempo: faixa sombreada no eixo X e linha de referência
 <LineChart
   title="Faturamento mensal"
-  data={[{ mes: '2025-10', value: 248000 }, { mes: '2025-11', value: null }, { mes: '2025-12', value: 342000 }]}
+  data={[{ month: '2025-10', value: 248000 }, { month: '2025-11', value: null }, { month: '2025-12', value: 342000 }]}
   xAxis={{ key: 'month', type: 'date' }}
-  yAxis={{ label: 'Faturamento', format: reais }}
+  yAxis={{ label: 'Faturamento', format: brl }}
   series={[{ key: 'valor', label: 'Faturamento' }]}
   area
-  bands={[{ from: '2025-11', until: '2025-12', label: 'Fim from ano' }]}
+  bands={[{ from: '2025-11', until: '2025-12', label: 'Fim de ano' }]}
   references={[{ value: 260000, label: 'Média mensal' }]}
 />;
 
-// bars: várias séries ficam agrupadas; `diverging` pinta acima e abaixo from zero;
-// `orientation="horizontal"` serve to rankings (rótulo longo quebra em duas rows)
+// barras: várias séries ficam agrupadas; `diverging` pinta acima e abaixo de zero;
+// `orientation="horizontal"` serve para rankings (rótulo longo quebra em duas linhas)
 <BarChart
   title="Faturamento acima ou abaixo da meta"
-  data={[{ mes: '2026-05', diferenca: -12 }, { mes: '2026-06', diferenca: 8.5 }]}
+  data={[{ month: '2026-05', difference: -12 }, { month: '2026-06', difference: 8.5 }]}
   xAxis={{ key: 'month', type: 'date' }}
   yAxis={{ unit: 'mil R$' }}
-  series={[{ key: 'diferenca', label: 'Diferença to a meta' }]}
+  series={[{ key: 'difference', label: 'Diferença para a meta' }]}
   diverging
 />;
 
-// dois eixos: a legend diz o axis from cada série ("Ticket médio (R$, axis direito)")
+// dois eixos: a legenda diz o eixo de cada série ("Ticket médio (R$, eixo direito)")
 <ComboChart
   title="Pedidos e ticket médio"
-  data={[{ mes: '2026-05', pedidos: 1420, ticket: 198.4 }, { mes: '2026-06', pedidos: 1510, ticket: 203.1 }]}
+  data={[{ month: '2026-05', orders: 1420, ticket: 198.4 }, { month: '2026-06', orders: 1510, ticket: 203.1 }]}
   xAxis={{ key: 'month', type: 'date' }}
   yAxis={{ label: 'Pedidos' }}
   rightYAxis={{ label: 'Ticket médio', unit: 'R$' }}
-  bars={[{ key: 'pedidos', label: 'Pedidos' }]}
+  bars={[{ key: 'orders', label: 'Pedidos' }]}
   rows={[{ key: 'ticket', label: 'Ticket médio' }]}
 />;
 
-// um dot por item; `regression` desenha a reta e mostra r, r² e n
+// um ponto por item; `regression` desenha a reta e mostra r, r² e n
 <ScatterChart
   title="Preço × unidades vendidas"
-  data={produtos} // [{ produto: 'Café torrado — 500 g', price: 18.9, unidades: 610, promocao: false }, …]
+  data={products} // [{ product: 'Café torrado — 500 g', price: 18.9, units: 610, promo: false }, …]
   xAxis={{ label: 'Preço', unit: 'R$' }}
   yAxis={{ label: 'Unidades vendidas' }}
-  xKey="preco"
-  yKey="unidades"
-  labelKey="produto"
-  accentKey="promocao"
+  xKey="price"
+  yKey="units"
+  labelKey="product"
+  accentKey="promo"
   regression
   rating="Estatísticas a mais (como o p-valor) são calculadas pelo app."
 />;
 
-// grade from células (ex.: time × dia da semana); com muitas rows, rola com os rótulos das columns presos no top
+// grade de células (ex.: hora × dia da semana); com muitas linhas, rola com os rótulos das colunas presos no topo
 <Heatmap
-  title="Pedidos por time e dia da semana"
+  title="Pedidos por hora e dia da semana"
   rows={['08h', '09h']}
   columns={['seg', 'ter']}
   values={[{ row: '08h', column: 'seg', value: 72 }, { row: '08h', column: 'ter', value: null }]}
   unit="pedidos"
 />;
 
-// minigráfico abaixo do value, na color do indicador
+// minigráfico abaixo do valor, na cor do indicador
 <Stat label="Pedidos em junho" value={1510} color="var(--graf-3)" trend={[1180, 1240, 1320, 1290, 1420, 1510]} />;
 
-// a mesma conta da dispersão, to usar no app: { slope, intercept, r, r2, n } ou null
-const reta = linearRegression([{ x: 4.99, y: 880 }, { x: 18.9, y: 610 }, { x: 39.9, y: 190 }]);
+// a mesma conta da dispersão, para usar no app: { slope, intercept, r, r2, n } ou null
+const fit = linearRegression([{ x: 4.99, y: 880 }, { x: 18.9, y: 610 }, { x: 39.9, y: 190 }]);
 ```
 
 Tipos do eixo X: `category` (texto, uma faixa por item), `date` (`Date`,
@@ -767,7 +767,7 @@ pt-BR (`parseBrDate`, `formatBrDate`…), `entityTitle`/`fileName`,
 anexos (`formatBytes`, `fileKind`, `fileIcon`), senha
 (`validatePassword`, `passwordStrength`), picklist, JWT (`decodeJwt`, `isJwtExpired`…)
 e `severityColor`. A demo do repositório tem uma página interativa de cada um
-(`#/utilitarios`).
+(`#/utilities`).
 
 Convenções:
 
@@ -837,7 +837,7 @@ A ordem das camadas precisa ser declarada **antes** de qualquer CSS, então o
 CSS do app (com o Tailwind) é importado antes do `styles.css`:
 
 ```css
-/* app.css — esta row vem antes do @import do Tailwind */
+/* app.css — esta linha vem antes do @import do Tailwind */
 @layer theme, base, kole, components, utilities;
 @import 'tailwindcss';
 @import '@celke/kole-react/tailwind.css'; /* opcional: a ponte abaixo */
@@ -904,7 +904,7 @@ de cada exemplo e a tabela de props. Fica em `demo/docs/`:
   vira `Button`; `ToastOptions`, `Column`… ficam com o próprio nome), lidas dos
   tipos TypeScript: nome, tipo, obrigatória, padrão e o comentário `/** … */` da
   prop como descrição. É gerado por `npm run docs:props`, que já roda no `dev` e
-  no `build:demo`; `npm run docs:conferir` falha se estiver desatualizado.
+  no `build:demo`; `npm run docs:check` falha se estiver desatualizado.
 
 ### Teste visual
 
@@ -914,7 +914,7 @@ com o sistema operacional no escuro, sai igual ao tema escuro. Página nova no
 menu entra no teste sozinha.
 
 O print muda de um sistema operacional para outro, então a referência fica em
-`tests/visual/__referencia__/<sistema>/`. Só a de Linux vai para o git: é a que
+`tests/visual/__reference__/<sistema>/`. Só a de Linux vai para o git: é a que
 o CI usa (`.github/workflows/visual.yml`, na imagem Docker do Playwright), em
 todo PR e na `main`.
 

@@ -45,12 +45,12 @@ export const AttachmentField = forwardRef<AttachmentFieldRef, AttachmentFieldPro
   warning,
   className,
   id: externalId,
-  value: value = [],
+  value = [],
   onChange,
   accept,
   multiple = true,
-  maxSize: maxSize = 0,
-  min: min = 0,
+  maxSize = 0,
+  min = 0,
   disabled = false,
 }, ref) {
   const t = useMessages();

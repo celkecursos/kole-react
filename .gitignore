@@ -6,7 +6,7 @@ dist-demo
 test-results
 playwright-report
 # visual reference: only the Linux one (CI's) goes into git
-tests/visual/__referencia__/*
-!tests/visual/__referencia__/linux/
+tests/visual/__reference__/*
+!tests/visual/__reference__/linux/
 # temp folders of the kole-migrate test
-scripts/migrar/.tmp-*
+scripts/migrate/.tmp-*

@@ -38,7 +38,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
     error,
     warning,
     required,
-    variant: variant = 'field',
+    variant = 'field',
     className,
     id: externalId,
     value,

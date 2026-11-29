@@ -45,13 +45,13 @@ function InnerSelect<V>({
   error,
   warning,
   required,
-  variant: variant = 'field',
+  variant = 'field',
   className,
   id: externalId,
   options,
   placeholder: placeholderProp,
-  withSearch: withSearch = false,
-  clearButton: clearButton = false,
+  withSearch = false,
+  clearButton = false,
   disabled = false,
   multiple: multi,
   selected,
@@ -324,7 +324,7 @@ export function SelectField<V = string>({ value, onChange, ...p }: SelectFieldPr
 }
 
 /** Multiple-option select (with checkboxes). */
-export function MultiSelectField<V = string>({ value: value = [], onChange, ...p }: MultiSelectFieldProps<V>) {
+export function MultiSelectField<V = string>({ value = [], onChange, ...p }: MultiSelectFieldProps<V>) {
   return (
     <InnerSelect<V>
       {...p}

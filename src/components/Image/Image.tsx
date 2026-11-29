@@ -25,9 +25,9 @@ export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'a
 
 /** Responsive image with corners, thumbnail, crop and alignment. */
 export function Image({
-  responsive: responsive = true,
-  corners: corners = 'square',
-  thumbnail: thumbnail = false,
+  responsive = true,
+  corners = 'square',
+  thumbnail = false,
   align,
   ratio,
   width,
@@ -76,8 +76,8 @@ export function Figure({
   src,
   alt,
   legend,
-  legendAlign: legendAlign = 'start',
-  corners: corners = 'rounded',
+  legendAlign = 'start',
+  corners = 'rounded',
   thumbnail,
   ratio,
   align,

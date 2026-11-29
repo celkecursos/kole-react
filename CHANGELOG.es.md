@@ -112,6 +112,15 @@ Novedades:
   documentación leen el JSDoc en inglés y ofrecen pt-BR y español
   (`demo/docs/props.pt-BR.json` y `props.es.json`, por el texto en inglés;
   `props.en.json` salió).
+- Demo y documentación con nombres en inglés: rutas (`#/ui/botoes` →
+  `#/ui/buttons`, `#/docs/componentes/botao` → `#/docs/components/button`),
+  carpetas y archivos (`demo/pages`, `demo/docs/examples`), claves de los
+  diccionarios de la demo y scripts. Comandos: `npm run docs:check` (antes
+  `docs:conferir`), `npm run visual:reference` (antes `visual:referencia`) y
+  `npm run test:migrate` (antes `test:migrar`). Los textos de los ejemplos
+  siguen en portugués.
+- Demo: corregidas columnas vacías en las tablas de los ejemplos y la
+  agrupación por fecha de la lista de conversaciones del asistente.
 
 ## 0.7.0
 

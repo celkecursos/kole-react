@@ -22,7 +22,7 @@ export interface AvatarGroupProps {
 }
 
 /** Overlapping avatars with "+N" at the end (assignees, members, participants). */
-export function AvatarGroup({ people, max = 3, size: size = '1.75rem', label: labelProp, className }: AvatarGroupProps) {
+export function AvatarGroup({ people, max = 3, size = '1.75rem', label: labelProp, className }: AvatarGroupProps) {
   const t = useMessages();
   const language = useLanguage();
   const label = labelProp ?? t.avatarGroup.label;

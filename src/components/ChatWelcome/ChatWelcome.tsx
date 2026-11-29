@@ -32,7 +32,7 @@ export interface ChatWelcomeProps {
 }
 
 /** Start screen of a conversation: greeting and clickable suggestions. Goes in `Chat`'s `empty`. */
-export function ChatWelcome({ title, description, icon, suggestions: suggestions = [], onSelect, appearance: appearance = 'cards', children, className }: ChatWelcomeProps) {
+export function ChatWelcome({ title, description, icon, suggestions = [], onSelect, appearance = 'cards', children, className }: ChatWelcomeProps) {
   const t = useMessages();
   return (
     <div className={cx('kl-chat-welcome', `kl-chat-welcome--${appearance}`, className)}>

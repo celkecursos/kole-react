@@ -46,10 +46,10 @@ const normalizePhotos = (f: PhotoInput): Attachment[] =>
 export function Photo({
   photos,
   name,
-  size: size = 'md',
+  size = 'md',
   height,
   width,
-  zoomable: zoomable = false,
+  zoomable = false,
   index: externalIndex,
   onIndexChange,
   onZoom,

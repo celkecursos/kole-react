@@ -23,7 +23,7 @@ export interface CodeBlockProps {
  * Code block with the language and a copy button. No syntax highlighting (the app can
  * apply its own). Works as the `code`/`pre` component of a Markdown renderer.
  */
-export function CodeBlock({ code: codeText, language, copyable: copyable = true, wrapLines, className }: CodeBlockProps) {
+export function CodeBlock({ code: codeText, language, copyable = true, wrapLines, className }: CodeBlockProps) {
   const t = useMessages();
   const toast = useOptionalToast();
   const [copied, setCopied] = useState(false);

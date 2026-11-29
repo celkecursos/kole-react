@@ -43,14 +43,14 @@ const prefersReducedMotion = () => typeof window !== 'undefined' && window.match
 export function Carousel({
   slides,
   label,
-  autoplay: autoplay = true,
-  range: range = 5000,
-  controls: controls = false,
-  indicators: indicators = false,
-  transition: transition = 'slide',
-  dark: dark = false,
-  drag: drag = true,
-  ratio: ratio = '16 / 10',
+  autoplay = true,
+  range = 5000,
+  controls = false,
+  indicators = false,
+  transition = 'slide',
+  dark = false,
+  drag = true,
+  ratio = '16 / 10',
   className,
 }: CarouselProps) {
   const t = useMessages();

@@ -36,7 +36,7 @@ const key = (l: string | number, c: string | number) => `${l}\u0000${c}`;
 /** Grid of cells colored by the sequential scale (`--chart-seq-1` to `--chart-seq-5`). */
 export function Heatmap(props: HeatmapProps) {
   const tg = useChartMessages();
-  const { rows, columns, values, format, unit, rowsLabel: rowsLabel = tg.row } = props;
+  const { rows, columns, values, format, unit, rowsLabel = tg.row } = props;
   const map = new Map(values.map((v) => [key(v.row, v.column), v.value]));
   const axis = { format, unit };
 
@@ -68,12 +68,12 @@ export function Heatmap(props: HeatmapProps) {
 function HeatGrid({
   title,
   description,
-  height: height = 280,
+  height = 280,
   rows,
   columns,
   min: minValue,
   max: maxValue,
-  scaleLegend: scaleLegend = true,
+  scaleLegend = true,
   animation,
   width,
   map,

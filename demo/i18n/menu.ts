@@ -1,39 +1,39 @@
 /**
  * Demo menu with a translation key. `demo/nav.ts` and `demo/docs/nav.ts`
  * keep the pt-BR label (the visual test reads these files in Node) and the
- * `menu.*` key; `traduzirNav` swaps the label for the active language's.
+ * `menu.*` key; `translateNav` swaps the label for the active language's.
  */
 import type { NavItem, NavSection } from '../../src';
 import type { Language } from '../../src/i18n/languages';
-import { traduzir } from './traduzir';
-import type { ChaveTexto } from './tipos';
+import { translate } from './translate';
+import type { TextKey } from './types';
 
 /** Only the keys of the `menu.*` group. */
-export type ChaveMenu = Extract<ChaveTexto, `menu.${string}`>;
+export type MenuKey = Extract<TextKey, `menu.${string}`>;
 
 export interface ItemNavDemo extends Omit<NavItem, 'children'> {
   /** Label key in the dictionary (`label` stays as the pt-BR text). */
-  chave: ChaveMenu;
-  filhos?: ItemNavDemo[];
+  key: MenuKey;
+  childList?: ItemNavDemo[];
 }
 
-export interface SecaoNavDemo extends Omit<NavSection, 'items'> {
+export interface DemoNavSection extends Omit<NavSection, 'items'> {
   /** Section label key (only when it has a `label`). */
-  chave?: ChaveMenu;
+  key?: MenuKey;
   items: ItemNavDemo[];
 }
 
-function traduzirItem(item: ItemNavDemo, idioma: Language): NavItem {
-  const { chave, filhos, ...resto } = item;
-  return { ...resto, label: traduzir(idioma, chave), ...(filhos && { children: filhos.map((f) => traduzirItem(f, idioma)) }) };
+function translateItem(item: ItemNavDemo, language: Language): NavItem {
+  const { key, childList, ...rest } = item;
+  return { ...rest, label: translate(language, key), ...(childList && { children: childList.map((f) => translateItem(f, language)) }) };
 }
 
 /** The menu in the language (`AppShell` derives the breadcrumb and the Ctrl K search from it). */
-export function traduzirNav(nav: SecaoNavDemo[], idioma: Language): NavSection[] {
-  return nav.map(({ chave, items: itens, ...resto }) => ({
-    ...resto,
-    ...(chave && { label: traduzir(idioma, chave) }),
-    items: itens.map((i) => traduzirItem(i, idioma)),
+export function translateNav(nav: DemoNavSection[], language: Language): NavSection[] {
+  return nav.map(({ key, items, ...rest }) => ({
+    ...rest,
+    ...(key && { label: translate(language, key) }),
+    items: items.map((i) => translateItem(i, language)),
   }));
 }
 
@@ -41,19 +41,19 @@ export function traduzirNav(nav: SecaoNavDemo[], idioma: Language): NavSection[]
  * Pairs of the file's pt-BR label × the dictionary's pt-BR text that don't match:
  * the two must be equal so the demo's Portuguese doesn't change.
  */
-export function divergenciasPtBR(nav: SecaoNavDemo[]): string[] {
-  const erros: string[] = [];
-  const conferir = (rotulo: string | undefined, chave: ChaveMenu | undefined) => {
-    if (chave && rotulo !== traduzir('pt-BR', chave)) erros.push(`${chave}: "${rotulo}" ≠ "${traduzir('pt-BR', chave)}"`);
+export function ptBRMismatches(nav: DemoNavSection[]): string[] {
+  const errors: string[] = [];
+  const check = (label: string | undefined, key: MenuKey | undefined) => {
+    if (key && label !== translate('pt-BR', key)) errors.push(`${key}: "${label}" ≠ "${translate('pt-BR', key)}"`);
   };
-  const percorrer = (itens: ItemNavDemo[]) =>
-    itens.forEach((i) => {
-      conferir(i.label, i.chave);
-      percorrer(i.filhos ?? []);
+  const walk = (items: ItemNavDemo[]) =>
+    items.forEach((i) => {
+      check(i.label, i.key);
+      walk(i.childList ?? []);
     });
   nav.forEach((s) => {
-    conferir(s.label, s.chave);
-    percorrer(s.items);
+    check(s.label, s.key);
+    walk(s.items);
   });
-  return erros;
+  return errors;
 }

@@ -1,0 +1,227 @@
+import type { PartialDemoTexts } from '../../types';
+import type { dataDocs as Pt } from '../../pt-BR/docs/data';
+
+export const dataDocs: PartialDemoTexts<typeof Pt> = {
+  table: {
+    title: 'Table',
+    texts: {
+      summary: 'Record listing with formatted columns, status badge, row actions, sorting, selection, pagination and the loading, empty and error states.',
+      tableDoesntSortPaginate: 'The table doesn\'t sort or paginate by itself: it shows `sort` and `pagination` and reports through `onSort` and `onPageChange`. That way the same code works for server data.',
+      fieldAcceptsDottedPath: '`field` accepts a dotted path (`endereco.city`). `format` formats the value; `render` draws the whole cell.',
+      loadingShowsSkeletonsFirst: '`loading` shows skeletons on the first load; `refreshing` dims the already-filled table when paging or sorting.',
+      narrowScreenTableScrolls: 'On a narrow screen, the table scrolls horizontally inside its own frame; the page doesn\'t get sideways scrolling.',
+      recordsReadBetterCard: 'For records that read better as a card (products, people), see `CardList`.',
+      description: 'Sorting, selection, actions and states',
+    },
+    sections: {
+      columnsStatusActions: 'Columns, status and actions',
+      sortingSelectionPagination: 'Sorting, selection and pagination',
+      loadingEmptyError: 'Loading, empty and error',
+    },
+  },
+  cardList: {
+    title: 'Card list',
+    texts: {
+      summary: 'The same listing as Table, as a card grid: with pagination and the loading, empty and error states.',
+      cardDrawsEachItem: '`card` draws each item; the grid adapts to the width through each card\'s `minWidth`.',
+      cardheightHeightSkeletonsWhile: '`cardHeight` is the height of the skeletons while loading, so the page doesn\'t jump when the data arrives.',
+      useWhenRecordHas: 'Use it when the record has an image or few fields; with many columns to compare, `Table` is better.',
+      description: 'Listing as a card grid',
+    },
+    sections: { basicPagination: 'Basic with pagination' },
+  },
+  pagination: {
+    title: 'Pagination',
+    texts: {
+      summary: 'Navigation between the pages of a listing, with the total number of records and the choice of items per page.',
+      tableCardlistAlreadyDraw: '`Table` and `CardList` already draw the pagination through the `pagination` prop: use this component on its own only in other lists.',
+      pageStarts1When: '`page` starts at 1. When the size changes, go back to the first page.',
+      withoutOnsizechangeItemsPer: 'Without `onSizeChange`, the items-per-page choice doesn\'t appear.',
+      description: 'Pages and items per page',
+    },
+    sections: { basic: 'Basic' },
+  },
+  list: {
+    title: 'List',
+    texts: {
+      summary: 'List of items with icon, title, content at the start and end, active item, links and selection (checkbox or radio).',
+      itemOnclickBecomesButton: 'An item with `onClick` becomes a button, and with `href`, a link: both enter the Tab order.',
+      checkboxWholeItemInputs: 'With `checkbox`, the whole item is the input\'s label. For radio, pass the same `name` on every item.',
+      numberedUses: '`numbered` uses ',
+      horizontalLaysListOut: '; `horizontal` lays the list out sideways from a given width (`sm` to `xl`).',
+      description: 'Items with icon, selection and links',
+    },
+    sections: {
+      itemsActiveDisabled: 'Items, active and disabled',
+      checkboxRadio: 'With checkbox and radio',
+    },
+  },
+  details: {
+    title: 'Details',
+    texts: {
+      summary: 'Label and value pair for view screens: order summary, profile, details dialog.',
+      valueCanTextValue: 'The value can be text (`value`) or any content (`children`): status, link, badge.',
+      emptyValueShowsDash: 'An empty value shows a dash, so the label isn\'t left alone.',
+      formModeViewSave: 'In a `Form` with `mode="view"`, Save disappears and Cancel becomes Close: good for a view dialog.',
+      description: 'Label and value pairs',
+    },
+    sections: { columnRow: 'Column and row' },
+  },
+  stat: {
+    title: 'Indicator',
+    texts: {
+      summary: 'Dashboard highlight number: label, value, icon, change versus the previous period and a trend sparkline.',
+      putIndicatorsInsideStatgroup: 'Put the indicators inside `StatGroup`, which builds the grid and wraps the rows on phones.',
+      changePercentagePointsColor: '`change` is in percentage points. The color (green or red) follows `goodChange`: for cancellations, going down is good.',
+      hrefOnclickWholeCard: 'With `href` or `onClick`, the whole card becomes a link to the detailed listing.',
+      trendDrawsSparklineCan: '`trend` draws a `Sparkline`; it can also be used on its own, in a table cell.',
+      description: 'Dashboard number with change',
+    },
+    sections: { indicatorsDashboard: 'Indicators dashboard' },
+  },
+  charts: {
+    title: 'Charts',
+    texts: {
+      summary: 'Charts in our own SVG, with no external library: line, bars, combined (bars and line with two axes), scatter, donut and heat map. They follow the theme and the density.',
+      dataListObjectsXaxis: '`data` is a list of objects; `xAxis.key` and each `series[].key` point to the fields. Dates in ISO (`2026-06` or `2026-06-15`) with `type: \'data\'`.',
+      titleDescriptionBecomeCharts: '`title` and `description` become the chart\'s name and description for screen readers. The show-data button (`viewData`, on by default) switches to a table with the same numbers.',
+      donutchartShowsEachParts: '`DonutChart` shows each part\'s share: the active slice (mouse, touch or arrows) appears in the middle of the ring, the legend brings value and percentage and hides slices, `maxSlices` merges the smaller ones into “Outros” and `onSelect` receives the click or Enter on a slice.',
+      combochartLineAxisEsquerdo: 'In `ComboChart`, the line with `axis: \'esquerdo\'` shares the bars\' axis and the right axis doesn\'t appear.',
+      nullValueMissingData: 'A `null` value is missing data: the line breaks instead of dropping to zero.',
+      colorsComeTokensChart: 'The colors come from the tokens `--chart-1` to `--chart-6` (series), `--chart-pos`/`--chart-neg` (diverging bars) and `--chart-seq-1` to `--chart-seq-5` (heat map), with a dark theme version.',
+      description: 'Line, bars, donut, scatter and heat map',
+    },
+    sections: {
+      lineAreaTarget: 'Line with area and target',
+      bars: 'Bars',
+      barsLineTwoAxes: 'Bars and line, two axes',
+      donutShareCategory: 'Donut: share by category',
+      heatMap: 'Heat map',
+    },
+  },
+  money: {
+    title: 'Value and money',
+    texts: {
+      summary: 'Money value with sign and color for in and out, numbers aligned in columns and the “hide values” of finance apps. Currency and percentage formatters come along.',
+      alwaysStoreValuesPositive: 'Always store values as positive and state the direction with `type`: `income` comes out green with `+`, `expense` red with `−`, `neutral` (transfer) without color. Without `type`, `colorize` colors by the number\'s sign.',
+      everyMoneyInsideAmountsprovider: 'Every `Money` inside a `AmountsProvider` obeys `HideAmountsButton`. With `storageKey`, the choice is remembered in the browser. For text outside the component (an `Stat`, a chart axis), read `useHiddenAmounts().hidden`.',
+      formatcurrencyUsesTypographicMinus: '`formatCurrency` uses the typographic minus sign (`−R$ 80,00`), a non-breaking space after `R$` and never shows `−0,00`. `splitInstallments` closes the cents (the difference goes to the first installment) and `sumCurrency` adds in cents, without floating-point error.',
+      description: 'Currency with sign, color and hide values',
+    },
+    sections: { directionSizesHiding: 'Direction, sizes and hiding', formatters: 'Formatters' },
+  },
+  periodNavigator: {
+    title: 'Period navigator',
+    texts: {
+      summary: '“‹ November 2026 ›”: the arrows move month by month (or quarter, year, range), and the label opens shortcuts and a free from/to range. For reports, statements and dashboards.',
+      periodAaaaMmDd: '`Period` is `{ type, from, until }` with `AAAA-MM-DD` dates in the local time zone, the same as `DateField`. Send `from` and `until` straight to the API.',
+      utilitiesPeriodofMesTrimestre: 'Utilities: `periodOf(\'mes\' | \'trimestre\' | \'ano\', date)`, `shiftPeriod(p, passos)` (the custom one moves by its own length), `inPeriod(date, p)`, `periodLabel(p)`, `monthsInPeriod(p)` and `isoDate(date)`.',
+      shortcutsReplacesPanelsList: '`shortcuts` replaces the panel\'s list (e.g. “Safra 2025/26”); `custom={false}` removes the free range.',
+      description: 'Month by month, shortcuts and range',
+    },
+    sections: { monthMonthShortcutsRange: 'Month by month, shortcuts and range' },
+  },
+  calendar: {
+    title: 'Calendar',
+    texts: {
+      summary: 'Event calendar in month, week, day and list views, in Brazilian Portuguese, with dragging, recurring events and MiniCalendar for the side column. The app stores and fetches the events; the calendar shows them and reports changes.',
+      onperiodchangeReportsVisiblePeriod: '`onPeriodChange` reports the visible period (on open and on every change of month, week, day or view): fetch only its events.',
+      weekDayEventsLaid: 'In week and day, events are laid out by time, side by side when they overlap; `allDay` ones go to the top strip, and the red line marks the current time. `onTimeClick` receives the clicked time, rounded to the half hour.',
+      colorUsesTokensPrimary: '`color` uses the tokens: `primary`, `success`, `warning`, `danger`, `info`, `featured` and `chart-1` to `chart-6`.',
+      oneventchangeEventsCanDragged: 'With `onEventChange`, events can be dragged to another day or time (in 15-minute steps) and the block\'s bottom edge stretches the duration. On touch, hold the event before dragging; Esc cancels. The app saves and returns the new list;`fixed` locks an event.',
+      creatingOntimeselectReceivesRange: 'Creating: `onTimeSelect` receives the range chosen in week and day (dragging over empty slots, in 15-minute steps; a click picks the half hour; on the cursor, Shift+↑↓ widen and Enter confirms). Open the form with it and pass the data in `draft`: the event shows dashed while the dialog is open. The form lives in the app; the "Cadastro e edição" example has one ready to copy.',
+      recurringEventsComputedApp: 'Recurring events are computed by the app: `expandRecurrence(base, regra, period)` returns the period\'s occurrences (daily, weekly with `weekdays`, monthly or yearly, with `range`, `until`, `times` and `exceptions`). Each one carries `series` with the base\'s id. To change just one occurrence, put the day in `exceptions` and create a standalone event.',
+      minicalendarPicksDayOnselect: '`MiniCalendar` picks the day (`onSelect`), shows dots on `checked` and highlights the visible week (`featured`). Tie the chosen day to the calendar\'s `date` prop.',
+      keyboardMonthArrowsMove: 'Keyboard: in month, arrows move through the days and Page Up/Down change the month; in week and day, a 30-minute cursor moves with the arrows and Enter picks the time. On an event, Alt+arrows move and Alt+Shift+↑↓ stretch.',
+      description: 'Calendar in month, week, day and list',
+    },
+    sections: {
+      monthView: 'Month view',
+      weekView: 'Week view',
+      listView: 'List view',
+      dragStretch: 'Drag and stretch',
+      weeklySeriesMiniCalendar: 'Weekly series and mini calendar',
+      createEditRepeat: 'Create and edit (with Repeat)',
+    },
+  },
+  status: {
+    title: 'Status',
+    texts: {
+      summary: 'A record\'s status badge: paid, under review, cancelled. Color and icon come from the severity.',
+      tableColumnsSeverityProp: 'In `Table`, the column\'s `severity` prop draws this badge without needing `render`.',
+      statusSituationRecordsState: 'Status is a situation (the record\'s state); `Badge` is a tag (category, count, novelty).',
+      keepSameSeveritySame: 'Keep the same severity for the same situation across the whole system.',
+      description: 'A record\'s status',
+    },
+    sections: { severities: 'Severities' },
+  },
+  badge: {
+    title: 'Badge',
+    texts: {
+      summary: 'Short tag for a count, category or novelty.',
+      recordsStatusPaidCancelled: 'For a record\'s status (paid, cancelled) in a table, prefer the `Table` column\'s `severity`, which already draws the badge.',
+      countCornerAvatarIcon: 'A count in the corner of an avatar or icon is `WithBadge`.',
+      colorAloneDoesntCommunicate: 'Color alone doesn\'t communicate: the badge text needs to say what it means.',
+      sizeInheritFollowsSurrounding: '`size="inherit"` follows the surrounding text; `appearance="inverse"` stays readable on a solid button.',
+      description: 'Tag and count',
+    },
+    sections: {
+      colors: 'Colors',
+      appearanceShapeSize: 'Appearance, shape and size',
+      headingsButtons: 'In headings and buttons',
+    },
+  },
+  chip: {
+    title: 'Chip',
+    texts: {
+      summary: 'Pill for an applied filter or chosen value, with the field, the value and the remove button.',
+      onremoveButtonAppearsAccessible: 'With `onRemove`, the × button appears, with the accessible name "Remover" followed by the filter.',
+      filterbarAlreadyDrawsChips: '`FilterBar` already draws the chips through the `applied` prop.',
+      description: 'Removable applied filter',
+    },
+    sections: { removable: 'Removable' },
+  },
+  avatar: {
+    title: 'Avatar',
+    texts: {
+      summary: 'Photo or initials of a person or company, with a count or status dot in the corner (WithBadge) and overlapping avatars with +N (AvatarGroup).',
+      withoutPhotoIfImage: 'Without `photo`, or if the image fails, it shows the `name` initials (`initials`).',
+      nameBecomesAlternativeText: '`name` becomes the alternative text. Always pass it, even with a photo.',
+      withbadgeWorksAnyElement: '`WithBadge` works on any element (icon, button). `description` is what the screen reader announces ("5 unread messages"); above `max`, it becomes "99+".',
+      avatargroupShowsUpMax: '`AvatarGroup` shows up to `max` people (default: 3) and groups the rest as "+N". The screen reader hears `label` followed by all the names ("Responsáveis: Ana, Bruno e Carla").',
+      description: 'Photo or initials',
+    },
+    sections: { photoInitialsBadge: 'Photo, initials and badge', avatarGroup: 'Avatar group' },
+  },
+  licensePlate: {
+    title: 'License plate',
+    texts: {
+      summary: 'License plate in the Mercosur standard, for fleet records, deliveries and parking.',
+      numberAlwaysComesOut: '`number` always comes out in uppercase. To type the plate, use `LicensePlateField`.',
+      screenReaderAnnouncesPlaca: 'The screen reader announces "Placa BRA2E19, PR" (`role="img"` with `aria-label`), without spelling out the blue strip.',
+      description: 'Mercosur license plate',
+    },
+    sections: { basic: 'Basic' },
+  },
+  quote: {
+    title: 'Quote',
+    texts: {
+      summary: 'Highlighted excerpt with author and source: business rule, testimonial, manual note.',
+      uses: 'Uses ',
+      screenReaderAnnouncesQuote: ': the screen reader announces that it\'s a quote.',
+      customerTestimonialPublicWebsite: 'A customer testimonial on the public website is `TestimonialCard`.',
+      description: 'Highlighted excerpt with author',
+    },
+    sections: { simpleCard: 'Simple and card' },
+  },
+  sources: {
+    title: 'References',
+    texts: {
+      summary: 'Collapsible list of an answer\'s sources (assistant, search): title, detail, excerpt and link.',
+      pairsMessageChatPass: 'Pairs with `Message` in `Chat`: pass it in the assistant message\'s `footer`.',
+      longExcerptTruncatedMostrar: 'The long excerpt is truncated, with "Mostrar trecho completo". Change the texts with `label`, `showMoreLabel` and `showLessLabel`.',
+      description: 'An answer\'s sources',
+    },
+    sections: { basic: 'Basic' },
+  },
+};

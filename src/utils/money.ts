@@ -29,7 +29,7 @@ export const MINUS_SIGN = '−';
  * The space after `R$` is non-breaking (the line doesn't break in the middle of the value).
  */
 export function formatCurrency(value: number, options: CurrencyOptions = {}): string {
-  const { currency: currency = 'BRL', sign, compact, cents: cents = true, noSymbol: withoutSymbol, language: language = activeLanguage() } = options;
+  const { currency = 'BRL', sign, compact, cents = true, noSymbol: withoutSymbol, language = activeLanguage() } = options;
   const decimals = compact ? undefined : cents ? 2 : 0;
   const f = numberFormat(language, {
     ...(withoutSymbol ? {} : { style: 'currency', currency }),
@@ -57,7 +57,7 @@ export interface PercentOptions {
 
 /** `12.5` → `12,5%` · `-3` → `−3,0%` · with `fraction`: `0.125` → `12,5%`. */
 export function formatPercent(value: number, options: PercentOptions = {}): string {
-  const { decimals: decimals = 1, sign, fraction, language: language = activeLanguage() } = options;
+  const { decimals = 1, sign, fraction, language = activeLanguage() } = options;
   const f = numberFormat(language, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   const points = fraction ? value * 100 : value;
   const text = `${f.format(Math.abs(points))}%`;

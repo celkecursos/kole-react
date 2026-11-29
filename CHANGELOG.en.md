@@ -107,6 +107,15 @@ New:
 - Code comments and JSDoc in English. The documentation's props tables read
   the English JSDoc and offer pt-BR and Spanish (`demo/docs/props.pt-BR.json`
   and `props.es.json`, keyed by the English text; `props.en.json` is gone).
+- Demo and documentation with English names: routes (`#/ui/botoes` →
+  `#/ui/buttons`, `#/docs/componentes/botao` → `#/docs/components/button`),
+  folders and files (`demo/pages`, `demo/docs/examples`), the demo dictionary
+  keys and the scripts. Commands: `npm run docs:check` (was `docs:conferir`),
+  `npm run visual:reference` (was `visual:referencia`) and
+  `npm run test:migrate` (was `test:migrar`). The examples' texts stay in
+  Portuguese.
+- Demo: fixed empty columns in the examples' tables and the date grouping of
+  the assistant's conversation list.
 
 ## 0.7.0
 

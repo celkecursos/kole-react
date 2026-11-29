@@ -35,9 +35,9 @@ export interface MiniCalendarProps {
 export function MiniCalendar({
   value,
   onSelect,
-  checked: checked = [],
+  checked = [],
   featured: accent,
-  weekStart: weekStart = 0,
+  weekStart = 0,
   onMonthChange,
   today: todayProp,
   label: labelProp,

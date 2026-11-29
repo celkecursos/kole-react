@@ -34,7 +34,7 @@ export interface StatProps {
 
 
 /** KPI card for dashboards. */
-export function Stat({ label, value, icon, color, href, onClick, loading, change, goodChange: goodChange = 'high', trend, animation, description, children, className }: StatProps) {
+export function Stat({ label, value, icon, color, href, onClick, loading, change, goodChange = 'high', trend, animation, description, children, className }: StatProps) {
   const t = useMessages();
   const language = useLanguage();
   const text = typeof value === 'number' ? numberFormat(language).format(value) : value;

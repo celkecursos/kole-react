@@ -281,7 +281,7 @@
    Turn it on with <html data-theme="dark"> (or .theme-dark). With
    <html data-theme="system">, it follows the operating system's mode:
    the build copies THIS block into a @media (prefers-color-scheme: dark)
-   (scripts/css-kole.mjs) — keep only declarations here, no nested rules.
+   (scripts/kole-css.mjs) — keep only declarations here, no nested rules.
    SCREEN ONLY (@media screen): paper is always light — without this,
    printing in dark comes out as near-white ink on white paper.
    ============================================================ */

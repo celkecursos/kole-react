@@ -44,7 +44,7 @@ export function CommandSearch({
   onNavigate,
   onSearch,
   onTermChange,
-  shortcut: shortcut = true,
+  shortcut = true,
   children,
   className,
 }: CommandSearchProps) {

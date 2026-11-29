@@ -19,7 +19,7 @@ export interface SectionHeaderProps {
 }
 
 /** Site section or page title, with an eyebrow and an action. */
-export function SectionHeader({ title, eyebrow, description, action, level: level = 2, size: size = 'section', align: align = 'start', className }: SectionHeaderProps) {
+export function SectionHeader({ title, eyebrow, description, action, level = 2, size = 'section', align = 'start', className }: SectionHeaderProps) {
   const Title = `h${level}` as 'h1' | 'h2' | 'h3';
   return (
     <div className={cx('kl-header-section', `kl-header-section--${size}`, align === 'center' && 'kl-header-section--center', className)}>

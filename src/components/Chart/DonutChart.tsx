@@ -86,7 +86,7 @@ export function DonutChart(props: DonutChartProps) {
   const tg = useChartMessages();
   const language = useLanguage();
   const pct = (v: number) => numberFormat(language, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v);
-  const { format: format = (v: number) => numberFormat(language, { maximumFractionDigits: 2 }).format(v), labelKey, valueKey } = props;
+  const { format = (v: number) => numberFormat(language, { maximumFractionDigits: 2 }).format(v), labelKey, valueKey } = props;
   const [hiddenSeries, toggle] = useHiddenSeries();
   const slices = slicesOf({ ...props, othersLabel: props.othersLabel ?? tg.others });
   const total = slices.reduce((s, f) => s + f.value, 0);
@@ -111,11 +111,11 @@ export function DonutChart(props: DonutChartProps) {
 function Ring({
   title,
   description,
-  height: height = 240,
-  legend: legend = true,
+  height = 240,
+  legend = true,
   center,
-  thickness: thickness = 0.32,
-  legendPosition: legendPosition = 'side',
+  thickness = 0.32,
+  legendPosition = 'side',
   onSelect,
   data,
   format,

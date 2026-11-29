@@ -22,7 +22,7 @@ export interface FormMenuItem {
   id: string;
   label: string;
   icon?: IconProp;
-  /** With `href` the item becomes a link (e.g. `#/pedidos/new/items`). */
+  /** With `href` the item becomes a link (e.g. `#/orders/new/items`). */
   href?: string;
   /** Pending-items chip next to the label. */
   pendingCount?: number;
@@ -84,26 +84,26 @@ export interface FormProps {
  * the side menu and the footer with Save/Cancel come ready.
  */
 export function Form({
-  layout: layout = 'page',
+  layout = 'page',
   title: titleProp,
   entity,
-  mode: mode = 'create',
+  mode = 'create',
   breadcrumb,
   brand: identity,
   icon,
-  open: open = true,
-  size: size = 'large',
+  open = true,
+  size = 'large',
   onSave,
   onCancel,
-  saving: saving = false,
+  saving = false,
   pendingCount: pending,
   menu,
   menuTitle: menuTitleProp,
   activeMenu,
   onMenuSelect,
   actions,
-  defaultActions: defaultActions = true,
-  actionsPosition: actionsPosition = 'section',
+  defaultActions = true,
+  actionsPosition = 'section',
   saveLabel: saveLabelProp,
   children,
   className,

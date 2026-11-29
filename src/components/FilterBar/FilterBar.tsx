@@ -33,10 +33,10 @@ export function FilterBar({
   children,
   onSearch,
   onClear,
-  applied: applied = [],
+  applied = [],
   changed,
   searching,
-  appearance: appearance = 'bar',
+  appearance = 'bar',
   className,
 }: FilterBarProps) {
   const t = useMessages();

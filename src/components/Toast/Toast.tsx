@@ -56,7 +56,7 @@ export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
 export function Toast({
   severity,
   color,
-  appearance: appearance = 'soft',
+  appearance = 'soft',
   title,
   detail,
   icon,

@@ -23,7 +23,7 @@ export interface FeatureCardProps {
 }
 
 /** Card for a differentiator, service, value or contact channel: icon (or number), title and text. */
-export function FeatureCard({ title, children, icon, number, eyebrow, action, format: format = 'vertical', level: level = 3, className }: FeatureCardProps) {
+export function FeatureCard({ title, children, icon, number, eyebrow, action, format = 'vertical', level = 3, className }: FeatureCardProps) {
   const Title = `h${level}` as 'h2' | 'h3' | 'h4';
   return (
     <article className={cx('kl-feature', `kl-feature--${format}`, className)}>

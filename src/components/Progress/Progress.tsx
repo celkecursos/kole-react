@@ -50,21 +50,21 @@ const DEFAULT = (v: number, max: number) => `${Math.round(pct(v, max))}%`;
 
 /** Progress bar: simple, striped, gradient, with milestones, a value popover or several bars. */
 export function Progress({
-  value: value = 0,
+  value = 0,
   max = 100,
   segments,
-  color: color = 'primary',
-  appearance: appearance = 'solid',
-  animated: animated = false,
+  color = 'primary',
+  appearance = 'solid',
+  animated = false,
   animateIn: entry = false,
-  height: height = 'md',
-  showValue: showValue = 'none',
-  marker: marker = false,
+  height = 'md',
+  showValue = 'none',
+  marker = false,
   milestones,
-  coloredTrack: coloredTrack = false,
+  coloredTrack = false,
   tag,
   label,
-  format: format = DEFAULT,
+  format = DEFAULT,
   className,
 }: ProgressProps) {
   const p = pct(value, max);

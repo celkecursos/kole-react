@@ -50,7 +50,7 @@ const equal = (a: Period, b: Period) => a.type === b.type && a.from === b.from &
  * "‹ novembro de 2026 ›": steps month by month (or quarter, year, range)
  * with the arrows, and the label opens the shortcuts and the custom range.
  */
-export function PeriodNavigator({ value, onChange, shortcuts: shortcutsProp, custom: custom = true, now, label: labelProp, size, className }: PeriodNavigatorProps) {
+export function PeriodNavigator({ value, onChange, shortcuts: shortcutsProp, custom = true, now, label: labelProp, size, className }: PeriodNavigatorProps) {
   const tp = useMessages().period;
   const language = useLanguage();
   const label = labelProp ?? tp.label;

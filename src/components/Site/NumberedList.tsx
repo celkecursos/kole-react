@@ -24,7 +24,7 @@ export interface NumberedListProps {
 }
 
 /** Numbered list (01, 02…) with orange numbers: most read, ranking, steps of a process. */
-export function NumberedList({ items, size: size = 'default', label, className }: NumberedListProps) {
+export function NumberedList({ items, size = 'default', label, className }: NumberedListProps) {
   const link = useLinkSite();
   return (
     <ol className={cx('kl-numbered-list', `kl-numbered-list--${size}`, className)} aria-label={label}>

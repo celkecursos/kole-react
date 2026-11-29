@@ -11,7 +11,7 @@ export interface StatusProps {
 }
 
 /** Status badge (Active, Pending, Cancelled…). */
-export function Status({ label, severity: severity = 'neutral', icon, className }: StatusProps) {
+export function Status({ label, severity = 'neutral', icon, className }: StatusProps) {
   return (
     <span className={cx('kl-status', className)} data-sev={severity}>
       <Icon icon={icon} />

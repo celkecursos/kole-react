@@ -14,7 +14,7 @@ export interface LoadingProps {
 }
 
 /** Waiting indicator for a section/page. For lists, prefer Skeleton. */
-export function Loading({ message: messageProp, logo, blocking: blocking = false, className }: LoadingProps) {
+export function Loading({ message: messageProp, logo, blocking = false, className }: LoadingProps) {
   const t = useMessages();
   const message = messageProp ?? t.common.loading;
   const panel = useRef<HTMLDivElement>(null);

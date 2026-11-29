@@ -49,7 +49,7 @@ export function ScatterChart(props: ScatterChartProps) {
   const { data, xKey, yKey, labelKey, accentKey, regression, xAxis, yAxis } = props;
   const tg = useChartMessages();
   const txt = useMessages();
-  const { pointsLabel: pointsLabel = tg.points, accentLabel: accentLabel = tg.highlight, regressionLabel: regressionLabel = tg.trend } = props;
+  const { pointsLabel = tg.points, accentLabel = tg.highlight, regressionLabel = tg.trend } = props;
   const [hiddenSeries, toggle] = useHiddenSeries();
 
   const items: LegendItem[] = [
@@ -78,7 +78,7 @@ export function ScatterChart(props: ScatterChartProps) {
 function ScatterPlot({
   title,
   description,
-  height: height = 280,
+  height = 280,
   data,
   xAxis,
   yAxis,

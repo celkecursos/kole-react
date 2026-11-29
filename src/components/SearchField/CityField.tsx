@@ -30,7 +30,7 @@ export interface CityFieldProps extends FieldBaseProps {
  * City filtered by state, with the state → city cascade built in: when the
  * state changes, the field itself clears the previous state's city.
  */
-export function CityField({ uf, searchByState, value: value = null, onChange, placeholder: placeholderProp, disabled, ...p }: CityFieldProps) {
+export function CityField({ uf, searchByState, value = null, onChange, placeholder: placeholderProp, disabled, ...p }: CityFieldProps) {
   const t = useMessages();
   const placeholder = placeholderProp ?? t.cityField.label;
   const [list, setList] = useState<City[]>([]);

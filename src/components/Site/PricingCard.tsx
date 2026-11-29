@@ -25,7 +25,7 @@ export interface PricingCardProps {
 }
 
 /** Plan or price card: name, price, list of what's included and the sign-up button. */
-export function PricingCard({ name, description, price, currency: currency = 'R$', period, items, featured: accent, accentLabel: featuredLabelProp, action, className }: PricingCardProps) {
+export function PricingCard({ name, description, price, currency = 'R$', period, items, featured: accent, accentLabel: featuredLabelProp, action, className }: PricingCardProps) {
   const t = useMessages();
   const accentLabel = featuredLabelProp ?? t.site.mostPopular;
   return (

@@ -1,137 +1,137 @@
-import type { TextosDemoParciais } from '../../tipos';
-import type { docsFeedback as Pt } from '../../pt-BR/docs/feedback';
+import type { PartialDemoTexts } from '../../types';
+import type { feedbackDocs as Pt } from '../../pt-BR/docs/feedback';
 
-export const docsFeedback: TextosDemoParciais<typeof Pt> = {
-  alerta: {
-    titulo: 'Alert',
-    textos: {
-      resumo: 'A message fixed on the page: information, success, warning or error. For passing notices, use the toast.',
-      dispensavelSomeSozinhoAo: '`dismissible` disappears on its own when the × is clicked; with `onClose`, the app decides (for example, remembering that the person already dismissed it).',
-      oIconeVemDa: 'The icon comes from the severity. Change it with `icon` or remove it with `icon={false}`.',
-      retornoDeUmaAcao: 'Feedback for an action (saved, deleted) is a toast; the alert is for what needs to stay visible.',
-      descricao: 'Message fixed on the page',
+export const feedbackDocs: PartialDemoTexts<typeof Pt> = {
+  alert: {
+    title: 'Alert',
+    texts: {
+      summary: 'A message fixed on the page: information, success, warning or error. For passing notices, use the toast.',
+      dismissibleDisappearsOwnWhen: '`dismissible` disappears on its own when the × is clicked; with `onClose`, the app decides (for example, remembering that the person already dismissed it).',
+      iconComesSeverityChange: 'The icon comes from the severity. Change it with `icon` or remove it with `icon={false}`.',
+      feedbackActionSavedDeleted: 'Feedback for an action (saved, deleted) is a toast; the alert is for what needs to stay visible.',
+      description: 'Message fixed on the page',
     },
-    secoes: {
-      severidades: 'Severities',
-      aparencias: 'Appearances',
-      comAcaoEFechar: 'With action and close',
+    sections: {
+      severities: 'Severities',
+      appearances: 'Appearances',
+      actionClose: 'With action and close',
     },
   },
   toast: {
-    titulo: 'Toast',
-    textos: {
-      resumo: 'A passing notice in the corner of the screen: feedback for an action (saved, deleted, failed). It goes away on its own after a few seconds.',
-      usetoastJaFuncionaDentro: '`useToast()` already works inside `UiProvider`. The shortcuts are `success`, `info`, `warning` and `danger` (title, detail); `show` accepts every option.',
-      passarOMouseOu: 'Hovering or focusing the toast pauses the timer; the × closes it right away.',
-      oQuePrecisaContinuar: 'What needs to stay visible (due-date warning, load error) is an `Alert`, not a toast.',
-      oComponenteToastTambem: 'The `Toast` component can also be used directly, as a fixed notice on the page.',
-      descricao: 'Passing notice',
+    title: 'Toast',
+    texts: {
+      summary: 'A passing notice in the corner of the screen: feedback for an action (saved, deleted, failed). It goes away on its own after a few seconds.',
+      usetoastAlreadyWorksInside: '`useToast()` already works inside `UiProvider`. The shortcuts are `success`, `info`, `warning` and `danger` (title, detail); `show` accepts every option.',
+      hoveringFocusingToastPauses: 'Hovering or focusing the toast pauses the timer; the × closes it right away.',
+      whatNeedsStayVisible: 'What needs to stay visible (due-date warning, load error) is an `Alert`, not a toast.',
+      toastComponentCanAlso: 'The `Toast` component can also be used directly, as a fixed notice on the page.',
+      description: 'Passing notice',
     },
-    secoes: {
-      severidades: 'Severities',
-      aparenciaPosicaoEDuracao: 'Appearance, position and duration',
-      cartaoFixoNaPagina: 'Card fixed on the page',
+    sections: {
+      severities: 'Severities',
+      appearancePositionDuration: 'Appearance, position and duration',
+      cardFixedPage: 'Card fixed on the page',
     },
   },
-  confirmacao: {
-    titulo: 'Confirmation',
-    textos: {
-      resumo: 'The \'are you sure?\' dialog as a function: await confirmar(...) returns true or false. Includes the remove shortcut and the single-button notice.',
-      oProvedoruiJaInclui: '`UiProvider` already includes `ConfirmProvider`: in the app, just use `useConfirm()`.',
-      confirmarRemoverESempre: '`confirmar.remove` is always red with a trash can, so deletion looks the same across the whole system.',
-      confirmarAvisarTemUm: '`confirmar.notify` has a single button (OK) and returns a Promise that resolves on close.',
-      escECliqueFora: 'Esc and an outside click count as declining.',
-      descricao: 'Are you sure? and removal',
+  confirm: {
+    title: 'Confirmation',
+    texts: {
+      summary: 'The \'are you sure?\' dialog as a function: await confirmar(...) returns true or false. Includes the remove shortcut and the single-button notice.',
+      uiproviderAlreadyIncludesConfirmprovider: '`UiProvider` already includes `ConfirmProvider`: in the app, just use `useConfirm()`.',
+      confirmarRemoveAlwaysRed: '`confirmar.remove` is always red with a trash can, so deletion looks the same across the whole system.',
+      confirmarNotifyHasSingle: '`confirmar.notify` has a single button (OK) and returns a Promise that resolves on close.',
+      escOutsideClickCount: 'Esc and an outside click count as declining.',
+      description: 'Are you sure? and removal',
     },
-    secoes: { confirmarRemoverEAvisar: 'Confirm, remove and notify' },
+    sections: { confirmRemoveNotify: 'Confirm, remove and notify' },
   },
-  dialogo: {
-    titulo: 'Dialog',
-    textos: {
-      resumo: 'A window over the page for a short task: quick registration, details, filters. It can be centered or on the side (drawer).',
-      eControladoOApp: 'It\'s controlled: the app holds `open` and closes in `onClose` (Esc, outside click and the ×). With `dismissible={false}`, only the buttons close it.',
-      oFocoEntraNo: 'Focus enters the dialog on open, stays trapped inside it and returns to the button that opened it on close.',
-      paraTemCertezaUse: 'For "are you sure?", use `useConfirm()`, which already builds the confirmation dialog.',
-      emTelasPequenasTelacheiaabaixo: 'On small screens, `fullScreenBelow="md"` opens it full screen.',
-      aparenciaLateralEncostaO: '`appearance="side"` docks the dialog to the right; `tone="dark"` paints the header in the brand color.',
-      descricao: 'Centered or side modal',
+  dialog: {
+    title: 'Dialog',
+    texts: {
+      summary: 'A window over the page for a short task: quick registration, details, filters. It can be centered or on the side (drawer).',
+      controlledAppHoldsOpen: 'It\'s controlled: the app holds `open` and closes in `onClose` (Esc, outside click and the ×). With `dismissible={false}`, only the buttons close it.',
+      focusEntersDialogOpen: 'Focus enters the dialog on open, stays trapped inside it and returns to the button that opened it on close.',
+      youSureUseUseconfirm: 'For "are you sure?", use `useConfirm()`, which already builds the confirmation dialog.',
+      smallScreensFullscreenbelowMd: 'On small screens, `fullScreenBelow="md"` opens it full screen.',
+      appearanceSideDocksDialog: '`appearance="side"` docks the dialog to the right; `tone="dark"` paints the header in the brand color.',
+      description: 'Centered or side modal',
     },
-    secoes: { basico: 'Basic', lateralGaveta: 'Side (drawer)' },
+    sections: { basic: 'Basic', sideDrawer: 'Side (drawer)' },
   },
-  dica: {
-    titulo: 'Tooltip',
-    textos: {
-      resumo: 'A short bubble that appears on hover or focus: the name of an icon-only button, a quick explanation.',
-      envolvaUmUnicoElemento: 'Wrap a single focusable element (button, link). The tooltip is visual only (`aria-hidden`): the accessible name must be on the element itself, via `aria-label` or text.',
-      apareceNoHoverE: 'It appears on hover and on keyboard focus; Esc hides it. On a disabled button, the tooltip stays reachable via Tab.',
-      nadaDeConteudoInterativo: 'No interactive content inside the tooltip: for that, use `Popover`, which opens on click.',
-      descricao: 'Bubble on hover and focus',
+  tooltip: {
+    title: 'Tooltip',
+    texts: {
+      summary: 'A short bubble that appears on hover or focus: the name of an icon-only button, a quick explanation.',
+      wrapSingleFocusableElement: 'Wrap a single focusable element (button, link). The tooltip is visual only (`aria-hidden`): the accessible name must be on the element itself, via `aria-label` or text.',
+      appearsHoverKeyboardFocus: 'It appears on hover and on keyboard focus; Esc hides it. On a disabled button, the tooltip stays reachable via Tab.',
+      noInteractiveContentInside: 'No interactive content inside the tooltip: for that, use `Popover`, which opens on click.',
+      description: 'Bubble on hover and focus',
     },
-    secoes: { posicoes: 'Positions' },
+    sections: { positions: 'Positions' },
   },
-  balao: {
-    titulo: 'Popover',
-    textos: {
-      resumo: 'Floating content attached to an element: a longer explanation, an item\'s details. Opens on click (default), on focus or on hover.',
-      comOGatilhoPadrao: 'With the default trigger (`click`), the popover stays open until you click outside or press Esc.',
-      fraseCurtaQueSo: 'A short phrase that only names the button is a `Tooltip`; actions and forms call for `DropdownMenu` or `Dialog`.',
-      oBalaoTrocaDe: 'The popover switches sides on its own when it doesn\'t fit in the requested `position`.',
-      descricao: 'Floating content on click',
+  popover: {
+    title: 'Popover',
+    texts: {
+      summary: 'Floating content attached to an element: a longer explanation, an item\'s details. Opens on click (default), on focus or on hover.',
+      defaultTriggerClickPopover: 'With the default trigger (`click`), the popover stays open until you click outside or press Esc.',
+      shortPhraseOnlyNames: 'A short phrase that only names the button is a `Tooltip`; actions and forms call for `DropdownMenu` or `Dialog`.',
+      popoverSwitchesSidesOwn: 'The popover switches sides on its own when it doesn\'t fit in the requested `position`.',
+      description: 'Floating content on click',
     },
-    secoes: { cliqueEPassar: 'Click and hover' },
+    sections: { clickHover: 'Click and hover' },
   },
-  carregando: {
-    titulo: 'Loading',
-    textos: {
-      resumo: 'A waiting notice with animation and message, on an area or covering the whole screen (blocking).',
-      bloqueanteEParaQuando: '`blocking` is for when nothing on screen can be used (generating a file, switching company): it holds focus and gives it back when done.',
-      naPrimeiraCargaDe: 'On the first load of lists, prefer the `loading` of `Table` and `CardList`, which show skeletons (`Skeleton`).',
-      temRoleStatusO: 'It has `role="status"`: the screen reader announces the message. `logo` swaps the animation for the app\'s logo.',
-      descricao: 'Busy screen or area',
+  loading: {
+    title: 'Loading',
+    texts: {
+      summary: 'A waiting notice with animation and message, on an area or covering the whole screen (blocking).',
+      blockingWhenNothingScreen: '`blocking` is for when nothing on screen can be used (generating a file, switching company): it holds focus and gives it back when done.',
+      firstLoadListsPrefer: 'On the first load of lists, prefer the `loading` of `Table` and `CardList`, which show skeletons (`Skeleton`).',
+      hasRoleStatusScreen: 'It has `role="status"`: the screen reader announces the message. `logo` swaps the animation for the app\'s logo.',
+      description: 'Busy screen or area',
     },
-    secoes: { emAreaEBloqueante: 'On an area and blocking' },
+    sections: { areaBlocking: 'On an area and blocking' },
   },
-  girador: {
-    titulo: 'Spinner',
-    textos: {
-      resumo: 'Activity indicator in three shapes (ring, pulse, dots), with color and size.',
-      oRotuloESempre: '`label` is always announced to the screen reader (`role="status"`); `showLabel` also shows it on screen.',
-      dentroDeBotaoUse: 'Inside a button, use `Button`\'s `loading`, which already swaps the icon for the spinner.',
-      tamanhoAceitaTambemUma: '`size` also accepts a CSS measure (`"3rem"`).',
-      descricao: 'Activity indicator',
+  spinner: {
+    title: 'Spinner',
+    texts: {
+      summary: 'Activity indicator in three shapes (ring, pulse, dots), with color and size.',
+      labelAlwaysAnnouncedScreen: '`label` is always announced to the screen reader (`role="status"`); `showLabel` also shows it on screen.',
+      insideButtonUseButton: 'Inside a button, use `Button`\'s `loading`, which already swaps the icon for the spinner.',
+      sizeAlsoAcceptsCss: '`size` also accepts a CSS measure (`"3rem"`).',
+      description: 'Activity indicator',
     },
-    secoes: { formasCoresETamanhos: 'Shapes, colors and sizes' },
+    sections: { shapesColorsSizes: 'Shapes, colors and sizes' },
   },
   skeleton: {
-    titulo: 'Skeleton',
-    textos: {
-      resumo: 'An animated silhouette in place of content that is still loading, so the page doesn\'t jump when the data arrives.',
-      eDecorativoAriaHidden: 'It\'s decorative (`aria-hidden`): announce the wait another way, such as `aria-busy` on the area or a `Spinner`.',
-      facaASilhuetaDo: 'Make the skeleton the size of the real content: same number of lines, same height.',
-      tabelaEListacardsJa: '`Table` and `CardList` already show skeletons with `loading`.',
-      descricao: 'Content silhouette',
+    title: 'Skeleton',
+    texts: {
+      summary: 'An animated silhouette in place of content that is still loading, so the page doesn\'t jump when the data arrives.',
+      decorativeAriaHiddenAnnounce: 'It\'s decorative (`aria-hidden`): announce the wait another way, such as `aria-busy` on the area or a `Spinner`.',
+      makeSkeletonSizeReal: 'Make the skeleton the size of the real content: same number of lines, same height.',
+      tableCardlistAlreadyShow: '`Table` and `CardList` already show skeletons with `loading`.',
+      description: 'Content silhouette',
     },
-    secoes: { cartaoCarregando: 'Card loading' },
+    sections: { cardLoading: 'Card loading' },
   },
-  progresso: {
-    titulo: 'Progress',
-    textos: {
-      resumo: 'Progress bar: upload, target, steps. It shows the value in several ways and accepts colored segments.',
-      passeSempreRotuloE: 'Always pass `label`: it\'s the bar\'s name (`role="progressbar"`) for screen readers.',
-      formatarTrocaOTexto: '`format` changes the value text (e.g. "3 of 8 steps"). `milestones` draws marks on the track.',
-      semSaberQuantoFalta: 'Without knowing how much is left, use `Spinner` or `Loading` instead of a bar that doesn\'t move.',
-      descricao: 'Progress bar',
+  progress: {
+    title: 'Progress',
+    texts: {
+      summary: 'Progress bar: upload, target, steps. It shows the value in several ways and accepts colored segments.',
+      alwaysPassLabelBars: 'Always pass `label`: it\'s the bar\'s name (`role="progressbar"`) for screen readers.',
+      formatChangesValueText: '`format` changes the value text (e.g. "3 of 8 steps"). `milestones` draws marks on the track.',
+      withoutKnowingHowMuch: 'Without knowing how much is left, use `Spinner` or `Loading` instead of a bar that doesn\'t move.',
+      description: 'Progress bar',
     },
-    secoes: { variacoes: 'Variations' },
+    sections: { variations: 'Variations' },
   },
-  vazio: {
-    titulo: 'Empty',
-    textos: {
-      resumo: 'What to show when there\'s nothing: a list with no records, a search with no results, an empty inbox.',
-      digaOQueAconteceria: 'Say what would happen here and what the next step is; when there is one, offer the action as a button.',
-      tabelaEListacardsJa: '`Table` and `CardList` already have the empty state through the `emptyTitle`, `emptyDescription` and `emptyActions` props.',
-      descricao: 'Nothing to show',
+  emptyState: {
+    title: 'Empty',
+    texts: {
+      summary: 'What to show when there\'s nothing: a list with no records, a search with no results, an empty inbox.',
+      sayWhatWouldHappen: 'Say what would happen here and what the next step is; when there is one, offer the action as a button.',
+      tableCardlistAlreadyHave: '`Table` and `CardList` already have the empty state through the `emptyTitle`, `emptyDescription` and `emptyActions` props.',
+      description: 'Nothing to show',
     },
-    secoes: { comESemAcao: 'With and without action' },
+    sections: { withoutAction: 'With and without action' },
   },
 };

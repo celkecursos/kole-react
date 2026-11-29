@@ -29,7 +29,7 @@ export interface LanguagePickerProps {
  * that language ("Português", "English", "Español") and the flag; the current one
  * is marked.
  */
-export function LanguagePicker({ languages: languages = BUILTIN_LANGUAGES, value, onChange, appearance: appearance = 'button', align: align = 'end', className }: LanguagePickerProps) {
+export function LanguagePicker({ languages = BUILTIN_LANGUAGES, value, onChange, appearance = 'button', align = 'end', className }: LanguagePickerProps) {
   const t = useMessages();
   const fromContext = useLanguage();
   const prefs = useOptionalPreferences();

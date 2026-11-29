@@ -17,8 +17,8 @@ export interface RowActionProps extends Omit<ButtonHTMLAttributes<HTMLButtonElem
 export function RowAction({
   icon,
   label,
-  severity: severity = 'neutral',
-  loading: loading = false,
+  severity = 'neutral',
+  loading = false,
   disabled,
   className,
   type = 'button',

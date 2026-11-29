@@ -26,7 +26,7 @@ export interface BadgeProps {
 }
 
 /** Short label: count, "new" tag, category. */
-export function Badge({ color: color = 'primary', appearance: appearance = 'solid', format: format = 'default', size: size = 'small', icon, label, children, className }: BadgeProps) {
+export function Badge({ color = 'primary', appearance = 'solid', format = 'default', size = 'small', icon, label, children, className }: BadgeProps) {
   return (
     <span
       className={cx('kl-badge', `kl-badge--${appearance}`, format === 'pill' && 'kl-badge--pill', `kl-badge--${size}`, className)}
@@ -57,7 +57,7 @@ export interface WithBadgeProps {
 }
 
 /** Positions a badge (or dot) in the corner of another element. */
-export function WithBadge({ children, content, max = 99, dot: dot = false, color: color = 'danger', position: position = 'top-right', description, className }: WithBadgeProps) {
+export function WithBadge({ children, content, max = 99, dot = false, color = 'danger', position = 'top-right', description, className }: WithBadgeProps) {
   const empty = content === undefined || content === null || content === false || content === '';
   const text = typeof content === 'number' && content > max ? `${max}+` : content;
   return (

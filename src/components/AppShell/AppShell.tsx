@@ -224,11 +224,11 @@ export function AppShell({
   onNavigate,
   renderLink,
   user,
-  userMenu: userMenu = [],
+  userMenu = [],
   onUserMenuSelect,
   notifications,
   onNotificationSelect,
-  devMenu: devMenu = [],
+  devMenu = [],
   onDevMenuSelect,
   environment,
   version,
@@ -307,7 +307,7 @@ export function AppShell({
   }, [menu, aside]);
 
   // Only ONE item is active: the one with the most specific route matching the current one.
-  // On /pedidos/novo, "Novo pedido" wins over "Pedidos"; on /perfil/editar (outside
+  // On /orders/new, "Novo pedido" wins over "Pedidos"; on /profile/edit (outside
   // the menu), the prefix still lights up "Meu perfil".
   const activeRoute = useMemo(() => {
     if (!currentRoute) return undefined;

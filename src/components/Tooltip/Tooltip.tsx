@@ -43,7 +43,7 @@ function position(r: DOMRect, preferred: TooltipPlacement): Pos {
 }
 
 /** Tooltip on hover/focus of the wrapped element. */
-export function Tooltip({ text, children, delay: delay = 350, position: placementValue = 'top', color: color = 'default' }: TooltipProps) {
+export function Tooltip({ text, children, delay = 350, position: placementValue = 'top', color = 'default' }: TooltipProps) {
   const target = useRef<HTMLSpanElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const [pos, setPos] = useState<Pos | null>(null);

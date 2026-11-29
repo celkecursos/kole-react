@@ -1,0 +1,17 @@
+import { Badge, Button } from '../../../../src';
+
+export default function Example() {
+  return (
+    <div className="demo-stack-p">
+      <h3 style={{ margin: 0 }}>
+        Relatórios <Badge label="Novo" color="accent" size="inherit" />
+      </h3>
+      <div className="demo-line">
+        {/* `inverse` = light badge inside a solid button of the same color */}
+        <Button label="Mensagens">
+          Mensagens <Badge label="4" appearance="inverse" />
+        </Button>
+      </div>
+    </div>
+  );
+}

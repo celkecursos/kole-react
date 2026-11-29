@@ -25,7 +25,7 @@ export interface AmountsProviderProps {
 }
 
 /** Holds the "hide amounts" state of an area: every `Money` inside it obeys `HideAmountsButton`. */
-export function AmountsProvider({ children, defaultHidden: defaultHidden = false, storageKey: key }: AmountsProviderProps) {
+export function AmountsProvider({ children, defaultHidden = false, storageKey: key }: AmountsProviderProps) {
   const [hidden, setHidden] = useState(() => {
     if (!key) return defaultHidden;
     try {
@@ -56,7 +56,7 @@ export function useHiddenAmounts(): AmountsContext {
 export type HideAmountsButtonProps = Omit<ButtonProps, 'onClick' | 'icon' | 'pressed' | 'children'>;
 
 /** Eye that hides and shows the `AmountsProvider`'s amounts. */
-export function HideAmountsButton({ label, appearance: appearance = 'text', severity: severity = 'secondary', ...rest }: HideAmountsButtonProps) {
+export function HideAmountsButton({ label, appearance = 'text', severity = 'secondary', ...rest }: HideAmountsButtonProps) {
   const { hidden, toggle } = useHiddenAmounts();
   const t = useMessages();
   const text = hidden ? t.money.show : t.money.hide;
@@ -99,7 +99,7 @@ export interface MoneyProps extends CurrencyOptions {
  * "hide amounts" of finance apps. Digits have a fixed width
  * (they line up in a column).
  */
-export function Money({ value, colorize, type, hidden, size: size = 'normal', strong, strikethrough, className, sign, ...options }: MoneyProps) {
+export function Money({ value, colorize, type, hidden, size = 'normal', strong, strikethrough, className, sign, ...options }: MoneyProps) {
   const ctx = useHiddenAmounts();
   const isHidden = hidden ?? ctx.hidden;
   // with a type, the number counts as absolute and the sign comes from the type

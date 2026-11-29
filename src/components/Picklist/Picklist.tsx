@@ -56,10 +56,10 @@ export function Picklist<T>({
   targetLabel: targetLabelProp,
   toLabel: targetLabelOf = (i) => (typeof i === 'string' ? i : String(i)),
   renderItem,
-  filter: filter = false,
+  filter = false,
   dragdrop = true,
-  reorder: reorder = true,
-  listHeight: listHeight = '15rem',
+  reorder = true,
+  listHeight = '15rem',
   disabled = false,
 }: PicklistProps<T>) {
   const t = useMessages();

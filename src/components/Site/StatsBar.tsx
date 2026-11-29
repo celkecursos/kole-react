@@ -22,7 +22,7 @@ export interface StatsBarProps {
 }
 
 /** Highlight numbers (customers, satisfaction, years in business). */
-export function StatsBar({ items, appearance: appearance = 'band', label, className }: StatsBarProps) {
+export function StatsBar({ items, appearance = 'band', label, className }: StatsBarProps) {
   return (
     <div className={cx('kl-stats-bar', `kl-stats-bar--${appearance}`, className)} role="list" aria-label={label}>
       {appearance === 'band' && <div className="kl-stats-bar-glow" aria-hidden="true" />}

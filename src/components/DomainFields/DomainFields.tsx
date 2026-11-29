@@ -12,7 +12,7 @@ const stateOptions = (display: StateFieldProps['display']) =>
   BR_STATES.map((e) => ({ value: e.uf, label: display === 'abbr' ? e.uf : `${e.uf} — ${e.description}` }));
 
 /** State (UF) from `BR_STATES`; the value is the abbreviation. */
-export function StateField({ display: display = 'full', withSearch: withSearch = true, placeholder = 'UF', ...p }: StateFieldProps) {
+export function StateField({ display = 'full', withSearch = true, placeholder = 'UF', ...p }: StateFieldProps) {
   return <SelectField<string> options={stateOptions(display)} withSearch={withSearch} placeholder={placeholder} {...p} />;
 }
 
@@ -21,7 +21,7 @@ export interface MultiStateFieldProps extends WithoutOptions<MultiSelectFieldPro
 }
 
 /** Several states; the value is the list of abbreviations. */
-export function MultiStateField({ display: display = 'full', withSearch: withSearch = true, placeholder = 'UFs', ...p }: MultiStateFieldProps) {
+export function MultiStateField({ display = 'full', withSearch = true, placeholder = 'UFs', ...p }: MultiStateFieldProps) {
   return <MultiSelectField<string> options={stateOptions(display)} withSearch={withSearch} placeholder={placeholder} {...p} />;
 }
 

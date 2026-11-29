@@ -20,7 +20,7 @@ export interface ComboChartProps extends ChartBaseProps {
  * Bars and lines on the same X axis, with two Y axes. The legend states each series'
  * axis ("Ticket médio (R$, eixo direito)"): without it, a dual-axis chart misleads.
  */
-export function ComboChart({ bars: bars = [], rows: rows = [], rightYAxis, ...props }: ComboChartProps) {
+export function ComboChart({ bars = [], rows = [], rightYAxis, ...props }: ComboChartProps) {
   // with no series on the right axis (e.g. the line marked with `axis: 'left'`), it doesn't show
   const usesRight = bars.some((s) => s.axis === 'right') || rows.some((s) => s.axis !== 'left');
   return (

@@ -15,7 +15,7 @@ export interface PriorityBadgeProps {
 }
 
 /** Flag with the priority level: low, medium, high or critical. */
-export function PriorityBadge({ priority, compact: compact = false, className }: PriorityBadgeProps) {
+export function PriorityBadge({ priority, compact = false, className }: PriorityBadgeProps) {
   const t = useMessages();
   const p = { ...PRIORITIES[priority], rotulo: t.kanban[PRIORITY_KEY[priority]] };
   const text = interpolate(t.kanban.priority, { name: p.rotulo.toLowerCase() });
@@ -51,7 +51,7 @@ export interface DueBadgeProps {
 const DUE_COLOR: Record<string, BadgeColor> = { overdue: 'danger', today: 'warning', soon: 'warning', 'on-time': 'neutral' };
 
 /** Due date colored by its status: overdue, today, soon or on time. */
-export function DueBadge({ dueDate: due, done: done = false, soonDays, now: now = new Date(), className }: DueBadgeProps) {
+export function DueBadge({ dueDate: due, done = false, soonDays, now = new Date(), className }: DueBadgeProps) {
   const t = useMessages();
   const language = useLanguage();
   const p = dueStatus(due, now, soonDays, language);
@@ -76,7 +76,7 @@ export interface TagProps {
 }
 
 /** Colored tag for cards and tasks ("Design", "Urgent"…). */
-export function Tag({ label, color: color = 'neutral', className }: TagProps) {
+export function Tag({ label, color = 'neutral', className }: TagProps) {
   return (
     <span className={cx('kl-tag', `kl-kanban-color--${color}`, className)}>
       <span className="kl-tag-dot" aria-hidden="true" />
