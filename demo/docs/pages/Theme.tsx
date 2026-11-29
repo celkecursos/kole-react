@@ -166,7 +166,7 @@ export function ThemeDoc() {
       </Section>
 
       <Section id="preferences" title={t('docs.theme.sections.themeDensityApp')}>
-        <p className="doc-p">{rich(t('docs.theme.texts.themeComesDateTheme'))}<C>{'<html>'}</C>{rich(t('docs.theme.texts.lightDarkSystemDensity'))}</p>
+        <p className="doc-p">{rich(t('docs.theme.texts.themeComesDataTheme'))}<C>{'<html>'}</C>{rich(t('docs.theme.texts.lightDarkSystemDensity'))}</p>
         <Code code={PREFERENCES} />
       </Section>
     </GuidePage>

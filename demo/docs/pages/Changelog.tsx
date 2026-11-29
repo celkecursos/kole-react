@@ -6,13 +6,21 @@ import { useT } from '../../i18n/useT';
 import { C, Code } from '../Code';
 import { GuidePage } from '../DocPage';
 
-/** Text with `code` and **bold**. */
+/** Files of the repository (e.g. MIGRACAO-1.0.md) open on GitHub. */
+const REPOSITORY = 'https://github.com/celkecursos/kole-react/blob/main/';
+
+/** Text with `code`, **bold** and [links](file.md). */
 function Inline({ text }: { text: string }) {
   return (
     <>
-      {text.split(/(`[^`]+`|\*\*[^*]+\*\*)/).map((share, i) => {
+      {text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).map((share, i) => {
         if (share.startsWith('`')) return <C key={i}>{share.slice(1, -1)}</C>;
         if (share.startsWith('**')) return <strong key={i}>{share.slice(2, -2)}</strong>;
+        const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(share);
+        if (link) {
+          const href = /^[a-z]+:/i.test(link[2]) ? link[2] : REPOSITORY + link[2];
+          return <a key={i} href={href} target="_blank" rel="noreferrer">{link[1]}</a>;
+        }
         return <Fragment key={i}>{share}</Fragment>;
       })}
     </>

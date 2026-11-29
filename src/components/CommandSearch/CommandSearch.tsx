@@ -29,7 +29,7 @@ export interface CommandSearchProps {
   onTermChange?: (term: string) => void;
   /** Ctrl+K / ⌘K focuses the search (default: yes). */
   shortcut?: boolean;
-  /** App results in the panel; mark navigable options with `date-busca-opcao`. */
+  /** App results in the panel; mark navigable options with `data-search-option`. */
   children?: ReactNode;
   className?: string;
 }
@@ -76,7 +76,7 @@ export function CommandSearch({
   const menu = matching.slice(0, MAX_MENU);
   const overflow = matching.length - menu.length;
 
-  // navigable options: menu items + app options (data-busca-opcao)
+  // navigable options: menu items + app options (data-search-option)
   const options = (): HTMLElement[] =>
     root.current ? [...root.current.querySelectorAll<HTMLElement>('.kl-cmd-palette-item, [data-search-option]')] : [];
 

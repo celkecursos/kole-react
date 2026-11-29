@@ -20,6 +20,8 @@ npm install @celke/kole-react@1                         # only afterwards
 Then fix what the script lists under "To check by hand" and run the typecheck
 and the build: TypeScript points out what the script can't see. Options:
 `--report file.json` (report), `--table` (another table), `--quiet`.
+Full guide, with what to check by hand and a prompt for an AI assistant:
+[MIGRACAO-1.0.en.md](MIGRACAO-1.0.en.md).
 
 Changes that may affect those already using the library:
 

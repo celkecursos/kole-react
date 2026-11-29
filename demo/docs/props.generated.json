@@ -2867,7 +2867,7 @@
         "name": "language",
         "type": "string",
         "required": false,
-        "description": "Name at the top (e.g. `sql`, `tsx`). Also goes into `date-linguagem` and the `language-*` class, for highlighting by the app."
+        "description": "Name at the top (e.g. `sql`, `tsx`). Also goes into `data-language` and the `language-*` class, for highlighting by the app."
       },
       {
         "name": "copyable",
@@ -3198,7 +3198,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": "App results in the panel; mark navigable options with `date-busca-opcao`."
+        "description": "App results in the panel; mark navigable options with `data-search-option`."
       },
       {
         "name": "className",

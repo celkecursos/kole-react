@@ -57,7 +57,7 @@ interface ComponentPageProps {
   /** Page key in the dictionary (`docs.<pagina>`): gives the title and the summary. */
   page: DocPageKey;
   icon: IconProp;
-  /** Name exported by the package (also the key in props.gerado.json). */
+  /** Name exported by the package (also the key in props.generated.json). */
   component: string;
   /** Other components on the page that also get a props table (e.g. `Tab` in Tabs). */
   others?: string[];

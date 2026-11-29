@@ -20,6 +20,8 @@ npm install @celke/kole-react@1                         # solo después
 Luego corrija lo que el script liste en "To check by hand" y ejecute el
 typecheck y el build: TypeScript señala lo que el script no ve. Opciones:
 `--report archivo.json` (informe), `--table` (otra tabla), `--quiet`.
+Guía completa, con lo que revisar a mano y un prompt para un asistente de IA:
+[MIGRACAO-1.0.es.md](MIGRACAO-1.0.es.md).
 
 Cambios que pueden afectar a quien ya usa la biblioteca:
 

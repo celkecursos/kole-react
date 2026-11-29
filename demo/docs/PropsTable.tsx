@@ -35,7 +35,7 @@ function native(outer: string) {
 }
 
 /**
- * Props table of a component, read from props.gerado.json (generated from the
+ * Props table of a component, read from props.generated.json (generated from the
  * TypeScript types by scripts/generate-props.mjs). `padroes` fills in the default
  * that doesn't come out of the destructuring (e.g. it comes from a context).
  */

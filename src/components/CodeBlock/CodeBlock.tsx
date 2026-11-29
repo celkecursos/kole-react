@@ -8,7 +8,7 @@ import { useMessages } from '../../i18n/context';
 export interface CodeBlockProps {
   code: string;
   /**
-   * Name at the top (e.g. `sql`, `tsx`). Also goes into `date-linguagem` and the `language-*` class, for
+   * Name at the top (e.g. `sql`, `tsx`). Also goes into `data-language` and the `language-*` class, for
    * highlighting by the app.
    */
   language?: string;

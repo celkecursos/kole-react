@@ -218,10 +218,10 @@ if (process.argv.includes('--check')) {
     }
   }
   if (failed) process.exit(1);
-  console.log(`props.gerado.json em dia (${Object.keys(sorted).length} componentes); traduções pt-BR e es completas (${descriptions.length} descrições).`);
+  console.log(`props.generated.json em dia (${Object.keys(sorted).length} componentes); traduções pt-BR e es completas (${descriptions.length} descrições).`);
 } else {
   writeFileSync(EXPENSE, json);
-  console.log(`props.gerado.json: ${Object.keys(sorted).length} componentes.`);
+  console.log(`props.generated.json: ${Object.keys(sorted).length} componentes.`);
   // cleans up translations of texts that left the JSDoc and reports what's left to translate
   for (const { idioma: language, dic, faltando: missing, sobrando: extra } of translationsStatus()) {
     if (extra.length) {

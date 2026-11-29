@@ -79,9 +79,9 @@ function listar(target, result = []) {
 
 // ---------------------------------------------------------------- report
 const changes = new Map(); // file -> [{line, from, to, kind}]
-const pending = []; // {arquivo, linha, motivo, trecho}
-const annotate = (arq, row, de, dest, type) => { if (!changes.has(arq)) changes.set(arq, []); changes.get(arq).push({ linha: row, de, para: dest, tipo: type }); };
-const pendente = (arq, row, reason, excerpt) => pending.push({ arquivo: arq, linha: row, motivo: reason, trecho: String(excerpt).slice(0, 120) });
+const pending = []; // {file, line, reason, excerpt}
+const annotate = (arq, row, de, dest, type) => { if (!changes.has(arq)) changes.set(arq, []); changes.get(arq).push({ line: row, kind: type, from: de, to: dest }); };
+const pendente = (arq, row, reason, excerpt) => pending.push({ file: arq, line: row, reason, excerpt: String(excerpt).slice(0, 120) });
 const rowOf = (text, pos) => text.slice(0, pos).split('\n').length;
 
 // ---------------------------------------------------------------- classes and tokens in text
@@ -514,7 +514,7 @@ function tsMigrate(tsFiles, projectRoot) {
 }
 
 // ---------------------------------------------------------------- principal
-export function migrate(targets, { gravar: save = false } = {}) {
+export function migrate(targets, { write: save = false } = {}) {
   changes.clear();
   pending.length = 0;
   const projectRoot = resolve(targets[0] && statSync(targets[0]).isDirectory() ? targets[0] : process.cwd());
@@ -528,32 +528,32 @@ export function migrate(targets, { gravar: save = false } = {}) {
     if (next !== text) updated.set(arq, next);
   }
   if (save) for (const [arq, text] of updated) writeFileSync(arq, text);
-  return { novos: updated, mudancas: changes, pendencias: pending };
+  return { updated, changes, toCheck: pending };
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 if (isMain) {
   const targets = paths.length ? paths : ['.'];
-  const { novos: updated } = migrate(targets, { gravar: SAVE });
+  const { updated } = migrate(targets, { write: SAVE });
   const base = resolve(targets[0]);
   const rel = (a) => (a.startsWith('(') ? a : relative(statSync(base).isDirectory() ? base : dirname(base), a).replace(/\\/g, '/'));
   const total = [...changes.values()].reduce((s, l) => s + l.length, 0);
   if (!QUIET) {
     for (const [arq, list] of [...changes].sort()) {
       console.log(`\n${rel(arq)} (${list.length})`);
-      for (const m of list.slice(0, 200)) console.log(`  ${String(m.linha).padStart(4)}  ${m.tipo.padEnd(15)} ${m.de} → ${m.para}`);
+      for (const m of list.slice(0, 200)) console.log(`  ${String(m.line).padStart(4)}  ${m.kind.padEnd(15)} ${m.from} → ${m.to}`);
     }
   }
   console.log(`\nkole-migrate: ${total} change(s) in ${updated.size} file(s)${SAVE ? ' — written' : ' — dry run (use --write to apply)'}.`);
   if (pending.length) {
     console.log(`\nTo check by hand (${pending.length}):`);
-    for (const p of pending) console.log(`  ${rel(p.arquivo)}:${p.linha}  ${p.motivo}: ${p.trecho}`);
+    for (const p of pending) console.log(`  ${rel(p.file)}:${p.line}  ${p.reason}: ${p.excerpt}`);
   }
   if (fileReport) {
     writeFileSync(fileReport, JSON.stringify({
       table: relative(process.cwd(), fileTable), written: SAVE, changes: total,
       files: Object.fromEntries([...changes].map(([a, l]) => [rel(a), l])),
-      toCheck: pending.map((p) => ({ ...p, arquivo: rel(p.arquivo) })),
+      toCheck: pending.map((p) => ({ ...p, file: rel(p.file) })),
     }, null, 2));
     console.log(`\nReport: ${fileReport}`);
   }

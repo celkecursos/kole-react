@@ -17,15 +17,15 @@ before(async () => {
   // the example goes to a temp folder, but with `paths` pointing to kole's src
   folder = mkdtempSync(join(HERE, '.tmp-'));
   cpSync(join(HERE, 'example'), folder, { recursive: true });
-  const { migrate: migrate } = await import('./kole-migrate.mjs');
-  result = migrate([folder], { gravar: true });
+  const { migrate } = await import('./kole-migrate.mjs');
+  result = migrate([folder], { write: true });
   app = readFileSync(join(folder, 'src/App.tsx'), 'utf8');
   css = readFileSync(join(folder, 'src/style.css'), 'utf8');
   blade = readFileSync(join(folder, 'views/tela.blade.php'), 'utf8');
 });
 after(() => rmSync(folder, { recursive: true, force: true }));
 
-const pending = () => result.pendencias.map((p) => `${p.motivo}: ${p.trecho}`).join('\n');
+const pending = () => result.toCheck.map((p) => `${p.reason}: ${p.excerpt}`).join('\n');
 
 test('imports e arquivo de estilos', () => {
   assert.match(app, /import \{ Button, TextField, Table, type ButtonProps, formatCurrency, useToast, usePreferences \} from '@celke\/kole-react';/);

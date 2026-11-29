@@ -15,6 +15,9 @@ Requisitos: React 18.2+ ou 19. A fonte Inter já vem dentro do pacote (o
 os tipos TypeScript e já vem marcado com `'use client'`, então funciona no App
 Router do Next.js.
 
+**Vindo da 0.7?** A 1.0 passou a API para o inglês; o guia
+[MIGRACAO-1.0.md](MIGRACAO-1.0.md) mostra como migrar com o `kole-migrate`.
+
 ## Uso
 
 ```tsx
@@ -642,7 +645,7 @@ completa em Soluções › Finanças.
 Desenhados em SVG próprio, sem biblioteca de gráficos. A largura
 acompanha o container (o desenho é refeito no tamanho novo, sem esticar o texto),
 os números e as datas saem em pt-BR (`1.234,5`, `jan/21`) e as cores vêm dos
-tokens `--graf-*`, então funcionam nos temas claro, escuro e sistema.
+tokens `--chart-*`, então funcionam nos temas claro, escuro e sistema.
 
 Comum a todos: `title` (obrigatório; vira o nome acessível), `description` (resumo
 para leitor de tela), `height` (padrão `280` px), `legend` (padrão `true`; clicar
@@ -732,7 +735,7 @@ const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', curren
 />;
 
 // minigráfico abaixo do valor, na cor do indicador
-<Stat label="Pedidos em junho" value={1510} color="var(--graf-3)" trend={[1180, 1240, 1320, 1290, 1420, 1510]} />;
+<Stat label="Pedidos em junho" value={1510} color="var(--chart-3)" trend={[1180, 1240, 1320, 1290, 1420, 1510]} />;
 
 // a mesma conta da dispersão, para usar no app: { slope, intercept, r, r2, n } ou null
 const fit = linearRegression([{ x: 4.99, y: 880 }, { x: 18.9, y: 610 }, { x: 39.9, y: 190 }]);
@@ -800,16 +803,16 @@ do item ativo). O tema escuro tem valores próprios, então redefina lá também
 
 ```css
 :root {
-  --pri: #0f766e;
-  --pri-ink: #115e59;
+  --primary: #0f766e;
+  --primary-ink: #115e59;
 }
-[date-theme='dark'] {
-  --pri: #2dd4bf;
-  --pri-ink: #5eead4;
+[data-theme='dark'] {
+  --primary: #2dd4bf;
+  --primary-ink: #5eead4;
 }
 ```
 
-O tema vem do atributo `date-theme` no `<html>`: `light`, `dark` ou `system`
+O tema vem do atributo `data-theme` no `<html>`: `light`, `dark` ou `system`
 (segue o modo do sistema operacional, inclusive se ele mudar com a página
 aberta). No `UiProvider`, são os temas `light`, `dark` e `system`
 (`defaultTheme`, `setTheme`). Enquanto a pessoa não escolhe, vale o
@@ -820,7 +823,7 @@ completa de tokens, com os valores dos dois temas, está em
 `@celke/kole-react/tokens.css`.
 
 Para usar só os tokens fora do React: `@import '@celke/kole-react/tokens.css';`
-e `<html date-theme="system">` (ou `light`/`dark`) para escolher o tema sem JS.
+e `<html data-theme="system">` (ou `light`/`dark`) para escolher o tema sem JS.
 
 ## CSS
 
@@ -856,7 +859,7 @@ componentes perdem o estilo.
 
 A ponte `@celke/kole-react/tailwind.css` faz duas coisas:
 
-- o `dark:` do Tailwind segue o tema do kole (`date-theme`), e não o do sistema
+- o `dark:` do Tailwind segue o tema do kole (`data-theme`), e não o do sistema
   operacional, então uma tela com os dois não fica metade clara e metade escura;
 - os tokens viram utilitários com o mesmo nome: `bg-surface`, `text-ink`,
   `text-t3`, `border-border`, `bg-pri`, `text-ok-fg`, `bg-err-bg`,
@@ -892,15 +895,15 @@ Tailwind, Carregamento, Changelog e 60 páginas de componente, com exemplos ao v
 de cada exemplo e a tabela de props. Fica em `demo/docs/`:
 
 - `nav.ts`: o catálogo (categoria → componente). O menu, o índice
-  (`/#/docs/componentes`) e as rotas saem dele.
-- `paginas/componentes/<slug>.tsx`: a página de cada componente (`export
-  default`), montada com `PaginaComponente`. Componente novo = uma linha no
+  (`/#/docs/components`) e as rotas saem dele.
+- `pages/components/<slug>.tsx`: a página de cada componente (`export
+  default`), montada com `ComponentPage`. Componente novo = uma linha no
   catálogo + este arquivo.
-- `exemplos/<slug>/<Nome>.tsx`: cada arquivo é ao mesmo tempo o exemplo que roda
+- `examples/<slug>/<Name>.tsx`: cada arquivo é ao mesmo tempo o exemplo que roda
   e o código que a página mostra (os imports de `src` aparecem como
-  `@celke/kole-react`). Na página: `<Exemplo id="botao/Cores" title="Cores" />`.
+  `@celke/kole-react`). Na página: `<Example id="button/Colors" title="Cores" />`.
   As classes `demo-*` dos exemplos são só de layout da demo.
-- `props.gerado.json`: as props de todas as interfaces exportadas (`ButtonProps`
+- `props.generated.json`: as props de todas as interfaces exportadas (`ButtonProps`
   vira `Button`; `ToastOptions`, `Column`… ficam com o próprio nome), lidas dos
   tipos TypeScript: nome, tipo, obrigatória, padrão e o comentário `/** … */` da
   prop como descrição. É gerado por `npm run docs:props`, que já roda no `dev` e
