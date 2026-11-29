@@ -1,4 +1,5 @@
 import { LoginScreen, isCpf, useToast, type LoginIntro } from '../../src';
+import { version } from '../../package.json';
 import { useT, type DemoTranslator } from '../i18n/useT';
 
 /** Panel illustration: revenue over time (decorative). */
@@ -73,7 +74,7 @@ export function LoginPage({ navigate, template }: { navigate: (r: string) => voi
           <a href="#/">{t('pages.login.texts.backDashboard')}</a>
         </>
       }
-      footer="Celke Kole · v0.1.0"
+      footer={`Celke Kole · v${version}`}
     />
   );
 }

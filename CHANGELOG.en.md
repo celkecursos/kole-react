@@ -24,6 +24,12 @@ and the build: TypeScript points out what the script can't see. Options:
 Full guide, with what to check by hand and a prompt for an AI assistant:
 [MIGRACAO-1.0.en.md](MIGRACAO-1.0.en.md).
 
+**An app that also uses `kole-laravel`** (Inertia + Blade): wait for the
+`kole-laravel` release with the same renaming. It still uses the `lp-` classes
+and the `lp-preferencias` key, and kole-react 1.0 changes the classes in the
+`.blade.php` files too and deletes the old key: the Blade screens would lose
+their styling and the chosen theme.
+
 Changes that may affect those already using the library:
 
 - English names, from the `migracao/1.0/migracao-1.0.json` table (the same one

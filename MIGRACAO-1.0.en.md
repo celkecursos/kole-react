@@ -23,6 +23,11 @@ what it lists to check by hand, depending on the app's size.
 - A branch just for the migration, with no pending changes: the script rewrites
   files in place, and `git diff` is the review.
 - Node 18 or newer.
+- **An app that also uses `kole-laravel`** (Inertia + Blade): wait for the
+  `kole-laravel` release with the same renaming. It still uses the `lp-` classes
+  and the `lp-preferencias` key; the migration changes the classes in the
+  `.blade.php` files too and 1.0 deletes the old key, so the Blade screens
+  would lose their styling and the chosen theme.
 - The script uses the app's own TypeScript. In a JavaScript-only app, add
   TypeScript to `npx`: `npx -p @celke/kole-react@1 -p typescript kole-migrate`.
 

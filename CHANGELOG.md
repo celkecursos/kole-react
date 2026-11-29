@@ -24,6 +24,12 @@ e o build: o TypeScript aponta o que o script não enxerga. Opções:
 Guia completo, com o que conferir à mão e um prompt para assistente de IA:
 [MIGRACAO-1.0.md](MIGRACAO-1.0.md).
 
+**App que também usa o `kole-laravel`** (Inertia + Blade): espere a versão do
+`kole-laravel` com a mesma renomeação. Ele continua com as classes `lp-` e a
+chave `lp-preferencias`, e a 1.0 do kole-react troca as classes também nos
+`.blade.php` e apaga a chave antiga: as telas Blade perderiam o estilo e o tema
+escolhido.
+
 Mudanças que podem alterar quem já usa a biblioteca:
 
 - Nomes em inglês, pela tabela `migracao/1.0/migracao-1.0.json` (a mesma que o
