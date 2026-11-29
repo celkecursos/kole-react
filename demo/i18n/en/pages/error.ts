@@ -12,8 +12,7 @@ export const errorPages: PartialDemoTexts<typeof Pt> = {
       incidentCode7f3a2c91: 'Incident code: 7F3A-2C91 · tell support if the error persists',
       pageNotFound: 'Page not found',
       backPreviousPage: 'Back to the previous page',
-      gestor: 'Gestor',
-      salesManagement: 'Sales management',
+      adminPanel: 'Admin panel',
     },
   },
 };

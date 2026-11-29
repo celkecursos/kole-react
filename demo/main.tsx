@@ -153,7 +153,7 @@ function App() {
 
   return (
     <AppShell
-      brand={{ name: 'Gestor', subtitle: t('pages.frame.texts.salesManagement') }}
+      brand={{ name: 'Celke', subtitle: t('pages.frame.texts.adminPanel') }}
       nav={nav}
       currentRoute={route}
       // language picker in the topbar: the library texts and the demo menu (demo/i18n)

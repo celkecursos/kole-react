@@ -304,7 +304,6 @@ export const enContent: Record<string, string> = {
   'Você precisa entrar no sistema para ver esta página. Se já entrou, a sua sessão pode ter expirado.': 'You need to sign in to see this page. If you already have, your session may have expired.',
   'Tivemos um problema inesperado no servidor. Nada que você fez causou isso. Tente de novo em instantes.': 'We had an unexpected problem on the server. Nothing you did caused it. Try again in a moment.',
   'Ops! A página que você procura não existe ou mudou de endereço. Confira o endereço digitado ou volte ao início.': 'Oops! The page you\'re looking for doesn\'t exist or has moved. Check the address you typed or go back home.',
-  'Gestor': 'Manager',
   'Ver modelo só com formulário': 'See the form-only layout',
   'Ver modelo com conteúdo': 'See the layout with content',
   'Gerente comercial': 'Sales manager',

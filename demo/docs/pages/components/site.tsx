@@ -20,7 +20,7 @@ const FRAME = `import { SiteShell, SiteFooter } from '@celke/kole-react';
   footer={
     <SiteFooter
       name="Minha Loja"
-      description="Gestão comercial to o pequeno varejo."
+      description="Gestão comercial para o pequeno varejo."
       columns={[{ title: 'Empresa', links: [{ label: 'Sobre', route: '/sobre' }] }]}
       copyright="© 2026 Minha Loja"
     />

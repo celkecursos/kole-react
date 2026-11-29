@@ -1,7 +1,7 @@
 export const generalPages = {
   frame: {
     texts: {
-      salesManagement: 'Gestão comercial',
+      adminPanel: 'Painel administrativo',
       myProfile: 'Meu perfil',
       changePassword: 'Alterar senha',
       signOut: 'Sair',
@@ -352,7 +352,7 @@ export const generalPages = {
   login: {
     texts: {
       revenueLast7Months: 'Faturamento · últimos 7 meses',
-      salesManagement: 'Gestão comercial',
+      adminPanel: 'Painel administrativo',
       staging: 'Homologação',
       useAnyValidCpf: 'Use qualquer CPF válido. Senha 123456 pede o código de verificação.',
       invalidCpf: 'CPF inválido.',

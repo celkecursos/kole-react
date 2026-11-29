@@ -45,7 +45,7 @@ export function LoginPage({ navigate, template }: { navigate: (r: string) => voi
     <LoginScreen
       variant={template}
       intro={INTRO(t)}
-      brand={{ name: tc('Gestor'), subtitle: t('pages.login.texts.salesManagement') }}
+      brand={{ name: 'Celke', subtitle: t('pages.login.texts.adminPanel') }}
       environment={{ label: t('pages.login.texts.staging'), severity: 'warning' }}
       description={t('pages.login.texts.useAnyValidCpf')}
       onLogin={async ({ user, password }) => {

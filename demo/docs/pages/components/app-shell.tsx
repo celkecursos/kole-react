@@ -28,7 +28,7 @@ export function App({ sair }: { sair: () => void }) {
   const [route, setRota] = useState('/');
   return (
     <AppShell
-      brand={{ name: 'Gestor', subtitle: 'Gestão comercial' }}
+      brand={{ name: 'Celke', subtitle: 'Painel administrativo' }}
       nav={NAV}
       currentRoute={route}
       onNavigate={setRota}
@@ -49,7 +49,7 @@ function Layout() {
   const navegar = useNavigate();
   return (
     <AppShell
-      brand={{ name: 'Gestor' }}
+      brand={{ name: 'Celke' }}
       nav={NAV}
       currentRoute={pathname}
       onNavigate={navegar}

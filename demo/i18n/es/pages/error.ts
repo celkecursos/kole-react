@@ -12,8 +12,7 @@ export const errorPages: PartialDemoTexts<typeof Pt> = {
       incidentCode7f3a2c91: 'Código del incidente: 7F3A-2C91 · informe al soporte si el error continúa',
       pageNotFound: 'Página no encontrada',
       backPreviousPage: 'Volver a la página anterior',
-      gestor: 'Gestor',
-      salesManagement: 'Gestión comercial',
+      adminPanel: 'Panel administrativo',
     },
   },
 };

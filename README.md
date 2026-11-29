@@ -98,7 +98,7 @@ export function Layout({ signOut }: { signOut: () => void }) {
   const navigate = useNavigate();
   return (
     <AppShell
-      brand={{ name: 'Gestor', subtitle: 'Gestão comercial', logo: '/logo.svg' }}
+      brand={{ name: 'Celke', subtitle: 'Painel administrativo', logo: '/logo.svg' }}
       nav={[
         { items: [{ label: 'Painel', icon: 'house', route: '/' }] },
         {

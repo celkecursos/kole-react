@@ -4,7 +4,7 @@ import type { generalPages as Pt } from '../../pt-BR/pages/general';
 export const generalPages: PartialDemoTexts<typeof Pt> = {
   frame: {
     texts: {
-      salesManagement: 'Gestión comercial',
+      adminPanel: 'Panel administrativo',
       myProfile: 'Mi perfil',
       changePassword: 'Cambiar contraseña',
       signOut: 'Cerrar sesión',
@@ -355,7 +355,7 @@ export const generalPages: PartialDemoTexts<typeof Pt> = {
   login: {
     texts: {
       revenueLast7Months: 'Facturación · últimos 7 meses',
-      salesManagement: 'Gestión comercial',
+      adminPanel: 'Panel administrativo',
       staging: 'Homologación',
       useAnyValidCpf: 'Use cualquier CPF válido. La contraseña 123456 pide el código de verificación.',
       invalidCpf: 'CPF inválido.',

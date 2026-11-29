@@ -4,7 +4,7 @@ import type { generalPages as Pt } from '../../pt-BR/pages/general';
 export const generalPages: PartialDemoTexts<typeof Pt> = {
   frame: {
     texts: {
-      salesManagement: 'Sales management',
+      adminPanel: 'Admin panel',
       myProfile: 'My profile',
       changePassword: 'Change password',
       signOut: 'Sign out',
@@ -355,7 +355,7 @@ export const generalPages: PartialDemoTexts<typeof Pt> = {
   login: {
     texts: {
       revenueLast7Months: 'Revenue · last 7 months',
-      salesManagement: 'Sales management',
+      adminPanel: 'Admin panel',
       staging: 'Staging',
       useAnyValidCpf: 'Use any valid CPF. Password 123456 asks for the verification code.',
       invalidCpf: 'Invalid CPF.',

@@ -18,7 +18,7 @@ const APRESENTACAO: LoginIntro = {
 export function Login({ entrar }: { entrar: () => void }) {
   return (
     <LoginScreen
-      brand={{ name: 'Gestor', subtitle: 'Gestão comercial', logo: '/logo.svg' }}
+      brand={{ name: 'Celke', subtitle: 'Painel administrativo', logo: '/logo.svg' }}
       intro={APRESENTACAO}
       identifier="cpf"
       // devolva nada (entrou), 'code' (pedir o código from 6 dígitos) ou { error }

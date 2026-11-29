@@ -1,7 +1,7 @@
 import { Button, ErrorScreen } from '../../src';
 import { useT, type DemoTranslator } from '../i18n/useT';
 
-const BRAND = (t: DemoTranslator['t']) => ({ name: t('pages.error.texts.gestor'), subtitle: t('pages.error.texts.salesManagement') });
+const BRAND = (t: DemoTranslator['t']) => ({ name: 'Celke', subtitle: t('pages.error.texts.adminPanel') });
 
 export function ErrorPage({ code, navigate }: { code: '401' | '404' | '500'; navigate: (route: string) => void }) {
   const { t, tc } = useT();
