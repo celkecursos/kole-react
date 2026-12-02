@@ -36,6 +36,7 @@ export const formsDocs: PartialDemoTexts<typeof Pt> = {
   presetFields: {
     title: 'Campos listos',
     texts: {
+      datesFormats: 'El DateField guarda la fecha en ISO 8601 (año-mes-día, 2026-07-01), igual en cualquier idioma. En pantalla, cada país la muestra a su manera: Estados Unidos mes/día/año (07/01/2026), Brasil y España día/mes/año (01/07/2026).',
       summary: 'TextField con máscara, placeholder, teclado y validación listos para los formatos brasileños más comunes.',
       theyAllAcceptTextfield: 'Todos aceptan las props del `TextField` (etiqueta, ayuda, obligatorio, error), menos la `mask`, que ya viene definida. La tabla de abajo es la del `PhoneField`, el único con prop propia (`type`).',
       cpfCnpjCnhImei: 'CPF, CNPJ, CNH e IMEI verifican el dígito verificador; los demás verifican el formato. Los validadores también están sueltos para otro uso: `isCpf`, `isCnpj`, `isLicensePlate` y compañía.',
@@ -45,6 +46,7 @@ export const formsDocs: PartialDemoTexts<typeof Pt> = {
       description: 'CPF, CNPJ, CEP, fecha, moneda, matrícula…',
     },
     sections: {
+      dates: 'Fechas: ISO, estadounidense y brasileño',
       documentsContact: 'Documentos y contacto',
       currencyNumberDates: 'Moneda, número y fechas',
       vehiclesDevices: 'Vehículos y dispositivos',
@@ -84,7 +86,7 @@ export const formsDocs: PartialDemoTexts<typeof Pt> = {
       upAboutFiveOptions: 'Hasta unas cinco opciones que caben en la pantalla, la `ChoiceGroup` (segmentado o radio) muestra todo sin tener que abrir.',
       description: 'Una o varias opciones, con búsqueda',
     },
-    sections: { oneSeveralOptions: 'Una o varias opciones', filterBar: 'En barra de filtros' },
+    sections: { oneSeveralOptions: 'Una o varias opciones', filterBar: 'En barra de filtros', searchInPanel: 'Búsqueda dentro de la lista' },
   },
   searchField: {
     title: 'Búsqueda con sugerencias',

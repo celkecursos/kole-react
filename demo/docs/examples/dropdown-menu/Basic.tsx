@@ -2,10 +2,10 @@ import { DropdownMenu, useToast, type DropdownMenuItem } from '../../../../src';
 
 const ITEMS: DropdownMenuItem[] = [
   { type: 'title', label: 'Pedido' },
-  { id: 'duplicar', label: 'Duplicar', icon: 'copy' },
-  { id: 'imprimir', label: 'Imprimir', icon: 'printer', extra: 'Ctrl P' },
+  { id: 'duplicate', label: 'Duplicar', icon: 'copy' },
+  { id: 'print', label: 'Imprimir', icon: 'printer', extra: 'Ctrl P' },
   { type: 'divider' },
-  { id: 'excluir', label: 'Excluir', icon: 'trash-2' },
+  { id: 'delete', label: 'Excluir', icon: 'trash-2' },
 ];
 
 export default function Example() {

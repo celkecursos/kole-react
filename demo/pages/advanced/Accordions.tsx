@@ -150,7 +150,7 @@ export function AccordionsPage() {
         </div>
       </Section>
 
-      <Block title={t('pages.accordions.sections.horizontalCollapsible')} description={<>orientacao=&quot;horizontal&quot; anima a largura em vez da altura.</>}>
+      <Block title={t('pages.accordions.sections.horizontalCollapsible')} description={rich(t('pages.accordions.texts.horizontalAnimatesWidth'))}>
         <div>
           <Button label={t('pages.accordions.texts.toggleWidth')} format="rectangle" onClick={() => setSide((v) => !v)} aria-expanded={side} />
         </div>

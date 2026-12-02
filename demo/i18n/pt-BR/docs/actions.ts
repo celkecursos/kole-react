@@ -39,7 +39,7 @@ export const actionsDocs = {
     texts: {
       summary: 'Um botão que abre uma lista de ações. Aceita títulos, divisores, atalhos, links e o modo dividido.',
       opensClickEnterDown: 'Abre com clique, Enter ou seta para baixo; as setas percorrem os itens e Esc fecha devolvendo o foco ao botão.',
-      itemHrefBecomesLink: 'Item com `href` vira link. `type: \'titulo\'` e `type: \'divisor\'` organizam listas longas.',
+      itemHrefBecomesLink: 'Item com `href` vira link. `type: \'title\'` e `type: \'divisor\'` organizam listas longas.',
       customTriggerAvatarCard: 'Para um gatilho próprio (avatar, card), use a prop `trigger`, que recebe as props de acessibilidade para espalhar no elemento.',
       description: 'Lista de ações num botão',
     },

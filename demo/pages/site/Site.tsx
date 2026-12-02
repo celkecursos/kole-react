@@ -165,7 +165,7 @@ export function SitePage({ route, navigate }: { route: string; navigate: (rota: 
               ],
             },
           ]}
-          copyright={`© 2026 ${tc(BRAND)}. Todos os direitos reservados.`}
+          copyright={`© 2026 ${tc(BRAND)}. ${tc('Todos os direitos reservados.')}`}
           social={[
             { label: t('pages.site.texts.instagram'), route: '/site' },
             { label: t('pages.site.texts.linkedin'), route: '/site' },
@@ -269,7 +269,7 @@ function Home({ navigate, band }: { navigate: (route: string) => void; band: 'da
       <SiteSection label={t('pages.site.texts.differentiators')}>
         <SectionHeader
           eyebrow={t('pages.site.texts.differentiators')}
-          title={t('pages.site.texts.whyChoose', { BRAND })}
+          title={t('pages.site.texts.whyChoose', { BRAND: tc(BRAND) })}
           description={t('pages.site.texts.listMainBenefitsEach')}
         />
         <div className="demo-site-grid demo-site-grid--300">
@@ -384,7 +384,7 @@ function About() {
     <>
       <SitePageHeader
         current={t('pages.site.texts.about')}
-        title={t('pages.site.texts.sentenceAboutMissionStory', { BRAND })}
+        title={t('pages.site.texts.sentenceAboutMissionStory', { BRAND: tc(BRAND) })}
         description={t('pages.site.texts.tellFewLinesWhen')}
       />
       <SiteSection label={t('pages.site.texts.ourStory')}>
@@ -488,7 +488,7 @@ function Services({ navigate }: { navigate: (route: string) => void }) {
               name={tc(p.name)}
               description={tc(p.description)}
               price={yearly ? p.yearly : p.monthly}
-              period={yearly ? '/mês, cobrado anual' : '/mês'}
+              period={tc(yearly ? '/mês, cobrado anual' : '/mês')}
               items={p.items}
               featured={p.accent}
               action={
@@ -837,7 +837,7 @@ function Terms() {
           title: t('pages.site.texts.definitions'),
           content: (
             <ul>
-              <li>{rich(t('pages.site.texts.servicesWebsiteAppsEverything', { BRAND }))}</li>
+              <li>{rich(t('pages.site.texts.servicesWebsiteAppsEverything', { BRAND: tc(BRAND) }))}</li>
               <li>{rich(t('pages.site.texts.userPersonWhoAccesses'))}</li>
               <li>{rich(t('pages.site.texts.accountPersonalNonTransferable'))}</li>
             </ul>
@@ -849,7 +849,7 @@ function Terms() {
           content: (
             <>
               <p>{t('pages.site.texts.someFeaturesRequireCreating')}</p>
-              <p>{t('pages.site.texts.ifYouNoticeAny', { BRAND })}</p>
+              <p>{t('pages.site.texts.ifYouNoticeAny', { BRAND: tc(BRAND) })}</p>
             </>
           ),
         },
@@ -881,7 +881,7 @@ function Terms() {
         {
           id: 'propriedade',
           title: t('pages.site.texts.intellectualProperty'),
-          content: <p>{t('pages.site.texts.trademarksLogosTextsImages', { BRAND })}</p>,
+          content: <p>{t('pages.site.texts.trademarksLogosTextsImages', { BRAND: tc(BRAND) })}</p>,
         },
         {
           id: 'dados',
@@ -895,7 +895,7 @@ function Terms() {
           id: 'responsabilidade',
           title: t('pages.site.texts.limitationLiability'),
           content: (
-            <p>{t('pages.site.texts.weWorkKeepServices', { BRAND })}</p>
+            <p>{t('pages.site.texts.weWorkKeepServices', { BRAND: tc(BRAND) })}</p>
           ),
         },
         {
@@ -929,7 +929,7 @@ function Privacy() {
           id: 'controlador',
           title: t('pages.site.texts.whoLooksAfterYour'),
           content: (
-            <p>{t('pages.site.texts.controllerDataProcessedServices', { BRAND })}</p>
+            <p>{t('pages.site.texts.controllerDataProcessedServices', { BRAND: tc(BRAND) })}</p>
           ),
         },
         {

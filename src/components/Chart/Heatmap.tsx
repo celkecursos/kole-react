@@ -79,6 +79,7 @@ function HeatGrid({
   map,
   axis,
 }: HeatmapProps & { width: number; map: Map<string, ChartValue>; axis: { format?: (v: number) => string; unit?: string } }) {
+  const tg = useChartMessages();
   const [active, setActive] = useState<[number, number] | null>(null);
   const numbers = [...map.values()].filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
   const min = minValue ?? (numbers.length ? Math.min(...numbers) : 0);
@@ -176,7 +177,7 @@ function HeatGrid({
             {hasGap && (
               <span className="kl-chart-map-error">
                 <span className="kl-chart-map-cell is-no-data" aria-hidden="true" />
-                sem dado
+                {tg.noValue}
               </span>
             )}
           </span>

@@ -4,10 +4,10 @@ import { GuidePage, Section } from '../DocPage';
 import { useT } from '../../i18n/useT';
 import { rich } from '../../i18n/rich';
 
-const CSS_APP = `/* app.css: esta row vem antes do @import do Tailwind */
+const CSS_APP = `/* app.css: this line comes before Tailwind's @import */
 @layer theme, base, kole, components, utilities;
 @import 'tailwindcss';
-@import '@celke/kole-react/tailwind.css'; /* opcional: a ponte abaixo */`;
+@import '@celke/kole-react/tailwind.css'; /* optional: the bridge below */`;
 
 const MAIN = `// main.tsx
 import './app.css';

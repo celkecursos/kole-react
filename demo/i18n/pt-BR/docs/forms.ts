@@ -33,6 +33,7 @@ export const formsDocs = {
   presetFields: {
     title: 'Campos prontos',
     texts: {
+      datesFormats: 'O DateField guarda a data em ISO 8601 (ano-mês-dia, 2026-07-01), igual em qualquer idioma. Na tela, cada país mostra do seu jeito: Estados Unidos mês/dia/ano (07/01/2026), Brasil e Espanha dia/mês/ano (01/07/2026).',
       summary: 'TextField com máscara, placeholder, teclado e validação prontos para os formatos brasileiros mais comuns.',
       theyAllAcceptTextfield: 'Todos aceitam as props do `TextField` (rótulo, dica, obrigatório, erro), menos a `mask`, que já vem definida. A tabela abaixo é a do `PhoneField`, o único com prop própria (`type`).',
       cpfCnpjCnhImei: 'CPF, CNPJ, CNH e IMEI conferem o dígito verificador; os demais conferem o formato. Os validadores também estão soltos para outro uso: `isCpf`, `isCnpj`, `isLicensePlate` e companhia.',
@@ -42,6 +43,7 @@ export const formsDocs = {
       description: 'CPF, CNPJ, CEP, data, moeda, placa…',
     },
     sections: {
+      dates: 'Datas: ISO, americano e brasileiro',
       documentsContact: 'Documentos e contato',
       currencyNumberDates: 'Moeda, número e datas',
       vehiclesDevices: 'Veículos e aparelhos',
@@ -81,7 +83,7 @@ export const formsDocs = {
       upAboutFiveOptions: 'Até umas cinco opções que cabem na tela, a `ChoiceGroup` (segmentado ou rádio) mostra tudo sem precisar abrir.',
       description: 'Uma ou várias opções, com busca',
     },
-    sections: { oneSeveralOptions: 'Uma ou várias opções', filterBar: 'Em barra de filtro' },
+    sections: { oneSeveralOptions: 'Uma ou várias opções', filterBar: 'Em barra de filtro', searchInPanel: 'Busca dentro da lista' },
   },
   searchField: {
     title: 'Busca com sugestões',

@@ -14,8 +14,8 @@ export default function Example() {
           value={f.category}
           onChange={(category) => setF({ ...f, category })}
           options={[
-            { value: 'bebidas', label: 'Bebidas' },
-            { value: 'limpeza', label: 'Limpeza' },
+            { value: 'drinks', label: 'Bebidas' },
+            { value: 'cleaning', label: 'Limpeza' },
           ]}
         />
       </FormSection>

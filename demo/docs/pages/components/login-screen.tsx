@@ -21,10 +21,10 @@ export function Login({ entrar }: { entrar: () => void }) {
       brand={{ name: 'Celke', subtitle: 'Painel administrativo', logo: '/logo.svg' }}
       intro={APRESENTACAO}
       identifier="cpf"
-      // devolva nada (entrou), 'code' (pedir o código from 6 dígitos) ou { error }
+      // return nothing (signed in), 'code' (ask for the 6-digit code) or { error }
       onLogin={async ({ user, password }) => {
         const r = await api.login(user, password);
-        if (r.status === 401) return { error: 'CPF ou password incorretos.' };
+        if (r.status === 401) return { error: 'CPF ou senha incorretos.' };
         if (r.precisaCodigo) return 'code';
         entrar();
       }}
@@ -33,7 +33,7 @@ export function Login({ entrar }: { entrar: () => void }) {
         if (!r.success) return { error: 'Código incorreto.' };
         entrar();
       }}
-      passwordLink={<a href="/recuperar-senha">Esqueci minha password</a>}
+      passwordLink={<a href="/forgot-password">Esqueci minha senha</a>}
     />
   );
 }`;

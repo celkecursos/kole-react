@@ -20,6 +20,7 @@ export default function Page() {
       }
     >
       <Example id="money/Basic" title={t('docs.money.sections.directionSizesHiding')} />
+      <Example id="money/Currencies" title={t('docs.money.sections.currencies')} />
       <Example id="money/Format" title={t('docs.money.sections.formatters')} />
     </ComponentPage>
   );

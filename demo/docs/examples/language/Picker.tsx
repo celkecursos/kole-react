@@ -10,7 +10,7 @@ export default function Example() {
     <div className="demo-stack">
       <LanguagePicker />
       <div className="demo-util">
-        <code>formatarMoeda(1234.5, {'{'} idioma {'}'})</code>
+        <code>formatCurrency(1234.5, {'{'} language {'}'})</code>
         <div className="demo-util-result">{formatCurrency(1234.5, { language })}</div>
         <code>relativeTime(yesterday, now, language)</code>
         <div className="demo-util-result">{relativeTime(new Date(Date.now() - 86_400_000 * 3), new Date(), language)}</div>

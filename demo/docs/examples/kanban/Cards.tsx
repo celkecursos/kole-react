@@ -38,8 +38,8 @@ export default function Example() {
             size="small"
             align="end"
             items={[
-              { id: 'editar', label: 'Editar', icon: 'pencil' },
-              { id: 'excluir', label: 'Excluir', icon: 'trash-2', destructive: true },
+              { id: 'edit', label: 'Editar', icon: 'pencil' },
+              { id: 'delete', label: 'Excluir', icon: 'trash-2', destructive: true },
             ]}
             onSelect={(id) => toast.info(`Ação: ${id}`)}
           />

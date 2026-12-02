@@ -11,8 +11,8 @@ export default function Example() {
       split
       onMainClick={() => toast.success('Salvo')}
       items={[
-        { id: 'salvar-novo', label: 'Salvar e criar outro' },
-        { id: 'salvar-fechar', label: 'Salvar e fechar' },
+        { id: 'save-new', label: 'Salvar e criar outro' },
+        { id: 'save-close', label: 'Salvar e fechar' },
       ]}
       onSelect={(id) => toast.success(id)}
     />

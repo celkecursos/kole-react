@@ -217,6 +217,7 @@ export {
   TimeField,
   DateTimeField,
   CurrencyField,
+  type CurrencyFieldProps,
   IntegerField,
   type TextFieldProps,
 } from './components/TextField/TextField';

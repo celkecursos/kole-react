@@ -5,6 +5,7 @@ export const advancedPages: PartialDemoTexts<typeof Pt> = {
   accordions: {
     title: 'Acordeones y plegables',
     texts: {
+      horizontalAnimatesWidth: '`orientation="horizontal"` anima el ancho en lugar de la altura.',
       accordionItem1: 'Elemento 1 del acordeón',
       contentSecondItemOpen: 'Contenido del segundo elemento. Ábralo para ver cómo se cierra el primero (salvo en el modo múltiple).',
       accordionItem2: 'Elemento 2 del acordeón',
@@ -128,6 +129,7 @@ export const advancedPages: PartialDemoTexts<typeof Pt> = {
   modals: {
     title: 'Modales y cerrar',
     texts: {
+      entranceEffectsDesc: '`animation` en el `Dialog`; desactivados para quien prefiere menos movimiento.',
       close: 'Cerrar',
       saveChanges: 'Guardar cambios',
       changesSaved: 'Cambios guardados',

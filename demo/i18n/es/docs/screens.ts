@@ -6,7 +6,7 @@ export const screensDocs: PartialDemoTexts<typeof Pt> = {
     title: 'Pantalla de login',
     texts: {
       summary: 'Pantalla de entrada completa: presentación del sistema, formulario con CPF, correo o usuario, contraseña, y la etapa del código de verificación en dos pasos.',
-      wholeFlowComesWhat: 'Todo el flujo viene del retorno de `onLogin`: nada = entró, `\'codigo\'` = muestra la etapa del código, `{ error }` = muestra el mensaje en el formulario.',
+      wholeFlowComesWhat: 'Todo el flujo viene del retorno de `onLogin`: nada = entró, `\'code\'` = muestra la etapa del código, `{ error }` = muestra el mensaje en el formulario.',
       identifierPicksUserField: '`identifier` elige el campo de usuario (`cpf`, `email` o `user`), con máscara y validación.',
       variantFormRemovesPresentation: '`variant="form"` quita la presentación y deja solo la tarjeta centrada.',
       fillsWholeWindowOutside: 'Ocupa toda la ventana, fuera de la AppShell. Los campos ya traen el autocomplete correcto para administradores de contraseñas.',

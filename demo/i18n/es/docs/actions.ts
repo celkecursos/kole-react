@@ -42,7 +42,7 @@ export const actionsDocs: PartialDemoTexts<typeof Pt> = {
     texts: {
       summary: 'Un botón que abre una lista de acciones. Acepta títulos, divisores, atajos, enlaces y el modo dividido.',
       opensClickEnterDown: 'Se abre con clic, Enter o flecha hacia abajo; las flechas recorren los elementos y Esc cierra devolviendo el foco al botón.',
-      itemHrefBecomesLink: 'Un elemento con `href` se vuelve enlace. `type: \'titulo\'` y `type: \'divisor\'` organizan listas largas.',
+      itemHrefBecomesLink: 'Un elemento con `href` se vuelve enlace. `type: \'title\'` y `type: \'divisor\'` organizan listas largas.',
       customTriggerAvatarCard: 'Para un disparador propio (avatar, tarjeta), use la prop `trigger`, que recibe las props de accesibilidad para aplicar en el elemento.',
       description: 'Lista de acciones en un botón',
     },

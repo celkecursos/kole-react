@@ -38,8 +38,8 @@ export const feedbackDocs: PartialDemoTexts<typeof Pt> = {
     texts: {
       summary: 'El diálogo de \'¿está seguro?\' como una función: await confirmar(...) devuelve true o false. Incluye el atajo de eliminación y el aviso de un solo botón.',
       uiproviderAlreadyIncludesConfirmprovider: 'El `UiProvider` ya incluye el `ConfirmProvider`: en la app, basta `useConfirm()`.',
-      confirmarRemoveAlwaysRed: '`confirmar.remove` es siempre rojo y con papelera, para que la eliminación se vea igual en todo el sistema.',
-      confirmarNotifyHasSingle: '`confirmar.notify` tiene un solo botón (OK) y devuelve una Promise que se resuelve al cerrar.',
+      confirmarRemoveAlwaysRed: '`confirm.remove` es siempre rojo y con papelera, para que la eliminación se vea igual en todo el sistema.',
+      confirmarNotifyHasSingle: '`confirm.notify` tiene un solo botón (OK) y devuelve una Promise que se resuelve al cerrar.',
       escOutsideClickCount: 'Esc y el clic fuera cuentan como rechazar.',
       description: '¿Está seguro? y eliminación',
     },

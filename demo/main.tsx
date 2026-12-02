@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useMemo, useState } from 'react';
+import { Fragment, StrictMode, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/inter';
 import './demo.css';
@@ -54,6 +54,7 @@ import { version } from '../package.json';
 import { NAV } from './nav';
 import { translateNav } from './i18n/menu';
 import { useT } from './i18n/useT';
+import { usePreviewTranslation } from './docs/Example';
 import { docsPage } from './docs/routes';
 import { rich } from './i18n/rich';
 
@@ -86,6 +87,8 @@ function App() {
   // the menu in the topbar picker's language: the breadcrumb and the Ctrl K search come from it
   const { language, tc } = useT();
   const nav = useMemo(() => translateNav(NAV, language), [language]);
+  // pt-BR sample texts (data, composed labels, portals) in the chosen language, on every page
+  usePreviewTranslation(language);
 
   useEffect(() => {
     const h = () => setRoute(routeFromHash());
@@ -192,7 +195,8 @@ function App() {
       sidebarFooter={<span className="kl-hide-collapsed">{t('pages.frame.texts.celkeKole')}</span>}
       onSearch={(t) => toast.info(tx('pages.frame.texts.search'), t || tx('pages.frame.texts.empty'))}
     >
-      {page}
+      {/* key: switching the language remounts the page, so its texts start in pt-BR and get translated */}
+      <Fragment key={language}>{page}</Fragment>
     </AppShell>
   );
 }

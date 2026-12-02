@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.2
+
+- `Money`: amounts with `type="income"`/`"expense"` (or `colorize`) are green
+  and red again. 1.0.0 generated the `kl-money--entrada` and `kl-money--saida`
+  classes, which the CSS doesn't have (it uses `kl-money--income` and
+  `kl-money--expense`).
+- `CurrencyField`: `currency` prop (ISO 4217 code, default `BRL`) for
+  dollar, euro and other currencies. The symbol follows the language (`US$` in
+  pt-BR, `$` in en).
+- `SelectField`: `withSearch="panel"` puts the search at the top of the open
+  list, with the match underlined (`withSearch` still takes `true`).
+- `Heatmap`: the empty cell's text follows the language.
+- Docs: real, dollar and euro example on the `Money` page.
+
 ## 1.0.1
 
 Fixes to 1.0.0 and the `kole-migrate` table with the `kole-laravel` 1.0

@@ -26,7 +26,7 @@ const FRAME = `import { SiteShell, SiteFooter } from '@celke/kole-react';
     />
   }
 >
-  {/* as seções da página */}
+  {/* the page's sections */}
 </SiteShell>`;
 
 export default function Page() {

@@ -38,6 +38,7 @@ export default function Page() {
     >
       <Example id="preset-fields/Documents" title={t('docs.presetFields.sections.documentsContact')}>{t('docs.presetFields.texts.cpfComesWrongCheck')}</Example>
       <Example id="preset-fields/Numbers" title={t('docs.presetFields.sections.currencyNumberDates')} />
+      <Example id="preset-fields/Dates" title={t('docs.presetFields.sections.dates')}>{t('docs.presetFields.texts.datesFormats')}</Example>
       <Example id="preset-fields/Vehicles" title={t('docs.presetFields.sections.vehiclesDevices')} />
     </ComponentPage>
   );

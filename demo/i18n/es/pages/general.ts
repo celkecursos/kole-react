@@ -336,7 +336,7 @@ export const generalPages: PartialDemoTexts<typeof Pt> = {
       roundTripValidation31: 'Validación de ida y vuelta: 31/02 no se convierte en 3 de marzo.',
       date: 'Fecha',
       ddMmYyyy: 'dd/mm/aaaa',
-      yyyyMmDdDates: 'Las fechas AAAA-MM-DD valen en la zona horaria local; el plazo pasa a \'em breve\' 2 días antes.',
+      yyyyMmDdDates: 'Las fechas AAAA-MM-DD valen en la zona horaria local; el plazo pasa a \'soon\' 2 días antes.',
       dueDate: 'Vencimiento',
       verbNounNoArticle: 'Verbo + sustantivo, sin artículo; la entidad declara la frase entera cuando la regla no sirve.',
       entity: 'Entidad',

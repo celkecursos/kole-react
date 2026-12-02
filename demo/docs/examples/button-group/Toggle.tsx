@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { ToggleGroup } from '../../../../src';
 
 export default function Example() {
-  const [period, setPeriod] = useState<string | null>('semana');
-  const [columns, setColumns] = useState<string[]>(['cliente', 'total']);
+  const [period, setPeriod] = useState<string | null>('week');
+  const [columns, setColumns] = useState<string[]>(['customer', 'total']);
 
   return (
     <div className="demo-stack-p">
@@ -13,9 +13,9 @@ export default function Example() {
         value={period}
         onChange={setPeriod}
         options={[
-          { value: 'dia', label: 'Hoje' },
-          { value: 'semana', label: 'Semana' },
-          { value: 'mes', label: 'Mês' },
+          { value: 'day', label: 'Hoje' },
+          { value: 'week', label: 'Semana' },
+          { value: 'month', label: 'Mês' },
         ]}
       />
       {/* multiple: turns each option on and off */}
@@ -26,9 +26,9 @@ export default function Example() {
         value={columns}
         onChange={setColumns}
         options={[
-          { value: 'cliente', label: 'Cliente' },
+          { value: 'customer', label: 'Cliente' },
           { value: 'total', label: 'Total' },
-          { value: 'situacao', label: 'Situação' },
+          { value: 'status', label: 'Situação' },
         ]}
       />
     </div>

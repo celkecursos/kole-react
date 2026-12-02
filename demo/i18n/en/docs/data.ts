@@ -108,7 +108,7 @@ export const dataDocs: PartialDemoTexts<typeof Pt> = {
       formatcurrencyUsesTypographicMinus: '`formatCurrency` uses the typographic minus sign (`−R$ 80,00`), a non-breaking space after `R$` and never shows `−0,00`. `splitInstallments` closes the cents (the difference goes to the first installment) and `sumCurrency` adds in cents, without floating-point error.',
       description: 'Currency with sign, color and hide values',
     },
-    sections: { directionSizesHiding: 'Direction, sizes and hiding', formatters: 'Formatters' },
+    sections: { directionSizesHiding: 'Direction, sizes and hiding', currencies: 'Real, dollar and euro', formatters: 'Formatters' },
   },
   periodNavigator: {
     title: 'Period navigator',

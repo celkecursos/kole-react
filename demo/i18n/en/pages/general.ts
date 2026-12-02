@@ -336,7 +336,7 @@ export const generalPages: PartialDemoTexts<typeof Pt> = {
       roundTripValidation31: 'Round-trip validation: 31/02 does not become March 3.',
       date: 'Date',
       ddMmYyyy: 'dd/mm/yyyy',
-      yyyyMmDdDates: 'YYYY-MM-DD dates use the local time zone; the deadline turns \'em breve\' 2 days before.',
+      yyyyMmDdDates: 'YYYY-MM-DD dates use the local time zone; the deadline turns \'soon\' 2 days before.',
       dueDate: 'Due date',
       verbNounNoArticle: 'Verb + noun, no article; the entity declares the whole phrase when the rule doesn\'t fit.',
       entity: 'Entity',

@@ -3,23 +3,23 @@ import { splitInstallments, formatCurrency, formatPercent, sumCurrency, percentC
 
 // inside the component: the utilities use the provider's language, which only exists while rendering
 const rows = (): [string, string][] => [
-  ["formatarMoeda(1234.5)", formatCurrency(1234.5)],
-  ["formatarMoeda(-80)", formatCurrency(-80)],
-  ["formatarMoeda(10, { sinal: true })", formatCurrency(10, { sign: true })],
-  ["formatarMoeda(12400, { compacto: true })", formatCurrency(12400, { compact: true })],
-  ["formatarMoeda(99.9, { moeda: 'USD' })", formatCurrency(99.9, { currency: 'USD' })],
-  ["formatarPercentual(12.5, { sinal: true })", formatPercent(12.5, { sign: true })],
-  ["variacaoPercentual(12, 10)", String(percentChange(12, 10))],
-  ["dividirEmParcelas(100, 3)", splitInstallments(100, 3).join(' · ')],
-  ["somarMoeda([0.1, 0.2])", String(sumCurrency([0.1, 0.2]))],
+  ["formatCurrency(1234.5)", formatCurrency(1234.5)],
+  ["formatCurrency(-80)", formatCurrency(-80)],
+  ["formatCurrency(10, { sign: true })", formatCurrency(10, { sign: true })],
+  ["formatCurrency(12400, { compact: true })", formatCurrency(12400, { compact: true })],
+  ["formatCurrency(99.9, { currency: 'USD' })", formatCurrency(99.9, { currency: 'USD' })],
+  ["formatPercent(12.5, { sign: true })", formatPercent(12.5, { sign: true })],
+  ["percentChange(12, 10)", String(percentChange(12, 10))],
+  ["splitInstallments(100, 3)", splitInstallments(100, 3).join(' · ')],
+  ["sumCurrency([0.1, 0.2])", String(sumCurrency([0.1, 0.2]))],
 ];
 
 export default function Example() {
   return (
     <div className="demo-util">
-      {rows().map(([codigo, res]) => (
-        <Fragment key={codigo}>
-          <code>{codigo}</code>
+      {rows().map(([code, res]) => (
+        <Fragment key={code}>
+          <code>{code}</code>
           <div className="demo-util-result">{res}</div>
         </Fragment>
       ))}

@@ -5,7 +5,7 @@ const TASKS = ['Conferir estoque', 'Emitir notas do dia', 'Responder clientes'];
 
 export default function Example() {
   const [done, setDone] = useState<string[]>(['Conferir estoque']);
-  const [shipping, setShipping] = useState('motoboy');
+  const [shipping, setShipping] = useState('courier');
 
   return (
     <div className="demo-grid-2">
@@ -23,11 +23,11 @@ export default function Example() {
       </List>
       <List label="Envio">
         {[
-          ['retirar', 'Retirar na loja'],
-          ['motoboy', 'Motoboy'],
-          ['correio', 'Correio'],
+          ['pickup', 'Retirar na loja'],
+          ['courier', 'Motoboy'],
+          ['mail', 'Correio'],
         ].map(([id, label]) => (
-          <ListItem key={id} checkbox="radio" name="envio" checked={shipping === id} onCheck={() => setShipping(id)}>
+          <ListItem key={id} checkbox="radio" name="shipping" checked={shipping === id} onCheck={() => setShipping(id)}>
             {label}
           </ListItem>
         ))}

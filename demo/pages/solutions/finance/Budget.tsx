@@ -127,7 +127,7 @@ export function Budget({ navigate }: { navigate: (r: string) => void }) {
         <BarChart
           title={t('pages.finBudget.texts.spendingBudgetCategory')}
           orientation="horizontal"
-          data={rows.map((l) => ({ category: l.c.name, budgeted: l.limit, spent: l.spent }))}
+          data={rows.map((l) => ({ category: tc(l.c.name), budgeted: l.limit, spent: l.spent }))}
           xAxis={{ key: 'category', type: 'category', label: t('pages.finBudget.texts.category') }}
           yAxis={{ format: (v) => currency(v, { compact: true }) }}
           series={[

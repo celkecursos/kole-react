@@ -9,15 +9,15 @@ interface Task {
 
 const INITIAL: DragColumn<Task>[] = [
   {
-    id: 'fazer',
+    id: 'todo',
     title: 'A fazer',
     items: [
       { id: '1', name: 'Conferir estoque', assignee: 'Ana' },
       { id: '2', name: 'Emitir notas do dia', assignee: 'Carlos' },
     ],
   },
-  { id: 'andamento', title: 'Em andamento', items: [{ id: '3', name: 'Responder clientes', assignee: 'Beatriz' }] },
-  { id: 'feito', title: 'Feito', items: [] },
+  { id: 'in-progress', title: 'Em andamento', items: [{ id: '3', name: 'Responder clientes', assignee: 'Beatriz' }] },
+  { id: 'done', title: 'Feito', items: [] },
 ];
 
 export default function Example() {

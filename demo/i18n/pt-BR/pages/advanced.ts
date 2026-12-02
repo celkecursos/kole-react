@@ -2,6 +2,7 @@ export const advancedPages = {
   accordions: {
     title: 'Acordeões e recolhíveis',
     texts: {
+      horizontalAnimatesWidth: '`orientation="horizontal"` anima a largura em vez da altura.',
       accordionItem1: 'Item 1 do acordeão',
       contentSecondItemOpen: 'Conteúdo do segundo item. Abra-o para ver o primeiro se fechar (a não ser no modo múltiplo).',
       accordionItem2: 'Item 2 do acordeão',
@@ -125,6 +126,7 @@ export const advancedPages = {
   modals: {
     title: 'Modais e fechar',
     texts: {
+      entranceEffectsDesc: '`animation` no `Dialog`; desligados para quem prefere menos movimento.',
       close: 'Fechar',
       saveChanges: 'Salvar alterações',
       changesSaved: 'Alterações salvas',

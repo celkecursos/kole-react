@@ -3,7 +3,7 @@ export const screensDocs = {
     title: 'Tela de login',
     texts: {
       summary: 'Tela de entrada completa: apresentação do sistema, formulário com CPF, e-mail ou usuário, senha, e a etapa do código de verificação em duas etapas.',
-      wholeFlowComesWhat: 'Todo o fluxo vem do retorno do `onLogin`: nada = entrou, `\'codigo\'` = mostra a etapa do código, `{ error }` = mostra a mensagem no formulário.',
+      wholeFlowComesWhat: 'Todo o fluxo vem do retorno do `onLogin`: nada = entrou, `\'code\'` = mostra a etapa do código, `{ error }` = mostra a mensagem no formulário.',
       identifierPicksUserField: '`identifier` escolhe o campo de usuário (`cpf`, `email` ou `user`), com máscara e validação.',
       variantFormRemovesPresentation: '`variant="form"` tira a apresentação e deixa só o cartão centralizado.',
       fillsWholeWindowOutside: 'Ocupa a janela inteira, fora da AppShell. Os campos já trazem o autocomplete certo para gerenciadores de senha.',

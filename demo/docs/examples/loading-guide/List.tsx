@@ -7,10 +7,10 @@ const COLUMNS: Column<Order>[] = [
   { field: 'customer', label: 'Cliente' },
 ];
 
-type State = 'carregando' | 'atualizando' | 'pronto';
+type State = 'loading' | 'refreshing' | 'ready';
 
 export default function Example() {
-  const [state, setState] = useState<State | null>('carregando');
+  const [state, setState] = useState<State | null>('loading');
 
   return (
     <div className="demo-stack-p">
@@ -19,9 +19,9 @@ export default function Example() {
         value={state}
         onChange={setState}
         options={[
-          { value: 'carregando', label: 'Primeira carga' },
-          { value: 'atualizando', label: 'Paginando' },
-          { value: 'pronto', label: 'Pronta' },
+          { value: 'loading', label: 'Primeira carga' },
+          { value: 'refreshing', label: 'Paginando' },
+          { value: 'ready', label: 'Pronta' },
         ]}
       />
       {/* loading = silhouettes (first load) · refreshing = keeps the data, faded */}
@@ -29,8 +29,8 @@ export default function Example() {
         label="Pedidos"
         columns={COLUMNS}
         rows={ORDERS.slice(0, 3)}
-        loading={state === 'carregando'}
-        refreshing={state === 'atualizando'}
+        loading={state === 'loading'}
+        refreshing={state === 'refreshing'}
       />
     </div>
   );

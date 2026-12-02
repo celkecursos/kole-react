@@ -17,7 +17,7 @@ const INITIAL: TaskItem[] = [
 
 export default function Example() {
   const [tasks, setTasks] = useState(INITIAL);
-  const [view, setView] = useState<'todas' | 'pendentes' | 'atrasadas'>('todas');
+  const [view, setView] = useState<'all' | 'pending' | 'overdue'>('all');
   const [open, setOpen] = useState<string>();
 
   return (
@@ -27,17 +27,17 @@ export default function Example() {
         value={view}
         onChange={setView}
         options={[
-          { value: 'todas', label: 'Todas' },
-          { value: 'pendentes', label: 'Pendentes' },
-          { value: 'atrasadas', label: 'Atrasadas' },
+          { value: 'all', label: 'Todas' },
+          { value: 'pending', label: 'Pendentes' },
+          { value: 'overdue', label: 'Atrasadas' },
         ]}
       />
       <TaskList
         tasks={tasks}
         filter={
-          view === 'todas'
+          view === 'all'
             ? undefined
-            : (t) => !t.done && (view === 'pendentes' || (!!t.dueDate && dueStatus(t.dueDate).status === 'overdue'))
+            : (t) => !t.done && (view === 'pending' || (!!t.dueDate && dueStatus(t.dueDate).status === 'overdue'))
         }
         onComplete={(t, done) => setTasks((ts) => ts.map((x) => (x.id === t.id ? { ...x, done } : x)))}
         // the list in the new order, on drop (save the order to the server here)

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.2
+
+- `Money`: los valores con `type="income"`/`"expense"` (o `colorize`) vuelven
+  a salir en verde y rojo. La 1.0.0 generaba las clases `kl-money--entrada` y
+  `kl-money--saida`, que el CSS no tiene (usa `kl-money--income` y
+  `kl-money--expense`).
+- `CurrencyField`: prop `currency` (código ISO 4217, por defecto `BRL`) para
+  dólar, euro y otras monedas. El símbolo sigue el idioma (`US$` en pt-BR, `$` en en).
+- `SelectField`: `withSearch="panel"` pone la búsqueda arriba de la lista
+  abierta, con el fragmento encontrado subrayado (`withSearch` sigue aceptando
+  `true`).
+- `Heatmap`: el texto de la celda sin dato sigue el idioma.
+- Documentación: ejemplo de real, dólar y euro en la página de `Money`.
+
 ## 1.0.1
 
 Correcciones de la 1.0.0 y la tabla de `kole-migrate` con los nombres de

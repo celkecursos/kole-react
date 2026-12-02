@@ -111,7 +111,7 @@ export const guidesDocs = {
       tailwindsDarkStartsFollowing: 'O `dark:` do Tailwind passa a seguir o tema do kole (`data-theme`), e não o do sistema operacional.',
       tokensBecomeUtilitiesSame: 'Os tokens viram utilitários com o mesmo nome: `bg-surface`, `text-ink`, `text-t3`, `border-border`, `bg-pri`, `text-ok-fg`, `bg-err-bg`, `rounded-card`, `rounded-pill`… Trocam de tema junto com o kole.',
       fontSansFontMono: '`font-sans` e `font-mono` passam a ser as fontes do kole.',
-      publicWebsiteMaxW: 'Para o site público: `max-w-site`, `rounded-site`, `shadow-site`, `text-site-hero`, `text-site-titulo` e `text-site-secao`.',
+      publicWebsiteMaxW: 'Para o site público: `max-w-site`, `rounded-site`, `shadow-site`, `text-site-hero`, `text-site-title` e `text-site-section`.',
       densityDoesntReachUtilities: 'A densidade não chega aos utilitários: `p-4` e `h-10` são fixos, só os componentes `kl-*` mudam com ela. Regras globais do app (`a { color: … }`, `h1 { … }`) também atingem os componentes, porque CSS fora de camada vence CSS em camada; escope essas regras (por exemplo, `.content-artigo h1`).',
     },
     sections: { layerOrder: 'Ordem das camadas', tailwindCssBridge: 'A ponte tailwind.css', whatDoesntChange: 'O que não muda' },
@@ -119,6 +119,9 @@ export const guidesDocs = {
   loadingGuide: {
     title: 'Carregamento',
     texts: {
+      moreExamplesDesc: 'As páginas de Progresso e de Giradores têm todas as variações: cores, alturas, listras, marcos, valor na barra, tamanhos e uso em botões.',
+      seeProgress: 'Ver Progresso',
+      seeSpinners: 'Ver Giradores',
       summary: 'Qual loading usar em cada situação: ao salvar, ao abrir uma página, ao paginar uma lista, ao gerar um arquivo. Os componentes já trazem o estado de espera; o app só liga a prop.',
       whichLoadingStateUse: 'Qual loading usar em cada situação',
       situation: 'Situação',
@@ -167,6 +170,7 @@ export const guidesDocs = {
       standaloneIndicatorLabelScreen: 'Indicador avulso, com rótulo para leitor de tela.',
     },
     sections: {
+      moreExamples: 'Mais exemplos',
       whichOneUse: 'Qual usar',
       save: 'Ao salvar',
       formSaving: 'Formulário salvando',

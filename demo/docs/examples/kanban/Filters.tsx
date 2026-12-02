@@ -12,7 +12,7 @@ const QUESTION: KanbanTag = { label: 'Dúvida', color: 'info' };
 
 const INITIAL: KanbanColumn<Ticket>[] = [
   {
-    id: 'novos',
+    id: 'new',
     title: 'Novos',
     items: [
       { id: '1', title: 'Erro ao emitir boleto', tag: BUG },
@@ -21,18 +21,18 @@ const INITIAL: KanbanColumn<Ticket>[] = [
       { id: '4', title: 'Onde vejo as notas?', tag: QUESTION },
     ],
   },
-  { id: 'atendimento', title: 'Em atendimento', items: [{ id: '5', title: 'Importar planilha de clientes', tag: QUESTION }] },
+  { id: 'support', title: 'Em atendimento', items: [{ id: '5', title: 'Importar planilha de clientes', tag: QUESTION }] },
   // only accepts bugs (canDrop rule)
   { id: 'dev', title: 'Com o desenvolvimento', color: 'danger', items: [] },
-  { id: 'resolvidos', title: 'Resolvidos', color: 'success', items: [] },
+  { id: 'resolved', title: 'Resolvidos', color: 'success', items: [] },
 ];
 
 export default function Example() {
   const [columns, setColumns] = useState(INITIAL);
   const [search, setSearch] = useState('');
-  const [type, setType] = useState('todos');
+  const [type, setType] = useState('all');
   const term = normalize(search);
-  const filtering = !!term || type !== 'todos';
+  const filtering = !!term || type !== 'all';
 
   return (
     <div className="demo-stack">
@@ -41,7 +41,7 @@ export default function Example() {
         <ChoiceGroup
           ariaLabel="Tipo"
           options={[
-            { value: 'todos', label: 'Todos' },
+            { value: 'all', label: 'Todos' },
             { value: 'Bug', label: 'Bugs' },
             { value: 'Dúvida', label: 'Dúvidas' },
           ]}
@@ -54,7 +54,7 @@ export default function Example() {
         onChange={setColumns}
         itemName={(c) => c.title}
         // hidden ones stay in place: dragging the visible ones doesn't mess up their order
-        filter={filtering ? (c) => (!term || normalize(c.title).includes(term)) && (type === 'todos' || c.tag.label === type) : undefined}
+        filter={filtering ? (c) => (!term || normalize(c.title).includes(term)) && (type === 'all' || c.tag.label === type) : undefined}
         canDrop={(c, dest) => dest.column !== 'dev' || c.tag === BUG}
         columnWidth="15rem"
         // fixed height: each column scrolls inside and the screen scrolls on its own when dragging near the edge

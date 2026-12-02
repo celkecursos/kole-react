@@ -6,7 +6,7 @@ export const screensDocs: PartialDemoTexts<typeof Pt> = {
     title: 'Login screen',
     texts: {
       summary: 'Complete sign-in screen: system presentation, form with CPF, email or username, password, and the two-step verification code step.',
-      wholeFlowComesWhat: 'The whole flow comes from what `onLogin` returns: nothing = signed in, `\'codigo\'` = shows the code step, `{ error }` = shows the message on the form.',
+      wholeFlowComesWhat: 'The whole flow comes from what `onLogin` returns: nothing = signed in, `\'code\'` = shows the code step, `{ error }` = shows the message on the form.',
       identifierPicksUserField: '`identifier` picks the user field (`cpf`, `email` or `user`), with mask and validation.',
       variantFormRemovesPresentation: '`variant="form"` removes the presentation and leaves only the centered card.',
       fillsWholeWindowOutside: 'It fills the whole window, outside AppShell. The fields already bring the right autocomplete for password managers.',

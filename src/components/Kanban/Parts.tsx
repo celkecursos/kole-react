@@ -41,7 +41,7 @@ export interface DueBadgeProps {
   dueDate: Date | string;
   /** Done: shows the date in green, without "Atrasado". */
   done?: boolean;
-  /** Days before the due date when it becomes "em breve" (default: 2). */
+  /** Days before the due date when it becomes "soon" (default: 2). */
   soonDays?: number;
   /** "Today" reference (default: now). */
   now?: Date;

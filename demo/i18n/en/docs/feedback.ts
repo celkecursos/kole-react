@@ -38,8 +38,8 @@ export const feedbackDocs: PartialDemoTexts<typeof Pt> = {
     texts: {
       summary: 'The \'are you sure?\' dialog as a function: await confirmar(...) returns true or false. Includes the remove shortcut and the single-button notice.',
       uiproviderAlreadyIncludesConfirmprovider: '`UiProvider` already includes `ConfirmProvider`: in the app, just use `useConfirm()`.',
-      confirmarRemoveAlwaysRed: '`confirmar.remove` is always red with a trash can, so deletion looks the same across the whole system.',
-      confirmarNotifyHasSingle: '`confirmar.notify` has a single button (OK) and returns a Promise that resolves on close.',
+      confirmarRemoveAlwaysRed: '`confirm.remove` is always red with a trash can, so deletion looks the same across the whole system.',
+      confirmarNotifyHasSingle: '`confirm.notify` has a single button (OK) and returns a Promise that resolves on close.',
       escOutsideClickCount: 'Esc and an outside click count as declining.',
       description: 'Are you sure? and removal',
     },

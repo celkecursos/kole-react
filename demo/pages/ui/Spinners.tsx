@@ -106,7 +106,7 @@ export function SpinnersPage() {
         </Block>
       </div>
 
-      <Block title={t('pages.spinners.sections.buttons')} description={<>Use cor=&quot;atual&quot; para o girador herdar a cor do botão.</>}>
+      <Block title={t('pages.spinners.sections.buttons')} description={rich(t('pages.spinners.texts.buttonsDesc'))}>
         <div className="demo-line demo-line--center">
           <Button icon={<Spinner size="0.875rem" color="current" />} appearance="soft" format="rectangle" aria-label={t('pages.spinners.texts.loading2')} disabled />
           <Button icon={<Spinner size="0.875rem" color="current" label="" />} label={t('pages.spinners.texts.loading3')} appearance="soft" format="rectangle" disabled />

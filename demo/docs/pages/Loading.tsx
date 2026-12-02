@@ -1,4 +1,5 @@
 import { Table } from '../../../src';
+import { Icon } from '../../../src/utils/Icon';
 import { Example } from '../Example';
 import { GuidePage, Section } from '../DocPage';
 import { useT, type DemoTranslator } from '../../i18n/useT';
@@ -54,6 +55,21 @@ export function LoadingDoc() {
       <Section id="progress" title={t('docs.loadingGuide.sections.progressDashboards')}>
         <Example id="loading-guide/Progress" title={t('docs.loadingGuide.sections.progress')}>{t('docs.loadingGuide.texts.whenCanMeasuredUpload')}</Example>
         <Example id="loading-guide/Panel" title={t('docs.loadingGuide.sections.indicatorsSpinner')} />
+      </Section>
+
+      <Section id="more-examples" title={t('docs.loadingGuide.sections.moreExamples')}>
+        <p className="doc-p">{t('docs.loadingGuide.texts.moreExamplesDesc')}</p>
+        <div className="demo-line">
+          {/* plain links to the demo pages, with the button look */}
+          <a className="kl-btn kl-btn--outline" href="#/ui/progress">
+            <Icon icon="chart-column" />
+            {t('docs.loadingGuide.texts.seeProgress')}
+          </a>
+          <a className="kl-btn kl-btn--outline" href="#/ui/spinners">
+            <Icon icon="loader-circle" />
+            {t('docs.loadingGuide.texts.seeSpinners')}
+          </a>
+        </div>
       </Section>
 
       <Section id="accessibility" title={t('docs.loadingGuide.sections.accessibility')}>

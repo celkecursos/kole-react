@@ -219,18 +219,33 @@ type NumericPreset = Omit<TextFieldProps, 'mask' | 'value' | 'onChange'> & {
 };
 
 
-/** Amount in reais: typed from the right (cents first), like at a cash register. */
-export const CurrencyField = forwardRef<HTMLInputElement, NumericPreset>(function CurrencyField(
-  { value, onChange, ...p },
+export type CurrencyFieldProps = NumericPreset & {
+  /** ISO 4217 code: `BRL` (default, R$), `USD` (US$), `EUR` (€)… The symbol follows the language. */
+  currency?: string;
+};
+
+/** The currency symbol in the language (`BRL` → `R$`, `USD` → `US$` in pt-BR or `$` in en, `EUR` → `€`). */
+function currencySymbol(language: string, currency: string): string {
+  try {
+    return new Intl.NumberFormat(language, { style: 'currency', currency }).formatToParts(0).find((p) => p.type === 'currency')?.value ?? currency;
+  } catch {
+    return currency;
+  }
+}
+
+/** Money amount (real by default): typed from the right (cents first), like at a cash register. */
+export const CurrencyField = forwardRef<HTMLInputElement, CurrencyFieldProps>(function CurrencyField(
+  { value, onChange, currency = 'BRL', ...p },
   ref,
 ) {
-  // the language changes the separator (1.234,50 · 1,234.50); the currency stays the real
-  const f = numberFormat(useLanguage(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  // the language changes the separator (1.234,50 · 1,234.50) and the symbol (US$ · $)
+  const language = useLanguage();
+  const f = numberFormat(language, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return (
     <TextField
       ref={ref}
       inputMode="numeric"
-      prefix="R$"
+      prefix={currencySymbol(language, currency)}
       placeholder={f.format(0)}
       value={value === null || value === undefined ? '' : f.format(value)}
       onChange={(t) => {

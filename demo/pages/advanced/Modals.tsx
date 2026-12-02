@@ -14,6 +14,7 @@ import {
 } from '../../../src';
 import { Block } from '../Block';
 import { useT, type DemoTranslator } from '../../i18n/useT';
+import { rich } from '../../i18n/rich';
 
 const PARAGRAPH = (t: DemoTranslator['t']) => (t('pages.modals.texts.sampleTextDialogOnly'));
 
@@ -147,7 +148,7 @@ export function ModalsPage() {
         </div>
       </Block>
 
-      <Block title={t('pages.modals.sections.entranceEffects')} description={<>animacao no Dialogo; desligados para quem prefere menos movimento.</>}>
+      <Block title={t('pages.modals.sections.entranceEffects')} description={rich(t('pages.modals.texts.entranceEffectsDesc'))}>
         <div className="demo-modals-effects">
           {ANIMATIONS(t).map(([key, label]) => (
             <Button key={key} label={label} appearance="outline" format="rectangle" block onClick={abrir(`anim-${key}`)} />

@@ -4,7 +4,7 @@ import { Badge, SearchInput, ContentCard, PillFilter, Newsletter, useToast } fro
 export default function Example() {
   const toast = useToast();
   const [search, setSearch] = useState('');
-  const [themeValue, setTheme] = useState('todos');
+  const [themeValue, setTheme] = useState('all');
 
   return (
     <div className="demo-stack">
@@ -14,9 +14,9 @@ export default function Example() {
         value={themeValue}
         onChange={setTheme}
         options={[
-          { value: 'todos', label: 'Todos' },
-          { value: 'vendas', label: 'Vendas' },
-          { value: 'estoque', label: 'Estoque' },
+          { value: 'all', label: 'Todos' },
+          { value: 'sales', label: 'Vendas' },
+          { value: 'stock', label: 'Estoque' },
         ]}
       />
       <div className="demo-grid-2">

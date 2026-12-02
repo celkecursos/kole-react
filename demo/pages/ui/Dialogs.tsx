@@ -17,6 +17,7 @@ import {
 } from '../../../src';
 import { Block } from '../Block';
 import { useT, type DemoTranslator } from '../../i18n/useT';
+import { rich } from '../../i18n/rich';
 
 const DIALOG_SIZES = (t: DemoTranslator['t']): { value: DialogSize; label: string; width: string }[] => ([
   { value: 'small', label: t('pages.dialogs.texts.small'), width: '28rem (448px)' },
@@ -67,12 +68,12 @@ export function DialogsPage() {
             <Button label={t('pages.dialogs.texts.viewOrder')} icon="shopping-cart" severity="secondary" onClick={() => setDetails(true)} />
           </div>
         </Block>
-        <Block title={t('pages.dialogs.sections.formModal')} description={<>Form com arranjo=&quot;modal&quot;: seções, Cancelar e Salvar prontos.</>}>
+        <Block title={t('pages.dialogs.sections.formModal')} description={rich(t('pages.dialogs.texts.formModalDesc'))}>
           <div>
             <Button label={t('pages.dialogs.texts.newProduct')} icon="plus" severity="secondary" onClick={() => setFormModal(true)} />
           </div>
         </Block>
-        <Block title={t('pages.dialogs.sections.sidePanel')} description={<>aparencia=&quot;lateral&quot; desliza da direita.</>}>
+        <Block title={t('pages.dialogs.sections.sidePanel')} description={rich(t('pages.dialogs.texts.sidePanelDesc'))}>
           <div>
             <Button label={t('pages.dialogs.texts.notifications')} icon="panel-right" severity="secondary" onClick={() => setSide(true)} />
           </div>
@@ -169,7 +170,7 @@ export function DialogsPage() {
       >
         <div className="demo-stack-p">
           <code>
-            {`<Dialogo tamanho="${sizeDlg}"${toneDlg === 'dark' ? ' tom="escuro"' : ''}${dismissibleDlg ? '' : ' dispensavel={false}'} />`}
+            {`<Dialog size="${sizeDlg}"${toneDlg === 'dark' ? ' tone="dark"' : ''}${dismissibleDlg ? '' : ' dismissible={false}'} />`}
           </code>
           <div className="demo-grid">
             <Details label={t('pages.dialogs.texts.size')} value={currentDlg?.label} />

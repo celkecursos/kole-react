@@ -4227,7 +4227,7 @@
         "name": "soonDays",
         "type": "number",
         "required": false,
-        "description": "Days before the due date when it becomes \"em breve\" (default: 2)."
+        "description": "Days before the due date when it becomes \"soon\" (default: 2)."
       },
       {
         "name": "now",
@@ -6953,9 +6953,9 @@
       },
       {
         "name": "withSearch",
-        "type": "boolean",
+        "type": "boolean | 'panel'",
         "required": false,
-        "description": "Typing filters the options.",
+        "description": "Typing filters the options (the matching part is underlined). `true`: you type in the field itself · `'panel'`: the field stays closed and a search box opens at the top of the list (good for long lists of codes and descriptions).",
         "from": "BaseSelectProps"
       },
       {
@@ -7131,10 +7131,10 @@
       },
       {
         "name": "withSearch",
-        "type": "boolean",
+        "type": "boolean | 'panel'",
         "required": false,
         "default": "true",
-        "description": "Typing filters the options.",
+        "description": "Typing filters the options (the matching part is underlined). `true`: you type in the field itself · `'panel'`: the field stays closed and a search box opens at the top of the list (good for long lists of codes and descriptions).",
         "from": "BaseSelectProps"
       },
       {
@@ -9348,9 +9348,9 @@
       },
       {
         "name": "withSearch",
-        "type": "boolean",
+        "type": "boolean | 'panel'",
         "required": false,
-        "description": "Typing filters the options.",
+        "description": "Typing filters the options (the matching part is underlined). `true`: you type in the field itself · `'panel'`: the field stays closed and a search box opens at the top of the list (good for long lists of codes and descriptions).",
         "from": "BaseSelectProps"
       },
       {
@@ -10076,10 +10076,10 @@
       },
       {
         "name": "withSearch",
-        "type": "boolean",
+        "type": "boolean | 'panel'",
         "required": false,
         "default": "true",
-        "description": "Typing filters the options.",
+        "description": "Typing filters the options (the matching part is underlined). `true`: you type in the field itself · `'panel'`: the field stays closed and a search box opens at the top of the list (good for long lists of codes and descriptions).",
         "from": "BaseSelectProps"
       },
       {

@@ -620,6 +620,8 @@ export const uiPages = {
       photo: 'Foto',
     },
     texts: {
+      roundedCornersDesc: '`corners="rounded"`',
+      roundImageDesc: '`corners="circle"` com proporção 1 / 1.',
       shrinksFitContainerNever: 'Encolhe para caber no container e nunca estoura a largura.',
       blueLandscapeSunHills: 'Paisagem azul com sol e morros',
       landscapeSunset: 'Paisagem ao entardecer',
@@ -953,6 +955,7 @@ export const uiPages = {
       loading: 'Carregando',
     },
     texts: {
+      buttonsDesc: 'Use `color="current"` para o spinner herdar a cor do botão.',
       spinsNonstopTextGoes: 'Gira sem parar; o texto vai só para o leitor de tela.',
       growsFadesSubtlerWaits: 'Cresce e some, para esperas mais discretas.',
       threeDotsBlinkingSequence: 'Três pontos piscando em sequência.',
@@ -983,6 +986,8 @@ export const uiPages = {
       sidePanel: 'Painel lateral',
     },
     texts: {
+      formModalDesc: '`Form` com `layout="modal"`: seções, Cancelar e Salvar prontos.',
+      sidePanelDesc: '`appearance="side"` desliza da direita.',
       chooseHeaderToneWhether: 'Escolha o tom do cabeçalho e se Esc ou o clique fora fecham; depois abra um dos tamanhos.',
       headerTone: 'Tom do cabeçalho',
       light: 'Claro',

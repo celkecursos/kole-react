@@ -36,6 +36,7 @@ export const formsDocs: PartialDemoTexts<typeof Pt> = {
   presetFields: {
     title: 'Ready-made fields',
     texts: {
+      datesFormats: 'DateField keeps the date in ISO 8601 (year-month-day, 2026-07-01), the same in any language. On screen, each country shows it its own way: United States month/day/year (07/01/2026), Brazil and Spain day/month/year (01/07/2026).',
       summary: 'TextField with mask, placeholder, keyboard and validation ready for the most common Brazilian formats.',
       theyAllAcceptTextfield: 'They all accept the `TextField` props (label, hint, required, error), except `mask`, which is already set. The table below is the one for `PhoneField`, the only one with a prop of its own (`type`).',
       cpfCnpjCnhImei: 'CPF, CNPJ, CNH and IMEI check the check digit; the others check the format. The validators are also available on their own: `isCpf`, `isCnpj`, `isLicensePlate` and friends.',
@@ -45,6 +46,7 @@ export const formsDocs: PartialDemoTexts<typeof Pt> = {
       description: 'CPF, CNPJ, ZIP, date, currency, plate…',
     },
     sections: {
+      dates: 'Dates: ISO, US and Brazilian',
       documentsContact: 'Documents and contact',
       currencyNumberDates: 'Currency, number and dates',
       vehiclesDevices: 'Vehicles and devices',
@@ -84,7 +86,7 @@ export const formsDocs: PartialDemoTexts<typeof Pt> = {
       upAboutFiveOptions: 'For up to about five options that fit on screen, `ChoiceGroup` (segmented or radio) shows everything without opening.',
       description: 'One or several options, with search',
     },
-    sections: { oneSeveralOptions: 'One or several options', filterBar: 'In a filter bar' },
+    sections: { oneSeveralOptions: 'One or several options', filterBar: 'In a filter bar', searchInPanel: 'Search inside the list' },
   },
   searchField: {
     title: 'Search with suggestions',

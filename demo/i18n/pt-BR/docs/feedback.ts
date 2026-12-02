@@ -31,8 +31,8 @@ export const feedbackDocs = {
     texts: {
       summary: 'O diálogo de \'tem certeza?\' como uma função: await confirmar(...) devolve true ou false. Inclui o atalho de remoção e o aviso de um botão só.',
       uiproviderAlreadyIncludesConfirmprovider: 'O `UiProvider` já inclui o `ConfirmProvider`: no app, basta `useConfirm()`.',
-      confirmarRemoveAlwaysRed: '`confirmar.remove` é sempre vermelho e com lixeira, para a exclusão parecer igual em todo o sistema.',
-      confirmarNotifyHasSingle: '`confirmar.notify` tem um botão só (OK) e devolve uma Promise que resolve ao fechar.',
+      confirmarRemoveAlwaysRed: '`confirm.remove` é sempre vermelho e com lixeira, para a exclusão parecer igual em todo o sistema.',
+      confirmarNotifyHasSingle: '`confirm.notify` tem um botão só (OK) e devolve uma Promise que resolve ao fechar.',
       escOutsideClickCount: 'Esc e clique fora contam como recusar.',
       description: 'Tem certeza? e remoção',
     },

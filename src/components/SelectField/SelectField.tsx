@@ -2,7 +2,7 @@ import { Icon } from '../../utils/Icon';
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { portal } from '../../utils/portal';
 import { cx } from '../../utils/cx';
-import { normalize } from '../../utils/text';
+import { matchRange, normalize } from '../../utils/text';
 import type { Option } from '../../utils/types';
 import { useClickOutside } from '../../utils/useClickOutside';
 import { useFloatingPosition } from '../../utils/useFloatingPosition';
@@ -13,8 +13,12 @@ import { useMessages } from '../../i18n/context';
 interface BaseSelectProps<V> extends FieldBaseProps {
   options: Option<V>[];
   placeholder?: string;
-  /** Typing filters the options. */
-  withSearch?: boolean;
+  /**
+   * Typing filters the options (the matching part is underlined). `true`: you type in the field
+   * itself · `'panel'`: the field stays closed and a search box opens at the top of the list
+   * (good for long lists of codes and descriptions).
+   */
+  withSearch?: boolean | 'panel';
   /** Shows the "×" to clear when there's a value. */
   clearButton?: boolean;
   disabled?: boolean;
@@ -73,6 +77,8 @@ function InnerSelect<V>({
   const [term, setTerm] = useState('');
 
   const pos = useFloatingPosition(frame, open);
+  const inPanel = withSearch === 'panel';
+  const search = useRef<HTMLInputElement>(null);
   const isSelected = (o: Option<V>) => selected.some((v) => Object.is(v, o.value));
 
   const visible = withSearch && term.trim()
@@ -96,6 +102,11 @@ function InnerSelect<V>({
     setActive(idx >= 0 ? idx : 0);
     setOpen(true);
   };
+
+  // search in the panel: it takes the focus when the list opens
+  useEffect(() => {
+    if (open && inPanel && pos) search.current?.focus({ preventScroll: true });
+  }, [open, inPanel, pos]);
 
   useClickOutside([frame, panel], open, close);
 
@@ -155,7 +166,7 @@ function InnerSelect<V>({
         else if (!open) openList();
         break;
       case ' ':
-        if (withSearch) break;
+        if (withSearch && (!inPanel || e.target === search.current)) break;
         e.preventDefault();
         if (open && visible[active]) select(visible[active]);
         else openList();
@@ -165,10 +176,17 @@ function InnerSelect<V>({
           e.preventDefault();
           e.stopPropagation();
           close();
+          if (inPanel) trigger.current?.focus();
         }
         break;
       case 'Tab':
-        if (open) close();
+        if (open) {
+          close();
+          if (inPanel && e.target === search.current) {
+            e.preventDefault();
+            trigger.current?.focus();
+          }
+        }
         break;
     }
   };
@@ -212,7 +230,7 @@ function InnerSelect<V>({
           }
         }}
       >
-        {withSearch ? (
+        {withSearch && !inPanel ? (
           <input
             ref={trigger}
             {...sharedAria}
@@ -276,6 +294,29 @@ function InnerSelect<V>({
               transform: pos.above ? 'translateY(-100%)' : undefined,
             }}
           >
+            {inPanel && (
+              <div className="kl-select-search">
+                <input
+                  ref={search}
+                  type="text"
+                  className="kl-input"
+                  aria-label={t.search.placeholder}
+                  aria-controls={listId}
+                  aria-autocomplete="list"
+                  aria-activedescendant={active >= 0 && visible.length ? `${id}-op-${active}` : undefined}
+                  autoComplete="off"
+                  value={term}
+                  onChange={(e) => {
+                    setTerm(e.target.value);
+                    setActive(0);
+                  }}
+                  onKeyDown={onKeyDown}
+                  onBlur={(e) => {
+                    if (!panel.current?.contains(e.relatedTarget as Node) && e.relatedTarget !== trigger.current) close();
+                  }}
+                />
+              </div>
+            )}
             <ul id={listId} role="listbox" className="kl-select-list" aria-multiselectable={multi || undefined}>
               {visible.map((o, i) => {
                 const sel = isSelected(o);
@@ -293,7 +334,9 @@ function InnerSelect<V>({
                     onClick={() => select(o)}
                   >
                     {multi && <span className="kl-select-check" aria-hidden="true" />}
-                    {o.label}
+                    <span className="kl-select-label">
+                      <Highlight text={o.label} term={withSearch ? term : ''} />
+                    </span>
                   </li>
                 );
               })}
@@ -306,6 +349,19 @@ function InnerSelect<V>({
           </div>,
         )}
     </Field>
+  );
+}
+
+/** The option's text with the searched part underlined (accents and case don't matter). */
+function Highlight({ text, term }: { text: string; term: string }) {
+  const r = matchRange(text, term);
+  if (!r) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, r[0])}
+      <mark className="kl-select-match">{text.slice(r[0], r[1])}</mark>
+      {text.slice(r[1])}
+    </>
   );
 }
 
