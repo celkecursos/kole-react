@@ -8,6 +8,19 @@ export interface PasswordPolicy {
   requireUppercase?: boolean;
   requireDigit?: boolean;
   requireSymbol?: boolean;
+  /** Longest accepted password (none by default). */
+  max?: number;
+  /**
+   * The symbols the server accepts (e.g. "#%+:$@&"). With them, `requireSymbol` asks for one of these, and
+   * anything other than unaccented letters, digits and these symbols is refused ("Latin alphabet only").
+   */
+  symbols?: string;
+}
+
+/** One line of the requirements list under the field. */
+export interface PasswordRequirement {
+  key: 'length' | 'lowercase' | 'uppercase' | 'digit' | 'symbol' | 'latin';
+  met: boolean;
 }
 
 export type PasswordStrengthLevel = 'empty' | 'weak' | 'medium' | 'strong';
@@ -28,15 +41,36 @@ const CLASSES = {
   symbol: /[^a-zA-Z0-9]/,
 };
 
-/** First broken rule (length → lowercase → uppercase → digit → symbol), or `''`. */
+const escapeClass = (symbols: string) => symbols.replace(/[\\\]\[^-]/g, '\\$&');
+const hasSymbol = (p: string, policy: PasswordPolicy) =>
+  policy.symbols ? new RegExp(`[${escapeClass(policy.symbols)}]`).test(p) : CLASSES.symbol.test(p);
+const onlyAllowed = (p: string, policy: PasswordPolicy) =>
+  !policy.symbols || new RegExp(`^[A-Za-z0-9${escapeClass(policy.symbols)}]*$`).test(p);
+
+/** What the requirements list shows, in order, and whether `password` already meets each one. */
+export function passwordRequirements(password: string, policy: PasswordPolicy = DEFAULT_PASSWORD_POLICY): PasswordRequirement[] {
+  const list: PasswordRequirement[] = [
+    { key: 'length', met: password.length >= policy.min && (!policy.max || password.length <= policy.max) },
+  ];
+  if (policy.requireLowercase) list.push({ key: 'lowercase', met: CLASSES.lowercase.test(password) });
+  if (policy.requireUppercase) list.push({ key: 'uppercase', met: CLASSES.uppercase.test(password) });
+  if (policy.requireDigit) list.push({ key: 'digit', met: CLASSES.digit.test(password) });
+  if (policy.requireSymbol) list.push({ key: 'symbol', met: hasSymbol(password, policy) && onlyAllowed(password, policy) });
+  if (policy.symbols) list.push({ key: 'latin', met: password.length > 0 && onlyAllowed(password, policy) });
+  return list;
+}
+
+/** First broken rule (length → lowercase → uppercase → digit → symbol → allowed characters), or `''`. */
 export function validatePassword(password: string, policy: PasswordPolicy = DEFAULT_PASSWORD_POLICY, language: Language = activeLanguage()): string {
   if (!password) return '';
   const t = getMessages(language).password;
   if (password.length < policy.min) return interpolate(t.minLength, { n: policy.min });
+  if (policy.max && password.length > policy.max) return interpolate(t.maxLength, { n: policy.max });
   if (policy.requireLowercase && !CLASSES.lowercase.test(password)) return t.lowercase;
   if (policy.requireUppercase && !CLASSES.uppercase.test(password)) return t.uppercase;
   if (policy.requireDigit && !CLASSES.digit.test(password)) return t.digit;
-  if (policy.requireSymbol && !CLASSES.symbol.test(password)) return t.symbol;
+  if (policy.requireSymbol && !hasSymbol(password, policy)) return policy.symbols ? interpolate(t.symbolOf, { symbols: policy.symbols }) : t.symbol;
+  if (!onlyAllowed(password, policy)) return interpolate(t.latin, { symbols: policy.symbols ?? '' });
   return '';
 }
 

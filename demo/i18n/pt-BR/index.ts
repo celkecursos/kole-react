@@ -89,6 +89,7 @@ import { uiPages } from './pages/ui';
 import { advancedPages } from './pages/advanced';
 import { appsPages } from './pages/apps';
 import { financePages } from './pages/finance';
+import { clmsPages } from './pages/clms';
 import { sitePages } from './pages/site';
 import { errorPages } from './pages/error';
 import { guidesDocs } from './docs/guides';
@@ -101,6 +102,6 @@ import { screensDocs } from './docs/screens';
 
 export const demoTextsPtBR = {
   menu,
-  pages: { ...generalPages, ...tablesPages, ...uiPages, ...advancedPages, ...appsPages, ...financePages, ...sitePages, ...errorPages },
+  pages: { ...generalPages, ...tablesPages, ...uiPages, ...advancedPages, ...appsPages, ...financePages, ...clmsPages, ...sitePages, ...errorPages },
   docs: { ...guidesDocs, ...actionsDocs, ...formsDocs, ...dataDocs, ...feedbackDocs, ...navigationDocs, ...screensDocs },
 };

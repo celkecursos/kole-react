@@ -136,6 +136,64 @@ export const navigationDocs: PartialDemoTexts<typeof Pt> = {
     },
     sections: { controlsIndicators: 'Con controles e indicadores' },
   },
+  videoPlayer: {
+    title: 'Reproductor de video',
+    texts: {
+      summary: 'Reproductor sobre el `<video>` del navegador: reproducir, línea de tiempo, volumen, velocidad, subtítulos, imagen en imagen y pantalla completa, con el aspecto del kole.',
+      nativeVideoNoLibrary: 'Usa el `<video>` nativo, sin biblioteca externa: reproduce MP4 y WebM (desde S3, por ejemplo). El streaming adaptativo (HLS) no forma parte.',
+      resumeKeyRemembers: '`resumeKey` guarda en el navegador dónde se detuvo la persona y continúa desde ahí la próxima vez, con el botón "Desde el inicio".',
+      keyboardShortcuts: 'Teclado: espacio o K reproduce y pausa, ← → retroceden y avanzan 5 s, J y L 10 s, ↑ ↓ el volumen, M silencia, F pantalla completa, C subtítulos, < y > la velocidad.',
+      onEndedMarksWatched: '`onEnded` avisa cuando termina el video (marcar la clase como vista, ir a la siguiente); `onProgress` informa el segundo actual.',
+      vimeoMode: '`provider="vimeo"` (o un `src` de vimeo.com) muestra el reproductor de Vimeo en el mismo marco, con los controles de Vimeo; `onEnded`, `onProgress`, `resumeKey` y `startAt` siguen funcionando (por los mensajes del reproductor, sin el SDK de Vimeo). Así, cada clase elige si el video viene de S3 o de Vimeo.',
+      vimeoCsp: 'Con Content-Security-Policy: Vimeo necesita `frame-src https://player.vimeo.com`; el video de S3, la dirección del bucket en `media-src`.',
+      description: 'Clases con velocidad y subtítulos',
+    },
+    sections: { captions: 'Con portada y subtítulos', lesson: 'Clase: continuar donde se quedó y avisar al terminar', vimeo: 'Video de Vimeo (el ejemplo usa un reproductor de prueba, sin internet)' },
+  },
+  courseCard: {
+    title: 'Tarjeta de curso',
+    texts: {
+      progressChangesButton: '`progress` muestra la barra y cambia el botón: "Ver clases", "Continuar" tras empezar y "Completado" al final.',
+      withoutImageInitials: 'Sin `image`, la portada se vuelve un recuadro con las iniciales del curso.',
+      actionsMenu: '`actions` recibe un menú sobre la portada (archivar, desarchivar); `muted` atenúa la tarjeta de un curso no disponible.',
+      summary: 'Curso con portada y progreso',
+      description: 'Curso con portada y progreso',
+    },
+    sections: { states: 'No iniciado, en curso, completado y no disponible' },
+  },
+  lessonList: {
+    title: 'Lista de clases',
+    texts: {
+      currentOpensModule: '`current` destaca la clase en curso y abre su módulo; cada módulo muestra cuántas clases se vieron.',
+      hrefOrSelect: 'Con `href`, cada clase es un enlace; sin él, `onSelect` recibe la clase (ej.: cambiar el video sin salir de la página).',
+      toggleWatched: '`onToggleWatched` muestra el botón para marcar como vista.',
+      summary: 'Módulos y clases de un curso',
+      description: 'Módulos y clases de un curso',
+    },
+    sections: { basic: 'Clase actual, vistas y marcar como vista' },
+  },
+  qaList: {
+    title: 'Preguntas y respuestas',
+    texts: {
+      instructorBadge: 'Las respuestas con `instructor` reciben la insignia de profesor y el destaque; la pregunta muestra si ya fue respondida.',
+      onAnswerPromise: '`onAnswer` muestra "Responder"; si la promesa falla, el texto queda en la caja para intentar de nuevo.',
+      dateRelative: '`date` acepta una fecha (se vuelve "hace 2 días") o un texto listo.',
+      summary: 'Dudas de una clase o foro',
+      description: 'Dudas de una clase o foro',
+    },
+    sections: { basic: 'Una pregunta respondida por el profesor, otra sin respuesta' },
+  },
+  permissionMatrix: {
+    title: 'Matriz de permisos',
+    texts: {
+      groupRowChecksAll: 'La fila del grupo marca o desmarca todos sus permisos para un rol (y queda parcial cuando solo algunos están marcados).',
+      lockedRole: 'Un rol con `locked` (ej.: Super admin) aparece con todo marcado y no cambia.',
+      onChangeDiff: '`onChange` recibe el valor nuevo y lo que cambió (`role`, `permissions`, `granted`): es lo que el servidor necesita guardar.',
+      summary: 'Roles × permisos',
+      description: 'Roles × permisos',
+    },
+    sections: { basic: 'Cuatro roles y tres recursos' },
+  },
   dragBoard: {
     title: 'Tablero arrastrable',
     texts: {

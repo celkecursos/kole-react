@@ -240,6 +240,11 @@ export {
 export { CheckboxField, type CheckboxFieldProps } from './components/CheckboxField/CheckboxField';
 export { ChoiceGroup, type ChoiceGroupProps } from './components/ChoiceGroup/ChoiceGroup';
 export { Rating, type RatingProps } from './components/Rating/Rating';
+export { VideoPlayer, formatVideoTime, vimeoPlayerUrl, type VideoPlayerProps, type VideoSource, type VideoTrack } from './components/VideoPlayer/VideoPlayer';
+export { CourseCard, type CourseCardProps } from './components/Course/CourseCard';
+export { LessonList, type LessonListProps, type Lesson, type LessonAction, type LessonModule } from './components/Course/LessonList';
+export { QaList, type QaListProps, type QaQuestion, type QaAnswer, type QaAuthor, type QaAttachment } from './components/QaList/QaList';
+export { PermissionMatrix, type PermissionMatrixProps, type PermissionRole, type PermissionGroup, type Permission, type PermissionValue } from './components/PermissionMatrix/PermissionMatrix';
 export { FilterBar, type FilterBarProps, type AppliedFilter } from './components/FilterBar/FilterBar';
 export { Picklist, type PicklistProps } from './components/Picklist/Picklist';
 export { SearchField, type SearchFieldProps } from './components/SearchField/SearchField';

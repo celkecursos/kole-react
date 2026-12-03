@@ -1,0 +1,593 @@
+/* CLMS solution (student area): layout of the screens. Pure CSS with the kole tokens. */
+.clms-grid {
+  display: grid;
+  gap: 1rem;
+}
+.clms-grid--2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.clms-grid--cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+}
+
+/* lists of lessons in the dashboard cards */
+.clms-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.clms-rows li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem var(--card-pad-x, 1rem);
+  border-top: var(--hairline) solid var(--border);
+}
+.clms-rows li:first-child {
+  border-top: 0;
+}
+.clms-dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--t3);
+}
+.clms-dot.is-done {
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+.clms-row-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.clms-row-text strong {
+  font-size: var(--fs-body);
+  color: var(--ink);
+}
+.clms-row-text small {
+  font-size: var(--fs-caption);
+  color: var(--t3);
+}
+.clms-next {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 var(--card-pad-x, 1rem) var(--card-pad-x, 1rem);
+  padding: 0.75rem 0.875rem;
+  border: var(--hairline) solid var(--primary-bd);
+  border-radius: var(--r-card);
+  background: var(--primary-bg);
+}
+.clms-tip .kl-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.clms-tip-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--r-card);
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-size: 1.25rem;
+}
+.clms-tip h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.clms-tip p {
+  margin: 0 0 0.25rem;
+  color: var(--t2);
+  line-height: 1.55;
+}
+.clms-note {
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  color: var(--t3);
+}
+
+/* lessons of the course + progress card; forms + a side card */
+.clms-lessons-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
+  gap: 1rem;
+  align-items: start;
+}
+.clms-side .kl-card-body {
+  display: grid;
+  gap: 0.75rem;
+}
+.clms-progress-big {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.clms-progress-big strong {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.clms-progress-big span {
+  font-size: var(--fs-caption);
+  color: var(--t3);
+}
+
+/* lesson: video + lessons on the side */
+.clms-lesson-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  gap: 1rem;
+}
+.clms-lesson-layout.is-wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+.clms-lesson-main {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.clms-lesson-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+/* the list is as tall as the video + its bar (the main column sets the row's height) and scrolls inside */
+.clms-lesson-side {
+  position: relative;
+  min-height: 12rem;
+}
+.clms-lesson-side > * {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+}
+/* materials below the video: source code (when the lesson has it) and the lesson's links */
+.clms-materials {
+  display: grid;
+  gap: 0.5rem;
+}
+.clms-materials-title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--t2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.clms-materials-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.5rem;
+}
+.clms-material {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.clms-material:hover {
+  border-color: var(--primary);
+}
+.clms-material:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.125rem;
+}
+.clms-material-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--r-field);
+  background: var(--primary-bg);
+  color: var(--primary);
+}
+.clms-material-text {
+  display: grid;
+  gap: 0.125rem;
+  flex: 1;
+  min-width: 0;
+}
+.clms-material-text strong {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+}
+.clms-material-text small {
+  color: var(--t3);
+  font-size: 0.75rem;
+}
+.clms-material-out {
+  flex: none;
+  color: var(--t3);
+}
+.clms-lesson-bar-mid {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* forum */
+.clms-toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+.clms-topic {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+.clms-topic small {
+  font-size: var(--fs-caption);
+  color: var(--t3);
+}
+
+/* forms */
+.clms-form {
+  display: grid;
+  gap: 1rem;
+}
+.clms-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.clms-checklist {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.clms-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: var(--fs-body);
+  color: var(--t2);
+  line-height: 1.5;
+}
+.clms-checklist svg {
+  flex: none;
+  margin-top: 0.25em;
+  color: var(--success-solid);
+}
+
+/* certificates */
+.clms-cert .kl-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.625rem;
+  height: 100%;
+}
+.clms-cert h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.clms-cert .kl-btn,
+.clms-cert .kl-progress {
+  margin-top: auto;
+  width: 100%;
+}
+.clms-cert .kl-progress + .clms-note {
+  margin-top: -0.25rem;
+}
+.clms-cert-seal {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--t3);
+  font-size: 1.375rem;
+}
+.clms-cert-seal.is-issued {
+  background: var(--success-bg);
+  color: var(--success-solid);
+}
+.clms-cert-preview {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 0.1875rem double var(--primary-bd);
+  border-radius: var(--r-card);
+  background: var(--bg);
+  text-align: center;
+}
+.clms-cert-preview small {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.clms-cert-preview p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.clms-cert-preview span {
+  padding-top: 0.5rem;
+  border-top: var(--hairline) solid var(--border-2);
+  font-size: var(--fs-caption);
+  color: var(--t3);
+}
+
+/* terms: the text uses the card's whole width (ArticleContent limits it to a reading column) */
+.clms-terms .kl-article {
+  max-width: none;
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+.clms-terms .kl-card-body {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* profile */
+.clms-profile {
+  display: grid;
+  grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.clms-profile-card .kl-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  text-align: center;
+}
+.clms-profile-card h2 {
+  margin: 0.5rem 0 0;
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+.clms-profile-card h3 {
+  margin: 0.75rem 0 0;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+.clms-profile-card p:last-child {
+  margin: 0;
+  color: var(--t2);
+  line-height: 1.55;
+}
+.clms-subtitle {
+  margin: 1.25rem 0 0.75rem;
+  font-size: var(--fs-body);
+  color: var(--ink);
+}
+.clms-challenges {
+  display: grid;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.clms-challenges li {
+  display: grid;
+  gap: 0.375rem;
+  font-size: var(--fs-body);
+  color: var(--t2);
+}
+
+/* ---------- panels (admin, email, import, videos) ---------- */
+.clms-grid--admin {
+  grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+  align-items: start;
+}
+.clms-user {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+.clms-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+}
+.clms-detail {
+  display: grid;
+  gap: 0.125rem;
+}
+.clms-detail small {
+  font-size: var(--fs-caption);
+  color: var(--t3);
+}
+.clms-detail strong {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.clms-form--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.clms-form-full,
+.clms-form-title {
+  grid-column: 1 / -1;
+}
+.clms-form-title {
+  margin: 0.5rem 0 0;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+.clms-form-title:first-child {
+  margin-top: 0;
+}
+.clms-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.clms-section-head h2 {
+  margin: 0 0 0.125rem;
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+.clms-inline-add {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.clms-inline-add .kl-field {
+  min-width: 14rem;
+}
+.clms-inline-add--card {
+  padding: 0.75rem var(--card-pad-x, 1rem);
+  border-top: var(--hairline) solid var(--border);
+}
+.clms-inline-add--card .kl-field {
+  flex: 1 1 auto;
+}
+.clms-module {
+  position: relative;
+  border-radius: var(--r-card);
+  transition: opacity 0.15s;
+}
+.clms-module.is-dragging {
+  opacity: 0.45;
+}
+/* where the module will land: a line above or below the card */
+.clms-module.is-drop-before::before,
+.clms-module.is-drop-after::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0.1875rem;
+  border-radius: 999px;
+  background: var(--primary);
+}
+.clms-module.is-drop-before::before {
+  top: -0.5rem;
+}
+.clms-module.is-drop-after::after {
+  bottom: -0.5rem;
+}
+.clms-lesson-drop tr.is-drop-before td {
+  box-shadow: inset 0 0.1875rem 0 var(--primary);
+}
+.clms-lesson-drop tr.is-drop-after td {
+  box-shadow: inset 0 -0.1875rem 0 var(--primary);
+}
+.clms-module-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.clms-drag {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.75rem;
+  margin-left: -0.375rem;
+  border-radius: var(--r-control, 0.375rem);
+  color: var(--t3);
+  cursor: grab;
+}
+.clms-drag:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+.clms-drag:active {
+  cursor: grabbing;
+}
+.clms-module .kl-card-tool:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.clms-tab-body {
+  padding-top: 1rem;
+}
+.clms-step-progress {
+  display: grid;
+  gap: 0.25rem;
+}
+.clms-step-progress small {
+  font-size: var(--fs-caption);
+  color: var(--t3);
+  font-variant-numeric: tabular-nums;
+}
+.clms-toolbar--start {
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.clms-toolbar--start .kl-field {
+  min-width: min(100%, 24rem);
+}
+.clms-toolbar--start .clms-note {
+  padding-bottom: 0.75rem;
+}
+.clms-server .kl-card-body {
+  display: grid;
+  gap: 1rem;
+}
+.clms-actions-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 64rem) {
+  .clms-lessons-layout,
+  .clms-lesson-layout,
+  .clms-profile,
+  .clms-grid--admin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .clms-lesson-side > * {
+    position: static;
+  }
+}
+@media (max-width: 40rem) {
+  .clms-form--2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .clms-inline-add {
+    flex-wrap: wrap;
+  }
+}

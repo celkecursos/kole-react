@@ -3449,6 +3449,79 @@
       }
     ]
   },
+  "CourseCard": {
+    "interface": "CourseCardProps",
+    "file": "src/components/Course/CourseCard.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "description": "Line above the title (class, instructor, category)."
+      },
+      {
+        "name": "image",
+        "type": "string",
+        "required": false,
+        "description": "Cover image; without it, a tile with the title's initials."
+      },
+      {
+        "name": "badge",
+        "type": "{ label: string; color?: BadgeColor }",
+        "required": false,
+        "description": "Badge over the cover (e.g. \"Gratuito\", \"Aguardando pagamento\")."
+      },
+      {
+        "name": "progress",
+        "type": "{ done: number; total: number }",
+        "required": false,
+        "description": "Lessons watched: shows the bar and changes the button to \"Continuar\" / \"Concluído\"."
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "required": false,
+        "description": "Where the button goes."
+      },
+      {
+        "name": "onOpen",
+        "type": "(e: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void",
+        "required": false,
+        "description": "Button click (also with `href`: e.g. a client-side router)."
+      },
+      {
+        "name": "actionLabel",
+        "type": "string",
+        "required": false,
+        "description": "Button text. Default: \"Ver aulas\", \"Continuar\" when started or \"Concluído\"."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Small menu over the cover (archive, unarchive…), e.g. a `DropdownMenu` with an icon."
+      },
+      {
+        "name": "muted",
+        "type": "boolean",
+        "required": false,
+        "description": "Course no longer available: the card is faded and the button turns secondary."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
   "CtaBanner": {
     "interface": "CtaBannerProps",
     "file": "src/components/Site/CtaBanner.tsx",
@@ -5828,6 +5901,161 @@
       }
     ]
   },
+  "Lesson": {
+    "interface": "Lesson",
+    "file": "src/components/Course/LessonList.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "duration",
+        "type": "string",
+        "required": false,
+        "description": "Length already formatted (`12 min`, `8:30`)."
+      },
+      {
+        "name": "watched",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "required": false,
+        "description": "Address of the lesson (a link); without it, `onSelect` is called."
+      },
+      {
+        "name": "tag",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Small text at the end of the line (e.g. \"Grátis\", \"Novo\", \"3×\")."
+      },
+      {
+        "name": "action",
+        "type": "LessonAction",
+        "required": false,
+        "description": "A button of its own at the end of the line (e.g. reset the lesson's views)."
+      }
+    ]
+  },
+  "LessonAction": {
+    "interface": "LessonAction",
+    "file": "src/components/Course/LessonList.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "Accessible name and tooltip (the button shows only the icon)."
+      },
+      {
+        "name": "icon",
+        "type": "IconName",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "onClick",
+        "type": "(lesson: Lesson) => void",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "destructive",
+        "type": "boolean",
+        "required": false,
+        "description": "Red on hover (removes or resets something)."
+      }
+    ]
+  },
+  "LessonList": {
+    "interface": "LessonListProps",
+    "file": "src/components/Course/LessonList.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "modules",
+        "type": "LessonModule[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "current",
+        "type": "string",
+        "required": false,
+        "description": "Lesson being watched: highlighted, and its module opens."
+      },
+      {
+        "name": "onSelect",
+        "type": "(lesson: Lesson, e: MouseEvent) => void",
+        "required": false,
+        "description": "Lesson clicked (with `href`, it fires too, before the link)."
+      },
+      {
+        "name": "onToggleWatched",
+        "type": "(lesson: Lesson, watched: boolean) => void",
+        "required": false,
+        "description": "Shows the button that marks/unmarks a lesson as watched."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "'current' | 'all' | 'none'",
+        "required": false,
+        "default": "'current'",
+        "description": "Which modules start open: the current lesson's (default), all or none."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "Accessible name of the list. Default: \"Aulas do curso\"."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "LessonModule": {
+    "interface": "LessonModule",
+    "file": "src/components/Course/LessonList.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "lessons",
+        "type": "Lesson[]",
+        "required": true,
+        "description": ""
+      }
+    ]
+  },
   "LicensePlate": {
     "interface": "LicensePlateProps",
     "file": "src/components/LicensePlate/LicensePlate.tsx",
@@ -6330,6 +6558,20 @@
         "description": "How the user identifies themselves (default: CPF)."
       },
       {
+        "name": "defaultUser",
+        "type": "string",
+        "required": false,
+        "default": "''",
+        "description": "Identification already filled in (e.g. a demo or staging account)."
+      },
+      {
+        "name": "defaultPassword",
+        "type": "string",
+        "required": false,
+        "default": "''",
+        "description": "Password already filled in (demos only)."
+      },
+      {
         "name": "title",
         "type": "string",
         "required": false,
@@ -6344,8 +6586,8 @@
       {
         "name": "onLogin",
         "type": "(credentials: LoginCredentials) => Promise<LoginResult> | LoginResult",
-        "required": true,
-        "description": ""
+        "required": false,
+        "description": "Signs in with the identification and password (required unless `children` brings another form)."
       },
       {
         "name": "onCodeConfirm",
@@ -6361,16 +6603,34 @@
         "description": "Shows \"Confiar neste dispositivo\" in the code dialog (default: yes)."
       },
       {
+        "name": "trustDeviceHint",
+        "type": "string",
+        "required": false,
+        "description": "Hint of \"Confiar neste dispositivo\" (e.g. for how long the code is not asked again)."
+      },
+      {
         "name": "codeInstruction",
         "type": "string",
         "required": false,
         "description": "Where the user finds the code (e.g. \"Abra o aplicativo autenticador no celular…\")."
       },
       {
+        "name": "codeActions",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Links below the code in the two-step dialog (e.g. \"Use a recovery code\" for whoever lost the phone)."
+      },
+      {
         "name": "passwordLink",
         "type": "ReactNode",
         "required": false,
         "description": "Link under the password, right-aligned (e.g. \"Esqueci minha senha\")."
+      },
+      {
+        "name": "beforeSubmit",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Extra content inside the sign-in form, right before the Sign in button (e.g. a captcha widget shown only after failed attempts, or a notice). Not used when `children` brings another form."
       },
       {
         "name": "actions",
@@ -6383,6 +6643,12 @@
         "type": "ReactNode",
         "required": false,
         "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Another form in the same frame, in place of identification + password (sign-up, forgot password, new password). `title` and `description` head it; `actions` and `footer` stay."
       },
       {
         "name": "className",
@@ -7528,6 +7794,13 @@
         "description": "Turns on the strength meter AND validation by `policy`. Off on login — you don't enforce a policy on a password that already exists."
       },
       {
+        "name": "requirements",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "List of the `policy` rules under the field, each one lit as the person types (length, lowercase, uppercase, number, symbol, Latin alphabet). Also turns on validation by `policy`."
+      },
+      {
         "name": "policy",
         "type": "PasswordPolicy",
         "required": false,
@@ -7654,6 +7927,37 @@
         "name": "requireSymbol",
         "type": "boolean",
         "required": false,
+        "description": ""
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "description": "Longest accepted password (none by default)."
+      },
+      {
+        "name": "symbols",
+        "type": "string",
+        "required": false,
+        "description": "The symbols the server accepts (e.g. \"#%+:$@&\"). With them, `requireSymbol` asks for one of these, and anything other than unaccented letters, digits and these symbols is refused (\"Latin alphabet only\")."
+      }
+    ]
+  },
+  "PasswordRequirement": {
+    "interface": "PasswordRequirement",
+    "file": "src/utils/password.ts",
+    "external": [],
+    "props": [
+      {
+        "name": "key",
+        "type": "'length' | 'lowercase' | 'uppercase' | 'digit' | 'symbol' | 'latin'",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "met",
+        "type": "boolean",
+        "required": true,
         "description": ""
       }
     ]
@@ -7805,6 +8109,130 @@
         "type": "Period | ((now: Date) => Period)",
         "required": true,
         "description": "The period, or a function of \"now\" (e.g. last month)."
+      }
+    ]
+  },
+  "Permission": {
+    "interface": "Permission",
+    "file": "src/components/PermissionMatrix/PermissionMatrix.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Small line under the name (e.g. the permission's code, `users.create`)."
+      }
+    ]
+  },
+  "PermissionGroup": {
+    "interface": "PermissionGroup",
+    "file": "src/components/PermissionMatrix/PermissionMatrix.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "Resource or screen (e.g. \"Usuários\")."
+      },
+      {
+        "name": "permissions",
+        "type": "Permission[]",
+        "required": true,
+        "description": ""
+      }
+    ]
+  },
+  "PermissionMatrix": {
+    "interface": "PermissionMatrixProps",
+    "file": "src/components/PermissionMatrix/PermissionMatrix.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "roles",
+        "type": "PermissionRole[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "groups",
+        "type": "PermissionGroup[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "PermissionValue",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(value: PermissionValue, change: { role: string; permissions: string[]; granted: boolean }) => void",
+        "required": false,
+        "description": "The new value, plus what changed (to save only the difference)."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "Accessible name of the table. Default: \"Permissões por papel\"."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "PermissionRole": {
+    "interface": "PermissionRole",
+    "file": "src/components/PermissionMatrix/PermissionMatrix.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "locked",
+        "type": "boolean",
+        "required": false,
+        "description": "Has every permission and can't be changed (e.g. \"Super admin\")."
       }
     ]
   },
@@ -8657,6 +9085,210 @@
         "type": "string",
         "required": false,
         "description": "Segment name (screen readers and the `inside` text)."
+      }
+    ]
+  },
+  "QaAnswer": {
+    "interface": "QaAnswer",
+    "file": "src/components/QaList/QaList.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "text",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "author",
+        "type": "QaAuthor",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "date",
+        "type": "Date | string",
+        "required": true,
+        "description": "When it was written: a date (shown as \"2 days ago\") or a ready text."
+      },
+      {
+        "name": "instructor",
+        "type": "boolean",
+        "required": false,
+        "description": "Answer from the instructor/team: gets the \"Professor\" badge."
+      },
+      {
+        "name": "attachments",
+        "type": "QaAttachment[]",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "QaAttachment": {
+    "interface": "QaAttachment",
+    "file": "src/components/QaList/QaList.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "required": true,
+        "description": ""
+      }
+    ]
+  },
+  "QaAuthor": {
+    "interface": "QaAuthor",
+    "file": "src/components/QaList/QaList.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "photo",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "QaList": {
+    "interface": "QaListProps",
+    "file": "src/components/QaList/QaList.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "questions",
+        "type": "QaQuestion[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "onAnswer",
+        "type": "(question: QaQuestion, text: string, file?: File) => void | Promise<void>",
+        "required": false,
+        "description": "Shows \"Responder\" and the answer box; resolve the promise to close it (reject keeps the text)."
+      },
+      {
+        "name": "answerAccept",
+        "type": "string",
+        "required": false,
+        "description": "Lets the answer carry one file (the `accept` of the file input, e.g. \".pdf,.zip,image/*\"); `onAnswer` gets it. Default: no file."
+      },
+      {
+        "name": "defaultExpanded",
+        "type": "string[]",
+        "required": false,
+        "default": "[]",
+        "description": "Questions that start with the answers open (ids). Default: none."
+      },
+      {
+        "name": "instructorLabel",
+        "type": "string",
+        "required": false,
+        "description": "Text of the instructor badge. Default: \"Professor\"."
+      },
+      {
+        "name": "emptyTitle",
+        "type": "string",
+        "required": false,
+        "description": "Empty state: title, and the place for a \"Fazer pergunta\" button."
+      },
+      {
+        "name": "emptyAction",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "QaQuestion": {
+    "interface": "QaQuestion",
+    "file": "src/components/QaList/QaList.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "answers",
+        "type": "QaAnswer[]",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "from": "QaAnswer"
+      },
+      {
+        "name": "text",
+        "type": "ReactNode",
+        "required": true,
+        "description": "",
+        "from": "QaAnswer"
+      },
+      {
+        "name": "author",
+        "type": "QaAuthor",
+        "required": true,
+        "description": "",
+        "from": "QaAnswer"
+      },
+      {
+        "name": "date",
+        "type": "Date | string",
+        "required": true,
+        "description": "When it was written: a date (shown as \"2 days ago\") or a ready text.",
+        "from": "QaAnswer"
+      },
+      {
+        "name": "instructor",
+        "type": "boolean",
+        "required": false,
+        "description": "Answer from the instructor/team: gets the \"Professor\" badge.",
+        "from": "QaAnswer"
+      },
+      {
+        "name": "attachments",
+        "type": "QaAttachment[]",
+        "required": false,
+        "description": "",
+        "from": "QaAnswer"
       }
     ]
   },
@@ -11212,6 +11844,153 @@
         "required": false,
         "default": "'default'",
         "description": ""
+      }
+    ]
+  },
+  "VideoPlayer": {
+    "interface": "VideoPlayerProps",
+    "file": "src/components/VideoPlayer/VideoPlayer.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "src",
+        "type": "string | VideoSource[]",
+        "required": true,
+        "description": "Address of the video, or several sources (the browser picks the first it plays). With `provider=\"vimeo\"`: the Vimeo address (`https://vimeo.com/123456789`, with the private link's hash or not), the player's (`https://player.vimeo.com/video/123456789?h=…`) or just the number."
+      },
+      {
+        "name": "provider",
+        "type": "'native' | 'vimeo'",
+        "required": false,
+        "description": "Where the video is: `native` (a file the browser plays, e.g. S3) or `vimeo` (Vimeo's player in an iframe, with Vimeo's own controls). Default: `vimeo` when `src` is a vimeo.com address, `native` otherwise. In `vimeo`, `poster`, `tracks` and `speeds` are Vimeo's (set there); `onEnded`, `onProgress`, `resumeKey` and `startAt` work the same."
+      },
+      {
+        "name": "poster",
+        "type": "string",
+        "required": false,
+        "description": "Image before the video starts."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "Accessible name of the player (e.g. the lesson's title). Default: \"Vídeo\"."
+      },
+      {
+        "name": "tracks",
+        "type": "VideoTrack[]",
+        "required": false,
+        "description": "Subtitles/captions (WebVTT)."
+      },
+      {
+        "name": "speeds",
+        "type": "number[]",
+        "required": false,
+        "description": "Speed options. Default: 0.5, 1, 1.25, 1.5 and 2."
+      },
+      {
+        "name": "resumeKey",
+        "type": "string",
+        "required": false,
+        "description": "Remembers where the person stopped (in the browser) and continues from there next time, with a \"From the start\" option. Use one key per video (e.g. `aula-42`)."
+      },
+      {
+        "name": "resumeAt",
+        "type": "number | null",
+        "required": false,
+        "description": "Where the person stopped, saved by the app (e.g. in the database, per student and lesson): wins over the position saved in the browser, so it follows the person to another device. `null` or absent: uses the browser's. Save it with `onProgress` (and `0` on `onEnded`)."
+      },
+      {
+        "name": "startAt",
+        "type": "number",
+        "required": false,
+        "description": "Starts at this second (ignored when `resumeKey` has a saved position)."
+      },
+      {
+        "name": "ratio",
+        "type": "string",
+        "required": false,
+        "description": "Width ÷ height. Default `16 / 9`."
+      },
+      {
+        "name": "autoPlay",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onEnded",
+        "type": "() => void",
+        "required": false,
+        "description": "The video reached the end (e.g. mark the lesson as watched, go to the next one)."
+      },
+      {
+        "name": "onProgress",
+        "type": "(seconds: number, duration: number) => void",
+        "required": false,
+        "description": "Current second and total, while it plays (a few times per second); `0` after \"From the start\"."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "VideoSource": {
+    "interface": "VideoSource",
+    "file": "src/components/VideoPlayer/VideoPlayer.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "src",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": false,
+        "description": "MIME type (`video/mp4`, `video/webm`…)."
+      }
+    ]
+  },
+  "VideoTrack": {
+    "interface": "VideoTrack",
+    "file": "src/components/VideoPlayer/VideoPlayer.tsx",
+    "external": [],
+    "props": [
+      {
+        "name": "src",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "Name in the captions menu (e.g. \"Português\")."
+      },
+      {
+        "name": "srcLang",
+        "type": "string",
+        "required": true,
+        "description": "Language code (`pt-BR`, `en`)."
+      },
+      {
+        "name": "kind",
+        "type": "'subtitles' | 'captions'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "default",
+        "type": "boolean",
+        "required": false,
+        "description": "Starts on."
       }
     ]
   },

@@ -1,0 +1,271 @@
+/* ---------- CourseCard ---------- */
+.kl-course-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  font-family: var(--font-ui);
+}
+.kl-course-card.is-muted {
+  opacity: 0.72;
+}
+.kl-course-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--navy);
+}
+.kl-course-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.kl-course-card-tile {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: linear-gradient(135deg, var(--navy), color-mix(in srgb, var(--primary) 70%, var(--navy)));
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.kl-course-card-badge {
+  position: absolute;
+  inset: 0.625rem auto auto 0.625rem;
+}
+.kl-course-card-actions {
+  position: absolute;
+  inset: 0.5rem 0.5rem auto auto;
+}
+.kl-course-card-actions .kl-btn {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+.kl-course-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.875rem 1rem 1rem;
+}
+.kl-course-card-subtitle {
+  margin: 0;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--t3);
+}
+.kl-course-card-title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.kl-course-card-progress {
+  display: grid;
+  gap: 0.3125rem;
+  margin-top: auto;
+}
+.kl-course-card-progress > span {
+  font-size: var(--fs-caption);
+  color: var(--t3);
+  font-variant-numeric: tabular-nums;
+}
+.kl-course-card-body > .kl-btn {
+  margin-top: 0.25rem;
+}
+.kl-course-card-body > .kl-btn:only-of-type:not(:first-child) {
+  margin-top: auto;
+}
+
+/* ---------- LessonList ---------- */
+.kl-lessons {
+  display: grid;
+  /* in a box of fixed height (beside the video, with scroll) the modules keep their own height */
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+}
+.kl-lessons-module {
+  overflow: hidden;
+  background: var(--surface);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+}
+.kl-lessons-module-head {
+  margin: 0;
+}
+.kl-lessons-module-head button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.kl-lessons-module-head button:hover {
+  background: var(--primary-bg);
+}
+.kl-lessons-module-head button:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: -0.125rem;
+}
+.kl-lessons-module-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.kl-lessons-module-title {
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.kl-lessons-module-progress {
+  font-size: var(--fs-caption);
+  color: var(--t3);
+}
+.kl-lessons-chevron {
+  flex: none;
+  color: var(--t3);
+  transition: transform 0.2s ease;
+}
+.kl-lessons-module.is-open .kl-lessons-chevron {
+  transform: rotate(180deg);
+}
+.kl-lessons-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kl-lessons-item {
+  display: flex;
+  align-items: center;
+  border-top: var(--hairline) solid var(--border);
+}
+.kl-lessons-item.is-current {
+  background: var(--primary-bg);
+  box-shadow: inset 0.1875rem 0 0 var(--primary);
+}
+.kl-lessons-link {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.625rem 0.875rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.kl-lessons-link:hover .kl-lessons-title {
+  color: var(--primary);
+}
+.kl-lessons-link:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: -0.125rem;
+}
+.kl-lessons-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 999px;
+  background: var(--bg);
+  border: var(--hairline) solid var(--border-2);
+  color: var(--t3);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.kl-lessons-mark.is-watched {
+  background: var(--success-bg);
+  border-color: var(--success-bd);
+  color: var(--success-fg);
+}
+.kl-lessons-mark.is-current {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.kl-lessons-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+.kl-lessons-title {
+  font-size: var(--fs-body);
+  line-height: 1.35;
+}
+.kl-lessons-item.is-current .kl-lessons-title {
+  font-weight: 700;
+  color: var(--primary-ink);
+}
+.kl-lessons-now {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--primary);
+}
+.kl-lessons-tag {
+  flex: none;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--success-fg);
+}
+.kl-lessons-duration {
+  flex: none;
+  font-size: var(--fs-caption);
+  color: var(--t3);
+  font-variant-numeric: tabular-nums;
+}
+.kl-lessons-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-right: 0.375rem;
+  border: 0;
+  border-radius: var(--r-field);
+  background: transparent;
+  color: var(--t4);
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+.kl-lessons-toggle:hover {
+  background: var(--bg);
+  color: var(--t2);
+}
+.kl-lessons-toggle.is-on {
+  color: var(--success-solid);
+}
+/* the lesson's own action (e.g. reset its views) */
+.kl-lessons-action {
+  font-size: 1rem;
+}
+.kl-lessons-action.is-destructive:hover {
+  color: var(--danger-solid);
+}
+.kl-lessons-toggle:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: -0.125rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kl-lessons-chevron {
+    transition: none;
+  }
+}

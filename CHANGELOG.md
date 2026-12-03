@@ -1,5 +1,70 @@
 # Changelog
 
+## 1.1.0
+
+Componentes para plataformas de cursos e a solução CLMS na demo.
+
+- `AppShell` com `footer`: a página de formulário (`Form`) e as `Tabs` de
+  página não rolam mais a altura do rodapé quando o conteúdo é curto. O shell
+  mede o rodapé em `--footer-h` e as páginas de altura inteira o descontam.
+- `VideoPlayer`: player de vídeo HTML5 com controles próprios (play, tempo,
+  volume, velocidade, legendas, picture-in-picture e tela cheia), atalhos de
+  teclado, retomada de onde parou e `formatVideoTime` exportado. As legendas
+  sobem acima da barra de controles. Modo Vimeo (`provider="vimeo"`, ou um
+  `src` do vimeo.com): o player do Vimeo no mesmo quadro, com `onEnded`,
+  `onProgress`, `resumeKey` e `startAt` pelas mensagens do player (sem o SDK);
+  `vimeoPlayerUrl` exportado. Cada aula escolhe se o vídeo vem do S3 ou do
+  Vimeo.
+- `CourseCard`: card de curso com imagem, progresso, selo e ação.
+- `LessonList`: módulos e aulas com duração, aula atual, assistidas e
+  progresso por módulo; `action` põe um botão próprio no fim da linha da aula
+  (ex.: zerar as visualizações), só com ícone e dica.
+- `QaList`: perguntas e respostas (fórum de turma) com autor, data relativa,
+  anexos e resposta do instrutor em destaque; `answerAccept` permite anexar
+  um arquivo à resposta (o `onAnswer` recebe o arquivo).
+- `PasswordField`: `requirements` mostra a lista das regras da `policy`
+  embaixo do campo, cada item acende conforme a pessoa digita. A
+  `PasswordPolicy` ganha `max` (tamanho máximo) e `symbols` (os símbolos que o
+  servidor aceita; com eles entra o item "Apenas alfabeto latino" e a
+  validação recusa outros caracteres). `passwordRequirements` exportado.
+- `VideoPlayer`: `resumeAt` (segundos) retoma de uma posição guardada pela
+  aplicação (ex.: por aluno e aula no banco); vale mais que o `resumeKey` do
+  navegador. "Do início" chama `onProgress(0, …)`, para a aplicação zerar a
+  posição.
+- `LoginScreen`: `beforeSubmit` põe conteúdo dentro do formulário, logo antes
+  do botão Entrar (ex.: um captcha que só aparece depois de tentativas
+  falhas). `codeActions` põe links abaixo do código no diálogo de verificação
+  em duas etapas (ex.: "Usar um código de recuperação"), e `trustDeviceHint`
+  troca a dica de "Confiar neste dispositivo" (ex.: "por 30 dias").
+- `PermissionMatrix`: matriz de papéis × permissões, agrupada, com papel
+  travado, marcar o grupo inteiro e `onChange` que informa o que mudou.
+- `LoginScreen`:
+  - `defaultUser` e `defaultPassword` deixam o formulário preenchido (contas
+    de demonstração e homologação);
+  - `children` troca o formulário de entrada por outro no mesmo quadro
+    (cadastro, esqueci a senha, nova senha), e `onLogin` passa a ser opcional
+    quando o formulário vem por `children`.
+- Ícones novos: `archive`, `archive-restore`, `volume-x`, `captions`,
+  `picture-in-picture-2` e `rotate-ccw`.
+- Demo:
+  - Soluções > CLMS: Área do aluno (meus cursos, aulas, aula com a barra
+    acima do vídeo, materiais (código-fonte e links) e lista de aulas que se
+    oculta, fórum, certificados, termos e
+    perfil), Administrativo (dashboard, usuários com
+    filtros e PDF/CSV, detalhe, cadastro, papéis, permissões e curso com
+    módulos), E-mail (máquinas, sequência, contatos, tags, ações
+    automatizadas e servidores), Importação (etapas com andamento) e Vídeos
+    (análise, download do Vimeo e upload para o S3), com o seletor de sistema
+    no topo;
+  - Site: as páginas ficam em grupos (Site modelo, Blog, Cursos, Legais,
+    Login e Error), com as telas de cadastro, esqueci a senha e nova senha;
+  - Site > Cursos: "Curso em HTML", com e sem contador — a página de vendas
+    quando cada curso tem o próprio HTML (como no site atual). O CSS usa as
+    mesmas classes desse HTML (`course-wrapper`, `course-content-item`,
+    `accordion-button`…), então o conteúdo já cadastrado ganha o visual novo
+    sem ser reescrito; contador e perguntas frequentes sem `onclick`;
+  - o login da demo usa e-mail e já vem preenchido.
+
 ## 1.0.2
 
 - `Money`: os valores com `type="income"`/`"expense"` (ou `colorize`) voltam

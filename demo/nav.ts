@@ -1,6 +1,7 @@
 import { NAV_DOCS } from './docs/nav';
 import type { DemoNavSection } from './i18n/menu';
 import { ROUTES as FIN } from './pages/solutions/finance/routes';
+import { CLMS } from './pages/solutions/clms/routes';
 
 /**
  * Demo menu. It's also the list of pages for the visual test (tests/visual/demo.spec.ts).
@@ -123,32 +124,136 @@ export const NAV: DemoNavSection[] = [
           { key: 'menu.items.finReports', label: 'Relatórios e DRE', route: FIN.reports },
         ],
       },
+      {
+        key: 'menu.items.clms',
+        label: 'CLMS',
+        icon: 'play',
+        childList: [
+          {
+            key: 'menu.items.clmsStudent',
+            label: 'Área do aluno',
+            childList: [
+              { key: 'menu.items.clmsMyCourses', label: 'Meus cursos', route: CLMS.student },
+              { key: 'menu.items.clmsCourse', label: 'Aulas do curso', route: CLMS.course },
+              { key: 'menu.items.clmsLesson', label: 'Aula', route: CLMS.lesson },
+              { key: 'menu.items.clmsForum', label: 'Fórum da turma', route: CLMS.forum },
+              { key: 'menu.items.clmsTopic', label: 'Tópico', route: CLMS.topic },
+              { key: 'menu.items.clmsNewQuestion', label: 'Nova pergunta', route: CLMS.newQuestion },
+              { key: 'menu.items.clmsCertificates', label: 'Certificados', route: CLMS.certificates },
+              { key: 'menu.items.clmsCertificateData', label: 'Dados do certificado', route: CLMS.certificateData },
+              { key: 'menu.items.clmsTerms', label: 'Aceite de termos', route: CLMS.terms },
+              { key: 'menu.items.clmsProfile', label: 'Perfil', route: CLMS.profile },
+            ],
+          },
+          {
+            key: 'menu.items.clmsAdmin',
+            label: 'Administrativo',
+            childList: [
+              { key: 'menu.items.clmsDashboard', label: 'Dashboard', route: CLMS.admin },
+              { key: 'menu.items.clmsUsers', label: 'Usuários', route: CLMS.users },
+              { key: 'menu.items.clmsUser', label: 'Detalhe do usuário', route: CLMS.user },
+              { key: 'menu.items.clmsNewUser', label: 'Novo usuário', route: CLMS.newUser },
+              { key: 'menu.items.clmsRoles', label: 'Papéis', route: CLMS.roles },
+              { key: 'menu.items.clmsPermissions', label: 'Permissões', route: CLMS.permissions },
+              { key: 'menu.items.clmsAdminCourse', label: 'Curso e módulos', route: CLMS.adminCourse },
+            ],
+          },
+          {
+            key: 'menu.items.clmsEmail',
+            label: 'E-mail',
+            childList: [
+              { key: 'menu.items.clmsMachines', label: 'Máquinas', route: CLMS.email },
+              { key: 'menu.items.clmsSequence', label: 'Sequência', route: CLMS.sequence },
+              { key: 'menu.items.clmsContacts', label: 'Contatos', route: CLMS.contacts },
+              { key: 'menu.items.clmsTags', label: 'Tags', route: CLMS.tags },
+              { key: 'menu.items.clmsActions', label: 'Ações automatizadas', route: CLMS.actions },
+              { key: 'menu.items.clmsServers', label: 'Servidores', route: CLMS.servers },
+            ],
+          },
+          { key: 'menu.items.clmsImport', label: 'Importação', route: CLMS.import },
+          {
+            key: 'menu.items.clmsVideos',
+            label: 'Vídeos',
+            childList: [
+              { key: 'menu.items.clmsAnalysis', label: 'Análise', route: CLMS.videos },
+              { key: 'menu.items.clmsVimeo', label: 'Download do Vimeo', route: CLMS.vimeo },
+              { key: 'menu.items.clmsS3', label: 'Upload para o S3', route: CLMS.s3 },
+            ],
+          },
+        ],
+      },
     ],
   },
   {
     key: 'menu.sections.site',
     label: 'Site',
     items: [
-      { key: 'menu.items.siteHome', label: 'Home do site', icon: 'app-window', route: '/site' },
-      { key: 'menu.items.siteHomeLight', label: 'Home com faixa clara', icon: 'sun', route: '/site/home-light' },
-      { key: 'menu.items.siteAbout', label: 'Sobre', icon: 'users', route: '/site/about' },
-      { key: 'menu.items.siteServices', label: 'Serviços e planos', icon: 'package', route: '/site/services' },
-      { key: 'menu.items.siteBlog', label: 'Blog', icon: 'file-text', route: '/site/blog' },
-      { key: 'menu.items.sitePost', label: 'Post', icon: 'file-pen', route: '/site/blog/post' },
-      { key: 'menu.items.sitePostSidebar', label: 'Post com coluna lateral', icon: 'panel-right', route: '/site/blog/post-sidebar' },
-      { key: 'menu.items.siteContact', label: 'Contato', icon: 'mail', route: '/site/contact' },
-      { key: 'menu.items.siteTerms', label: 'Termos de uso', icon: 'file-text', route: '/site/terms' },
-      { key: 'menu.items.sitePrivacy', label: 'Política de Privacidade', icon: 'shield', route: '/site/privacy' },
-      { key: 'menu.items.siteCookies', label: 'Política de Cookies', icon: 'file-text', route: '/site/cookies' },
-    ],
-  },
-  {
-    key: 'menu.sections.error',
-    label: 'Error',
-    items: [
-      { key: 'menu.items.error401', label: 'Erro 401', icon: 'lock', route: '/error/401' },
-      { key: 'menu.items.error404', label: 'Erro 404', icon: 'search', route: '/error/404' },
-      { key: 'menu.items.error500', label: 'Erro 500', icon: 'triangle-alert', route: '/error/500' },
+      {
+        key: 'menu.items.siteGroupTemplate',
+        label: 'Site modelo',
+        icon: 'app-window',
+        childList: [
+          { key: 'menu.items.siteHome', label: 'Home do site', route: '/site' },
+          { key: 'menu.items.siteHomeLight', label: 'Home com faixa clara', route: '/site/home-light' },
+          { key: 'menu.items.siteAbout', label: 'Sobre', route: '/site/about' },
+          { key: 'menu.items.siteServices', label: 'Serviços e planos', route: '/site/services' },
+          { key: 'menu.items.siteContact', label: 'Contato', route: '/site/contact' },
+        ],
+      },
+      {
+        key: 'menu.items.siteGroupBlog',
+        label: 'Blog',
+        icon: 'file-text',
+        childList: [
+          { key: 'menu.items.siteBlog', label: 'Blog', route: '/site/blog' },
+          { key: 'menu.items.sitePost', label: 'Post', route: '/site/blog/post' },
+          { key: 'menu.items.sitePostSidebar', label: 'Post com coluna lateral', route: '/site/blog/post-sidebar' },
+        ],
+      },
+      {
+        key: 'menu.items.siteGroupCourses',
+        label: 'Cursos',
+        icon: 'play',
+        childList: [
+          { key: 'menu.items.siteCourses', label: 'Cursos', route: '/site/courses' },
+          { key: 'menu.items.siteCourse', label: 'Curso', route: '/site/courses/course' },
+          { key: 'menu.items.siteCourseHtml', label: 'Curso em HTML', route: '/site/courses/course-html' },
+          { key: 'menu.items.siteCourseHtmlNoTimer', label: 'Curso em HTML (sem contador)', route: '/site/courses/course-html-2' },
+          { key: 'menu.items.siteFreeMaterial', label: 'Material gratuito', route: '/site/free-material' },
+        ],
+      },
+      {
+        key: 'menu.items.siteGroupLegal',
+        label: 'Legais',
+        icon: 'shield',
+        childList: [
+          { key: 'menu.items.siteTerms', label: 'Termos de uso', route: '/site/terms' },
+          { key: 'menu.items.sitePrivacy', label: 'Política de Privacidade', route: '/site/privacy' },
+          { key: 'menu.items.siteCookies', label: 'Política de Cookies', route: '/site/cookies' },
+        ],
+      },
+      {
+        key: 'menu.items.siteGroupLogin',
+        label: 'Login',
+        icon: 'log-in',
+        childList: [
+          { key: 'menu.items.loginContent', label: 'Login com conteúdo', route: '/login' },
+          { key: 'menu.items.loginForm', label: 'Login só formulário', route: '/login/simple' },
+          { key: 'menu.items.signUp', label: 'Cadastro', route: '/login/register' },
+          { key: 'menu.items.forgotPassword', label: 'Esqueci a senha', route: '/login/forgot-password' },
+          { key: 'menu.items.resetPassword', label: 'Redefinir senha', route: '/login/reset-password' },
+        ],
+      },
+      {
+        key: 'menu.items.siteGroupError',
+        label: 'Error',
+        icon: 'triangle-alert',
+        childList: [
+          { key: 'menu.items.error401', label: 'Erro 401', route: '/error/401' },
+          { key: 'menu.items.error404', label: 'Erro 404', route: '/error/404' },
+          { key: 'menu.items.error500', label: 'Erro 500', route: '/error/500' },
+        ],
+      },
     ],
   },
   {
@@ -157,8 +262,6 @@ export const NAV: DemoNavSection[] = [
     items: [
       { key: 'menu.items.fields', label: 'Campos e arquivos', icon: 'pencil', route: '/fields' },
       { key: 'menu.items.utilities', label: 'Utilitários', icon: 'code', route: '/utilities' },
-      { key: 'menu.items.loginContent', label: 'Login com conteúdo', icon: 'log-in', route: '/login' },
-      { key: 'menu.items.loginForm', label: 'Login só formulário', icon: 'lock', route: '/login/simple' },
     ],
   },
 ];

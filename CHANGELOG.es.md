@@ -1,5 +1,74 @@
 # Changelog
 
+## 1.1.0
+
+Componentes para plataformas de cursos y la solución CLMS en la demo.
+
+- `AppShell` con `footer`: la página de formulario (`Form`) y las `Tabs` de
+  página ya no se desplazan la altura del pie cuando el contenido es corto. El
+  shell mide el pie en `--footer-h` y las páginas de altura completa lo
+  descuentan.
+- `VideoPlayer`: reproductor de video HTML5 con controles propios (play,
+  tiempo, volumen, velocidad, subtítulos, picture-in-picture y pantalla
+  completa), atajos de teclado, reanudación donde se quedó y `formatVideoTime`
+  exportado. Los subtítulos quedan encima de la barra de controles. Modo Vimeo
+  (`provider="vimeo"`, o un `src` de vimeo.com): el reproductor de Vimeo en el
+  mismo marco, con `onEnded`, `onProgress`, `resumeKey` y `startAt` por los
+  mensajes del reproductor (sin el SDK); `vimeoPlayerUrl` exportado. Cada clase
+  elige si el video viene de S3 o de Vimeo.
+- `CourseCard`: tarjeta de curso con imagen, progreso, sello y acción.
+- `LessonList`: módulos y clases con duración, clase actual, clases vistas y
+  progreso por módulo; `action` pone un botón propio al final de la línea de
+  la clase (ej.: reiniciar las visualizaciones), solo con ícono y sugerencia.
+- `PasswordField`: `requirements` muestra la lista de las reglas de la
+  `policy` debajo del campo, cada ítem se enciende mientras la persona
+  escribe. `PasswordPolicy` gana `max` (tamaño máximo) y `symbols` (los
+  símbolos que acepta el servidor; con ellos entra el ítem "Solo alfabeto
+  latino" y la validación rechaza otros caracteres). `passwordRequirements`
+  exportado.
+- `VideoPlayer`: `resumeAt` (segundos) retoma desde una posición que guarda
+  la aplicación (ej.: por alumno y clase en la base de datos); vale más que el
+  `resumeKey` del navegador. "Desde el inicio" llama `onProgress(0, …)`, para
+  que la aplicación ponga la posición en cero.
+- `QaList`: preguntas y respuestas (foro del grupo) con autor, fecha relativa,
+  adjuntos y la respuesta del instructor destacada; `answerAccept` permite
+  adjuntar un archivo a la respuesta (`onAnswer` lo recibe).
+- `LoginScreen`: `beforeSubmit` pone contenido dentro del formulario, justo
+  antes del botón Entrar (ej.: un captcha que solo aparece después de intentos
+  fallidos). `codeActions` pone enlaces debajo del código en el diálogo de
+  verificación en dos pasos (ej.: "Usar un código de recuperación"), y
+  `trustDeviceHint` cambia la ayuda de "Confiar en este dispositivo" (ej.: "por
+  30 días").
+- `PermissionMatrix`: matriz de roles × permisos, agrupada, con rol bloqueado,
+  marcar el grupo entero y un `onChange` que indica lo que cambió.
+- `LoginScreen`:
+  - `defaultUser` y `defaultPassword` dejan el formulario completado (cuentas
+    de demostración y de homologación);
+  - `children` cambia el formulario de acceso por otro en el mismo marco
+    (registro, olvidé la contraseña, nueva contraseña), y `onLogin` pasa a ser
+    opcional cuando el formulario viene por `children`.
+- Íconos nuevos: `archive`, `archive-restore`, `volume-x`, `captions`,
+  `picture-in-picture-2` y `rotate-ccw`.
+- Demo:
+  - Soluciones > CLMS: Área del alumno (mis cursos, clases, clase con la barra
+    encima del video, materiales (código fuente y enlaces) y lista de clases
+    que se oculta, foro, certificados, términos y
+    perfil), Administrativo (panel, usuarios con
+    filtros y PDF/CSV, detalle, registro, roles, permisos y curso con
+    módulos), Correo (máquinas, secuencia, contactos, etiquetas, acciones
+    automatizadas y servidores), Importación (etapas con avance) y Videos
+    (análisis, descarga de Vimeo y subida a S3), con el selector de sistema
+    arriba;
+  - Sitio: las páginas quedan en grupos (Sitio modelo, Blog, Cursos, Legales,
+    Login y Error), con las pantallas de registro, olvidé la contraseña y
+    nueva contraseña;
+  - Sitio > Cursos: "Curso en HTML", con y sin contador — la página de ventas
+    cuando cada curso tiene su propio HTML (como en el sitio actual). El CSS usa
+    las mismas clases de ese HTML (`course-wrapper`, `course-content-item`,
+    `accordion-button`…), así el contenido ya guardado recibe el nuevo diseño
+    sin reescribirlo; contador y preguntas frecuentes sin `onclick`;
+  - el login de la demo usa correo y ya viene completado.
+
 ## 1.0.2
 
 - `Money`: los valores con `type="income"`/`"expense"` (o `colorize`) vuelven

@@ -71,9 +71,10 @@ export const formsDocs: PartialDemoTexts<typeof Pt> = {
       loginLeaveOutStrength: 'En el login, deje sin `strength` y sin `policy`: exigir reglas allí solo molesta a quien ya tiene contraseña.',
       whenChangingPasswordPass: 'En el cambio de contraseña, pase `autoComplete="new-password"` para que el navegador sugiera una contraseña nueva.',
       strengthPolicyTurnsMeter: 'Con `strength`, la `policy` activa el medidor y se vuelve validación del campo: el `Form` señala el pendiente al guardar. Sin ella, vale la política predeterminada.',
+      requirementsList: "Con `requirements`, la lista de las reglas de la `policy` aparece debajo del campo y cada ítem se enciende mientras la persona escribe. `max` limita el tamaño y `symbols` indica qué símbolos acepta el servidor (ahí entra el ítem \"Solo alfabeto latino\"). Use la misma regla del backend.",
       description: 'Revelar y medidor de fuerza',
     },
-    sections: { loginPasswordChange: 'Login y cambio de contraseña' },
+    sections: { loginPasswordChange: 'Login y cambio de contraseña', requirements: 'Lista de requisitos' },
   },
   selectField: {
     title: 'Selección',

@@ -71,9 +71,10 @@ export const formsDocs: PartialDemoTexts<typeof Pt> = {
       loginLeaveOutStrength: 'On login, leave out `strength` and `policy`: demanding rules there only gets in the way of people who already have a password.',
       whenChangingPasswordPass: 'When changing a password, pass `autoComplete="new-password"` so the browser suggests a new password.',
       strengthPolicyTurnsMeter: 'With `strength`, `policy` turns on the meter and becomes the field\'s validation: the `Form` reports the issue on save. Without it, the default policy applies.',
+      requirementsList: "With `requirements`, the list of the `policy` rules shows under the field and each item lights up as the person types. `max` limits the length and `symbols` says which symbols the server accepts (that adds the \"Latin alphabet only\" item). Use the same rule as the backend.",
       description: 'Reveal and strength meter',
     },
-    sections: { loginPasswordChange: 'Login and password change' },
+    sections: { loginPasswordChange: 'Login and password change', requirements: 'Requirements list' },
   },
   selectField: {
     title: 'Select',

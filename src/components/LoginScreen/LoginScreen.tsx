@@ -48,20 +48,39 @@ export interface LoginScreenProps {
   environment?: { label: string; severity?: 'warning' | 'danger' | 'info' | 'neutral' };
   /** How the user identifies themselves (default: CPF). */
   identifier?: 'cpf' | 'email' | 'user';
+  /** Identification already filled in (e.g. a demo or staging account). */
+  defaultUser?: string;
+  /** Password already filled in (demos only). */
+  defaultPassword?: string;
   title?: string;
   description?: string;
-  onLogin: (credentials: LoginCredentials) => Promise<LoginResult> | LoginResult;
+  /** Signs in with the identification and password (required unless `children` brings another form). */
+  onLogin?: (credentials: LoginCredentials) => Promise<LoginResult> | LoginResult;
   /** Confirms the 6-digit code; return `{ error }` to keep the dialog open. */
   onCodeConfirm?: (code: string, trustDevice: boolean) => Promise<void | { error: string }> | void | { error: string };
   /** Shows "Confiar neste dispositivo" in the code dialog (default: yes). */
   trustDevice?: boolean;
+  /** Hint of "Confiar neste dispositivo" (e.g. for how long the code is not asked again). */
+  trustDeviceHint?: string;
   /** Where the user finds the code (e.g. "Abra o aplicativo autenticador no celular…"). */
   codeInstruction?: string;
+  /** Links below the code in the two-step dialog (e.g. "Use a recovery code" for whoever lost the phone). */
+  codeActions?: ReactNode;
   /** Link under the password, right-aligned (e.g. "Esqueci minha senha"). */
   passwordLink?: ReactNode;
+  /**
+   * Extra content inside the sign-in form, right before the Sign in button (e.g. a captcha widget
+   * shown only after failed attempts, or a notice). Not used when `children` brings another form.
+   */
+  beforeSubmit?: ReactNode;
   /** Links or buttons below Sign in. */
   actions?: ReactNode;
   footer?: ReactNode;
+  /**
+   * Another form in the same frame, in place of identification + password (sign-up, forgot
+   * password, new password). `title` and `description` head it; `actions` and `footer` stay.
+   */
+  children?: ReactNode;
   className?: string;
 }
 
@@ -74,23 +93,29 @@ export function LoginScreen({
   intro,
   environment,
   identifier = 'cpf',
+  defaultUser = '',
+  defaultPassword = '',
   title: titleProp,
   description: descriptionProp,
   onLogin,
   onCodeConfirm,
   trustDevice = true,
+  trustDeviceHint,
   codeInstruction: codeInstructionsProp,
+  codeActions,
   passwordLink,
+  beforeSubmit,
   actions,
   footer,
+  children,
   className,
 }: LoginScreenProps) {
   const t = useMessages();
   const title = titleProp ?? t.login.title;
   const description = descriptionProp ?? t.login.subtitle;
   const codeInstructions = codeInstructionsProp ?? t.login.codeInstructions;
-  const [user, setUser] = useState('');
-  const [password, setPassword] = useState('');
+  const [user, setUser] = useState(defaultUser);
+  const [password, setPassword] = useState(defaultPassword);
   const [signingIn, setSigningIn] = useState(false);
   const [error, setError] = useState('');
   const [attempted, setAttempted] = useState(false);
@@ -110,7 +135,7 @@ export function LoginScreen({
     setError('');
     setSigningIn(true);
     try {
-      const r = await onLogin({ user, password });
+      const r = await onLogin?.({ user, password });
       if (r === 'code') {
         setCode('');
         setTrust(false);
@@ -211,20 +236,23 @@ export function LoginScreen({
 
           {error && <Alert severity="danger" message={error} />}
 
-          <form className="kl-login-form" onSubmit={signIn} noValidate>
-            {identifier === 'cpf' ? (
-              <CpfField label={t.login.cpf} autoComplete="username" {...userProps} />
-            ) : identifier === 'email' ? (
-              <EmailField label={t.login.email} autoComplete="username" placeholder={t.login.emailPlaceholder} {...userProps} />
-            ) : (
-              <TextField label={t.login.username} autoComplete="username" icon="user" {...userProps} />
-            )}
-            <div className="kl-login-password">
-              <PasswordField label={t.login.password} placeholder="••••••••" value={password} onChange={setPassword} required error={req(password)} />
-              {passwordLink && <div className="kl-login-link-password">{passwordLink}</div>}
-            </div>
-            <Button type="submit" label={signingIn ? t.login.signingIn : t.login.signIn} icon="log-in" block loading={signingIn} />
-          </form>
+          {children ?? (
+            <form className="kl-login-form" onSubmit={signIn} noValidate>
+              {identifier === 'cpf' ? (
+                <CpfField label={t.login.cpf} autoComplete="username" {...userProps} />
+              ) : identifier === 'email' ? (
+                <EmailField label={t.login.email} autoComplete="username" placeholder={t.login.emailPlaceholder} {...userProps} />
+              ) : (
+                <TextField label={t.login.username} autoComplete="username" icon="user" {...userProps} />
+              )}
+              <div className="kl-login-password">
+                <PasswordField label={t.login.password} placeholder="••••••••" value={password} onChange={setPassword} required error={req(password)} />
+                {passwordLink && <div className="kl-login-link-password">{passwordLink}</div>}
+              </div>
+              {beforeSubmit}
+              <Button type="submit" label={signingIn ? t.login.signingIn : t.login.signIn} icon="log-in" block loading={signingIn} />
+            </form>
+          )}
 
           {actions && <div className="kl-login-actions">{actions}</div>}
           {footer && <div className="kl-login-footer">{footer}</div>}
@@ -265,11 +293,12 @@ export function LoginScreen({
           {trustDevice && (
             <CheckboxField
               label={t.login.trustDevice}
-              tooltip={t.login.trustDeviceHint}
+              tooltip={trustDeviceHint ?? t.login.trustDeviceHint}
               value={trust}
               onChange={setTrust}
             />
           )}
+          {codeActions && <div className="kl-login-actions">{codeActions}</div>}
         </form>
       </Dialog>
     </div>

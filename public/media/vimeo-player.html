@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player de teste</title>
+<!--
+  Stand-in for Vimeo's player, for the demos and the visual tests (no internet): plays the
+  sample video and speaks the same messages as Vimeo's player API (postMessage): "ready",
+  then "play", "pause", "timeupdate" and "ended" for whoever asked with addEventListener;
+  accepts setCurrentTime, play and pause; starts at #t=90s like Vimeo's address.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #000; }
+  video { display: block; width: 100%; height: 100%; object-fit: contain; }
+</style>
+</head>
+<body>
+<video src="video-sample.mp4" poster="video-sample.jpg" controls playsinline preload="metadata"></video>
+<script>
+  (function () {
+    var video = document.querySelector('video');
+    var wanted = {};
+    var start = /t=(\d+)s?/.exec(location.hash);
+    var say = function (event, data) {
+      if (window.parent === window) return;
+      var message = { event: event };
+      if (data) message.data = data;
+      window.parent.postMessage(JSON.stringify(message), '*');
+    };
+    var state = function () {
+      var d = video.duration || 0;
+      return { seconds: video.currentTime, duration: d, percent: d ? video.currentTime / d : 0 };
+    };
+    if (start) video.addEventListener('loadedmetadata', function () { video.currentTime = Number(start[1]); }, { once: true });
+    ['play', 'pause', 'timeupdate', 'ended'].forEach(function (name) {
+      video.addEventListener(name, function () { if (wanted[name]) say(name, state()); });
+    });
+    window.addEventListener('message', function (e) {
+      if (e.source !== window.parent) return;
+      var m;
+      try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+      if (!m || !m.method) return;
+      if (m.method === 'addEventListener') wanted[m.value] = true;
+      else if (m.method === 'setCurrentTime') video.currentTime = Number(m.value) || 0;
+      else if (m.method === 'play') video.play();
+      else if (m.method === 'pause') video.pause();
+    });
+    say('ready');
+  })();
+</script>
+</body>
+</html>

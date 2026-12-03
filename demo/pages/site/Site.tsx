@@ -1,3 +1,4 @@
+import { CourseHtml } from './CourseHtml';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Zap } from 'lucide-react';
 import {
@@ -37,6 +38,7 @@ import {
   EmptyState,
 } from '../../../src';
 import { SiteSupport } from './SiteSupport';
+import { Courses, CoursePage, FreeMaterial } from './SiteCourses';
 import { useT, type DemoTranslator } from '../../i18n/useT';
 import { rich } from '../../i18n/rich';
 
@@ -57,6 +59,7 @@ const NAV = (t: DemoTranslator['t']) => ([
   { label: t('pages.site.texts.home'), route: '/site' },
   { label: t('pages.site.texts.about'), route: '/site/about' },
   { label: t('pages.site.texts.services'), route: '/site/services' },
+  { label: t('pages.siteCourses.texts.courses'), route: '/site/courses' },
   { label: t('pages.site.texts.blog'), route: '/site/blog' },
   { label: t('pages.site.texts.contact'), route: '/site/contact' },
 ]);
@@ -85,7 +88,7 @@ const POSTS = (t: DemoTranslator['t']): Post[] => ((
 ).map(([cat, title, date]) => ({ cat, title, date })));
 
 /** Template image area (striped, with a caption), to be replaced by the real photo. */
-function Image({ legendNode, ratio, className }: { legendNode?: string; ratio?: string; className?: string }) {
+export function Image({ legendNode, ratio, className }: { legendNode?: string; ratio?: string; className?: string }) {
   return (
     <div className={`demo-site-img ${className ?? ''}`} style={ratio ? { aspectRatio: ratio } : undefined} aria-hidden="true">
       {legendNode}
@@ -94,7 +97,7 @@ function Image({ legendNode, ratio, className }: { legendNode?: string; ratio?: 
 }
 
 /** Internal demo link (routes in `#hash`, so Ctrl+click opens the right page). */
-function LinkDemo({ route, children }: { route: string; children: ReactNode }) {
+export function LinkDemo({ route, children }: { route: string; children: ReactNode }) {
   return (
     <a className="demo-site-link" href={`#${route}`}>
       {children}
@@ -116,6 +119,11 @@ export function SitePage({ route, navigate }: { route: string; navigate: (rota: 
     '/site/blog/post': <FullPost />,
     '/site/blog/post-sidebar': <PostWithSidebar />,
     '/site/contact': <Contact />,
+    '/site/courses': <Courses navigate={navigate} />,
+    '/site/courses/course': <CoursePage navigate={navigate} />,
+    '/site/courses/course-html': <CourseHtml countdown />,
+    '/site/courses/course-html-2': <CourseHtml countdown={false} />,
+    '/site/free-material': <FreeMaterial />,
     '/site/terms': <Terms />,
     '/site/privacy': <Privacy />,
     '/site/cookies': <Cookies />,
@@ -368,7 +376,7 @@ function Home({ navigate, band }: { navigate: (route: string) => void; band: 'da
 
 /* ---------------- Sobre ---------------- */
 
-function SitePageHeader({ current, title, description }: { current: string; title: string; description?: string }) {
+export function SitePageHeader({ current, title, description }: { current: string; title: string; description?: string }) {
   const { t } = useT();
   return (
     <SiteSection background="surface" label={current}>

@@ -1,7 +1,8 @@
 .kl-tabs--page {
   display: flex;
   flex-direction: column;
-  min-height: calc(100dvh - var(--topbar-h, 0rem));
+  /* the visible content area: the window minus the topbar and the footer (--footer-h, set by AppShell) */
+  min-height: calc(100dvh - var(--topbar-h, 0rem) - var(--footer-h, 0rem));
   margin: calc(-1 * var(--content-pad, 0rem));
   background: var(--bg);
 }
