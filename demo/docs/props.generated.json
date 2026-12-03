@@ -7697,6 +7697,12 @@
         "description": "Breadcrumb right below the title. `true` = automatic path from the menu (via `AppShell`); a list = automatic + these steps at the end (e.g. the open record)."
       },
       {
+        "name": "onBack",
+        "type": "() => void",
+        "required": false,
+        "description": "Shows the round back button (arrow) before the icon, as in `Form` and `Tabs`."
+      },
+      {
         "name": "actions",
         "type": "ReactNode",
         "required": false,

@@ -10,27 +10,6 @@
   /* the PageHeader card, on the same 1rem gutters as the panels (the tabs page is full-bleed) */
   padding: 1rem 1rem 0;
 }
-.kl-back {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 2rem;
-  height: 2rem;
-  border: var(--hairline) solid var(--border-2);
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  color: var(--t3);
-  cursor: pointer;
-}
-.kl-back:hover {
-  color: var(--primary);
-  border-color: var(--primary);
-}
-.kl-back:focus-visible {
-  outline: 0.125rem solid var(--primary);
-  outline-offset: 0.0625rem;
-}
 .kl-tabs-titles {
   flex: 1;
   min-width: 0;

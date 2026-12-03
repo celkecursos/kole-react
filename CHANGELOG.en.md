@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0
+
+- `PageHeader`: `onBack` shows the round back button (arrow) before the icon,
+  as in `Form` and `Tabs`. The `.kl-back` style moved to the `PageHeader` CSS.
+- `AppShell`: a long name or e-mail in the top bar profile and in the account
+  menu header ends with an ellipsis (the full text is in the `title`); the
+  profile button is at most 17rem wide and the account menu, 22rem. The avatar
+  and the caret don't shrink.
+
 ## 1.1.0
 
 Components for course platforms and the CLMS solution in the demo.
