@@ -4,9 +4,9 @@ import { SelectField, TextField, FilterBar, type AppliedFilter } from '../../../
 type Filter = { customer: string; status: string | null };
 const EMPTY: Filter = { customer: '', status: null };
 const STATUSES = [
-  { value: 'aberto', label: 'Em aberto' },
-  { value: 'pago', label: 'Pago' },
-  { value: 'cancelado', label: 'Cancelado' },
+  { value: 'open', label: 'Em aberto' },
+  { value: 'paid', label: 'Pago' },
+  { value: 'canceled', label: 'Cancelado' },
 ];
 
 export default function Example() {

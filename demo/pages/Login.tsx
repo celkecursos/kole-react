@@ -1,4 +1,4 @@
-import { LoginScreen, isCpf, useToast, type LoginIntro } from '../../src';
+import { LoginScreen, isEmail, useToast, type LoginIntro } from '../../src';
 import { version } from '../../package.json';
 import { useT, type DemoTranslator } from '../i18n/useT';
 
@@ -48,12 +48,17 @@ export function LoginPage({ navigate, template }: { navigate: (r: string) => voi
       intro={INTRO(t)}
       brand={{ name: 'Celke', subtitle: t('pages.login.texts.adminPanel') }}
       environment={{ label: t('pages.login.texts.staging'), severity: 'warning' }}
-      description={t('pages.login.texts.useAnyValidCpf')}
+      identifier="email"
+      // demo: already filled in, so the sign-in (and the code) can be tried right away
+      defaultUser="demo@exemplo.com"
+      defaultPassword="123456"
+      description={t('pages.login.texts.useAnyValidEmail')}
+      codeInstruction={t('pages.login.texts.demoCodeInstruction')}
       onLogin={async ({ user, password }) => {
         await new Promise((r) => setTimeout(r, 700));
-        if (!isCpf(user)) return { error: t('pages.login.texts.invalidCpf') };
+        if (!isEmail(user)) return { error: t('pages.login.texts.invalidEmail') };
         if (password === '123456') return 'code';
-        if (password.length < 4) return { error: t('pages.login.texts.wrongCpfPassword') };
+        if (password.length < 4) return { error: t('pages.login.texts.wrongEmailPassword') };
         toast.success(t('pages.login.texts.welcomeBack'));
         navigate('/');
       }}
@@ -64,13 +69,14 @@ export function LoginPage({ navigate, template }: { navigate: (r: string) => voi
         navigate('/');
       }}
       passwordLink={
-        <a href="#/login" onClick={(e) => (e.preventDefault(), toast.info(t('pages.login.texts.passwordRecovery')))}>{t('pages.login.texts.iForgotMyPassword')}</a>
+        <a href="#/login/forgot-password">{t('pages.login.texts.iForgotMyPassword')}</a>
       }
       actions={
         <>
           <a href={template === 'content' ? '#/login/simple' : '#/login'}>
             {template === 'content' ? tc('Ver modelo só com formulário') : tc('Ver modelo com conteúdo')}
           </a>
+          <a href="#/login/register">{t('pages.login.texts.createAnAccount')}</a>
           <a href="#/">{t('pages.login.texts.backDashboard')}</a>
         </>
       }

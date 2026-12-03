@@ -1,3 +1,4 @@
+import { CourseHtml } from './CourseHtml';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Zap } from 'lucide-react';
 import {
@@ -37,6 +38,7 @@ import {
   EmptyState,
 } from '../../../src';
 import { SiteSupport } from './SiteSupport';
+import { Courses, CoursePage, FreeMaterial } from './SiteCourses';
 import { useT, type DemoTranslator } from '../../i18n/useT';
 import { rich } from '../../i18n/rich';
 
@@ -57,6 +59,7 @@ const NAV = (t: DemoTranslator['t']) => ([
   { label: t('pages.site.texts.home'), route: '/site' },
   { label: t('pages.site.texts.about'), route: '/site/about' },
   { label: t('pages.site.texts.services'), route: '/site/services' },
+  { label: t('pages.siteCourses.texts.courses'), route: '/site/courses' },
   { label: t('pages.site.texts.blog'), route: '/site/blog' },
   { label: t('pages.site.texts.contact'), route: '/site/contact' },
 ]);
@@ -85,7 +88,7 @@ const POSTS = (t: DemoTranslator['t']): Post[] => ((
 ).map(([cat, title, date]) => ({ cat, title, date })));
 
 /** Template image area (striped, with a caption), to be replaced by the real photo. */
-function Image({ legendNode, ratio, className }: { legendNode?: string; ratio?: string; className?: string }) {
+export function Image({ legendNode, ratio, className }: { legendNode?: string; ratio?: string; className?: string }) {
   return (
     <div className={`demo-site-img ${className ?? ''}`} style={ratio ? { aspectRatio: ratio } : undefined} aria-hidden="true">
       {legendNode}
@@ -94,7 +97,7 @@ function Image({ legendNode, ratio, className }: { legendNode?: string; ratio?: 
 }
 
 /** Internal demo link (routes in `#hash`, so Ctrl+click opens the right page). */
-function LinkDemo({ route, children }: { route: string; children: ReactNode }) {
+export function LinkDemo({ route, children }: { route: string; children: ReactNode }) {
   return (
     <a className="demo-site-link" href={`#${route}`}>
       {children}
@@ -116,6 +119,11 @@ export function SitePage({ route, navigate }: { route: string; navigate: (rota: 
     '/site/blog/post': <FullPost />,
     '/site/blog/post-sidebar': <PostWithSidebar />,
     '/site/contact': <Contact />,
+    '/site/courses': <Courses navigate={navigate} />,
+    '/site/courses/course': <CoursePage navigate={navigate} />,
+    '/site/courses/course-html': <CourseHtml countdown />,
+    '/site/courses/course-html-2': <CourseHtml countdown={false} />,
+    '/site/free-material': <FreeMaterial />,
     '/site/terms': <Terms />,
     '/site/privacy': <Privacy />,
     '/site/cookies': <Cookies />,
@@ -165,7 +173,7 @@ export function SitePage({ route, navigate }: { route: string; navigate: (rota: 
               ],
             },
           ]}
-          copyright={`© 2026 ${tc(BRAND)}. Todos os direitos reservados.`}
+          copyright={`© 2026 ${tc(BRAND)}. ${tc('Todos os direitos reservados.')}`}
           social={[
             { label: t('pages.site.texts.instagram'), route: '/site' },
             { label: t('pages.site.texts.linkedin'), route: '/site' },
@@ -269,7 +277,7 @@ function Home({ navigate, band }: { navigate: (route: string) => void; band: 'da
       <SiteSection label={t('pages.site.texts.differentiators')}>
         <SectionHeader
           eyebrow={t('pages.site.texts.differentiators')}
-          title={t('pages.site.texts.whyChoose', { BRAND })}
+          title={t('pages.site.texts.whyChoose', { BRAND: tc(BRAND) })}
           description={t('pages.site.texts.listMainBenefitsEach')}
         />
         <div className="demo-site-grid demo-site-grid--300">
@@ -368,7 +376,7 @@ function Home({ navigate, band }: { navigate: (route: string) => void; band: 'da
 
 /* ---------------- Sobre ---------------- */
 
-function SitePageHeader({ current, title, description }: { current: string; title: string; description?: string }) {
+export function SitePageHeader({ current, title, description }: { current: string; title: string; description?: string }) {
   const { t } = useT();
   return (
     <SiteSection background="surface" label={current}>
@@ -384,7 +392,7 @@ function About() {
     <>
       <SitePageHeader
         current={t('pages.site.texts.about')}
-        title={t('pages.site.texts.sentenceAboutMissionStory', { BRAND })}
+        title={t('pages.site.texts.sentenceAboutMissionStory', { BRAND: tc(BRAND) })}
         description={t('pages.site.texts.tellFewLinesWhen')}
       />
       <SiteSection label={t('pages.site.texts.ourStory')}>
@@ -488,7 +496,7 @@ function Services({ navigate }: { navigate: (route: string) => void }) {
               name={tc(p.name)}
               description={tc(p.description)}
               price={yearly ? p.yearly : p.monthly}
-              period={yearly ? '/mês, cobrado anual' : '/mês'}
+              period={tc(yearly ? '/mês, cobrado anual' : '/mês')}
               items={p.items}
               featured={p.accent}
               action={
@@ -837,7 +845,7 @@ function Terms() {
           title: t('pages.site.texts.definitions'),
           content: (
             <ul>
-              <li>{rich(t('pages.site.texts.servicesWebsiteAppsEverything', { BRAND }))}</li>
+              <li>{rich(t('pages.site.texts.servicesWebsiteAppsEverything', { BRAND: tc(BRAND) }))}</li>
               <li>{rich(t('pages.site.texts.userPersonWhoAccesses'))}</li>
               <li>{rich(t('pages.site.texts.accountPersonalNonTransferable'))}</li>
             </ul>
@@ -849,7 +857,7 @@ function Terms() {
           content: (
             <>
               <p>{t('pages.site.texts.someFeaturesRequireCreating')}</p>
-              <p>{t('pages.site.texts.ifYouNoticeAny', { BRAND })}</p>
+              <p>{t('pages.site.texts.ifYouNoticeAny', { BRAND: tc(BRAND) })}</p>
             </>
           ),
         },
@@ -881,7 +889,7 @@ function Terms() {
         {
           id: 'propriedade',
           title: t('pages.site.texts.intellectualProperty'),
-          content: <p>{t('pages.site.texts.trademarksLogosTextsImages', { BRAND })}</p>,
+          content: <p>{t('pages.site.texts.trademarksLogosTextsImages', { BRAND: tc(BRAND) })}</p>,
         },
         {
           id: 'dados',
@@ -895,7 +903,7 @@ function Terms() {
           id: 'responsabilidade',
           title: t('pages.site.texts.limitationLiability'),
           content: (
-            <p>{t('pages.site.texts.weWorkKeepServices', { BRAND })}</p>
+            <p>{t('pages.site.texts.weWorkKeepServices', { BRAND: tc(BRAND) })}</p>
           ),
         },
         {
@@ -929,7 +937,7 @@ function Privacy() {
           id: 'controlador',
           title: t('pages.site.texts.whoLooksAfterYour'),
           content: (
-            <p>{t('pages.site.texts.controllerDataProcessedServices', { BRAND })}</p>
+            <p>{t('pages.site.texts.controllerDataProcessedServices', { BRAND: tc(BRAND) })}</p>
           ),
         },
         {

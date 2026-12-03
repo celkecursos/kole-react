@@ -5,6 +5,7 @@ export const advancedPages: PartialDemoTexts<typeof Pt> = {
   accordions: {
     title: 'Accordions and collapsibles',
     texts: {
+      horizontalAnimatesWidth: '`orientation="horizontal"` animates the width instead of the height.',
       accordionItem1: 'Accordion item 1',
       contentSecondItemOpen: 'Content of the second item. Open it to see the first one close (except in multiple mode).',
       accordionItem2: 'Accordion item 2',
@@ -128,6 +129,7 @@ export const advancedPages: PartialDemoTexts<typeof Pt> = {
   modals: {
     title: 'Modals and close',
     texts: {
+      entranceEffectsDesc: '`animation` on the `Dialog`; turned off for people who prefer less motion.',
       close: 'Close',
       saveChanges: 'Save changes',
       changesSaved: 'Changes saved',

@@ -102,9 +102,9 @@ export function FieldsPage() {
   const [employee, setEmployee] = useState<Employee | null>(null);
   const [permissions, setPermissions] = useState<PicklistValue<string>>({ source: PERMISSIONS(t).slice(2), target: PERMISSIONS(t).slice(0, 2) });
   const [attachments, setAttachments] = useState<Attachment[]>(INITIAL_ATTACHMENTS);
-  const [file, setFile] = useState('imagem');
+  const [file, setFile] = useState('image');
   const [text, setText] = useState('');
-  const [esc, setChoice] = useState('mes');
+  const [esc, setChoice] = useState('month');
   const [radio, setRadio] = useState('a');
   const [checkbox, setCheckbox] = useState(true);
   const [key, setKey] = useState(false);
@@ -136,9 +136,9 @@ export function FieldsPage() {
           <ChoiceGroup
             label={t('pages.fields.texts.segmented')}
             options={[
-              { value: 'dia', label: t('pages.fields.texts.day') },
-              { value: 'semana', label: t('pages.fields.texts.week') },
-              { value: 'mes', label: t('pages.fields.texts.month') },
+              { value: 'day', label: t('pages.fields.texts.day') },
+              { value: 'week', label: t('pages.fields.texts.week') },
+              { value: 'month', label: t('pages.fields.texts.month') },
             ]}
             value={esc}
             onChange={setChoice}
@@ -248,9 +248,9 @@ export function FieldsPage() {
           value={file}
           onChange={setFile}
           options={[
-            { value: 'imagem', label: t('pages.fields.texts.image') },
-            { value: 'outro', label: t('pages.fields.texts.spreadsheetNotRendered') },
-            { value: 'semUrl', label: t('pages.fields.texts.noUrl') },
+            { value: 'image', label: t('pages.fields.texts.image') },
+            { value: 'other', label: t('pages.fields.texts.spreadsheetNotRendered') },
+            { value: 'withoutUrl', label: t('pages.fields.texts.noUrl') },
           ]}
         />
         <div style={{ height: '22rem', display: 'flex', border: 'var(--hairline) solid var(--border)', borderRadius: 'var(--r-card)', overflow: 'hidden' }}>

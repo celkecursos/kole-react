@@ -4,7 +4,7 @@ import { Calendar, MiniCalendar, expandRecurrence, type CalendarPeriod } from '.
 // the series lives in the app: the base event and the rule
 const today = new Date();
 const meeting = {
-  base: { id: 'reuniao', title: 'Reunião de vendas', start: new Date(today.getFullYear(), today.getMonth(), 1, 9), end: new Date(today.getFullYear(), today.getMonth(), 1, 10) },
+  base: { id: 'meeting', title: 'Reunião de vendas', start: new Date(today.getFullYear(), today.getMonth(), 1, 9), end: new Date(today.getFullYear(), today.getMonth(), 1, 10) },
   rule: { frequency: 'weekly' as const, weekdays: [1, 4] },
 };
 

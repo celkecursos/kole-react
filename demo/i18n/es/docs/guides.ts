@@ -114,7 +114,7 @@ export const guidesDocs: PartialDemoTexts<typeof Pt> = {
       tailwindsDarkStartsFollowing: 'El `dark:` de Tailwind pasa a seguir el tema de kole (`data-theme`), y no el del sistema operativo.',
       tokensBecomeUtilitiesSame: 'Los tokens se vuelven utilidades con el mismo nombre: `bg-surface`, `text-ink`, `text-t3`, `border-border`, `bg-pri`, `text-ok-fg`, `bg-err-bg`, `rounded-card`, `rounded-pill`… Cambian de tema junto con kole.',
       fontSansFontMono: '`font-sans` y `font-mono` pasan a ser las fuentes de kole.',
-      publicWebsiteMaxW: 'Para el sitio público: `max-w-site`, `rounded-site`, `shadow-site`, `text-site-hero`, `text-site-titulo` y `text-site-secao`.',
+      publicWebsiteMaxW: 'Para el sitio público: `max-w-site`, `rounded-site`, `shadow-site`, `text-site-hero`, `text-site-title` y `text-site-section`.',
       densityDoesntReachUtilities: 'La densidad no llega a las utilidades: `p-4` y `h-10` son fijos, solo los componentes `kl-*` cambian con ella. Las reglas globales de la app (`a { color: … }`, `h1 { … }`) también alcanzan a los componentes, porque el CSS fuera de capa vence al CSS en capa; limite esas reglas (por ejemplo, `.content-artigo h1`).',
     },
     sections: { layerOrder: 'Orden de las capas', tailwindCssBridge: 'El puente tailwind.css', whatDoesntChange: 'Lo que no cambia' },
@@ -122,6 +122,9 @@ export const guidesDocs: PartialDemoTexts<typeof Pt> = {
   loadingGuide: {
     title: 'Carga',
     texts: {
+      moreExamplesDesc: 'Las páginas de Progreso y de Indicadores de carga tienen todas las variantes: colores, alturas, rayas, hitos, valor en la barra, tamaños y uso en botones.',
+      seeProgress: 'Ver Progreso',
+      seeSpinners: 'Ver Indicadores de carga',
       summary: 'Qué carga usar en cada situación: al guardar, al abrir una página, al paginar una lista, al generar un archivo. Los componentes ya traen el estado de espera; la app solo activa la prop.',
       whichLoadingStateUse: 'Qué carga usar en cada situación',
       situation: 'Situación',
@@ -170,6 +173,7 @@ export const guidesDocs: PartialDemoTexts<typeof Pt> = {
       standaloneIndicatorLabelScreen: 'Indicador suelto, con etiqueta para el lector de pantalla.',
     },
     sections: {
+      moreExamples: 'Más ejemplos',
       whichOneUse: 'Cuál usar',
       save: 'Al guardar',
       formSaving: 'Formulario guardando',

@@ -66,7 +66,7 @@ const SIZES = (t: DemoTranslator['t']): Token[] => ([
   { name: '--fs-title', uso: t('docs.theme.texts.pageTitle') },
 ]);
 
-const SWAP_BRAND = `/* no CSS do app: a ordem dos imports não importa (o kole fica em @layer kole) */
+const SWAP_BRAND = `/* in the app's CSS: the import order doesn't matter (kole lives in @layer kole) */
 :root {
   --pri: #0f766e;
   --pri-ink: #115e59;

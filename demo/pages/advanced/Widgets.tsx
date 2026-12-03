@@ -50,9 +50,9 @@ function MoreOptions({ label }: { label: string }) {
       size="small"
       align="end"
       items={[
-        { id: 'semana', label: t('pages.widgets.texts.week') },
-        { id: 'mes', label: t('pages.widgets.texts.month') },
-        { id: 'ano', label: t('pages.widgets.texts.year') },
+        { id: 'week', label: t('pages.widgets.texts.week') },
+        { id: 'month', label: t('pages.widgets.texts.month') },
+        { id: 'year', label: t('pages.widgets.texts.year') },
       ]}
     />
   );
@@ -411,8 +411,8 @@ export function WidgetsPage() {
               format="rectangle"
               align="end"
               items={[
-                { id: 'semana', label: t('pages.widgets.texts.weekly'), active: true },
-                { id: 'mes', label: t('pages.widgets.texts.monthly') },
+                { id: 'week', label: t('pages.widgets.texts.weekly'), active: true },
+                { id: 'month', label: t('pages.widgets.texts.monthly') },
               ]}
             />
           }

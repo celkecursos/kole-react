@@ -31,6 +31,10 @@
   align-items: flex-end;
   gap: 0.625rem;
 }
+/* an example that reads better narrow (a side column, a list) */
+.demo-narrow {
+  max-width: 32rem;
+}
 .demo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
@@ -1254,6 +1258,98 @@
 }
 .demo-site-text p {
   margin: 0;
+}
+.demo-site-text h1 {
+  margin: 0;
+  font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.625rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.demo-site-text > .kl-badge {
+  align-self: flex-start;
+}
+
+/* course pages: what the guide brings, lessons of a module, the offer and the material form */
+.demo-site-checklist {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.demo-site-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  color: var(--ink);
+}
+.demo-site-checklist svg {
+  flex: none;
+  margin-top: 0.3em;
+  color: var(--success-solid);
+}
+.demo-site-module-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+.demo-site-module-title small {
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  color: var(--t3);
+}
+.demo-site-lessons {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.demo-site-lessons li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0;
+  border-top: var(--hairline, 1px) solid var(--border);
+  color: var(--ink);
+}
+.demo-site-lessons li:first-child {
+  border-top: 0;
+}
+.demo-site-lessons svg {
+  flex: none;
+  color: var(--primary);
+}
+.demo-site-lessons span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.demo-site-lessons small {
+  font-size: var(--fs-caption);
+  color: var(--t3);
+  font-variant-numeric: tabular-nums;
+}
+.demo-site-course-offer {
+  align-items: center;
+}
+.demo-site-guarantee {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--r-card);
+  border: var(--hairline, 1px) solid var(--success-bd);
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+.demo-site-guarantee svg {
+  flex: none;
+  margin-top: 0.25em;
+  color: var(--success-solid);
+}
+.demo-site-material-form {
+  display: grid;
+  gap: 1rem;
 }
 .demo-site-person .kl-content-card-media {
   aspect-ratio: 1;

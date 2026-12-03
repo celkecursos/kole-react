@@ -280,3 +280,8 @@
 .doc-md li + li {
   margin-top: 0.25rem;
 }
+
+/* links with the button look (e.g. "More examples" on the loading guide) */
+.doc a.kl-btn {
+  text-decoration: none;
+}

@@ -9,7 +9,7 @@ export function ButtonsGroupPage() {
   const toast = useToast();
   const [tab, setTab] = useState<string | null>('ativos');
   const [columns, setColumns] = useState<string[]>(['cliente', 'total']);
-  const [period, setPeriod] = useState<string | null>('mes');
+  const [period, setPeriod] = useState<string | null>('month');
   const [align, setAlign] = useState<string | null>('esq');
   const [page, setPage] = useState(1);
   const [playing, setPlaying] = useState(false);
@@ -88,9 +88,9 @@ export function ButtonsGroupPage() {
               label={t('pages.buttonGroups.texts.period')}
               format="rectangle"
               options={[
-                { value: 'dia', label: t('pages.buttonGroups.texts.today') },
-                { value: 'semana', label: t('pages.buttonGroups.texts.week') },
-                { value: 'mes', label: t('pages.buttonGroups.texts.month') },
+                { value: 'day', label: t('pages.buttonGroups.texts.today') },
+                { value: 'week', label: t('pages.buttonGroups.texts.week') },
+                { value: 'month', label: t('pages.buttonGroups.texts.month') },
               ]}
               value={period}
               onChange={setPeriod}

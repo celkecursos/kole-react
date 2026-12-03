@@ -14,9 +14,9 @@ export default function Example() {
       value={status}
       onChange={setStatus}
       options={[
-        { value: 'aberto', label: 'Em aberto' },
-        { value: 'pago', label: 'Pago' },
-        { value: 'cancelado', label: 'Cancelado' },
+        { value: 'open', label: 'Em aberto' },
+        { value: 'paid', label: 'Pago' },
+        { value: 'cancelled', label: 'Cancelado' },
       ]}
     />
   );

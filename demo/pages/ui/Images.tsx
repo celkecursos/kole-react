@@ -1,6 +1,7 @@
 import { Avatar, PageHeader, Figure, Photo, Image, Status, type Attachment } from '../../../src';
 import { Block, scene, portrait } from '../Block';
 import { useT, type DemoTranslator } from '../../i18n/useT';
+import { rich } from '../../i18n/rich';
 
 const PHOTOS: Attachment[] = [
   { name: 'frente.svg', size: 18_000, type: 'image/svg+xml', url: portrait('#0b1a36', 'AP') },
@@ -32,12 +33,12 @@ export function ImagesPage() {
             <Image src={IMG.mar} alt={t('pages.images.texts.blueLandscapeSunHills')} ratio="1 / 1" width="12.5rem" />
           </div>
         </Block>
-        <Block title={t('pages.images.sections.roundedCorners')} description={<>cantos=&quot;arredondado&quot;</>}>
+        <Block title={t('pages.images.sections.roundedCorners')} description={rich(t('pages.images.texts.roundedCornersDesc'))}>
           <div>
             <Image src={IMG.afternoon} alt={t('pages.images.texts.landscapeSunset')} corners="rounded" ratio="1 / 1" width="12.5rem" />
           </div>
         </Block>
-        <Block title={t('pages.images.sections.roundImage')} description={<>cantos=&quot;circulo&quot; com proporção 1 / 1.</>}>
+        <Block title={t('pages.images.sections.roundImage')} description={rich(t('pages.images.texts.roundImageDesc'))}>
           <div>
             <Image src={IMG.field} alt={t('pages.images.texts.countrysideLandscape')} corners="circle" ratio="1 / 1" width="12.5rem" />
           </div>

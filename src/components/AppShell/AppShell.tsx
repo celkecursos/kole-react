@@ -264,6 +264,24 @@ export function AppShell({
   const asideRef = useRef<HTMLDivElement>(null);
   const rightRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLElement>(null);
+  const footerRef = useRef<HTMLElement>(null);
+
+  // the footer's height in --footer-h: full-height pages (Form, page Tabs) leave room for it,
+  // otherwise the content scrolls by the footer's height even when the page is short
+  const hasFooter = Boolean(footerNode);
+  useEffect(() => {
+    const footer = footerRef.current;
+    const main = footer?.parentElement;
+    if (!footer || !main || typeof ResizeObserver === 'undefined') return;
+    const paint = () => main.style.setProperty('--footer-h', `${footer.offsetHeight}px`);
+    paint();
+    const observer = new ResizeObserver(paint);
+    observer.observe(footer);
+    return () => {
+      observer.disconnect();
+      main.style.removeProperty('--footer-h');
+    };
+  }, [hasFooter]);
 
   // narrow screens start (and return) collapsed
   useEffect(() => {
@@ -988,7 +1006,7 @@ export function AppShell({
               <BreadcrumbProvider value={breadcrumb}>{children}</BreadcrumbProvider>
             </div>
           </main>
-          {footerNode && <footer className="kl-footer">{footerNode}</footer>}
+          {footerNode && <footer className="kl-footer" ref={footerRef}>{footerNode}</footer>}
         </div>
       </div>
     </div>

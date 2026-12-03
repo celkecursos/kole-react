@@ -136,6 +136,64 @@ export const navigationDocs: PartialDemoTexts<typeof Pt> = {
     },
     sections: { controlsIndicators: 'With controls and indicators' },
   },
+  videoPlayer: {
+    title: 'Video player',
+    texts: {
+      summary: "A player on the browser's `<video>`: play, timeline, volume, speed, captions, picture-in-picture and full screen, with the kole look.",
+      nativeVideoNoLibrary: "It uses the native `<video>`, with no external library: it plays MP4 and WebM (from S3, for example). Adaptive streaming (HLS) isn't part of it.",
+      resumeKeyRemembers: '`resumeKey` remembers in the browser where the person stopped and continues from there next time, with a "From the start" button.',
+      keyboardShortcuts: 'Keyboard: space or K plays and pauses, ← → go back and forward 5 s, J and L 10 s, ↑ ↓ the volume, M mutes, F full screen, C captions, < and > the speed.',
+      onEndedMarksWatched: '`onEnded` tells when the video ends (mark the lesson as watched, go to the next one); `onProgress` gives the current second.',
+      vimeoMode: "`provider=\"vimeo\"` (or a vimeo.com `src`) shows Vimeo's player in the same frame, with Vimeo's controls; `onEnded`, `onProgress`, `resumeKey` and `startAt` still work (through the player's messages, without Vimeo's SDK). So each lesson chooses whether the video comes from S3 or Vimeo.",
+      vimeoCsp: 'With a Content-Security-Policy: Vimeo needs `frame-src https://player.vimeo.com`; the S3 video, the bucket address in `media-src`.',
+      description: 'Lessons with speed and captions',
+    },
+    sections: { captions: 'With poster and captions', lesson: 'Lesson: resume where it stopped and tell when it ends', vimeo: 'Vimeo video (the example uses a test player, no internet)' },
+  },
+  courseCard: {
+    title: 'Course card',
+    texts: {
+      progressChangesButton: '`progress` shows the bar and changes the button: "See lessons", "Continue" once started and "Completed" at the end.',
+      withoutImageInitials: 'Without `image`, the cover becomes a tile with the course initials.',
+      actionsMenu: '`actions` takes a menu over the cover (archive, unarchive); `muted` fades the card of an unavailable course.',
+      summary: 'Course with cover and progress',
+      description: 'Course with cover and progress',
+    },
+    sections: { states: 'Not started, in progress, completed and unavailable' },
+  },
+  lessonList: {
+    title: 'Lesson list',
+    texts: {
+      currentOpensModule: '`current` highlights the lesson in progress and opens its module; each module shows how many lessons were watched.',
+      hrefOrSelect: 'With `href`, each lesson is a link; without it, `onSelect` gets the lesson (e.g. swap the video without leaving the page).',
+      toggleWatched: '`onToggleWatched` shows the button to mark as watched.',
+      summary: 'Modules and lessons of a course',
+      description: 'Modules and lessons of a course',
+    },
+    sections: { basic: 'Current lesson, watched ones and marking as watched' },
+  },
+  qaList: {
+    title: 'Questions and answers',
+    texts: {
+      instructorBadge: 'Answers with `instructor` get the instructor badge and highlight; the question shows whether it was answered.',
+      onAnswerPromise: '`onAnswer` shows "Answer"; if the promise fails, the text stays in the box to try again.',
+      dateRelative: '`date` takes a date (becomes "2 days ago") or a ready text.',
+      summary: 'Questions of a lesson or forum',
+      description: 'Questions of a lesson or forum',
+    },
+    sections: { basic: 'A question answered by the instructor, another unanswered' },
+  },
+  permissionMatrix: {
+    title: 'Permission matrix',
+    texts: {
+      groupRowChecksAll: "The group's row checks or unchecks all its permissions for a role (and shows partial when only some are checked).",
+      lockedRole: 'A role with `locked` (e.g. Super admin) shows everything checked and does not change.',
+      onChangeDiff: '`onChange` gets the new value and what changed (`role`, `permissions`, `granted`): that is what the server needs to save.',
+      summary: 'Roles × permissions',
+      description: 'Roles × permissions',
+    },
+    sections: { basic: 'Four roles and three resources' },
+  },
   dragBoard: {
     title: 'Draggable board',
     texts: {

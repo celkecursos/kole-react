@@ -134,6 +134,28 @@ export function normalize(s: string): string {
     .toLowerCase();
 }
 
+/**
+ * Where `term` appears in `text`, ignoring accents and case (as `normalize`), in the ORIGINAL
+ * text's positions: `('Educação infantil', 'educacao')` → `[0, 8]`. `null` when absent or empty.
+ */
+export function matchRange(text: string, term: string): [number, number] | null {
+  const q = normalize((term ?? '').trim());
+  if (!q || !text) return null;
+  let flat = '';
+  const origin: number[] = [];
+  for (let i = 0; i < text.length; i++) {
+    const n = normalize(text[i]);
+    for (let k = 0; k < n.length; k++) origin.push(i);
+    flat += n;
+  }
+  const at = flat.indexOf(q);
+  if (at < 0) return null;
+  let end = origin[at + q.length - 1] + 1;
+  // combining marks right after the match belong to it
+  while (end < text.length && normalize(text[end]) === '') end++;
+  return [origin[at], end];
+}
+
 /** Formats CPF (up to 11 digits) or CNPJ (12 to 14) while typing. */
 export function formatCpfCnpj(v: string): string {
   const d = (v ?? '').replace(/\D/g, '').slice(0, 14);

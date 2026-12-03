@@ -1,0 +1,415 @@
+/* ============================================================
+   Course sales page written in HTML (the course's content, saved by the admin).
+   Styles the class names of the HTML already saved in the site (course-wrapper,
+   course-content-item, accordion-button…), so the old content gets this look
+   without being rewritten. Everything inside .demo-course-html.
+
+   What the old HTML has and is not needed any more (kept harmless):
+   - .dot-indicator-* empty divs: the timeline markers are drawn by the CSS;
+   - ">> " before the module title: still shows; leave it out in new content;
+   - onclick="toggleAccordion(…)": the page handles the click (delegation), the
+     attribute is not needed (and a CSP without 'unsafe-inline' blocks it).
+   ============================================================ */
+
+.demo-course-html {
+  --ch-width: 75rem;
+  --ch-gap: 3.5rem;
+  --ch-dot: 0.875rem;
+  color: var(--t2);
+}
+.demo-course-html :where(h1, h2, h3, p) {
+  margin: 0;
+}
+
+/* ---------- hero: video + offer ---------- */
+
+.demo-course-html .course-wrapper {
+  background:
+    radial-gradient(60rem 30rem at 15% 0%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%),
+    var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.demo-course-html .course-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  max-width: var(--ch-width);
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+.demo-course-html .course-video-wrapper {
+  border-radius: var(--r-site);
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 24px 48px -24px rgba(14, 23, 38, 0.45), 0 0 0 1px var(--border);
+}
+.demo-course-html .course-video-ratio {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+.demo-course-html .course-video-ratio > :is(iframe, video, img) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.demo-course-html .course-text-wrapper {
+  display: grid;
+  gap: 0.875rem;
+  align-content: start;
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-site);
+  background: var(--surface);
+  box-shadow: var(--site-shadow);
+}
+.demo-course-html :is(.course-title-red, .course-title-blue, .course-title) {
+  font-size: var(--fs-site-title);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.demo-course-html .course-title-red {
+  color: var(--danger-fg);
+}
+.demo-course-html .course-title-blue {
+  color: var(--primary);
+}
+.demo-course-html .course-subtitle {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--t3);
+}
+
+/* countdown: the page fills it in blocks (days, hours, minutes, seconds) */
+.demo-course-html .course-countdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.5rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--danger-bd);
+  border-radius: var(--r-field);
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.demo-course-html .course-countdown-label {
+  flex: 1 1 100%;
+  font-size: var(--fs-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.demo-course-html .course-countdown-part {
+  display: grid;
+  justify-items: center;
+  min-width: 3.25rem;
+  padding: 0.375rem 0.25rem;
+  border-radius: calc(var(--r-field) - 2px);
+  background: var(--surface);
+  line-height: 1.1;
+}
+.demo-course-html .course-countdown-part strong {
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.demo-course-html .course-countdown-part small {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.demo-course-html .course-countdown.is-expired {
+  border-color: var(--border);
+  background: var(--surf-2);
+  color: var(--t3);
+}
+
+/* price: old (struck) · installments (big) · cash price */
+.demo-course-html .course-price {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 0 0.25rem;
+  border-top: 1px dashed var(--border);
+}
+.demo-course-html .course-price-installment {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+}
+.demo-course-html .course-old-price {
+  flex: 1 1 100%;
+  font-size: var(--fs-body-2);
+  color: var(--t4);
+  text-decoration: line-through;
+}
+.demo-course-html .course-price-number-installment {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--t3);
+}
+.demo-course-html .course-value-installment {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.demo-course-html .course-price-full {
+  font-size: var(--fs-body-2);
+  color: var(--t3);
+}
+
+/* the sign-up button (the old HTML uses btn-warning-md) */
+.demo-course-html .course-button-wrapper {
+  display: grid;
+  padding-top: 0.5rem;
+}
+.demo-course-html .course-button-wrapper a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--r-pill);
+  background: var(--brand);
+  color: var(--navy);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: none;
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--brand) 80%, transparent);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.demo-course-html .course-button-wrapper a:hover {
+  background: var(--brand-light);
+  transform: translateY(-1px);
+}
+.demo-course-html .course-button-wrapper a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* ---------- content: modules in a timeline ---------- */
+
+.demo-course-html :is(.course-content-section, .acordeon-content-section) {
+  max-width: var(--ch-width);
+  margin: 0 auto;
+  padding: 4rem 1.5rem 0;
+}
+.demo-course-html .acordeon-content-section {
+  max-width: 52rem;
+  padding-bottom: 4rem;
+}
+.demo-course-html :is(.course-content-title, .acordeon-content-title) {
+  margin-bottom: 2rem;
+  font-size: var(--fs-site-section);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--ink);
+}
+.demo-course-html .course-content-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--ch-gap);
+  row-gap: 1.5rem;
+}
+/* the line in the middle */
+.demo-course-html .course-content-grid::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: linear-gradient(var(--primary-bd), var(--border) 85%, transparent);
+}
+.demo-course-html :is(.dot-indicator-left-top, .dot-indicator-left, .dot-indicator-right) {
+  display: none;
+}
+.demo-course-html .course-content-grid > .relative {
+  position: relative;
+  display: grid;
+}
+.demo-course-html .course-content-item {
+  position: relative;
+  display: grid;
+  gap: 0.625rem;
+  align-content: start;
+  padding: 1.25rem 1.375rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--site-shadow);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.demo-course-html .course-content-item:hover {
+  border-color: var(--primary-bd);
+  transform: translateY(-2px);
+}
+/* the marker on the line: left column → right edge, right column → left edge */
+.demo-course-html .course-content-item::after {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  right: calc(var(--ch-gap) / -2 - var(--ch-dot) / 2 - 1px);
+  width: var(--ch-dot);
+  height: var(--ch-dot);
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary-bd);
+}
+.demo-course-html .course-content-grid > :nth-child(even of :not(.dot-indicator-left-top)) .course-content-item::after,
+.demo-course-html .course-content-grid > .course-content-item:nth-child(even of :not(.dot-indicator-left-top))::after {
+  right: auto;
+  left: calc(var(--ch-gap) / -2 - var(--ch-dot) / 2 - 1px);
+}
+.demo-course-html .course-content-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.demo-course-html .course-content-title-item {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.demo-course-html .course-content-module {
+  order: -1;
+  padding: 0.1875rem 0.625rem;
+  border-radius: var(--r-pill);
+  background: var(--primary-bg);
+  color: var(--primary-ink, var(--primary));
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.demo-course-html .course-content-paragraph {
+  font-size: var(--fs-body-2);
+  line-height: 1.6;
+  color: var(--t3);
+}
+/* "lessons released on …" inside a module: a notice */
+.demo-course-html .course-content-item .course-price-full {
+  justify-self: start;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--warning-bd);
+  border-radius: var(--r-pill);
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+
+/* ---------- FAQ ---------- */
+
+.demo-course-html .accordion-wrapper {
+  display: grid;
+  gap: 0.625rem;
+}
+.demo-course-html .accordion-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.demo-course-html .accordion-button:hover {
+  border-color: var(--primary-bd);
+}
+.demo-course-html .accordion-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+/* the chevron */
+.demo-course-html .accordion-button::after {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.25rem;
+  border-right: 2px solid var(--t3);
+  border-bottom: 2px solid var(--t3);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.demo-course-html .accordion-button[aria-expanded='true'] {
+  border-color: var(--primary-bd);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  background: var(--primary-bg);
+}
+.demo-course-html .accordion-button[aria-expanded='true']::after {
+  margin-top: 0.25rem;
+  transform: rotate(-135deg);
+}
+.demo-course-html .accordion-panel {
+  margin-top: -0.625rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--primary-bd);
+  border-top: 0;
+  border-radius: 0 0 var(--r-card) var(--r-card);
+  background: var(--surface);
+  line-height: 1.6;
+  color: var(--t3);
+}
+.demo-course-html .accordion-panel.hidden {
+  display: none;
+}
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 56rem) {
+  .demo-course-html .course-container {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 1.5rem 2rem;
+  }
+  /* one column: the line goes to the left, every marker on it */
+  .demo-course-html .course-content-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 1.75rem;
+  }
+  .demo-course-html .course-content-grid::before {
+    left: 0.4375rem;
+  }
+  .demo-course-html .course-content-item::after,
+  .demo-course-html .course-content-grid > :nth-child(even of :not(.dot-indicator-left-top)) .course-content-item::after,
+  .demo-course-html .course-content-grid > .course-content-item:nth-child(even of :not(.dot-indicator-left-top))::after {
+    right: auto;
+    left: calc(-1.75rem + 0.4375rem - var(--ch-dot) / 2 - 1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-course-html :is(.course-content-item, .course-button-wrapper a, .accordion-button::after) {
+    transition: none;
+  }
+}

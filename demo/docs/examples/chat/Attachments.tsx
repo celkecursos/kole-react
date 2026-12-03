@@ -8,8 +8,8 @@ export default function Example() {
   const [text, setText] = useState('');
   const [attachments, setAttachments] = useState<MessageAttachment[]>([
     { id: 'a', name: 'contrato-transportadora.pdf', size: 482_000, type: 'application/pdf' },
-    { id: 'b', name: 'planilha-de-fretes.xlsx', size: 96_000, progress: 60 },
-    { id: 'c', name: 'video-da-reuniao.mp4', error: 'Maior que 20 MB' },
+    { id: 'b', name: 'freight-sheet.xlsx', size: 96_000, progress: 60 },
+    { id: 'c', name: 'meeting-video.mp4', error: 'Maior que 20 MB' },
   ]);
   // dragging onto the field or pasting (Ctrl+V) also calls onFilesAdd
   const add = (files: File[]) => setAttachments((l) => [...l, ...files.map((f) => ({ id: ++id, name: f.name, size: f.size, type: f.type }))]);
@@ -32,7 +32,7 @@ export default function Example() {
           noArrow
           direction="top"
           items={[
-            { id: 'anexar', label: 'Anexar arquivo', icon: 'paperclip' },
+            { id: 'attach', label: 'Anexar arquivo', icon: 'paperclip' },
             { id: 'docs', label: 'Buscar nos documentos', icon: 'file-search' },
           ]}
           onSelect={(option) => toast.info('Escolheu', option)}

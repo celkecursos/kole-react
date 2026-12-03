@@ -64,6 +64,25 @@
   box-shadow: 0 0.5rem 1.5rem var(--overlay-shadow);
   overflow: hidden;
 }
+.kl-select-search {
+  padding: 0.375rem 0.375rem 0;
+}
+.kl-select-search .kl-input {
+  width: 100%;
+}
+.kl-select-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* the searched part of each option */
+.kl-select-match {
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 .kl-select-list {
   list-style: none;
   margin: 0;

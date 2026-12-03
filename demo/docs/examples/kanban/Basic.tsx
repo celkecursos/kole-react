@@ -10,7 +10,7 @@ interface Card {
 
 const INITIAL: KanbanColumn<Card>[] = [
   {
-    id: 'fazer',
+    id: 'todo',
     title: 'A fazer',
     color: 'neutral',
     items: [
@@ -18,8 +18,8 @@ const INITIAL: KanbanColumn<Card>[] = [
       { id: '2', title: 'Emitir as notas do dia', priority: 'high' },
     ],
   },
-  { id: 'andamento', title: 'Em andamento', color: 'info', limit: 2, items: [{ id: '3', title: 'Responder os clientes' }] },
-  { id: 'feito', title: 'Concluído', color: 'success', items: [] },
+  { id: 'in-progress', title: 'Em andamento', color: 'info', limit: 2, items: [{ id: '3', title: 'Responder os clientes' }] },
+  { id: 'done', title: 'Concluído', color: 'success', items: [] },
 ];
 
 let seq = 10;

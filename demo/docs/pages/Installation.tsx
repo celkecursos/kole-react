@@ -24,7 +24,7 @@ export function App() {
   return (
     <main style={{ padding: 24 }}>
       <PageHeader title="Pedidos" icon="shopping-cart" />
-      <Card title="Primeiro step">
+      <Card title="Primeiro passo">
         <Button label="Funcionou?" onClick={() => toast.success('Funcionou!')} />
       </Card>
     </main>
@@ -33,13 +33,13 @@ export function App() {
 
 const THEME_HEAD = `import { initialThemeScript } from '@celke/kole-react';
 
-// no <head> (SSR: Next.js, React Router em mode framework)
+// in the <head> (SSR: Next.js, React Router in framework mode)
 <script dangerouslySetInnerHTML={{ __html: initialThemeScript({ defaultTheme: 'system' }) }} />`;
 
-const TAILWIND = `/* app.css: a ordem das camadas vem antes do Tailwind */
+const TAILWIND = `/* app.css: the layer order comes before Tailwind */
 @layer theme, base, kole, components, utilities;
 @import 'tailwindcss';
-@import '@celke/kole-react/tailwind.css'; /* opcional: tokens como utilitários */`;
+@import '@celke/kole-react/tailwind.css'; /* optional: tokens as utilities */`;
 
 export function InstallationDoc() {
   const { t } = useT();

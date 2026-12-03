@@ -1,0 +1,97 @@
+/* PermissionMatrix: permissions (rows) × roles (columns). The name column and the header
+   stay in place when the table scrolls (many roles or many permissions). */
+.kl-perm {
+  max-height: var(--kl-perm-height, 36rem);
+  overflow: auto;
+  background: var(--surface);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  font-family: var(--font-ui);
+}
+.kl-perm:focus-visible {
+  outline: 0.125rem solid var(--primary);
+  outline-offset: 0.125rem;
+}
+.kl-perm-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs-body);
+}
+.kl-perm-table th,
+.kl-perm-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: var(--hairline) solid var(--border);
+  background: var(--surface);
+}
+.kl-perm-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary-ink);
+  white-space: nowrap;
+}
+.kl-perm-name {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 14rem;
+  text-align: left;
+}
+.kl-perm-table thead .kl-perm-name {
+  z-index: 3;
+}
+.kl-perm-role {
+  min-width: 7rem;
+  text-align: center;
+}
+.kl-perm-role > span:first-child {
+  display: inline-block;
+}
+.kl-perm-lock {
+  display: inline-flex;
+  margin-left: 0.25rem;
+  vertical-align: -0.125em;
+  color: var(--t3);
+}
+.kl-perm-cell {
+  text-align: center;
+}
+.kl-perm-cell .kl-table-select {
+  justify-content: center;
+}
+.kl-perm-group th,
+.kl-perm-group td {
+  background: var(--bg);
+}
+.kl-perm-group th {
+  font-weight: 700;
+  color: var(--ink);
+}
+.kl-perm-permission {
+  font-weight: 500;
+  color: var(--ink);
+}
+.kl-perm-permission > span {
+  display: block;
+  padding-left: 0.75rem;
+}
+.kl-perm-permission small {
+  display: block;
+  padding-left: 0.75rem;
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  color: var(--t3);
+}
+.kl-perm-table tbody tr:hover > * {
+  background: var(--primary-bg);
+}
+.kl-table-select.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

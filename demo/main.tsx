@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useMemo, useState } from 'react';
+import { Fragment, StrictMode, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/inter';
 import './demo.css';
@@ -13,6 +13,7 @@ import { PanelPage } from './pages/Panel';
 import { TablesPage } from './pages/Tables';
 import { ButtonsTablePage } from './pages/ButtonsTable';
 import { FieldsPage } from './pages/Fields';
+import { AccessPage } from './pages/Access';
 import { LoginPage } from './pages/Login';
 import { INITIAL_PROFILE, ProfilePage, type ProfileData } from './pages/Profile';
 import { UtilitiesPage } from './pages/Utilities';
@@ -48,12 +49,14 @@ import { CalendarPage } from './pages/advanced/CalendarDemo';
 import { KanbanPage } from './pages/apps/Kanban';
 import { TasksPage } from './pages/apps/Tasks';
 import { FinancePage, SeletorEspaco, ehFinancas } from './pages/solutions/finance/Finance';
+import { ClmsPage, ClmsSwitcher, isClms } from './pages/solutions/clms/Clms';
 import { ErrorPage } from './pages/Error';
 import { SitePage } from './pages/site/Site';
 import { version } from '../package.json';
 import { NAV } from './nav';
 import { translateNav } from './i18n/menu';
 import { useT } from './i18n/useT';
+import { usePreviewTranslation } from './docs/Example';
 import { docsPage } from './docs/routes';
 import { rich } from './i18n/rich';
 
@@ -86,6 +89,8 @@ function App() {
   // the menu in the topbar picker's language: the breadcrumb and the Ctrl K search come from it
   const { language, tc } = useT();
   const nav = useMemo(() => translateNav(NAV, language), [language]);
+  // pt-BR sample texts (data, composed labels, portals) in the chosen language, on every page
+  usePreviewTranslation(language);
 
   useEffect(() => {
     const h = () => setRoute(routeFromHash());
@@ -135,6 +140,7 @@ function App() {
   else if (route === '/apps/kanban' || route.startsWith('/apps/kanban/')) page = <KanbanPage route={route} navigate={navigate} />;
   else if (route === '/apps/tasks') page = <TasksPage />;
   else if (ehFinancas(route)) page = <FinancePage route={route} navigate={navigate} />;
+  else if (isClms(route)) page = <ClmsPage route={route} navigate={navigate} />;
   else if (route === '/ui/breadcrumb') page = <BreadcrumbsPage currentTemplate={breadcrumbTemplate} onTemplateChange={changeBreadcrumbTemplate} navigate={navigate} />;
   else if (route === '/profile' || route.startsWith('/profile/'))
     page = <ProfilePage route={route} navigate={navigate} profile={profile} onSave={setProfile} />;
@@ -145,6 +151,9 @@ function App() {
   // the login screen takes the whole window, outside the system frame
   if (route === '/login' || route === '/login/simple')
     return <LoginPage key={route} navigate={navigate} template={route === '/login' ? 'content' : 'form'} />;
+  // sign-up, forgot password and new password: the same frame as the login, with their own form
+  if (route === '/login/register' || route === '/login/forgot-password' || route === '/login/reset-password')
+    return <AccessPage key={route} navigate={navigate} mode={route === '/login/register' ? 'register' : route === '/login/forgot-password' ? 'forgot' : 'reset'} />;
   // the public website has its own frame (SiteShell), outside the system's
   if (route === '/site' || route.startsWith('/site/')) return <SitePage route={route} navigate={navigate} />;
   // error pages also take the whole window
@@ -159,7 +168,7 @@ function App() {
       // language picker in the topbar: the library texts and the demo menu (demo/i18n)
       languages={['pt-BR', 'en', 'es']}
       // in finances, the top switches between personal and company
-      context={ehFinancas(route) ? <SeletorEspaco /> : undefined}
+      context={ehFinancas(route) ? <SeletorEspaco /> : isClms(route) ? <ClmsSwitcher route={route} navigate={navigate} /> : undefined}
       onNavigate={navigate}
       breadcrumbTemplate={BREADCRUMB_TEMPLATES.find((m) => m.id === breadcrumbTemplate)?.template}
       user={{ name: profile.name, role: tc(profile.role), photo: profile.photo }}
@@ -192,7 +201,8 @@ function App() {
       sidebarFooter={<span className="kl-hide-collapsed">{t('pages.frame.texts.celkeKole')}</span>}
       onSearch={(t) => toast.info(tx('pages.frame.texts.search'), t || tx('pages.frame.texts.empty'))}
     >
-      {page}
+      {/* key: switching the language remounts the page, so its texts start in pt-BR and get translated */}
+      <Fragment key={language}>{page}</Fragment>
     </AppShell>
   );
 }

@@ -42,7 +42,7 @@ export const actionsDocs: PartialDemoTexts<typeof Pt> = {
     texts: {
       summary: 'A button that opens a list of actions. It accepts headings, dividers, shortcuts, links and split mode.',
       opensClickEnterDown: 'Opens on click, Enter or down arrow; the arrows move through the items and Esc closes it, returning focus to the button.',
-      itemHrefBecomesLink: 'An item with `href` becomes a link. `type: \'titulo\'` and `type: \'divisor\'` organize long lists.',
+      itemHrefBecomesLink: 'An item with `href` becomes a link. `type: \'title\'` and `type: \'divisor\'` organize long lists.',
       customTriggerAvatarCard: 'For a custom trigger (avatar, card), use the `trigger` prop, which receives the accessibility props to spread on the element.',
       description: 'List of actions in a button',
     },

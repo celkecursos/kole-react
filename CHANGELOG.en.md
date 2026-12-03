@@ -1,5 +1,83 @@
 # Changelog
 
+## 1.1.0
+
+Components for course platforms and the CLMS solution in the demo.
+
+- `AppShell` with `footer`: the form page (`Form`) and the page `Tabs` no
+  longer scroll by the footer's height when the content is short. The shell
+  measures the footer into `--footer-h` and the full-height pages subtract it.
+- `VideoPlayer`: HTML5 video player with its own controls (play, time,
+  volume, speed, captions, picture-in-picture and full screen), keyboard
+  shortcuts, resume where you left off, and an exported `formatVideoTime`.
+  Captions sit above the control bar. Vimeo mode (`provider="vimeo"`, or a
+  vimeo.com `src`): Vimeo's player in the same frame, with `onEnded`,
+  `onProgress`, `resumeKey` and `startAt` through the player's messages (no
+  SDK); `vimeoPlayerUrl` exported. Each lesson chooses whether the video comes
+  from S3 or Vimeo.
+- `CourseCard`: course card with image, progress, badge and action.
+- `LessonList`: modules and lessons with duration, current lesson, watched
+  lessons and per-module progress; `action` puts a button of its own at the
+  end of the lesson's line (e.g. reset the views), icon only, with a tooltip.
+- `PasswordField`: `requirements` shows the list of the `policy` rules under
+  the field, each item lighting up as the person types. `PasswordPolicy` gets
+  `max` (longest length) and `symbols` (the symbols the server accepts; they
+  add the "Latin alphabet only" item and validation refuses other
+  characters). `passwordRequirements` exported.
+- `VideoPlayer`: `resumeAt` (seconds) resumes from a position the app keeps
+  (e.g. per student and lesson in the database); it wins over the browser's
+  `resumeKey`. "From the start" calls `onProgress(0, …)`, so the app can
+  clear its position.
+- `QaList`: questions and answers (class forum) with author, relative date,
+  attachments and the instructor's answer highlighted; `answerAccept` lets
+  the answer carry one file (`onAnswer` gets it).
+- `LoginScreen`: `beforeSubmit` puts content inside the form, right before
+  the Sign in button (e.g. a captcha shown only after failed attempts).
+  `codeActions` puts links below the code in the two-step dialog (e.g. "Use a
+  recovery code"), and `trustDeviceHint` replaces the hint of "Trust this device"
+  (e.g. "for 30 days").
+- `PermissionMatrix`: roles × permissions matrix, grouped, with a locked role,
+  whole-group toggle and an `onChange` that tells what changed.
+- `LoginScreen`:
+  - `defaultUser` and `defaultPassword` fill in the form (demo and staging
+    accounts);
+  - `children` replaces the sign-in form with another one in the same frame
+    (sign-up, forgot password, new password), and `onLogin` becomes optional
+    when the form comes through `children`.
+- New icons: `archive`, `archive-restore`, `volume-x`, `captions`,
+  `picture-in-picture-2` and `rotate-ccw`.
+- Demo:
+  - Solutions > CLMS: Student area (my courses, lessons, lesson with the bar
+    above the video, materials (source code and links) and a lesson list
+    that hides, forum, certificates, terms and
+    profile), Admin (dashboard, users with filters
+    and PDF/CSV, details, sign-up, roles, permissions and course with
+    modules), Email (machines, sequence, contacts, tags, automated actions
+    and servers), Import (steps with progress) and Videos (analysis, Vimeo
+    download and S3 upload), with the system switcher at the top;
+  - Site: the pages are grouped (Sample site, Blog, Courses, Legal, Login and
+    Error), with the sign-up, forgot password and new password screens;
+  - Site > Courses: "Course in HTML", with and without the countdown — the
+    sales page when each course has its own HTML (as in the current site). The
+    CSS uses that HTML's class names (`course-wrapper`, `course-content-item`,
+    `accordion-button`…), so content already saved gets the new look without
+    being rewritten; countdown and FAQ without `onclick`;
+  - the demo login uses email and comes filled in.
+
+## 1.0.2
+
+- `Money`: amounts with `type="income"`/`"expense"` (or `colorize`) are green
+  and red again. 1.0.0 generated the `kl-money--entrada` and `kl-money--saida`
+  classes, which the CSS doesn't have (it uses `kl-money--income` and
+  `kl-money--expense`).
+- `CurrencyField`: `currency` prop (ISO 4217 code, default `BRL`) for
+  dollar, euro and other currencies. The symbol follows the language (`US$` in
+  pt-BR, `$` in en).
+- `SelectField`: `withSearch="panel"` puts the search at the top of the open
+  list, with the match underlined (`withSearch` still takes `true`).
+- `Heatmap`: the empty cell's text follows the language.
+- Docs: real, dollar and euro example on the `Money` page.
+
 ## 1.0.1
 
 Fixes to 1.0.0 and the `kole-migrate` table with the `kole-laravel` 1.0

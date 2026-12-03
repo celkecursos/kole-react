@@ -115,8 +115,9 @@ function EditableSchedule() {
     const start = new Date(miniMonth.getFullYear(), miniMonth.getMonth() - 1, 20);
     const end = new Date(miniMonth.getFullYear(), miniMonth.getMonth() + 1, 15);
     const all = [...series.flatMap((s) => expandRecurrence(s.base, { ...s.rule, exceptions: s.exceptions }, { start, end })), ...standalone];
-    return all.filter((e) => e.category !== 'Financeiro').map((e) => e.start);
-  }, [standalone, series, miniMonth]);
+    // the categories are in the page's language (tc): compare with the translated name
+    return all.filter((e) => e.category !== tc('Financeiro')).map((e) => e.start);
+  }, [standalone, series, miniMonth, tc]);
 
   // the chosen day follows the large calendar (arrows, Today, view change)
   const changePeriod = (p: CalendarPeriod) => {

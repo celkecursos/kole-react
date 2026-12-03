@@ -1,10 +1,9 @@
 import { expect, test } from '@playwright/test';
-import type { NavItem } from '../../src';
 import { NAV } from '../../demo/nav';
-import { ptBRMismatches } from '../../demo/i18n/menu';
+import { ptBRMismatches, type ItemNavDemo } from '../../demo/i18n/menu';
 
-/** Demo pages: every menu route (demo/nav.ts), including the submenus'. */
-const routesOf = (items: NavItem[]): string[] => items.flatMap((i) => [...(i.route ? [i.route] : []), ...routesOf(i.children ?? [])]);
+/** Demo pages: every menu route (demo/nav.ts), including the submenus' (`childList`). */
+const routesOf = (items: ItemNavDemo[]): string[] => items.flatMap((i) => [...(i.route ? [i.route] : []), ...routesOf(i.childList ?? [])]);
 const ROUTES = NAV.flatMap((section) => routesOf(section.items));
 
 for (const route of ROUTES) {

@@ -34,25 +34,25 @@ export function AlertsPage() {
       <div className="demo-columns">
         <Block title={t('pages.alerts.sections.default')}>
           {COLORS.map((c) => (
-            <Alert key={c.color} severity={c.color} icon={false} message={t('pages.alerts.texts.simpleAlertCheckOut', { name: c.name })} />
+            <Alert key={c.color} severity={c.color} icon={false} message={t('pages.alerts.texts.simpleAlertCheckOut', { name: tc(c.name) })} />
           ))}
         </Block>
 
         <Block title={t('pages.alerts.sections.links')}>
           {COLORS.map((c) => (
-            <Alert key={c.color} severity={c.color} icon={false}>{t('pages.alerts.texts.alert', { name: c.name })}<a href="#/ui/alerts">{t('pages.alerts.texts.sampleLink')}</a>{t('pages.alerts.texts.clickIfYouLike')}</Alert>
+            <Alert key={c.color} severity={c.color} icon={false}>{t('pages.alerts.texts.alert', { name: tc(c.name) })}<a href="#/ui/alerts">{t('pages.alerts.texts.sampleLink')}</a>{t('pages.alerts.texts.clickIfYouLike')}</Alert>
           ))}
         </Block>
 
         <Block title={t('pages.alerts.sections.solid')}>
           {COLORS.map((c) => (
-            <Alert key={c.color} severity={c.color} appearance="solid" icon={false} dismissible message={t('pages.alerts.texts.solidAlertCheckOut', { name: c.name })} />
+            <Alert key={c.color} severity={c.color} appearance="solid" icon={false} dismissible message={t('pages.alerts.texts.solidAlertCheckOut', { name: tc(c.name) })} />
           ))}
         </Block>
 
         <Block title={t('pages.alerts.sections.outline')}>
           {COLORS.map((c) => (
-            <Alert key={c.color} severity={c.color} appearance="outline" icon={false} dismissible message={t('pages.alerts.texts.outlineAlertCheckOut', { name: c.name })} />
+            <Alert key={c.color} severity={c.color} appearance="outline" icon={false} dismissible message={t('pages.alerts.texts.outlineAlertCheckOut', { name: tc(c.name) })} />
           ))}
         </Block>
 
@@ -77,13 +77,13 @@ export function AlertsPage() {
 
         <Block title={t('pages.alerts.sections.roundedSolid')}>
           {MAIN.map((c) => (
-            <Alert key={c.color} severity={c.color} appearance="solid" format="pill" icon={false} dismissible message={t('pages.alerts.texts.roundedSolidAlertCheck', { name: c.name })} />
+            <Alert key={c.color} severity={c.color} appearance="solid" format="pill" icon={false} dismissible message={t('pages.alerts.texts.roundedSolidAlertCheck', { name: tc(c.name) })} />
           ))}
         </Block>
 
         <Block title={t('pages.alerts.sections.roundedOutline')}>
           {MAIN.map((c) => (
-            <Alert key={c.color} severity={c.color} appearance="outline" format="pill" icon={false} dismissible message={t('pages.alerts.texts.roundedOutlineAlertCheck', { name: c.name })} />
+            <Alert key={c.color} severity={c.color} appearance="outline" format="pill" icon={false} dismissible message={t('pages.alerts.texts.roundedOutlineAlertCheck', { name: tc(c.name) })} />
           ))}
         </Block>
 
@@ -105,7 +105,7 @@ export function AlertsPage() {
 
         <Block title={t('pages.alerts.sections.roundedDefault')}>
           {MAIN.map((c) => (
-            <Alert key={c.color} severity={c.color} format="pill" icon={false} dismissible message={t('pages.alerts.texts.roundedAlertCheckOut', { name: c.name })} />
+            <Alert key={c.color} severity={c.color} format="pill" icon={false} dismissible message={t('pages.alerts.texts.roundedAlertCheckOut', { name: tc(c.name) })} />
           ))}
         </Block>
 
@@ -118,7 +118,7 @@ export function AlertsPage() {
               icon={false}
               dismissible
               closeButton="circle"
-              message={t('pages.alerts.texts.roundedAlertCheckOut', { name: c.name })}
+              message={t('pages.alerts.texts.roundedAlertCheckOut', { name: tc(c.name) })}
             />
           ))}
         </Block>

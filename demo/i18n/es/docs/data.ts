@@ -108,7 +108,7 @@ export const dataDocs: PartialDemoTexts<typeof Pt> = {
       formatcurrencyUsesTypographicMinus: '`formatCurrency` usa el signo menos tipográfico (`−R$ 80,00`), espacio de no separación después del `R$` y nunca muestra `−0,00`. `splitInstallments` cierra los centavos (la diferencia va a la primera cuota) y `sumCurrency` suma en centavos, sin el error del punto flotante.',
       description: 'Moneda con signo, color y ocultar valores',
     },
-    sections: { directionSizesHiding: 'Sentido, tamaños y ocultar', formatters: 'Formateadores' },
+    sections: { directionSizesHiding: 'Sentido, tamaños y ocultar', currencies: 'Real, dólar y euro', formatters: 'Formateadores' },
   },
   periodNavigator: {
     title: 'Navegador de período',

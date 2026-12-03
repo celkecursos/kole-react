@@ -133,6 +133,64 @@ export const navigationDocs = {
     },
     sections: { controlsIndicators: 'Com controles e indicadores' },
   },
+  videoPlayer: {
+    title: 'Player de vídeo',
+    texts: {
+      summary: 'Player sobre o `<video>` do navegador: reproduzir, linha do tempo, volume, velocidade, legendas, imagem no canto e tela cheia, com o visual do kole.',
+      nativeVideoNoLibrary: 'Usa o `<video>` nativo, sem biblioteca externa: toca MP4 e WebM (por exemplo, do S3). Streaming adaptativo (HLS) não faz parte.',
+      resumeKeyRemembers: '`resumeKey` guarda no navegador onde a pessoa parou e continua dali da próxima vez, com o botão "Do início".',
+      keyboardShortcuts: 'Teclado: espaço ou K reproduz e pausa, ← → voltam e avançam 5 s, J e L 10 s, ↑ ↓ o volume, M silencia, F tela cheia, C legendas, < e > a velocidade.',
+      onEndedMarksWatched: '`onEnded` avisa quando o vídeo termina (marcar a aula como assistida, ir para a próxima); `onProgress` informa o segundo atual.',
+      vimeoMode: '`provider="vimeo"` (ou um `src` do vimeo.com) mostra o player do Vimeo no mesmo quadro, com os controles do Vimeo; `onEnded`, `onProgress`, `resumeKey` e `startAt` continuam valendo (pelas mensagens do player, sem o SDK do Vimeo). Assim, cada aula escolhe se o vídeo vem do S3 ou do Vimeo.',
+      vimeoCsp: 'Com Content-Security-Policy: o Vimeo precisa de `frame-src https://player.vimeo.com`; o vídeo do S3, do endereço do bucket em `media-src`.',
+      description: 'Aulas com velocidade e legendas',
+    },
+    sections: { captions: 'Com capa e legendas', lesson: 'Aula: continuar de onde parou e avisar ao terminar', vimeo: 'Vídeo do Vimeo (o exemplo usa um player de teste, sem internet)' },
+  },
+  courseCard: {
+    title: 'Card de curso',
+    texts: {
+      progressChangesButton: '`progress` mostra a barra e muda o botão: "Ver aulas", "Continuar" depois de começar e "Concluído" no fim.',
+      withoutImageInitials: 'Sem `image`, a capa vira um quadro com as iniciais do curso.',
+      actionsMenu: '`actions` recebe um menu sobre a capa (arquivar, desarquivar); `muted` apaga o card de um curso indisponível.',
+      summary: 'Curso com capa e progresso',
+      description: 'Curso com capa e progresso',
+    },
+    sections: { states: 'Não iniciado, em andamento, concluído e indisponível' },
+  },
+  lessonList: {
+    title: 'Lista de aulas',
+    texts: {
+      currentOpensModule: '`current` destaca a aula em andamento e abre o módulo dela; cada módulo mostra quantas aulas já foram assistidas.',
+      hrefOrSelect: 'Com `href`, cada aula é um link; sem ele, `onSelect` recebe a aula (ex.: trocar o vídeo sem sair da página).',
+      toggleWatched: '`onToggleWatched` mostra o botão de marcar como assistida.',
+      summary: 'Módulos e aulas de um curso',
+      description: 'Módulos e aulas de um curso',
+    },
+    sections: { basic: 'Aula atual, assistidas e marcar como assistida' },
+  },
+  qaList: {
+    title: 'Perguntas e respostas',
+    texts: {
+      instructorBadge: 'Respostas com `instructor` ganham o selo de professor e o destaque; a pergunta mostra se já foi respondida.',
+      onAnswerPromise: '`onAnswer` mostra "Responder"; se a promessa falhar, o texto continua na caixa para tentar de novo.',
+      dateRelative: '`date` aceita uma data (vira "há 2 dias") ou um texto já pronto.',
+      summary: 'Dúvidas de uma aula ou fórum',
+      description: 'Dúvidas de uma aula ou fórum',
+    },
+    sections: { basic: 'Pergunta respondida pelo professor, outra sem resposta' },
+  },
+  permissionMatrix: {
+    title: 'Matriz de permissões',
+    texts: {
+      groupRowChecksAll: 'A linha do grupo marca ou desmarca todas as permissões dele para um papel (e fica parcial quando só algumas estão marcadas).',
+      lockedRole: 'Um papel com `locked` (ex.: Super admin) aparece com tudo marcado e não muda.',
+      onChangeDiff: '`onChange` recebe o valor novo e o que mudou (`role`, `permissions`, `granted`): é o que o servidor precisa gravar.',
+      summary: 'Papéis × permissões',
+      description: 'Papéis × permissões',
+    },
+    sections: { basic: 'Quatro papéis e três recursos' },
+  },
   dragBoard: {
     title: 'Quadro arrastável',
     texts: {

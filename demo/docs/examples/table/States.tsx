@@ -7,10 +7,10 @@ const COLUMNS: Column<Order>[] = [
   { field: 'customer', label: 'Cliente' },
 ];
 
-type State = 'carregando' | 'vazio' | 'error';
+type State = 'loading' | 'empty' | 'error';
 
 export default function Example() {
-  const [state, setState] = useState<State | null>('vazio');
+  const [state, setState] = useState<State | null>('empty');
 
   return (
     <div className="demo-stack-p">
@@ -19,18 +19,18 @@ export default function Example() {
         value={state}
         onChange={setState}
         options={[
-          { value: 'carregando', label: 'Carregando' },
-          { value: 'vazio', label: 'Vazia' },
+          { value: 'loading', label: 'Carregando' },
+          { value: 'empty', label: 'Vazia' },
           { value: 'error', label: 'Erro' },
         ]}
       />
       <Table
         label="Pedidos"
         columns={COLUMNS}
-        rows={state === 'vazio' ? [] : ORDERS.slice(0, 3)}
-        loading={state === 'carregando'}
+        rows={state === 'empty' ? [] : ORDERS.slice(0, 3)}
+        loading={state === 'loading'}
         error={state === 'error' ? 'Não foi possível carregar os pedidos.' : undefined}
-        onReload={() => setState('vazio')}
+        onReload={() => setState('empty')}
         emptyTitle="Nenhum pedido encontrado"
         emptyDescription="Ajuste os filtros ou cadastre um pedido novo."
         emptyActions={<Button label="Novo pedido" icon="plus" size="small" />}

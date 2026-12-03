@@ -86,7 +86,7 @@ export function Entries() {
     );
     if (order) {
       const dir = order.direction === 'asc' ? 1 : -1;
-      const key = (x: Transaction) => (order.field === 'valor' ? (x.type === 'expense' ? -x.value : x.value) : order.field === 'descricao' ? normalize(x.description) : x.date);
+      const key = (x: Transaction) => (order.field === 'value' ? (x.type === 'expense' ? -x.value : x.value) : order.field === 'description' ? normalize(x.description) : x.date);
       l = [...l].sort((a, b) => (key(a) > key(b) ? 1 : key(a) < key(b) ? -1 : 0) * dir);
     }
     return l;
@@ -191,7 +191,7 @@ export function Entries() {
         onSelectionChange={setSelected}
         onRowClick={open}
         sort={order}
-        onSort={(field) => setOrder((o) => (o?.field === field ? { field, direction: o.direction === 'asc' ? 'desc' : 'asc' } : { field, direction: field === 'descricao' ? 'asc' : 'desc' }))}
+        onSort={(field) => setOrder((o) => (o?.field === field ? { field, direction: o.direction === 'asc' ? 'desc' : 'asc' } : { field, direction: field === 'description' ? 'asc' : 'desc' }))}
         columns={[
           { field: 'date', label: t('pages.finEntries.texts.date'), sortable: true, width: '7rem', format: (v) => dataBr(v as string) },
           {

@@ -114,7 +114,7 @@ export const guidesDocs: PartialDemoTexts<typeof Pt> = {
       tailwindsDarkStartsFollowing: 'Tailwind\'s `dark:` starts following kole\'s theme (`data-theme`), not the operating system\'s.',
       tokensBecomeUtilitiesSame: 'The tokens become utilities with the same name: `bg-surface`, `text-ink`, `text-t3`, `border-border`, `bg-pri`, `text-ok-fg`, `bg-err-bg`, `rounded-card`, `rounded-pill`… They switch theme along with kole.',
       fontSansFontMono: '`font-sans` and `font-mono` become kole\'s fonts.',
-      publicWebsiteMaxW: 'For the public website: `max-w-site`, `rounded-site`, `shadow-site`, `text-site-hero`, `text-site-titulo` and `text-site-secao`.',
+      publicWebsiteMaxW: 'For the public website: `max-w-site`, `rounded-site`, `shadow-site`, `text-site-hero`, `text-site-title` and `text-site-section`.',
       densityDoesntReachUtilities: 'Density doesn\'t reach the utilities: `p-4` and `h-10` are fixed, only the `kl-*` components change with it. Global app rules (`a { color: … }`, `h1 { … }`) also hit the components, because CSS outside a layer beats CSS in a layer; scope those rules (for example, `.content-artigo h1`).',
     },
     sections: { layerOrder: 'Layer order', tailwindCssBridge: 'The tailwind.css bridge', whatDoesntChange: 'What doesn\'t change' },
@@ -122,6 +122,9 @@ export const guidesDocs: PartialDemoTexts<typeof Pt> = {
   loadingGuide: {
     title: 'Loading',
     texts: {
+      moreExamplesDesc: 'The Progress and Spinners pages have every variation: colors, heights, stripes, milestones, value on the bar, sizes and use in buttons.',
+      seeProgress: 'See Progress',
+      seeSpinners: 'See Spinners',
       summary: 'Which loading state to use in each situation: on save, when opening a page, when paging a list, when generating a file. The components already bring the waiting state; the app just turns on the prop.',
       whichLoadingStateUse: 'Which loading state to use in each situation',
       situation: 'Situation',
@@ -170,6 +173,7 @@ export const guidesDocs: PartialDemoTexts<typeof Pt> = {
       standaloneIndicatorLabelScreen: 'Standalone indicator, with a label for screen readers.',
     },
     sections: {
+      moreExamples: 'More examples',
       whichOneUse: 'Which one to use',
       save: 'On save',
       formSaving: 'Form saving',

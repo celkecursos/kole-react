@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ChoiceGroup } from '../../../../src';
 
 export default function Example() {
-  const [period, setPeriod] = useState<string | null>('mes');
+  const [period, setPeriod] = useState<string | null>('month');
   const [delivery, setDelivery] = useState<string | null>(null);
 
   return (
@@ -12,9 +12,9 @@ export default function Example() {
         value={period}
         onChange={setPeriod}
         options={[
-          { value: 'dia', label: 'Dia' },
-          { value: 'semana', label: 'Semana' },
-          { value: 'mes', label: 'Mês' },
+          { value: 'day', label: 'Dia' },
+          { value: 'week', label: 'Semana' },
+          { value: 'month', label: 'Mês' },
         ]}
       />
       <ChoiceGroup
@@ -24,9 +24,9 @@ export default function Example() {
         value={delivery}
         onChange={setDelivery}
         options={[
-          { value: 'retirar', label: 'Retirar na loja' },
-          { value: 'motoboy', label: 'Motoboy (mesmo dia)' },
-          { value: 'correio', label: 'Correio', disabled: true },
+          { value: 'pickup', label: 'Retirar na loja' },
+          { value: 'courier', label: 'Motoboy (mesmo dia)' },
+          { value: 'mail', label: 'Correio', disabled: true },
         ]}
       />
     </div>

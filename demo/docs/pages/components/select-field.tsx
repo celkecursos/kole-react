@@ -23,6 +23,7 @@ export default function Page() {
       }
     >
       <Example id="select-field/Basic" title={t('docs.selectField.sections.oneSeveralOptions')} />
+      <Example id="select-field/SearchInPanel" title={t('docs.selectField.sections.searchInPanel')} />
       <Example id="select-field/Inline" title={t('docs.selectField.sections.filterBar')} />
     </ComponentPage>
   );

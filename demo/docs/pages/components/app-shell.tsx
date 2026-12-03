@@ -37,7 +37,7 @@ export function App({ sair }: { sair: () => void }) {
       onUserMenuSelect={(id) => id === 'sair' && sair()}
       environment={{ label: 'Homologação', severity: 'warning' }}
     >
-      {/* a página da route atual */}
+      {/* the current route's page */}
     </AppShell>
   );
 }`;
@@ -53,7 +53,7 @@ function Layout() {
       nav={NAV}
       currentRoute={pathname}
       onNavigate={navegar}
-      // links from verdade: Ctrl+clique abre em nova aba
+      // real links: Ctrl+click opens in a new tab
       renderLink={(p) => (
         <Link to={p.href} className={p.className} onClick={p.onClick} aria-current={p['aria-current']}>
           {p.children}

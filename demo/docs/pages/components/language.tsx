@@ -7,10 +7,10 @@ import { rich } from '../../../i18n/rich';
 const PROVIDER = `import { AppShell, UiProvider } from '@celke/kole-react';
 
 <UiProvider
-  defaultLanguage={user.locale}             // 'pt-BR' | 'en' | 'es' (sem ele: en)
+  defaultLanguage={user.locale}             // 'pt-BR' | 'en' | 'es' (without it: en)
   onLanguageChange={(language) => api.salvarIdioma(language)}
 >
-  <AppShell languages={['pt-BR', 'en', 'es']} {/* sem a prop, o seletor não aparece */}>
+  <AppShell languages={['pt-BR', 'en', 'es']} {/* without the prop, the picker doesn't show */}>
     …
   </AppShell>
 </UiProvider>`;
@@ -18,21 +18,21 @@ const PROVIDER = `import { AppShell, UiProvider } from '@celke/kole-react';
 const I18NEXT = `import i18n from 'i18next';
 import { UiProvider, type Language } from '@celke/kole-react';
 
-// o kole troca os messages DELE; o sistema troca os seus pelo i18next
+// kole switches ITS messages; the system switches its own through i18next
 const sincronizar = (language: Language) => {
   i18n.changeLanguage(language);          // chamado ao montar e a cada troca
 };
 
 <UiProvider onLanguageChange={sincronizar}>…</UiProvider>`;
 
-const LARAVEL = `// routes/web.php — grava a escolha do usuário
+const LARAVEL = `// routes/web.php — saves the user's choice
 Route::put('/preferencias/idioma', function (Request $request) {
     $request->validate(['idioma' => 'in:pt-BR,en,es']);
     $request->user()->update(['locale' => $request->idioma]);
     return response()->noContent();
 })->middleware('auth');
 
-// app/Http/Middleware/HandleInertiaRequests.php — devolve no carregamento
+// app/Http/Middleware/HandleInertiaRequests.php — hands it back on load
 'locale' => fn () => $request->user()?->locale ?? 'pt-BR',`;
 
 const LARAVEL_REACT = `const { locale } = usePage().props;
@@ -44,16 +44,16 @@ const LARAVEL_REACT = `const { locale } = usePage().props;
 
 const TEXTS = `<UiProvider
   messages={{
-    // troca um text da biblioteca
+    // changes a library text
     'pt-BR': { table: { label: 'List from rows' } },
-    // acrescenta um language (o que faltar sai em inglês)
-    fr: { language: { name: 'Français', seletor: 'Langue', atual: 'Langue : {name}' }, common: { close: 'Fermer' } },
+    // adds a language (whatever is missing comes out in English)
+    fr: { language: { name: 'Français', picker: 'Langue', current: 'Langue : {name}' }, common: { close: 'Fermer' } },
   }}
 >
   <AppShell languages={['pt-BR', 'en', 'es', 'fr']}>…</AppShell>
 </UiProvider>`;
 
-const SCRIPT = `// no <head> (SSR) — define <html lang> antes da primeira pintura
+const SCRIPT = `// in the <head> (SSR) — sets <html lang> before the first paint
 <script dangerouslySetInnerHTML={{ __html: initialThemeScript({ defaultLanguage: user.locale }) }} />`;
 
 export default function LanguageDoc() {

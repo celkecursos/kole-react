@@ -109,7 +109,7 @@ export function Money({ value, colorize, type, hidden, size = 'normal', strong, 
   const text = formatCurrency(number, { language, ...options, sign: sign ?? (type === 'income' || undefined) });
   // with `type`, colors by default (turn it off with colorir={false})
   const withColor = type !== 'neutral' && (colorize ?? !!type);
-  const direction = !withColor ? null : number > 0 ? 'entrada' : number < 0 ? 'saida' : null;
+  const direction = !withColor ? null : number > 0 ? 'income' : number < 0 ? 'expense' : null;
   const full = options.compact ? formatCurrency(number, { language, ...options, compact: false }) : undefined;
   return (
     <span

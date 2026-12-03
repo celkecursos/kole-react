@@ -146,6 +146,10 @@ export function UtilitiesPage() {
         </div>
         <div className="demo-util">
           <Row code={`parseBrDate('${data}')`}>{dataBr ? dataBr.toString() : 'null'}</Row>
+          {/* the same date in ISO (year-month-day), US (month/day/year) and Brazilian (day/month/year) */}
+          <Row code="toISOString().slice(0, 10)">{dataBr ? dataBr.toISOString().slice(0, 10) : 'null'}</Row>
+          <Row code="Intl.DateTimeFormat('en-US')">{dataBr ? new Intl.DateTimeFormat('en-US').format(dataBr) : 'null'}</Row>
+          <Row code="Intl.DateTimeFormat('pt-BR')">{dataBr ? new Intl.DateTimeFormat('pt-BR').format(dataBr) : 'null'}</Row>
         </div>
       </Block>
 

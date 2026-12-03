@@ -3,9 +3,9 @@ import { SelectField, MultiSelectField, type Option } from '../../../../src';
 
 const PAYMENTS: Option[] = [
   { value: 'pix', label: 'Pix' },
-  { value: 'boleto', label: 'Boleto' },
-  { value: 'cartao', label: 'Cartão de crédito' },
-  { value: 'dinheiro', label: 'Dinheiro', disabled: true },
+  { value: 'bank-slip', label: 'Boleto' },
+  { value: 'card', label: 'Cartão de crédito' },
+  { value: 'cash', label: 'Dinheiro', disabled: true },
 ];
 
 const CATEGORIES: Option[] = ['Bebidas', 'Limpeza', 'Hortifrúti', 'Padaria', 'Açougue', 'Frios'].map((c) => ({

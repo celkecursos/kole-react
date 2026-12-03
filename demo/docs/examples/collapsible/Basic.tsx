@@ -12,11 +12,11 @@ export default function Example() {
           icon="sliders-horizontal"
           appearance="outline"
           aria-expanded={open}
-          aria-controls="mais-filtros"
+          aria-controls="more-filters"
           onClick={() => setOpen((a) => !a)}
         />
       </div>
-      <Collapsible id="mais-filtros" open={open}>
+      <Collapsible id="more-filters" open={open}>
         <p style={{ margin: 0 }}>Os filtros avançados aparecem aqui, com uma animação suave. Fechado, o conteúdo sai do Tab.</p>
       </Collapsible>
     </div>

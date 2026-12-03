@@ -217,7 +217,7 @@ function generate(): Transaction[] {
     for (let i = 0, n = r.whole(1, 4); i < n; i++) add({ space: P, type: 'expense', description: 'Corrida por aplicativo', value: r.between(16, 48), date: inMonth(m, r.whole(1, 28)), account: 'p-cartao', category: 'p-transporte' });
     add({ space: P, type: 'expense', description: 'Streaming de vídeo', value: 55.9, date: inMonth(m, 14), account: 'p-cartao', category: 'p-lazer', recurring: true });
     add({ space: P, type: 'expense', description: 'Streaming de música', value: 21.9, date: inMonth(m, 14), account: 'p-cartao', category: 'p-lazer', recurring: true });
-    if (r.chance(0.6)) add({ space: P, type: 'expense', description: r.um(['Cinema', 'Show', 'Passeio no parque', 'Livraria']), value: r.between(60, 240), date: inMonth(m, r.whole(1, 28)), account: 'p-cartao', category: 'p-lazer' });
+    if (r.chance(0.6)) add({ space: P, type: 'expense', description: r.um(['Cinema', 'Ingresso de show', 'Passeio no parque', 'Livraria']), value: r.between(60, 240), date: inMonth(m, r.whole(1, 28)), account: 'p-cartao', category: 'p-lazer' });
     if (r.chance(0.7)) add({ space: P, type: 'expense', description: r.um(['Roupas', 'Tênis', 'Presente de aniversário', 'Utensílios de cozinha']), value: r.between(80, 460), date: inMonth(m, r.whole(1, 28)), account: 'p-cartao', category: 'p-compras' });
     if (r.chance(0.5)) add({ space: P, type: 'expense', description: 'Feira', value: r.between(40, 90), date: inMonth(m, r.whole(1, 28)), account: 'p-carteira', category: 'p-mercado' });
     add({ space: P, type: 'transfer', description: 'Guardar na poupança', value: 800, date: inMonth(m, 6), account: 'p-corrente', targetAccount: 'p-poupanca', recurring: true });

@@ -194,7 +194,7 @@ export function useSchedule(initial: { standalone?: CalendarEvent[]; series?: Se
   const [data, setData] = useState<EventData | null>(null);
   const [editing, setEditing] = useState<Editing>({ type: 'create' });
   const next = useRef(1);
-  const newId = () => `novo-${next.current++}`;
+  const newId = () => `new-${next.current++}`;
 
   const events = useMemo(() => {
     if (!period) return standalone;

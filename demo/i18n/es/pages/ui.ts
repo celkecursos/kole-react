@@ -623,6 +623,8 @@ export const uiPages: PartialDemoTexts<typeof Pt> = {
       photo: 'Foto',
     },
     texts: {
+      roundedCornersDesc: '`corners="rounded"`',
+      roundImageDesc: '`corners="circle"` con proporción 1 / 1.',
       shrinksFitContainerNever: 'Se encoge para caber en el contenedor y nunca desborda el ancho.',
       blueLandscapeSunHills: 'Paisaje azul con sol y colinas',
       landscapeSunset: 'Paisaje al atardecer',
@@ -956,6 +958,7 @@ export const uiPages: PartialDemoTexts<typeof Pt> = {
       loading: 'Cargando',
     },
     texts: {
+      buttonsDesc: 'Use `color="current"` para que el spinner herede el color del botón.',
       spinsNonstopTextGoes: 'Gira sin parar; el texto va solo al lector de pantalla.',
       growsFadesSubtlerWaits: 'Crece y desaparece, para esperas más discretas.',
       threeDotsBlinkingSequence: 'Tres puntos parpadeando en secuencia.',
@@ -986,6 +989,8 @@ export const uiPages: PartialDemoTexts<typeof Pt> = {
       sidePanel: 'Panel lateral',
     },
     texts: {
+      formModalDesc: '`Form` con `layout="modal"`: secciones, Cancelar y Guardar listos.',
+      sidePanelDesc: '`appearance="side"` se desliza desde la derecha.',
       chooseHeaderToneWhether: 'Elija el tono del encabezado y si Esc o el clic fuera lo cierran; luego abra uno de los tamaños.',
       headerTone: 'Tono del encabezado',
       light: 'Claro',
