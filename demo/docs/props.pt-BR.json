@@ -515,6 +515,7 @@
   "Text below the title, at reading size (e.g. \"Como funciona\" steps).": "Texto abaixo do título, em tamanho de leitura (ex.: passos de \"Como funciona\").",
   "Small uppercase line above the title.": "Linha pequena em caixa alta acima do título.",
   "Breadcrumb right below the title. `true` = automatic path from the menu (via `AppShell`); a list = automatic + these steps at the end (e.g. the open record).": "Trilha de navegação logo abaixo do título. `true` = caminho automático do menu (via `AppShell`); lista = automático + estes passos no fim (ex.: o registro aberto).",
+  "Shows the round back button (arrow) before the icon, as in `Form` and `Tabs`.": "Mostra o botão redondo de voltar (seta) antes do ícone, como no `Form` e nas `Tabs`.",
   "Buttons to the right of the title.": "Botões à direita do título.",
   "Descriptive text below.": "Texto descritivo abaixo.",
   "Current page, starting at 1.": "Página atual, começando em 1.",

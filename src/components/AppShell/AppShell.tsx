@@ -501,8 +501,8 @@ export function AppShell({
     <div className="kl-tb-menu-head">
       {avatar}
       <div className="kl-tb-menu-head-text">
-        <div className="kl-profile-name">{user.name}</div>
-        {user.role && <div className="kl-profile-role">{user.role}</div>}
+        <div className="kl-profile-name" title={user.name}>{user.name}</div>
+        {user.role && <div className="kl-profile-role" title={user.role}>{user.role}</div>}
       </div>
     </div>
   );
@@ -921,8 +921,8 @@ export function AppShell({
                       >
                         {avatar}
                         <div className="kl-profile-info">
-                          <div className="kl-profile-name">{user.name}</div>
-                          {user.role && <div className="kl-profile-role">{user.role}</div>}
+                          <div className="kl-profile-name" title={user.name}>{user.name}</div>
+                          {user.role && <div className="kl-profile-role" title={user.role}>{user.role}</div>}
                         </div>
                         {userMenu.length > 0 && (
                           <Icon icon="chevron-down" className={cx('kl-profile-caret', menu === 'user' && 'kl-caret-open')} />

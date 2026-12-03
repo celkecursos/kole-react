@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0
+
+- `PageHeader`: `onBack` muestra el botón redondo de volver (flecha) antes
+  del icono, como en `Form` y en las `Tabs`. El estilo de `.kl-back` pasó al
+  CSS del `PageHeader`.
+- `AppShell`: un nombre o correo largo en el perfil de la barra superior y en
+  el encabezado del menú de la cuenta termina en puntos suspensivos (el texto
+  completo queda en el `title`); el botón del perfil mide como máximo 17rem y
+  el menú de la cuenta, 22rem. El avatar y la flecha no se encogen.
+
 ## 1.1.0
 
 Componentes para plataformas de cursos y la solución CLMS en la demo.

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0
+
+- `PageHeader`: `onBack` mostra o botão redondo de voltar (seta) antes do
+  ícone, como no `Form` e nas `Tabs`. O estilo do `.kl-back` passou para o
+  CSS do `PageHeader`.
+- `AppShell`: nome e e-mail longos no perfil da barra superior e no
+  cabeçalho do menu da conta terminam em reticências (o texto inteiro fica no
+  `title`); o botão do perfil tem no máximo 17rem e o menu da conta, 22rem.
+  O avatar e a seta não encolhem.
+
 ## 1.1.0
 
 Componentes para plataformas de cursos e a solução CLMS na demo.

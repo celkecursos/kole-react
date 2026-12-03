@@ -872,11 +872,19 @@
 }
 
 .kl-tb-menu-head-text {
+  min-width: 0;
   line-height: 1.25;
+}
+
+/* long name or e-mail: cut with an ellipsis (the full text is in the title) */
+.kl-tb-menu-head-text > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .kl-tb-menu-user {
   min-width: 13.5rem;
+  max-width: min(22rem, calc(100vw - 1rem));
 }
 
 .kl-tb-menu-notif {
@@ -1020,6 +1028,8 @@
   display: flex;
   align-items: center;
   gap: .5rem;
+  min-width: 0;
+  max-width: 17rem;
   padding: .1875rem .375rem .1875rem .25rem;
   border: 0;
   background: transparent;
@@ -1041,7 +1051,14 @@
   background: transparent;
 }
 
+/* only the text shrinks: the avatar and the caret keep their size */
+.kl-profile > :not(.kl-profile-info),
+.kl-tb-menu-head > :not(.kl-tb-menu-head-text) {
+  flex-shrink: 0;
+}
+
 .kl-profile-info {
+  min-width: 0;
   line-height: 1.2;
 }
 
@@ -1050,12 +1067,16 @@
   font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .kl-profile-role {
   font-size: var(--fs-micro);
   color: var(--t4);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .kl-profile-caret {
