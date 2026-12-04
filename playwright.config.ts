@@ -41,6 +41,8 @@ export default defineConfig({
     { name: 'system', use: { colorScheme: 'dark' }, testMatch: 'demo.spec.ts', snapshotPathTemplate: '{testDir}/__reference__/{platform}/dark/{arg}{ext}' },
     // library texts in Portuguese (the default is English): only the screens with library text (language.spec.ts)
     { name: 'pt-BR', use: { colorScheme: 'light' }, testMatch: 'language.spec.ts' },
+    // behavior of the code blocks (no screenshot): mounting, Copy and highlighting
+    { name: 'code', use: { colorScheme: 'light' }, testMatch: 'code.spec.ts' },
   ],
   webServer: external
     ? undefined

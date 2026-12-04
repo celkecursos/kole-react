@@ -188,6 +188,7 @@ export const menu: PartialDemoTexts<typeof Pt> = {
       avatar: 'Avatar',
       licensePlate: 'License plate',
       quote: 'Quote',
+      codeBlock: 'Code block',
       sources: 'References',
       alert: 'Alert',
       toast: 'Toast',

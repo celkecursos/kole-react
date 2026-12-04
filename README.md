@@ -299,6 +299,18 @@ import { CodeBlock, ChatWelcome, ChatList, type MessageAttachment } from '@celke
 </Chat>;
 ```
 
+Realce de sintaxe: o kole pinta as classes `.token.*` (os nomes do Prism) com
+os tokens `--code-*`, no claro e no escuro, mas não traz colorizador. Registre
+o da aplicação uma vez; sem registro, o kole usa o `window.Prism` se existir:
+
+```ts
+import Prism from 'prismjs';
+import 'prismjs/components/prism-php';
+import { setCodeHighlighter } from '@celke/kole-react';
+
+setCodeHighlighter((code) => Prism.highlightElement(code));
+```
+
 A chamada à API (streaming), o histórico salvo, o envio dos anexos e o
 Markdown ficam com o app.
 
@@ -414,7 +426,9 @@ export function Home() {
 direita). `FeatureCard` serve para diferenciais, serviços (`format="horizontal"`),
 valores (`number`) e canais de contato (`eyebrow`). `ArticleContent` estiliza o
 texto de posts e páginas como termos de uso; HTML vindo de Markdown deve chegar
-sanitizado. `TableOfContents` lista as seções de uma página longa (pelo `id` dos
+sanitizado (em string, pela prop `html`). Cada `pre > code` do texto ganha o layout
+do `CodeBlock` (linguagem pela classe `language-*`, Copiar, rolagem); `codeBlocks={false}`
+desliga. `TableOfContents` lista as seções de uma página longa (pelo `id` dos
 títulos), marca a seção em leitura e rola até ela sem trocar o endereço, então
 funciona também em app com rotas no `#hash`. `Newsletter` confere o e-mail antes de chamar `onSubscribe`. Para
 perguntas frequentes, use o `Accordion` (`icon="more"`).

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.3.0
+
+- Syntax highlighting colors: `--code-*` tokens (light and dark, 4.5:1 or
+  more against `--code-bg`) for the `.token.*` classes (the names Prism
+  writes), in `CodeBlock` and in the code of `ArticleContent`. kole still has
+  no highlighter: `setCodeHighlighter(fn)` registers the app's one (it gets
+  each `<code>`; registered later, it colors the blocks already on screen).
+  Without one, kole uses `window.Prism.highlightElement` if Prism is on the
+  page.
+- `ArticleContent`: `html` prop for the text saved by an editor (already
+  sanitized by the app). Each `pre > code` of the text, in `html` or in JSX,
+  gets the `CodeBlock` layout (language from the `language-*` class, Copy
+  button, scroll); `codeBlocks={false}` turns it off. A long line of code no
+  longer widens the page (the article shrinks with the column), and inline
+  `code` in a paragraph has its own style.
+- `CodeBlock` when printing: no Copy button, and long lines wrap.
+- Demo: Code block page (Components).
+
 ## 1.2.0
 
 - `PageHeader`: `onBack` shows the round back button (arrow) before the icon,

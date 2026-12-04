@@ -5,7 +5,7 @@
   overflow: hidden;
   border: var(--hairline) solid var(--border);
   border-radius: var(--r-field);
-  background: var(--surf-2);
+  background: var(--code-bg);
   font-family: var(--font-ui);
 }
 .kl-code-block-top {
@@ -32,7 +32,7 @@
   font-family: var(--kl-font-mono);
   font-size: var(--fs-body-2);
   line-height: 1.6;
-  color: var(--ink);
+  color: var(--code-ink);
   tab-size: 2;
   background: none;
   white-space: pre;
@@ -49,4 +49,77 @@
   font: inherit;
   background: none;
   padding: 0;
+}
+
+/* ---- Syntax highlighting ----
+   The component doesn't highlight: the app's highlighter (Prism or any other that writes the
+   same .token.* classes) splits the code in spans, and the colors come from the --code-* tokens,
+   so they follow the light and dark themes. */
+.kl-code-block :is(.token.comment, .token.prolog, .token.doctype, .token.cdata) {
+  color: var(--code-comment);
+  font-style: italic;
+}
+.kl-code-block .token.punctuation {
+  color: var(--code-punctuation);
+}
+.kl-code-block :is(.token.keyword, .token.atrule, .token.rule) {
+  color: var(--code-keyword);
+}
+.kl-code-block :is(.token.string, .token.char, .token.attr-value, .token.template-string) {
+  color: var(--code-string);
+}
+.kl-code-block :is(.token.number, .token.boolean, .token.constant, .token.symbol, .token.unit) {
+  color: var(--code-number);
+}
+.kl-code-block :is(.token.function, .token.method) {
+  color: var(--code-function);
+}
+.kl-code-block :is(.token.tag, .token.selector, .token.property) {
+  color: var(--code-tag);
+}
+.kl-code-block :is(.token.attr-name, .token.builtin) {
+  color: var(--code-attr);
+}
+.kl-code-block :is(.token.class-name, .token.namespace) {
+  color: var(--code-class);
+}
+.kl-code-block :is(.token.variable, .token.parameter) {
+  color: var(--code-variable);
+}
+.kl-code-block :is(.token.operator, .token.entity, .token.url) {
+  color: var(--code-punctuation);
+}
+.kl-code-block :is(.token.regex, .token.important) {
+  color: var(--code-regex);
+}
+.kl-code-block .token.inserted {
+  color: var(--code-inserted);
+}
+.kl-code-block .token.deleted {
+  color: var(--code-deleted);
+}
+.kl-code-block :is(.token.important, .token.bold) {
+  font-weight: 700;
+}
+.kl-code-block .token.italic {
+  font-style: italic;
+}
+/* the tag inside a tag (<div …>) keeps the color of the tag, not of the punctuation */
+.kl-code-block .token.tag .token.tag {
+  color: inherit;
+}
+.kl-code-block .token.namespace {
+  opacity: 0.8;
+}
+
+/* on paper: the code without the copy bar and without cutting long lines */
+@media print {
+  .kl-code-block-top button {
+    display: none;
+  }
+  .kl-code-block-pre {
+    overflow: visible;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
 }

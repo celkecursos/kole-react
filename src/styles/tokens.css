@@ -273,6 +273,25 @@
   --chart-text: #55627a;
   --chart-band: rgba(31, 95, 224, .07);
 
+  /* ---- Code (CodeBlock and the code inside ArticleContent) ----
+     Colors of the syntax highlighting: they paint the .token.* classes (the names Prism
+     uses; any highlighter that writes them works). Each color passes 4.5:1 on --code-bg. */
+  --code-bg:          var(--surf-2);
+  --code-ink:         var(--ink);
+  --code-comment:     #5b6b82;
+  --code-punctuation: #55627a;
+  --code-keyword:     #6d28d9;
+  --code-string:      #136f36;
+  --code-number:      #a54c08;
+  --code-function:    #174bb8;
+  --code-tag:         #b42318;
+  --code-attr:        #9a3412;
+  --code-class:       #0b6b9e;
+  --code-variable:    #be185d;
+  --code-regex:       #a16207;
+  --code-inserted:    #136f36;
+  --code-deleted:     #b42318;
+
   color-scheme: light;
 }
 
@@ -380,6 +399,20 @@
     --chart-axis:  #4a5b7e;
     --chart-text: #8a98b0;
     --chart-band: rgba(77, 141, 255, .1);
+
+    --code-comment:     #8a98b0;
+    --code-punctuation: #a9b6cc;
+    --code-keyword:     #c4a7ff;
+    --code-string:      #7ee2a8;
+    --code-number:      #f5b26b;
+    --code-function:    #8ab4ff;
+    --code-tag:         #ff8f87;
+    --code-attr:        #fdba74;
+    --code-class:       #6fd3f5;
+    --code-variable:    #f9a8d4;
+    --code-regex:       #fcd34d;
+    --code-inserted:    #7ee2a8;
+    --code-deleted:     #ff8f87;
 
     color-scheme: dark;
   }

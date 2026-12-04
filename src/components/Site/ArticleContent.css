@@ -2,6 +2,9 @@
   display: flex;
   flex-direction: column;
   gap: 1.125rem;
+  /* inside a grid/flex column the article shrinks with it (a long line of code doesn't widen the page) */
+  width: 100%;
+  min-width: 0;
   max-width: 45rem;
   margin: 0 auto;
   font-size: 1.0625rem;
@@ -65,4 +68,27 @@
 }
 .kl-article :is(h2, h3):focus {
   outline: none;
+}
+
+/* code in the text: a block (pre) scrolls sideways inside the article; with codeBlocks the article
+   turns each pre > code into the CodeBlock layout (language, Copy, colors) */
+.kl-article pre {
+  max-width: 100%;
+  overflow-x: auto;
+  font-family: var(--kl-font-mono);
+  font-size: var(--fs-body-2);
+  line-height: 1.6;
+}
+.kl-article > .kl-code-block {
+  margin: 0;
+}
+.kl-article :not(pre) > code {
+  padding: 0.0625rem 0.3125rem;
+  border: var(--hairline) solid var(--border);
+  border-radius: 0.3125rem;
+  background: var(--surf-2);
+  font-family: var(--kl-font-mono);
+  font-size: 0.875em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }
