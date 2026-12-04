@@ -203,6 +203,18 @@ export const dataDocs: PartialDemoTexts<typeof Pt> = {
     },
     sections: { basic: 'Basic' },
   },
+  codeBlock: {
+    title: 'Code block',
+    texts: {
+      summary: 'Code with its language, the Copy button and the colors of the light and dark themes. The same look applies to the code inside an article (ArticleContent).',
+      description: 'Code with language, Copy and colors',
+      noHighlighter: 'kole has no highlighter of its own: it colors the .token.* classes (the names Prism writes) with the --code-* colors of the theme and calls the highlighter the app registers. Without one, it uses window.Prism if it is on the page. The examples below use a demo highlighter.',
+      registerOnDemand: 'Register the highlighter only on pages with code: Prism comes from npm in a separate JS chunk.',
+      articleHtml: 'In ArticleContent, `html` takes the text saved by an editor (already sanitized): each `pre > code` gets the CodeBlock layout without changing the HTML. In JSX, each `<pre><code>` becomes a CodeBlock. `codeBlocks={false}` turns it off.',
+      contrast: 'The colors pass 4.5:1 on --code-bg in both themes; the screen reader announces “Code copied”.',
+    },
+    sections: { basic: 'Language, without Copy and wrapping lines', highlight: 'Syntax highlighting', article: 'Code inside an article', articleJsx: 'Article code in JSX' },
+  },
   quote: {
     title: 'Quote',
     texts: {

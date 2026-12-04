@@ -1131,4 +1131,9 @@ export const esContent: Record<string, string> = {
   'Qua': 'Mié',
   'Qui': 'Jue',
   'Sex': 'Vie',
+  'O HTML salvo por um editor vem com': 'El HTML guardado por un editor viene con',
+  'e a classe da linguagem. O kole monta a barra com a linguagem e o Copiar:': 'y la clase del lenguaje. kole arma la barra con el lenguaje y el Copiar:',
+  'Sem linguagem, o': 'Sin lenguaje, el',
+  'ganha só o Copiar:': 'recibe solo el Copiar:',
+  'Em JSX, cada pre com code vira um CodeBlock:': 'En JSX, cada pre con code se convierte en un CodeBlock:',
 };

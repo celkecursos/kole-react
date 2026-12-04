@@ -185,6 +185,7 @@ export const menu = {
       avatar: 'Avatar',
       licensePlate: 'Placa',
       quote: 'Citação',
+      codeBlock: 'Bloco de código',
       sources: 'Referências',
       alert: 'Alerta',
       toast: 'Toast',

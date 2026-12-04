@@ -203,6 +203,18 @@ export const dataDocs: PartialDemoTexts<typeof Pt> = {
     },
     sections: { basic: 'Básico' },
   },
+  codeBlock: {
+    title: 'Bloque de código',
+    texts: {
+      summary: 'Código con el lenguaje, el botón Copiar y los colores del tema claro y oscuro. El mismo aspecto vale para el código dentro de un artículo (ArticleContent).',
+      description: 'Código con lenguaje, Copiar y colores',
+      noHighlighter: 'kole no tiene resaltador propio: pinta las clases .token.* (los nombres que escribe Prism) con los colores --code-* del tema y llama al resaltador que registra la aplicación. Sin registro, usa window.Prism si está en la página. Los ejemplos de abajo usan un resaltador de demostración.',
+      registerOnDemand: 'Registre el resaltador solo en las páginas con código: Prism viene de npm en un trozo de JS aparte.',
+      articleHtml: 'En ArticleContent, `html` recibe el texto guardado por un editor (ya sanitizado): cada `pre > code` recibe el diseño del CodeBlock, sin cambiar el HTML. En JSX, cada `<pre><code>` se convierte en un CodeBlock. `codeBlocks={false}` lo desactiva.',
+      contrast: 'Los colores superan 4,5:1 sobre --code-bg en los dos temas; el lector de pantalla anuncia “Código copiado”.',
+    },
+    sections: { basic: 'Lenguaje, sin Copiar y con salto de línea', highlight: 'Resaltado de sintaxis', article: 'Código dentro de un artículo', articleJsx: 'Código de un artículo en JSX' },
+  },
   quote: {
     title: 'Cita',
     texts: {

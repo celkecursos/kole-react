@@ -81,6 +81,7 @@ export const CATEGORIES: { key: MenuKey; label: string; icon: string; items: Doc
       { slug: 'avatar', key: 'menu.docs.items.avatar', label: 'Avatar', desc: 'Foto ou iniciais' },
       { slug: 'license-plate', key: 'menu.docs.items.licensePlate', label: 'Placa', desc: 'Placa de veículo Mercosul' },
       { slug: 'quote', key: 'menu.docs.items.quote', label: 'Citação', desc: 'Trecho destacado com autor' },
+      { slug: 'code-block', key: 'menu.docs.items.codeBlock', label: 'Bloco de código', desc: 'Código com linguagem, Copiar e cores' },
       { slug: 'sources', key: 'menu.docs.items.sources', label: 'Referências', desc: 'Fontes de uma resposta' },
     ],
   },

@@ -197,6 +197,18 @@ export const dataDocs = {
     },
     sections: { basic: 'Básico' },
   },
+  codeBlock: {
+    title: 'Bloco de código',
+    texts: {
+      summary: 'Código com a linguagem, o botão Copiar e as cores do tema claro e escuro. O mesmo visual vale para o código dentro de um artigo (ArticleContent).',
+      description: 'Código com linguagem, Copiar e cores',
+      noHighlighter: 'O kole não tem colorizador próprio: ele pinta as classes .token.* (os nomes que o Prism escreve) com as cores --code-* do tema e chama o colorizador que a aplicação registra. Sem registro, usa o window.Prism se ele estiver na página. Os exemplos abaixo usam um colorizador de demonstração.',
+      registerOnDemand: 'Registre o colorizador só nas páginas com código: o Prism vem do npm em um pedaço de JS à parte.',
+      articleHtml: 'No ArticleContent, `html` recebe o texto salvo por um editor (já sanitizado): cada `pre > code` ganha o layout do CodeBlock, sem mudar o HTML. Em JSX, cada `<pre><code>` vira um CodeBlock. `codeBlocks={false}` desliga.',
+      contrast: 'As cores passam de 4,5:1 sobre --code-bg nos dois temas; o leitor de tela anuncia “Código copiado”.',
+    },
+    sections: { basic: 'Linguagem, sem Copiar e com quebra de linha', highlight: 'Realce de sintaxe', article: 'Código dentro de um artigo', articleJsx: 'Código de um artigo em JSX' },
+  },
   quote: {
     title: 'Citação',
     texts: {

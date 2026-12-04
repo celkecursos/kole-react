@@ -363,6 +363,7 @@ export { MessageInput, type MessageInputProps, type MessageAttachment } from './
 export { ChatList, type ChatListProps, type ChatItem } from './components/ChatList/ChatList';
 export { ChatWelcome, type ChatWelcomeProps, type ChatSuggestion } from './components/ChatWelcome/ChatWelcome';
 export { CodeBlock, type CodeBlockProps } from './components/CodeBlock/CodeBlock';
+export { setCodeHighlighter, type CodeHighlighter } from './components/CodeBlock/highlight';
 export { ChatWidget, type ChatWidgetProps } from './components/ChatWidget/ChatWidget';
 export { Sources, type SourcesProps, type SourceItem } from './components/Sources/Sources';
 

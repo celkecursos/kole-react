@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.3.0
+
+- Cores do realce de sintaxe: tokens `--code-*` (claro e escuro, 4,5:1 ou
+  mais sobre `--code-bg`) para as classes `.token.*` (os nomes que o Prism
+  escreve), no `CodeBlock` e no código do `ArticleContent`. O kole continua
+  sem colorizador: `setCodeHighlighter(fn)` registra o da aplicação (ele recebe
+  cada `<code>`; registrado depois, colore os blocos que já estão na tela). Sem
+  registro, o kole usa o `window.Prism.highlightElement` se o Prism estiver na
+  página.
+- `ArticleContent`: prop `html` para o texto salvo por um editor (já
+  sanitizado pela aplicação). Cada `pre > code` do texto, em `html` ou em JSX,
+  ganha o layout do `CodeBlock` (linguagem pela classe `language-*`, botão
+  Copiar, rolagem); `codeBlocks={false}` desliga. Uma linha de código longa não
+  alarga mais a página (o artigo encolhe com a coluna), e o `code` no meio de
+  um parágrafo tem estilo próprio.
+- `CodeBlock` na impressão: sem o botão Copiar, e as linhas longas quebram.
+- Demo: página Bloco de código (Componentes).
+
 ## 1.2.0
 
 - `PageHeader`: `onBack` mostra o botão redondo de voltar (seta) antes do

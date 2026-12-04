@@ -443,8 +443,21 @@
       {
         "name": "children",
         "type": "ReactNode",
-        "required": true,
-        "description": "Plain HTML for the text: `p`, `h2`, `h3`, `ul`, `ol`, `blockquote`, `a`, `img`, `figure`."
+        "required": false,
+        "description": "Plain HTML for the text: `p`, `h2`, `h3`, `ul`, `ol`, `blockquote`, `a`, `img`, `figure`, `pre`."
+      },
+      {
+        "name": "html",
+        "type": "string",
+        "required": false,
+        "description": "The text as an HTML string (a post saved by an editor), ALREADY SANITIZED by the app. Takes the place of `children`."
+      },
+      {
+        "name": "codeBlocks",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "Each `pre > code` of the text gets the CodeBlock layout: language (from the `language-*` class), Copy button, scroll and the app's highlighter (`setCodeHighlighter`). Default: `true`."
       },
       {
         "name": "className",
