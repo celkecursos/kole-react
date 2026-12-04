@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1
+
+- `CodeBlock` inside a `Message`: the code is back to the block's size. In
+  1.3.0 the `.kl-message-content code` rule (0.92em) won over the `CodeBlock`
+  one because of the CSS order in the build; now the `CodeBlock` rule is more
+  specific and doesn't depend on the order.
+
 ## 1.3.0
 
 - Syntax highlighting colors: `--code-*` tokens (light and dark, 4.5:1 or
