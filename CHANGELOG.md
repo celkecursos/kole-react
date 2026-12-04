@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1
+
+- `CodeBlock` dentro de uma `Message`: o código volta ao tamanho do bloco. Na
+  1.3.0 a regra `.kl-message-content code` (0,92em) passou a valer sobre a do
+  `CodeBlock` por causa da ordem do CSS no build; agora a regra do `CodeBlock`
+  é mais específica e não depende da ordem.
+
 ## 1.3.0
 
 - Cores do realce de sintaxe: tokens `--code-*` (claro e escuro, 4,5:1 ou

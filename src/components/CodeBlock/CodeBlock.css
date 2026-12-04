@@ -45,7 +45,9 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.kl-code-block code {
+/* `pre code`: more specific than `.kl-message-content code` and the like, whatever the order of
+   the CSS in the build (ArticleContent imports this file too, so it can come earlier) */
+.kl-code-block pre code {
   font: inherit;
   background: none;
   padding: 0;
