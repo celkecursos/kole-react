@@ -40,6 +40,9 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
+  /* shrinks to the available width: a SearchInput (25rem) used to overflow on phones */
+  min-width: 0;
+  max-width: 100%;
 }
 /* on the navy strip (SiteSection background="dark") */
 .kl-site-section--dark .kl-header-section-title {
