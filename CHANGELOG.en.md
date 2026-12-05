@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.2
+
+- `SectionHeader` with an `action`: the action shrinks to the available width.
+  On a phone, a `SearchInput` in the action (the field + the Search button)
+  overflowed the edge of the screen.
+
 ## 1.3.1
 
 - `CodeBlock` inside a `Message`: the code is back to the block's size. In

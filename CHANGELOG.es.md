@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.2
+
+- `SectionHeader` con `action`: la acción se encoge hasta el ancho disponible.
+  En un celular, un `SearchInput` en la acción (el campo + el botón Buscar) se
+  salía del borde de la pantalla.
+
 ## 1.3.1
 
 - `CodeBlock` dentro de un `Message`: el código vuelve al tamaño del bloque.
