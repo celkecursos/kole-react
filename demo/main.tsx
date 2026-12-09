@@ -50,6 +50,7 @@ import { KanbanPage } from './pages/apps/Kanban';
 import { TasksPage } from './pages/apps/Tasks';
 import { FinancePage, SeletorEspaco, ehFinancas } from './pages/solutions/finance/Finance';
 import { ClmsPage, ClmsSwitcher, isClms } from './pages/solutions/clms/Clms';
+import { ExamsPage, isExams } from './pages/solutions/exams/Exams';
 import { ErrorPage } from './pages/Error';
 import { SitePage } from './pages/site/Site';
 import { version } from '../package.json';
@@ -141,6 +142,7 @@ function App() {
   else if (route === '/apps/tasks') page = <TasksPage />;
   else if (ehFinancas(route)) page = <FinancePage route={route} navigate={navigate} />;
   else if (isClms(route)) page = <ClmsPage route={route} navigate={navigate} />;
+  else if (isExams(route)) page = <ExamsPage route={route} navigate={navigate} />;
   else if (route === '/ui/breadcrumb') page = <BreadcrumbsPage currentTemplate={breadcrumbTemplate} onTemplateChange={changeBreadcrumbTemplate} navigate={navigate} />;
   else if (route === '/profile' || route.startsWith('/profile/'))
     page = <ProfilePage route={route} navigate={navigate} profile={profile} onSave={setProfile} />;

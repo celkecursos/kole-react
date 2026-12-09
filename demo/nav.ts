@@ -2,6 +2,7 @@ import { NAV_DOCS } from './docs/nav';
 import type { DemoNavSection } from './i18n/menu';
 import { ROUTES as FIN } from './pages/solutions/finance/routes';
 import { CLMS } from './pages/solutions/clms/routes';
+import { EXAMS } from './pages/solutions/exams/routes';
 
 /**
  * Demo menu. It's also the list of pages for the visual test (tests/visual/demo.spec.ts).
@@ -178,6 +179,51 @@ export const NAV: DemoNavSection[] = [
               { key: 'menu.items.clmsAnalysis', label: 'Análise', route: CLMS.videos },
               { key: 'menu.items.clmsVimeo', label: 'Download do Vimeo', route: CLMS.vimeo },
               { key: 'menu.items.clmsS3', label: 'Upload para o S3', route: CLMS.s3 },
+            ],
+          },
+        ],
+      },
+      {
+        key: 'menu.items.exams',
+        label: 'Concursos',
+        icon: 'landmark',
+        childList: [
+          {
+            key: 'menu.items.examsCandidate',
+            label: 'Candidato',
+            childList: [
+              { key: 'menu.items.examsDashboard', label: 'Painel', route: EXAMS.dashboard },
+              { key: 'menu.items.examsMyExams', label: 'Meus concursos', route: EXAMS.myExams },
+              { key: 'menu.items.examsNewExam', label: 'Cadastrar concurso', route: EXAMS.newExam },
+              { key: 'menu.items.examsAnswers', label: 'Gabarito', route: EXAMS.answers },
+              { key: 'menu.items.examsRanking', label: 'Ranking do cargo', route: EXAMS.ranking },
+            ],
+          },
+          {
+            key: 'menu.items.examsFlashcards',
+            label: 'Flashcards',
+            childList: [
+              { key: 'menu.items.examsDecks', label: 'Meus decks', route: EXAMS.decks },
+              { key: 'menu.items.examsDeck', label: 'Deck', route: EXAMS.deck },
+              { key: 'menu.items.examsStudy', label: 'Estudar', route: EXAMS.study },
+              { key: 'menu.items.examsStatistics', label: 'Estatísticas', route: EXAMS.statistics },
+            ],
+          },
+          {
+            key: 'menu.items.examsAccount',
+            label: 'Conta',
+            childList: [
+              { key: 'menu.items.examsClub', label: 'Clube Celke', route: EXAMS.club },
+              { key: 'menu.items.examsPlan', label: 'Meu plano', route: EXAMS.plan },
+              { key: 'menu.items.examsProfile', label: 'Perfil', route: EXAMS.profile },
+            ],
+          },
+          {
+            key: 'menu.items.examsManager',
+            label: 'Gestão do cargo',
+            childList: [
+              { key: 'menu.items.examsStages', label: 'Etapas do cargo', route: EXAMS.stages },
+              { key: 'menu.items.examsQuestions', label: 'Questões do caderno', route: EXAMS.questions },
             ],
           },
         ],

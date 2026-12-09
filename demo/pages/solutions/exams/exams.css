@@ -1,0 +1,678 @@
+/* Exams solution (logged-in area of the candidate): layout of the screens. Pure CSS with the kole tokens. */
+.exams-grid {
+  display: grid;
+  gap: 1rem;
+}
+.exams-grid--2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.exams-note,
+.exams-muted,
+.exams-empty {
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  color: var(--t3);
+}
+.exams-muted {
+  font-size: var(--fs-body);
+  color: var(--t2);
+}
+.exams-empty {
+  padding: 0.75rem 0;
+}
+.exams-right {
+  display: flex;
+  justify-content: flex-end;
+}
+.exams-self-start {
+  align-self: flex-start;
+}
+
+/* buttons at the bottom of a list card */
+.exams-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem var(--card-pad-x, 1rem) var(--card-pad-x, 1rem);
+  border-top: var(--hairline) solid var(--border);
+}
+.exams-card-actions--flat {
+  padding: 0.5rem 0 0;
+  border-top: 0;
+}
+
+/* "Dicas e oportunidades" */
+.exams-tip .kl-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.exams-tip-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--r-card);
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-size: 1.25rem;
+}
+.exams-tip h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.exams-tip p {
+  margin: 0 0 0.25rem;
+  color: var(--t2);
+  line-height: 1.55;
+}
+
+/* search bar on top of a list card */
+.exams-filter {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  gap: 0.5rem;
+  align-items: start;
+  padding: var(--card-pad-x, 1rem);
+  border-bottom: var(--hairline) solid var(--border);
+}
+.exams-filter--one {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.exams-filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.exams-pagination {
+  padding: 0.75rem var(--card-pad-x, 1rem);
+  border-top: var(--hairline) solid var(--border);
+}
+@media (max-width: 640px) {
+  .exams-filter,
+  .exams-filter--one {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exams-filter-actions > * {
+    flex: 1 1 0;
+  }
+}
+
+/* "Cadastrar concurso": search of the role + button that creates a new one */
+.exams-role-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: end;
+}
+.exams-role-field > .kl-btn {
+  margin-bottom: 0;
+}
+
+/* answer sheet: one row per question, A–E bubbles */
+.exams-sheet-head {
+  display: grid;
+  gap: 0.375rem;
+  font-size: var(--fs-caption);
+  color: var(--t2);
+}
+.exams-sheet {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.exams-sheet legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+.exams-sheet legend small {
+  font-weight: 400;
+  color: var(--t3);
+}
+.exams-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: 0.375rem 1.25rem;
+}
+.exams-sheet-q {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.375rem;
+  border-radius: var(--r-field, 0.5rem);
+}
+.exams-sheet-q:hover {
+  background: var(--bg);
+}
+.exams-sheet-n {
+  width: 1.75rem;
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+  color: var(--t2);
+}
+.exams-bubble {
+  position: relative;
+  cursor: pointer;
+}
+.exams-bubble input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.exams-bubble span {
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border: var(--hairline) solid var(--border);
+  border-radius: 999px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--t2);
+  background: var(--surface);
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.exams-bubble:hover span {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.exams-bubble input:checked + span {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary, #fff);
+}
+.exams-bubble input:focus-visible + span {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.exams-sheet-clear {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: 0.125rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--t3);
+  cursor: pointer;
+}
+.exams-sheet-clear:hover:not(:disabled) {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+.exams-sheet-clear:disabled {
+  visibility: hidden;
+}
+
+/* ranking: plan simulator, table with the candidate's row and the failed ones */
+.exams-plan-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .exams-plan-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.exams-cap {
+  display: grid;
+  gap: 0.375rem;
+  max-width: 24rem;
+}
+.exams-narrow-note {
+  display: none;
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--t3);
+}
+@media (max-width: 640px) {
+  .exams-narrow-note {
+    display: flex;
+    gap: 0.375rem;
+    align-items: flex-start;
+  }
+}
+.exams-ranking .kl-table th,
+.exams-ranking .kl-table td,
+.exams-nowrap {
+  white-space: nowrap;
+}
+.exams-group-row th {
+  padding-block: 0.375rem;
+  font-size: var(--fs-caption);
+  text-align: center;
+  color: var(--t3);
+}
+.exams-pos {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.exams-candidate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+.exams-candidate > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.exams-score {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.0625rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.exams-score small {
+  font-size: var(--fs-caption);
+  color: var(--t3);
+}
+.exams-hits {
+  font-size: var(--fs-caption);
+  color: var(--t3);
+}
+.exams-hits .is-hit {
+  color: var(--success-fg);
+  font-weight: 600;
+}
+.exams-hits .is-error {
+  color: var(--danger-fg);
+  font-weight: 600;
+}
+.exams-hits .is-blank {
+  color: var(--t3);
+}
+.exams-ranking tr.is-own > td {
+  background: var(--primary-bg);
+}
+.exams-ranking tr.is-own > td:first-child {
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+.exams-ranking tr.is-reproved > td {
+  background: var(--danger-bg);
+}
+.exams-ranking tr.is-reproved > td:first-child {
+  box-shadow: inset 3px 0 0 var(--danger-solid, var(--danger-fg));
+}
+.exams-ranking tr.is-reproved > td.is-failed {
+  background: color-mix(in srgb, var(--danger-solid, var(--danger-fg)) 28%, var(--surface));
+}
+.exams-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-caption);
+  color: var(--t2);
+}
+.exams-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.exams-swatch {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 0.25rem;
+}
+.exams-swatch.is-own {
+  background: var(--primary-bg);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+.exams-swatch.is-reproved {
+  background: var(--danger-bg);
+  box-shadow: inset 3px 0 0 var(--danger-solid, var(--danger-fg));
+}
+
+/* flashcard: front and back that turn, and the rating buttons */
+.exams-study {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.exams-flip {
+  perspective: 1600px;
+}
+.exams-flip-inner {
+  display: grid;
+  transition: transform 0.45s ease;
+  transform-style: preserve-3d;
+}
+.exams-flip.is-flipped .exams-flip-inner {
+  transform: rotateY(180deg);
+}
+.exams-face {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 15rem;
+  padding: 1.5rem;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  backface-visibility: hidden;
+  text-align: center;
+}
+.exams-face--back {
+  transform: rotateY(180deg);
+  border-color: var(--primary-bd);
+}
+.exams-face small {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+.exams-face p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.exams-face .exams-face-q {
+  font-size: var(--fs-body);
+  color: var(--t3);
+}
+.exams-hint {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--r-field, 0.5rem);
+  background: var(--warning-bg);
+  color: var(--warning-fg) !important;
+  font-size: var(--fs-body) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .exams-flip-inner {
+    transition: none;
+  }
+}
+.exams-study-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+.exams-study-actions:has(> .kl-btn + .kl-btn) {
+  flex-direction: row;
+  justify-content: center;
+}
+.exams-ratings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+@media (max-width: 480px) {
+  .exams-ratings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.exams-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.625rem 0.5rem;
+  border: var(--hairline) solid var(--bd);
+  border-radius: var(--r-field, 0.5rem);
+  background: var(--bg-soft);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.12s;
+}
+.exams-rating:hover {
+  filter: brightness(0.96);
+}
+.exams-rating:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.exams-rating small {
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  opacity: 0.85;
+}
+.exams-rating.is-danger {
+  --bd: var(--danger-bd, var(--border));
+  --bg-soft: var(--danger-bg);
+  --fg: var(--danger-fg);
+}
+.exams-rating.is-warning {
+  --bd: var(--warning-bd, var(--border));
+  --bg-soft: var(--warning-bg);
+  --fg: var(--warning-fg);
+}
+.exams-rating.is-success {
+  --bd: var(--success-bd, var(--border));
+  --bg-soft: var(--success-bg);
+  --fg: var(--success-fg);
+}
+.exams-rating.is-info {
+  --bd: var(--info-bd, var(--border));
+  --bg-soft: var(--info-bg);
+  --fg: var(--info-fg);
+}
+.exams-slow {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* account: balance, referral link, profile */
+.exams-big {
+  margin: 0 0 0.25rem;
+  font-size: var(--fs-body);
+  color: var(--t2);
+}
+.exams-big strong {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.exams-cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.exams-refer {
+  display: grid;
+  gap: 0.75rem;
+  padding: var(--card-pad-x, 1rem);
+  border-bottom: var(--hairline) solid var(--border);
+}
+.exams-refer p {
+  margin: 0;
+  color: var(--t2);
+  line-height: 1.55;
+}
+.exams-refer-link {
+  display: grid;
+  grid-template-columns: minmax(0, 30rem) auto;
+  justify-content: start;
+  gap: 0.5rem;
+  align-items: start;
+}
+@media (max-width: 480px) {
+  .exams-refer-link {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.exams-profile {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .exams-profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.exams-profile-card .kl-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+.exams-profile-card h2 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0.25rem 0 0;
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+.exams-profile-card h3 {
+  align-self: stretch;
+  margin: 0.75rem 0 0;
+  padding-top: 0.75rem;
+  border-top: var(--hairline) solid var(--border);
+  font-size: var(--fs-body);
+  text-align: left;
+  color: var(--ink);
+}
+.exams-reviews {
+  margin: 0;
+  color: var(--t2);
+}
+.exams-reviews strong {
+  color: var(--ink);
+}
+.exams-about {
+  display: grid;
+  gap: 0.5rem;
+  align-self: stretch;
+  text-align: left;
+}
+.exams-photo {
+  position: relative;
+}
+.exams-photo-edit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary, #fff);
+  cursor: pointer;
+}
+
+/* role manager: stages → exams → booklets */
+.exams-stage-title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.exams-order {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 0.375rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary, #fff);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+.exams-order--soft {
+  background: var(--primary-bg);
+  color: var(--primary);
+}
+.exams-stage .kl-card-body {
+  display: grid;
+  gap: 1rem;
+}
+.exams-exam {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--bg);
+}
+.exams-exam-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.exams-exam-head h3 {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--ink);
+}
+.exams-exam-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-left: auto;
+}
+.exams-add-booklet {
+  justify-self: start;
+}
+.exams-inline-add {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: end;
+}
+@media (max-width: 640px) {
+  .exams-inline-add {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* title of a list item that is a link while the item has its own button (favorite) */
+.exams-link {
+  color: inherit;
+  text-decoration: none;
+}
+.exams-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  .exams-stage .kl-card-head {
+    flex-wrap: wrap;
+  }
+  .exams-stage .kl-card-titles {
+    flex: 1 1 100%;
+  }
+  .exams-stage .kl-card-tools {
+    flex-wrap: wrap;
+  }
+}
