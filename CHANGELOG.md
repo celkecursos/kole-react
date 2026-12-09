@@ -9,6 +9,8 @@
   coluna, à esquerda do texto (em cima, no celular), com o `aside` ainda à
   direita.
 - Ícones `book-open` e `newspaper`.
+- `Form`: no celular, o menu lateral (`menu`) ocupa a largura toda, em vez de
+  ficar estreito do tamanho do texto.
 
 ## 1.3.2
 

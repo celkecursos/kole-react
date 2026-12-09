@@ -9,6 +9,8 @@
   column, on the left of the text (on top on a phone), with the `aside` still
   on the right.
 - Icons `book-open` and `newspaper`.
+- `Form`: on a phone, the side menu (`menu`) takes the full width instead of
+  shrinking to the width of its text.
 
 ## 1.3.2
 

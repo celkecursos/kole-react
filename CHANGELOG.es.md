@@ -9,6 +9,8 @@
   primera columna, a la izquierda del texto (arriba, en el celular), con el
   `aside` todavía a la derecha.
 - Íconos `book-open` y `newspaper`.
+- `Form`: en el celular, el menú lateral (`menu`) ocupa todo el ancho, en
+  lugar de quedar angosto del tamaño del texto.
 
 ## 1.3.2
 
