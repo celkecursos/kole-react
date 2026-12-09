@@ -155,6 +155,21 @@
   }
 }
 
+/* row with media: 16:9 photo in a first column, on the left of the text (on top on a phone) */
+.kl-content-card--row:has(> .kl-content-card-media) {
+  grid-template-columns: 10rem minmax(0, 1fr) auto;
+}
+.kl-content-card--row > .kl-content-card-media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+@media (max-width: 36rem) {
+  .kl-content-card--row:has(> .kl-content-card-media) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* vertical: 16:9 media on top (post grid, team) */
 .kl-content-card--vertical {
   border-radius: 1.125rem;

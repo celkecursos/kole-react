@@ -62,6 +62,31 @@
   height: auto;
   border-radius: var(--r-site-2);
 }
+/* table from the editor's HTML: header row in the table colors, lines between rows; on a narrow
+   screen a wide table scrolls sideways instead of widening the column */
+.kl-article table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--fs-body-2);
+  line-height: 1.5;
+}
+.kl-article :is(th, td) {
+  padding: 0.625rem 0.875rem;
+  border-bottom: var(--hairline) solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.kl-article th {
+  background: var(--thead-bg);
+  color: var(--thead-ink);
+  font-weight: 700;
+}
+.kl-article tr:last-child > td {
+  border-bottom: 0;
+}
 /* heading targeted by a table-of-contents link: not hidden behind the fixed header */
 .kl-article :is(h2, h3)[id] {
   scroll-margin-top: 6rem;

@@ -39,6 +39,7 @@ import {
 } from '../../../src';
 import { SiteSupport } from './SiteSupport';
 import { Courses, CoursePage, FreeMaterial } from './SiteCourses';
+import { ExamsArticle, ExamsFlashcards, ExamsHome, ExamsMaterial, ExamsNews, ExamsPosition, ExamsRanking } from './SiteExams';
 import { useT, type DemoTranslator } from '../../i18n/useT';
 import { rich } from '../../i18n/rich';
 
@@ -61,6 +62,15 @@ const NAV = (t: DemoTranslator['t']) => ([
   { label: t('pages.site.texts.services'), route: '/site/services' },
   { label: t('pages.siteCourses.texts.courses'), route: '/site/courses' },
   { label: t('pages.site.texts.blog'), route: '/site/blog' },
+  { label: t('pages.site.texts.contact'), route: '/site/contact' },
+]);
+
+/** Menu of the public exams website (Site > Concursos): the same frame, its own sections. */
+const EXAMS_NAV = (t: DemoTranslator['t']) => ([
+  { label: t('pages.siteExams.texts.exams'), route: '/site/exams' },
+  { label: t('pages.siteExams.texts.news'), route: '/site/exams/news' },
+  { label: t('pages.siteExams.texts.ranking'), route: '/site/exams/ranking' },
+  { label: t('pages.siteExams.texts.flashcards'), route: '/site/exams/flashcards' },
   { label: t('pages.site.texts.contact'), route: '/site/contact' },
 ]);
 
@@ -124,15 +134,25 @@ export function SitePage({ route, navigate }: { route: string; navigate: (rota: 
     '/site/courses/course-html': <CourseHtml countdown />,
     '/site/courses/course-html-2': <CourseHtml countdown={false} />,
     '/site/free-material': <FreeMaterial />,
+    '/site/exams': <ExamsHome navigate={navigate} />,
+    '/site/exams/news': <ExamsNews navigate={navigate} />,
+    '/site/exams/article': <ExamsArticle navigate={navigate} />,
+    '/site/exams/ranking': <ExamsRanking navigate={navigate} />,
+    '/site/exams/ranking-position': <ExamsPosition navigate={navigate} />,
+    '/site/exams/flashcards': <ExamsFlashcards navigate={navigate} />,
+    '/site/exams/material': <ExamsMaterial />,
     '/site/terms': <Terms />,
     '/site/privacy': <Privacy />,
     '/site/cookies': <Cookies />,
   };
 
+  const exams = route.startsWith('/site/exams');
+  const nav = exams ? EXAMS_NAV(t) : NAV(t);
+
   return (
     <SiteShell
-      brand={{ name: BRAND, href: '/site', logo: LOGO }}
-      nav={NAV(t)}
+      brand={{ name: BRAND, href: exams ? '/site/exams' : '/site', logo: LOGO }}
+      nav={nav}
       currentRoute={route}
       // demo routes live in the #hash: the real link points to "#/site/…"
       renderLink={(p) => (
@@ -163,7 +183,7 @@ export function SitePage({ route, navigate }: { route: string; navigate: (rota: 
           description={t('pages.site.texts.sentenceSumsUpWhat')}
           extra={<Newsletter appearance="row" buttonLabel={t('pages.site.texts.subscribe')} onSubscribe={() => undefined} />}
           columns={[
-            { title: t('pages.site.texts.navigation'), links: NAV(t) },
+            { title: t('pages.site.texts.navigation'), links: nav },
             {
               title: t('pages.site.texts.legal'),
               links: [

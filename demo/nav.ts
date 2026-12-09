@@ -223,6 +223,20 @@ export const NAV: DemoNavSection[] = [
         ],
       },
       {
+        key: 'menu.items.siteGroupExams',
+        label: 'Concursos',
+        icon: 'landmark',
+        childList: [
+          { key: 'menu.items.siteExams', label: 'Concursos', route: '/site/exams' },
+          { key: 'menu.items.siteExamsNews', label: 'Notícias', route: '/site/exams/news' },
+          { key: 'menu.items.siteExamsArticle', label: 'Notícia', route: '/site/exams/article' },
+          { key: 'menu.items.siteExamsRanking', label: 'Ranking de cargos', route: '/site/exams/ranking' },
+          { key: 'menu.items.siteExamsPosition', label: 'Ranking do cargo', route: '/site/exams/ranking-position' },
+          { key: 'menu.items.siteExamsFlashcards', label: 'Flashcards', route: '/site/exams/flashcards' },
+          { key: 'menu.items.siteExamsMaterial', label: 'Material de estudo', route: '/site/exams/material' },
+        ],
+      },
+      {
         key: 'menu.items.siteGroupLegal',
         label: 'Legais',
         icon: 'shield',

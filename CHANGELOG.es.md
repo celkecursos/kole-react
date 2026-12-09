@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.0
+
+- `ArticleContent`: las tablas del texto (HTML de un editor) tienen estilo
+  propio: fila de encabezado en los colores `--thead-*`, una línea entre las
+  filas, y una tabla ancha se desplaza de lado en vez de ensanchar la columna.
+- `ContentCard` en el formato `row` acepta `media`: una foto 16:9 en una
+  primera columna, a la izquierda del texto (arriba, en el celular), con el
+  `aside` todavía a la derecha.
+- Íconos `book-open` y `newspaper`.
+
 ## 1.3.2
 
 - `SectionHeader` con `action`: la acción se encoge hasta el ancho disponible.

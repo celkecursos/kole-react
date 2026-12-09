@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.0
+
+- `ArticleContent`: tables from the text (an editor's HTML) get their own
+  style: header row in the `--thead-*` colors, a line between rows, and a wide
+  table scrolls sideways instead of widening the column.
+- `ContentCard` in the `row` format accepts `media`: a 16:9 photo in a first
+  column, on the left of the text (on top on a phone), with the `aside` still
+  on the right.
+- Icons `book-open` and `newspaper`.
+
 ## 1.3.2
 
 - `SectionHeader` with an `action`: the action shrinks to the available width.
