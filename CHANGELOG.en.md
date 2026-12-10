@@ -11,6 +11,10 @@
 - Icons `book-open` and `newspaper`.
 - `Form`: on a phone, the side menu (`menu`) takes the full width instead of
   shrinking to the width of its text.
+- `Tooltip`: near the edge of the screen, the tip no longer wraps word by word:
+  it uses the width of its text (up to 18rem) and slides back into the screen,
+  with the arrow still pointing at the target.
+- `FilterBar`: on a phone, each field takes the whole line.
 
 ## 1.3.2
 

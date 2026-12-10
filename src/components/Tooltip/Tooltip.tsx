@@ -1,4 +1,4 @@
-import { isValidElement, useEffect, useRef, useState, type ReactNode } from 'react';
+import { isValidElement, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { portal } from '../../utils/portal';
 import { cx } from '../../utils/cx';
 import './Tooltip.css';
@@ -27,6 +27,18 @@ interface Pos {
 const V_GAP = 48;
 const H_GAP = 160;
 const DISTANCE = 6;
+/** Minimum distance (px) between the tooltip and the edge of the screen. */
+const EDGE = 8;
+
+/**
+ * How far (px) a tooltip above/below its target has to move sideways to stay on the screen:
+ * positive = to the left. The arrow moves the other way, so it keeps pointing at the target.
+ */
+function edgeShift(box: DOMRect, viewportWidth: number): number {
+  if (box.right > viewportWidth - EDGE) return Math.min(box.right - (viewportWidth - EDGE), box.left - EDGE);
+  if (box.left < EDGE) return box.left - EDGE;
+  return 0;
+}
 
 function position(r: DOMRect, preferred: TooltipPlacement): Pos {
   let side = preferred;
@@ -47,6 +59,17 @@ export function Tooltip({ text, children, delay = 350, position: placementValue 
   const target = useRef<HTMLSpanElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const [pos, setPos] = useState<Pos | null>(null);
+  const bubble = useRef<HTMLDivElement>(null);
+  const [shift, setShift] = useState(0);
+
+  // near the edge of the screen the bubble slides inward (top/bottom only)
+  useLayoutEffect(() => {
+    if (!pos || !bubble.current || (pos.side !== 'top' && pos.side !== 'bottom')) {
+      setShift(0);
+      return;
+    }
+    setShift(edgeShift(bubble.current.getBoundingClientRect(), window.innerWidth));
+  }, [pos]);
 
   const open = (immediate: boolean) => {
     window.clearTimeout(timer.current);
@@ -99,8 +122,9 @@ export function Tooltip({ text, children, delay = 350, position: placementValue 
       {pos &&
         portal(
           <div
+            ref={bubble}
             className={cx('kl-tooltip', `kl-tooltip--${pos.side}`, color !== 'default' && `kl-tooltip--${color}`)}
-            style={{ top: pos.top, left: pos.left }}
+            style={{ top: pos.top, left: pos.left - shift, '--kl-tooltip-shift': `${shift}px` } as CSSProperties}
             aria-hidden="true"
           >
             {text}
