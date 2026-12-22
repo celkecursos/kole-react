@@ -14,7 +14,7 @@ export interface ContentCardProps {
   summary?: ReactNode;
   /** Line above the title: `Badge`s, category, date. */
   tags?: ReactNode;
-  /** The card's image (or any node). */
+  /** The card's image (or any node). In `row`, a 16:9 photo on the left of the text. */
   media?: ReactNode;
   /** Small line at the end (e.g. "Autor · 05/11/2026 · 6 min de leitura"). */
   footer?: ReactNode;

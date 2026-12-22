@@ -3329,7 +3329,7 @@
         "name": "media",
         "type": "ReactNode",
         "required": false,
-        "description": "The card's image (or any node)."
+        "description": "The card's image (or any node). In `row`, a 16:9 photo on the left of the text."
       },
       {
         "name": "footer",

@@ -2,6 +2,7 @@ import { NAV_DOCS } from './docs/nav';
 import type { DemoNavSection } from './i18n/menu';
 import { ROUTES as FIN } from './pages/solutions/finance/routes';
 import { CLMS } from './pages/solutions/clms/routes';
+import { EXAMS } from './pages/solutions/exams/routes';
 
 /**
  * Demo menu. It's also the list of pages for the visual test (tests/visual/demo.spec.ts).
@@ -182,6 +183,51 @@ export const NAV: DemoNavSection[] = [
           },
         ],
       },
+      {
+        key: 'menu.items.exams',
+        label: 'Concursos',
+        icon: 'landmark',
+        childList: [
+          {
+            key: 'menu.items.examsCandidate',
+            label: 'Candidato',
+            childList: [
+              { key: 'menu.items.examsDashboard', label: 'Painel', route: EXAMS.dashboard },
+              { key: 'menu.items.examsMyExams', label: 'Meus concursos', route: EXAMS.myExams },
+              { key: 'menu.items.examsNewExam', label: 'Cadastrar concurso', route: EXAMS.newExam },
+              { key: 'menu.items.examsAnswers', label: 'Gabarito', route: EXAMS.answers },
+              { key: 'menu.items.examsRanking', label: 'Ranking do cargo', route: EXAMS.ranking },
+            ],
+          },
+          {
+            key: 'menu.items.examsFlashcards',
+            label: 'Flashcards',
+            childList: [
+              { key: 'menu.items.examsDecks', label: 'Meus decks', route: EXAMS.decks },
+              { key: 'menu.items.examsDeck', label: 'Deck', route: EXAMS.deck },
+              { key: 'menu.items.examsStudy', label: 'Estudar', route: EXAMS.study },
+              { key: 'menu.items.examsStatistics', label: 'Estatísticas', route: EXAMS.statistics },
+            ],
+          },
+          {
+            key: 'menu.items.examsAccount',
+            label: 'Conta',
+            childList: [
+              { key: 'menu.items.examsClub', label: 'Clube Celke', route: EXAMS.club },
+              { key: 'menu.items.examsPlan', label: 'Meu plano', route: EXAMS.plan },
+              { key: 'menu.items.examsProfile', label: 'Perfil', route: EXAMS.profile },
+            ],
+          },
+          {
+            key: 'menu.items.examsManager',
+            label: 'Gestão do cargo',
+            childList: [
+              { key: 'menu.items.examsStages', label: 'Etapas do cargo', route: EXAMS.stages },
+              { key: 'menu.items.examsQuestions', label: 'Questões do caderno', route: EXAMS.questions },
+            ],
+          },
+        ],
+      },
     ],
   },
   {
@@ -220,6 +266,20 @@ export const NAV: DemoNavSection[] = [
           { key: 'menu.items.siteCourseHtml', label: 'Curso em HTML', route: '/site/courses/course-html' },
           { key: 'menu.items.siteCourseHtmlNoTimer', label: 'Curso em HTML (sem contador)', route: '/site/courses/course-html-2' },
           { key: 'menu.items.siteFreeMaterial', label: 'Material gratuito', route: '/site/free-material' },
+        ],
+      },
+      {
+        key: 'menu.items.siteGroupExams',
+        label: 'Concursos',
+        icon: 'landmark',
+        childList: [
+          { key: 'menu.items.siteExams', label: 'Concursos', route: '/site/exams' },
+          { key: 'menu.items.siteExamsNews', label: 'Notícias', route: '/site/exams/news' },
+          { key: 'menu.items.siteExamsArticle', label: 'Notícia', route: '/site/exams/article' },
+          { key: 'menu.items.siteExamsRanking', label: 'Ranking de cargos', route: '/site/exams/ranking' },
+          { key: 'menu.items.siteExamsPosition', label: 'Ranking do cargo', route: '/site/exams/ranking-position' },
+          { key: 'menu.items.siteExamsFlashcards', label: 'Flashcards', route: '/site/exams/flashcards' },
+          { key: 'menu.items.siteExamsMaterial', label: 'Material de estudo', route: '/site/exams/material' },
         ],
       },
       {

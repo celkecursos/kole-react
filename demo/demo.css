@@ -1484,6 +1484,323 @@
   }
 }
 
+/* ---- public exams website (Site > Concursos) ---- */
+/* hero's right column: the 27 states as a grid of links */
+.demo-exam-states {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: var(--hairline) solid var(--site-dark-border);
+  border-radius: var(--r-site);
+  background: rgba(255, 255, 255, 0.04);
+}
+.demo-exam-states-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.demo-exam-states-head h2 {
+  margin: 0;
+  font-size: var(--fs-title-section);
+  font-weight: 700;
+  color: var(--site-dark-ink);
+}
+.demo-exam-states-head span {
+  font-size: var(--fs-body-2);
+  color: var(--site-dark-t3);
+}
+.demo-exam-states ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.375rem, 1fr));
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.demo-exam-states a {
+  display: block;
+  padding: 0.6875rem 0;
+  border-radius: 0.625rem;
+  background: var(--site-dark-surface);
+  text-align: center;
+  font-size: var(--fs-body-2);
+  font-weight: 700;
+  color: var(--site-dark-t2);
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.demo-exam-states a:hover,
+.demo-exam-states a:focus-visible {
+  background: var(--brand-light);
+  color: #0b1a36;
+}
+/* "Fique por dentro": featured news on the left, the smaller ones stacked on the right */
+.demo-exam-news {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: 1.25rem;
+}
+.demo-exam-news-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.demo-exam-news-side > .kl-content-card {
+  flex: 1;
+}
+/* art of a news item without a photo: state and openings over the navy */
+.demo-exam-art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 16 / 8;
+  padding: 1.5rem 1.625rem;
+  overflow: hidden;
+  background: #0b1a36;
+  color: #fff;
+}
+.demo-exam-art::before {
+  content: '';
+  position: absolute;
+  top: -7.5rem;
+  right: -5rem;
+  width: 22.5rem;
+  height: 22.5rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--site-glow), transparent);
+}
+.demo-exam-art > * {
+  position: relative;
+}
+.demo-exam-art-top,
+.demo-exam-art-n span {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9fb0cc;
+}
+.demo-exam-art-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.demo-exam-art-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.demo-exam-art-uf {
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+.demo-exam-art-n {
+  text-align: right;
+}
+.demo-exam-art-n b {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--brand-light);
+}
+/* thumbnail of a smaller news item: the state in a blue square */
+.demo-exam-uf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  height: 100%;
+  border: var(--hairline) solid var(--primary-bd);
+  border-radius: 0.75rem;
+  background: var(--primary-bg);
+}
+.demo-exam-uf b {
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--primary);
+}
+.demo-exam-uf small {
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  color: var(--t3);
+}
+/* openings box on the right of a news row */
+.demo-exam-n {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.demo-exam-n-label {
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t4);
+}
+/* table cells: second line, exam date and candidate */
+.demo-exam-sub {
+  display: block;
+  margin-top: 0.1875rem;
+  font-size: var(--fs-body-2);
+  font-weight: 400;
+  color: var(--t4);
+}
+.demo-exam-date small {
+  display: block;
+  font-size: var(--fs-caption);
+  color: var(--t4);
+}
+.demo-exam-date b {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.demo-exam-date--past b {
+  color: var(--t3);
+}
+.demo-exam-candidate {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+.demo-exam-score small {
+  display: block;
+  font-size: var(--fs-caption);
+  color: var(--t3);
+}
+/* hero flashcard: flips between question and answer */
+.demo-exam-flash {
+  position: relative;
+  padding: 0 0 0.875rem 0.875rem;
+}
+.demo-exam-flash::before {
+  content: '';
+  position: absolute;
+  inset: 0.875rem 0.875rem 0 0;
+  border: var(--hairline) solid var(--site-dark-border);
+  border-radius: var(--r-site);
+  background: var(--site-dark-surface);
+}
+.demo-exam-flash-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.125rem;
+  width: 100%;
+  min-height: 14.375rem;
+  padding: 1.75rem;
+  border: 0;
+  border-radius: var(--r-site);
+  background: #fff;
+  box-shadow: 0 1.5rem 3rem -1.25rem rgba(0, 0, 0, 0.6);
+  font: inherit;
+  color: #0b1a36;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.demo-exam-flash-card[aria-pressed='true'] {
+  background: var(--brand-light);
+}
+.demo-exam-flash-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.demo-exam-flash-text {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.demo-exam-flash-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: var(--fs-body-2);
+  opacity: 0.75;
+}
+.demo-exam-flash-bar {
+  width: 7.5rem;
+  height: 0.25rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(127, 127, 127, 0.25);
+}
+.demo-exam-flash-bar span {
+  display: block;
+  height: 100%;
+  background: var(--brand-light);
+}
+.demo-exam-flash-card[aria-pressed='true'] .demo-exam-flash-bar span {
+  background: #0b1a36;
+}
+/* flashcards: filter and count on the same line; deck card with the button at the bottom */
+.demo-exam-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.demo-exam-toolbar > span {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--t4);
+}
+.demo-exam-deck .kl-content-card-body {
+  flex: 1;
+}
+.demo-exam-deck .kl-content-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.875rem;
+  border-top: var(--hairline) solid var(--border);
+}
+/* study material: call to the partner store and the note at the end */
+.demo-exam-offer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0;
+  text-align: center;
+}
+.demo-exam-offer small,
+.demo-exam-note {
+  font-size: var(--fs-caption);
+  color: var(--t3);
+}
+.demo-exam-note {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: var(--hairline) solid var(--border);
+}
+
 /* ---- calendar page: mini calendar next to the schedule ---- */
 .demo-schedule {
   display: grid;

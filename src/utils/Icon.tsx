@@ -11,6 +11,7 @@ import {
   ArrowUpDown,
   ArrowUpNarrowWide,
   Bell,
+  BookOpen,
   Briefcase,
   Building2,
   Calculator,
@@ -81,6 +82,7 @@ import {
   MessageSquare,
   Minus,
   Moon,
+  Newspaper,
   Package,
   Palette,
   PanelRight,
@@ -159,6 +161,8 @@ import { cx } from './cx';
  * or passes the component directly: `icon={<Rocket />}`.
  */
 const ICONS: Record<string, LucideIcon> = {
+  'book-open': BookOpen,
+  'newspaper': Newspaper,
   'thumbs-up': ThumbsUp,
   'thumbs-down': ThumbsDown,
   'square-pen': SquarePen,

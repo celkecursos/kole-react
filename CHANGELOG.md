@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.4.0
+
+- `ArticleContent`: as tabelas do texto (HTML de um editor) ganham estilo
+  próprio: linha de cabeçalho nas cores `--thead-*`, linha entre as linhas, e
+  uma tabela larga rola de lado em vez de alargar a coluna.
+- `ContentCard` no formato `row` aceita `media`: uma foto 16:9 numa primeira
+  coluna, à esquerda do texto (em cima, no celular), com o `aside` ainda à
+  direita.
+- Ícones `book-open` e `newspaper`.
+- `Form`: no celular, o menu lateral (`menu`) ocupa a largura toda, em vez de
+  ficar estreito do tamanho do texto.
+- `Tooltip`: perto da borda da tela, a dica não quebra mais palavra por palavra:
+  usa a largura do texto (até 18rem) e desliza para dentro da tela, com a seta
+  ainda apontando para o alvo.
+- `FilterBar`: no celular, cada campo ocupa a linha inteira.
+
 ## 1.3.2
 
 - `SectionHeader` com `action`: a ação encolhe até a largura disponível. Num

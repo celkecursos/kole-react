@@ -8,6 +8,7 @@ import { advancedPages } from './pages/advanced';
 import { appsPages } from './pages/apps';
 import { financePages } from './pages/finance';
 import { clmsPages } from './pages/clms';
+import { examsAppPages } from './pages/examsApp';
 import { sitePages } from './pages/site';
 import { errorPages } from './pages/error';
 import { guidesDocs } from './docs/guides';
@@ -20,6 +21,6 @@ import { screensDocs } from './docs/screens';
 
 export const demoTextsEs: PartialDemoTexts = {
   menu,
-  pages: { ...generalPages, ...tablesPages, ...uiPages, ...advancedPages, ...appsPages, ...financePages, ...clmsPages, ...sitePages, ...errorPages },
+  pages: { ...generalPages, ...tablesPages, ...uiPages, ...advancedPages, ...appsPages, ...financePages, ...clmsPages, ...examsAppPages, ...sitePages, ...errorPages },
   docs: { ...guidesDocs, ...actionsDocs, ...formsDocs, ...dataDocs, ...feedbackDocs, ...navigationDocs, ...screensDocs },
 };
